@@ -18,13 +18,15 @@ Read this file (plus DECISIONS.md and PLAN.md) at the start of every session.
 
 - **Phase 1, Task 1** (2026-09-30): Drift v2 schema + DAOs. New tables per PLAN.md §6: `accounts` (`AccountType` enum, opening balance/date, credit-limit/billing/due fields, archive + sortOrder), `categories` (`CategoryKind` enum, self-referencing `parentId`, archive + sortOrder), `transactions` (`TransactionType` enum, minor-unit amounts + `currencyCode`, dual-account transfers, decimal-string `exchangeRate`, soft delete). Money is INTEGER minor units, never `double`; enums stored via `textEnum` (queried with `equalsValue`). DAOs (`AccountsDao`, `CategoriesDao`, `TransactionsDao`) with reactive `watch*` streams (sortOrder/occurredAt ordering, kind/type/account/category/date-range filters, archive + soft-delete handling), CRUD, `reorderAccounts` in one DB transaction. `schemaVersion` bumped to 2 with a tested `onUpgrade` 1→2. Notes: `@ReferenceName` disambiguates the two transactions→accounts FKs for codegen; DAO constructors use `new(super.attachedDatabase)` to satisfy the strict lints; added `uuid ^4.6.0` (logged in DECISIONS.md). 23 new tests (migration with v1-data preservation, DAO stream/filter/order/soft-delete tests) — **119 tests green**, analyzer clean.
 
+- **Phase 1, Task 2** (2026-09-30): default category seeding — new `lib/core/database/seed/`: `category_seeds.dart` (full Appendix A pack: 16 expense parents + 21 subcategories + 7 income categories, each with Material icon codepoint + opaque ARGB color), `account_seeds.dart` (`AccountSeed` + `defaultCashAccount()` for the Task 8 setup wizard), `seed_service.dart` (`SeedService.seedDefaultsIfNeeded()` — inserts the pack via `CategoriesDao` only when `AppMeta.seededDefaults` is false, creating the singleton meta row when missing, all in one transaction; `createCashAccount()` insert helper). Notes: `IconData.codePoint` is not a const expression, so the pack is a top-level `final` list; icons stored as decimal codepoint strings and colors as "#RRGGBB" (UI reconstructs via `IconData(int.parse(key), fontFamily: 'MaterialIcons')`); seed names are data constants, never `Text()` widgets (no-hardcoded-strings test stays green). 7 new tests (idempotency, Appendix A structure/kinds/ordering, icon+color storage, cash account helper) — **126 tests green**, analyzer clean.
+
 ## In Progress
 
-- Phase 1, Task 1 complete — Task 2 next (seed default categories).
+- Phase 1, Task 2 complete — Task 3 next (accounts feature: CRUD screens, archive, reorder, balance use case).
 
 ## Next
 
-1. Phase 1, Task 2 (per PLAN.md): seed default categories (Appendix A) on first launch; seed "Cash" account option in setup wizard
+1. Phase 1, Task 3 (per PLAN.md): accounts feature — CRUD screens, archive, reorder; balance use case (`opening + Σtransactions`), unit-tested incl. transfers and fees
 
 ## Known Issues
 
@@ -39,4 +41,5 @@ Read this file (plus DECISIONS.md and PLAN.md) at the start of every session.
 - `pubspec.yaml` — dependencies (see README for the Phase-0 list)
 - `lib/core/database/tables/{accounts,categories,transactions}.dart` — v2 Drift tables + enums
 - `lib/core/database/daos/` — `AccountsDao`, `CategoriesDao`, `TransactionsDao` (reactive streams + CRUD)
+- `lib/core/database/seed/` — `category_seeds.dart` (Appendix A pack), `account_seeds.dart` (`AccountSeed` + `defaultCashAccount()`), `seed_service.dart` (`SeedService`)
 - `test/core/database/` — migration test + DAO stream/filter/ordering tests (+ `test_database.dart` helper)
