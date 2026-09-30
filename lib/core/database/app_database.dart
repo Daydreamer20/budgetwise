@@ -1,5 +1,11 @@
+import 'package:budgetwise/core/database/daos/accounts_dao.dart';
+import 'package:budgetwise/core/database/daos/categories_dao.dart';
+import 'package:budgetwise/core/database/daos/transactions_dao.dart';
+import 'package:budgetwise/core/database/tables/accounts.dart';
 import 'package:budgetwise/core/database/tables/app_meta.dart';
+import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/core/database/tables/settings.dart';
+import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
@@ -7,9 +13,14 @@ part 'app_database.g.dart';
 
 /// The Drift database for BudgetWise (SQLite, offline-first).
 ///
-/// v1 schema: [AppMeta] + [Settings]. Every schema change bumps
-/// [schemaVersion] and gets a tested [migration] step.
-@DriftDatabase(tables: [AppMeta, Settings])
+/// v1 schema: [AppMeta] + [Settings].
+/// v2 schema: + [Accounts], [Categories], [Transactions].
+/// Every schema change bumps [schemaVersion] and gets a tested [migration]
+/// step.
+@DriftDatabase(
+  tables: [AppMeta, Settings, Accounts, Categories, Transactions],
+  daos: [AccountsDao, CategoriesDao, TransactionsDao],
+)
 class AppDatabase extends _$AppDatabase {
   /// Creates the database on the given query executor.
   ///
@@ -24,14 +35,18 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration {
     return MigrationStrategy(
       onCreate: (m) => m.createAll(),
       onUpgrade: (m, from, to) async {
-        // v1 is the first schema — no upgrades yet.
+        if (from < 2) {
+          await m.createTable(accounts);
+          await m.createTable(categories);
+          await m.createTable(transactions);
+        }
       },
     );
   }

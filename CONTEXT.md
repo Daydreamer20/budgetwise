@@ -16,14 +16,15 @@ Read this file (plus DECISIONS.md and PLAN.md) at the start of every session.
 
 - **Phase 0, Task 10** (2026-09-30): localization wiring — `flutter_localizations` (SDK) + `flutter: generate: true`; `lib/l10n/app_en.arb` (12 keys, English); generated `lib/l10n/app_localizations*.dart` committed. Delegates + `supportedLocales` wired in `MaterialApp.router`; app title via `onGenerateTitle`. All Task 5 hardcoded strings remediated: 5 bottom-nav labels, 6 placeholder-screen titles, quick-add sheet (title/body/close), `placeholderComingSoon` subtitle. Enforcement: `test/l10n/no_hardcoded_strings_test.dart` scans `lib/` for `Text('literal')`/`label: 'literal'` (negative-probe verified). Note: Flutter 3.47 deprecated the synthetic `flutter_gen` package — `gen-l10n` emits into `lib/l10n/` directly. **Phase 0 is DONE.**
 
+- **Phase 1, Task 1** (2026-09-30): Drift v2 schema + DAOs. New tables per PLAN.md §6: `accounts` (`AccountType` enum, opening balance/date, credit-limit/billing/due fields, archive + sortOrder), `categories` (`CategoryKind` enum, self-referencing `parentId`, archive + sortOrder), `transactions` (`TransactionType` enum, minor-unit amounts + `currencyCode`, dual-account transfers, decimal-string `exchangeRate`, soft delete). Money is INTEGER minor units, never `double`; enums stored via `textEnum` (queried with `equalsValue`). DAOs (`AccountsDao`, `CategoriesDao`, `TransactionsDao`) with reactive `watch*` streams (sortOrder/occurredAt ordering, kind/type/account/category/date-range filters, archive + soft-delete handling), CRUD, `reorderAccounts` in one DB transaction. `schemaVersion` bumped to 2 with a tested `onUpgrade` 1→2. Notes: `@ReferenceName` disambiguates the two transactions→accounts FKs for codegen; DAO constructors use `new(super.attachedDatabase)` to satisfy the strict lints; added `uuid ^4.6.0` (logged in DECISIONS.md). 23 new tests (migration with v1-data preservation, DAO stream/filter/order/soft-delete tests) — **119 tests green**, analyzer clean.
+
 ## In Progress
 
-- Nothing — Phase 0 complete (Tasks 1–10 all committed locally).
+- Phase 1, Task 1 complete — Task 2 next (seed default categories).
 
 ## Next
 
-1. Push to GitHub (needs Hekki's go-ahead + git auth) — then CI runs remotely for the first time
-2. Phase 1 kickoff (per PLAN.md) — needs Hekki's go-ahead
+1. Phase 1, Task 2 (per PLAN.md): seed default categories (Appendix A) on first launch; seed "Cash" account option in setup wizard
 
 ## Known Issues
 
@@ -36,3 +37,6 @@ Read this file (plus DECISIONS.md and PLAN.md) at the start of every session.
 - `README.md` — pinned toolchain + package list
 - `lib/main.dart` — app entry point (default counter template until Task 4/5)
 - `pubspec.yaml` — dependencies (see README for the Phase-0 list)
+- `lib/core/database/tables/{accounts,categories,transactions}.dart` — v2 Drift tables + enums
+- `lib/core/database/daos/` — `AccountsDao`, `CategoriesDao`, `TransactionsDao` (reactive streams + CRUD)
+- `test/core/database/` — migration test + DAO stream/filter/ordering tests (+ `test_database.dart` helper)

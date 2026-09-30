@@ -1,12 +1,8 @@
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Opens an in-memory database for tests.
-AppDatabase openTestDatabase() {
-  return AppDatabase(DatabaseConnection(NativeDatabase.memory()));
-}
+import 'test_database.dart';
 
 void main() {
   group('AppDatabase', () {
@@ -32,25 +28,34 @@ void main() {
           .insert(
             const AppMetaCompanion(
               id: Value(1),
-              schemaVersion: Value(1),
+              schemaVersion: Value(2),
               installId: Value('test-install-id'),
             ),
           );
       final meta = await db.select(db.appMeta).getSingle();
       expect(meta.id, 1);
-      expect(meta.schemaVersion, 1);
+      expect(meta.schemaVersion, 2);
       expect(meta.seededDefaults, isFalse);
       expect(meta.installId, 'test-install-id');
     });
 
-    test('schema version is 1', () async {
+    test('creates the v2 tables on first run', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+
+      expect(await db.select(db.accounts).get(), isEmpty);
+      expect(await db.select(db.categories).get(), isEmpty);
+      expect(await db.select(db.transactions).get(), isEmpty);
+    });
+
+    test('schema version is 2', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
       // Trigger creation, then read the user_version pragma.
       await db.customSelect('SELECT 1').get();
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 1);
+      expect(version.read<int>('user_version'), 2);
     });
   });
 }

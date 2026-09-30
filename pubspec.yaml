@@ -44,6 +44,7 @@ dependencies:
   intl: ^0.20.3
   meta: ^1.19.0
   riverpod_annotation: ^4.0.7
+  uuid: ^4.6.0
 
 dev_dependencies:
   # Strict lint set is activated in `analysis_options.yaml`

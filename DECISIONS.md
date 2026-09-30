@@ -2,6 +2,12 @@
 
 Format: date, decision, alternatives considered, reason. New packages MUST be logged here (PLAN.md hard rule).
 
+## 2026-09-30 — `uuid` for UUID primary keys
+
+- Decision: add `uuid ^4.6.0` as a direct dependency (Phase 1, Task 1).
+- Alternatives: hand-rolled ID generation.
+- Reason: PLAN.md §6 requires UUID text primary keys on all tables; `uuid` is the standard Dart UUID v4 generator. DAOs mint ids at insert time via `const Uuid().v4()` and return them.
+
 ## 2026-09-30 — Flutter 3.47.5 stable + Dart 3.13.4
 
 - Decision: pin Flutter 3.47.5 (stable channel) and Dart 3.13.4 as the Phase-0 toolchain.
