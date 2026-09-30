@@ -12,17 +12,16 @@ Read this file (plus DECISIONS.md and PLAN.md) at the start of every session.
 
 - **Phase 0, Task 6** (2026-09-30): Drift database — `AppDatabase` (`lib/core/database/app_database.dart`, schema v1) with `AppMeta` singleton table (id=1, schemaVersion, seededDefaults, installId) and `Settings` key-value table (key PK, valueText JSON string); `MigrationStrategy` with `onCreate`/`onUpgrade` stub. Codegen via `build_runner` (39 outputs, committed `.g.dart`). Constructor uses `new(super.e)` to satisfy `use_super_parameters` + `matching_super_parameters` (generated ctor names its param `e`). Migration test on in-memory DB: table creation + settings/app_meta round-trip + `PRAGMA user_version == 1`. `build_runner` build/watch instructions added to README.
 
-- **Phase 0, Task 7** (2026-09-30): `Money` value type (`lib/core/money/money.dart`) — immutable, integer minor units + ISO 4217 code, never `double`; `+`/`-`/unary `-`/`*` (int), comparisons, all same-currency (mismatch throws `ArgumentError`); `fromMajorUnits` parses decimal strings digit-by-digit with half-up rounding (throws on unknown currency/malformed input); `toMajorUnitsString` canonical rendering. `Currencies` registry (`currency.dart`): 33 ISO 4217 currencies incl. zero-decimal JPY/KRW/VND/HUF/CLP. `formatMoney` (`money_format.dart`): locale-aware (grouping, decimal sep, symbol placement via intl probe) with pure integer arithmetic — exact even beyond 2^53. 50 tests (rounding, negative, zero, large values, property-style: commutativity, add/subtract inverse, parse/format round-trip). Added `meta ^1.19.0` for `@immutable` (keeps money pure-Dart; logged in DECISIONS.md).
+- **Phase 0, Task 8** (2026-09-30): period math in `lib/core/utils/periods.dart` — `DatePeriod` (immutable, inclusive, `const new` ctor per lint), `monthlyPeriod` (month-start-day 1–31, clamps in short months), `weeklyPeriod` (configurable week start, default Monday), `customPeriod` (validates), next/previous navigation (contiguous, inverse), `daysInMonth`. Calendar-only arithmetic (no `Duration`) so DST transitions can't skew results; `dayCount` via UTC midnights. 31 tests incl. property tests (every date contained in its period, next/previous inverses, contiguity over 24–30 periods) and DST tests verified under `TZ=America/New_York`. Total suite: 95 tests.
 
 ## In Progress
 
-- Nothing — Task 7 complete. Next is **Phase 0, Task 8**: `core/utils/periods.dart` period math, fully unit-tested.
+- Nothing — Task 8 complete. Next is **Phase 0, Task 9**: GitHub Actions CI (format → analyze → test → build APK debug).
 
 ## Next (Phase 0 remaining tasks)
 
-1. Task 8 — `core/utils/periods.dart` period math, fully unit-tested
-2. Task 9 — GitHub Actions CI: format → analyze → test → build APK (debug)
-3. Task 10 — localization wiring (ARB, `en`) + no-hardcoded-strings lint
+1. Task 9 — GitHub Actions CI: format → analyze → test → build APK (debug)
+2. Task 10 — localization wiring (ARB, `en`) + no-hardcoded-strings lint
 
 ## Known Issues
 
