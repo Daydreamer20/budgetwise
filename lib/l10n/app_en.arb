@@ -264,6 +264,10 @@
   "@txSave": {
     "description": "Save button in the quick-add sheet"
   },
+  "txSaveFailed": "Couldn't save — please try again",
+  "@txSaveFailed": {
+    "description": "Generic error shown when saving a transaction fails unexpectedly"
+  },
   "txCancel": "Cancel",
   "@txCancel": {
     "description": "Cancel button in dialogs"
@@ -304,9 +308,59 @@
   "@txSameAccount": {
     "description": "Validation error when transfer source and destination match"
   },
-  "txCurrencyMismatch": "Both accounts must use the same currency",
-  "@txCurrencyMismatch": {
-    "description": "Validation error for cross-currency transfers (rates land in a later task)"
+  "txExchangeRate": "Exchange rate",
+  "@txExchangeRate": {
+    "description": "Label for the exchange rate field on cross-currency transfers"
+  },
+  "txExchangeRateHint": "1 {from} = ? {to}",
+  "@txExchangeRateHint": {
+    "description": "Shows the rate direction: one unit of the source currency equals the typed rate in the destination currency",
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "example": "USD"
+      },
+      "to": {
+        "type": "String",
+        "example": "PHP"
+      }
+    }
+  },
+  "txRateRequired": "Enter the exchange rate",
+  "@txRateRequired": {
+    "description": "Validation error when a cross-currency transfer has no rate"
+  },
+  "txInvalidRate": "Enter a valid exchange rate",
+  "@txInvalidRate": {
+    "description": "Validation error when the exchange rate is not a positive decimal number"
+  },
+  "txFee": "Fee",
+  "@txFee": {
+    "description": "Label for the transfer fee field"
+  },
+  "txFeeHelper": "Charged in {currency}",
+  "@txFeeHelper": {
+    "description": "Helper text under the fee field naming the currency the fee is charged in",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "example": "USD"
+      }
+    }
+  },
+  "txInvalidFee": "Enter a valid fee amount",
+  "@txInvalidFee": {
+    "description": "Validation error when the transfer fee is not a valid amount"
+  },
+  "txReceives": "Receives {amount}",
+  "@txReceives": {
+    "description": "Preview of the converted amount the destination account receives",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₱5,850.00"
+      }
+    }
   },
   "txDeleteTitle": "Delete transaction?",
   "@txDeleteTitle": {

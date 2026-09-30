@@ -6,12 +6,16 @@ import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:budgetwise/core/money/currency.dart';
 import 'package:budgetwise/core/money/money.dart';
+import 'package:budgetwise/core/money/money_decimal.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
+import 'package:budgetwise/features/accounts/domain/account_balance.dart';
 import 'package:budgetwise/features/accounts/presentation/account_format.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
+import 'package:budgetwise/features/transactions/data/transfer_service.dart';
 import 'package:budgetwise/features/transactions/domain/amount_keypad.dart';
+import 'package:budgetwise/features/transactions/domain/transfer_math.dart';
 import 'package:budgetwise/features/transactions/presentation/amount_keypad.dart';
 import 'package:budgetwise/features/transactions/presentation/category_format.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
@@ -64,6 +68,8 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
   late DateTime _date;
   late final TextEditingController _noteController;
   late final TextEditingController _payeeController;
+  late final TextEditingController _rateController;
+  late final TextEditingController _feeController;
   String? _formError;
 
   @override
@@ -81,12 +87,23 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
         : _dateOnly(occurredAt);
     _noteController = TextEditingController(text: source?.note ?? '');
     _payeeController = TextEditingController(text: source?.payee ?? '');
+    _rateController = TextEditingController(text: source?.exchangeRate ?? '');
+    final feeMinor = source?.transferFeeMinor;
+    final feeFractionDigits =
+        Currencies.of(source?.currencyCode ?? '')?.fractionDigits ?? 2;
+    _feeController = TextEditingController(
+      text: feeMinor == null
+          ? ''
+          : formatMinorUnits(feeMinor, feeFractionDigits),
+    );
   }
 
   @override
   void dispose() {
     _noteController.dispose();
     _payeeController.dispose();
+    _rateController.dispose();
+    _feeController.dispose();
     super.dispose();
   }
 
@@ -146,6 +163,17 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
       setState(() {
         if (isDestination) {
           _toAccountId = picked;
+          // A rate only makes sense across currencies; drop it when the
+          // new destination shares the source account's currency.
+          Account? destination;
+          for (final account in accounts) {
+            if (account.id == picked) destination = account;
+          }
+          if (destination == null ||
+              destination.currencyCode ==
+                  _effectiveAccount(accounts).currencyCode) {
+            _rateController.clear();
+          }
         } else {
           _accountId = picked;
         }
@@ -181,9 +209,19 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
       for (final a in accounts) {
         if (a.id == _toAccountId) destination = a;
       }
+      final feeText = _feeController.text.trim();
+      if (feeText.isNotEmpty) {
+        try {
+          parseMinorUnits(feeText, fractionDigits);
+        } on FormatException {
+          return l10n.txInvalidFee;
+        }
+      }
       if (destination != null &&
           destination.currencyCode != account.currencyCode) {
-        return l10n.txCurrencyMismatch;
+        final rateText = _rateController.text.trim();
+        if (rateText.isEmpty) return l10n.txRateRequired;
+        if (!isValidExchangeRate(rateText)) return l10n.txInvalidRate;
       }
       return null;
     }
@@ -208,41 +246,100 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
     final isTransfer = _type == TransactionType.transfer;
     final note = _noteController.text.trim();
     final payee = _payeeController.text.trim();
-    final dao = ref.read(transactionsDaoProvider);
     final existing = widget.transaction;
-    if (existing == null) {
-      // Single-row insert, wrapped in a DB transaction for atomicity.
-      final db = ref.read(appDatabaseProvider);
-      await db.transaction(
-        () => dao.createTransaction(
-          type: _type,
-          amountMinor: minorUnits,
-          currencyCode: account.currencyCode,
-          accountId: account.id,
-          occurredAt: _date,
-          toAccountId: isTransfer ? _toAccountId : null,
-          categoryId: isTransfer ? null : _categoryId,
+    try {
+      if (isTransfer) {
+        await _saveTransfer(
+          accounts: accounts,
+          account: account,
+          fractionDigits: fractionDigits,
+          minorUnits: minorUnits,
           payee: payee.isEmpty ? null : payee,
           note: note.isEmpty ? null : note,
-        ),
-      );
-    } else {
-      await dao.updateTransaction(
-        existing.id,
-        TransactionsCompanion(
-          type: Value(_type),
-          amountMinor: Value(minorUnits),
-          currencyCode: Value(account.currencyCode),
-          accountId: Value(account.id),
-          occurredAt: Value(_date),
-          toAccountId: Value(isTransfer ? _toAccountId : null),
-          categoryId: Value(isTransfer ? null : _categoryId),
-          payee: Value(payee.isEmpty ? null : payee),
-          note: Value(note.isEmpty ? null : note),
-        ),
-      );
+          existing: existing,
+        );
+      } else if (existing == null) {
+        final dao = ref.read(transactionsDaoProvider);
+        final db = ref.read(appDatabaseProvider);
+        // Single-row insert, wrapped in a DB transaction for atomicity.
+        await db.transaction(
+          () => dao.createTransaction(
+            type: _type,
+            amountMinor: minorUnits,
+            currencyCode: account.currencyCode,
+            accountId: account.id,
+            occurredAt: _date,
+            categoryId: _categoryId,
+            payee: payee.isEmpty ? null : payee,
+            note: note.isEmpty ? null : note,
+          ),
+        );
+      } else {
+        final dao = ref.read(transactionsDaoProvider);
+        await dao.updateTransaction(
+          existing.id,
+          TransactionsCompanion(
+            type: Value(_type),
+            amountMinor: Value(minorUnits),
+            currencyCode: Value(account.currencyCode),
+            accountId: Value(account.id),
+            occurredAt: Value(_date),
+            toAccountId: const Value(null),
+            categoryId: Value(_categoryId),
+            exchangeRate: const Value(null),
+            transferFeeMinor: const Value(null),
+            payee: Value(payee.isEmpty ? null : payee),
+            note: Value(note.isEmpty ? null : note),
+          ),
+        );
+      }
+    } on TransferValidationException catch (_) {
+      // Defensive: _validate mirrors the service's checks, so this only
+      // fires if the accounts changed between validation and save.
+      if (mounted) setState(() => _formError = l10n.txSaveFailed);
+      return;
     }
     if (mounted) Navigator.of(context).pop();
+  }
+
+  /// Persists a transfer through [TransferService] so validation and the
+  /// atomic write stay in one place.
+  Future<void> _saveTransfer({
+    required List<Account> accounts,
+    required Account account,
+    required int fractionDigits,
+    required int minorUnits,
+    required String? payee,
+    required String? note,
+    required Transaction? existing,
+  }) async {
+    final destinationId = _toAccountId!;
+    Account? destination;
+    for (final a in accounts) {
+      if (a.id == destinationId) destination = a;
+    }
+    final crossCurrency =
+        destination != null && destination.currencyCode != account.currencyCode;
+    final rateText = _rateController.text.trim();
+    final feeText = _feeController.text.trim();
+    final request = TransferRequest(
+      amountMinor: minorUnits,
+      fromAccountId: account.id,
+      toAccountId: destinationId,
+      occurredAt: _date,
+      exchangeRate: crossCurrency && rateText.isNotEmpty ? rateText : null,
+      transferFeeMinor: feeText.isEmpty
+          ? null
+          : parseMinorUnits(feeText, fractionDigits),
+      payee: payee,
+      note: note,
+    );
+    final service = ref.read(transferServiceProvider);
+    if (existing == null) {
+      await service.createTransfer(request);
+    } else {
+      await service.updateTransfer(existing.id, request);
+    }
   }
 
   @override
@@ -295,6 +392,29 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
       for (final a in accounts) {
         if (a.id == _toAccountId) destination = a;
       }
+    }
+    final crossCurrency =
+        isTransfer &&
+        destination != null &&
+        destination.currencyCode != currencyCode;
+
+    // Converted-amount preview for cross-currency transfers, computed with
+    // the same exact math the balance use case applies.
+    String? receivedPreview;
+    final rateText = _rateController.text.trim();
+    if (crossCurrency &&
+        isValidExchangeRate(rateText) &&
+        keypad.minorUnits > 0) {
+      final received = AccountBalance.convertMinorUnits(
+        keypad.minorUnits,
+        rateText,
+      );
+      receivedPreview = l10n.txReceives(
+        formatMoney(
+          Money(minorUnits: received, currencyCode: destination.currencyCode),
+          locale: localeTag,
+        ),
+      );
     }
 
     return SingleChildScrollView(
@@ -405,6 +525,50 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                 excludeId: account.id,
               ),
             ),
+          if (isTransfer) ...[
+            TextFormField(
+              key: const Key('quickAddFeeField'),
+              controller: _feeController,
+              decoration: InputDecoration(
+                labelText: l10n.txFee,
+                helperText: l10n.txFeeHelper(currencyCode),
+              ),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              onChanged: (_) => setState(() => _formError = null),
+            ),
+            if (crossCurrency) ...[
+              const SizedBox(height: AppSpacing.sm),
+              TextFormField(
+                key: const Key('quickAddRateField'),
+                controller: _rateController,
+                decoration: InputDecoration(
+                  labelText: l10n.txExchangeRate,
+                  helperText: l10n.txExchangeRateHint(
+                    account.currencyCode,
+                    destination.currencyCode,
+                  ),
+                ),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                onChanged: (_) => setState(() => _formError = null),
+              ),
+              if (receivedPreview != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.xs),
+                  child: Text(
+                    receivedPreview,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.primary,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+            ],
+            const SizedBox(height: AppSpacing.sm),
+          ],
           if (!isTransfer)
             _CategoryRow(
               kind: _type == TransactionType.income

@@ -211,6 +211,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get txSave => 'Save';
 
   @override
+  String get txSaveFailed => 'Couldn\'t save — please try again';
+
+  @override
   String get txCancel => 'Cancel';
 
   @override
@@ -241,7 +244,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get txSameAccount => 'Pick a different destination account';
 
   @override
-  String get txCurrencyMismatch => 'Both accounts must use the same currency';
+  String get txExchangeRate => 'Exchange rate';
+
+  @override
+  String txExchangeRateHint(String from, String to) {
+    return '1 $from = ? $to';
+  }
+
+  @override
+  String get txRateRequired => 'Enter the exchange rate';
+
+  @override
+  String get txInvalidRate => 'Enter a valid exchange rate';
+
+  @override
+  String get txFee => 'Fee';
+
+  @override
+  String txFeeHelper(String currency) {
+    return 'Charged in $currency';
+  }
+
+  @override
+  String get txInvalidFee => 'Enter a valid fee amount';
+
+  @override
+  String txReceives(String amount) {
+    return 'Receives $amount';
+  }
 
   @override
   String get txDeleteTitle => 'Delete transaction?';

@@ -490,6 +490,12 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get txSave;
 
+  /// Generic error shown when saving a transaction fails unexpectedly
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save — please try again'**
+  String get txSaveFailed;
+
   /// Cancel button in dialogs
   ///
   /// In en, this message translates to:
@@ -550,11 +556,53 @@ abstract class AppLocalizations {
   /// **'Pick a different destination account'**
   String get txSameAccount;
 
-  /// Validation error for cross-currency transfers (rates land in a later task)
+  /// Label for the exchange rate field on cross-currency transfers
   ///
   /// In en, this message translates to:
-  /// **'Both accounts must use the same currency'**
-  String get txCurrencyMismatch;
+  /// **'Exchange rate'**
+  String get txExchangeRate;
+
+  /// Shows the rate direction: one unit of the source currency equals the typed rate in the destination currency
+  ///
+  /// In en, this message translates to:
+  /// **'1 {from} = ? {to}'**
+  String txExchangeRateHint(String from, String to);
+
+  /// Validation error when a cross-currency transfer has no rate
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the exchange rate'**
+  String get txRateRequired;
+
+  /// Validation error when the exchange rate is not a positive decimal number
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid exchange rate'**
+  String get txInvalidRate;
+
+  /// Label for the transfer fee field
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get txFee;
+
+  /// Helper text under the fee field naming the currency the fee is charged in
+  ///
+  /// In en, this message translates to:
+  /// **'Charged in {currency}'**
+  String txFeeHelper(String currency);
+
+  /// Validation error when the transfer fee is not a valid amount
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid fee amount'**
+  String get txInvalidFee;
+
+  /// Preview of the converted amount the destination account receives
+  ///
+  /// In en, this message translates to:
+  /// **'Receives {amount}'**
+  String txReceives(String amount);
 
   /// Title of the delete-transaction confirmation dialog
   ///

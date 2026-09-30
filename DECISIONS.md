@@ -86,6 +86,12 @@ Format: date, decision, alternatives considered, reason. New packages MUST be lo
 - Alternatives: `asyncExpand` (used by `accountBalanceProvider`).
 - Reason: when the outer stream emits rapidly (e.g. two accounts created in quick succession), `asyncExpand` cancels the inner subscription and resubscribes, but drift's watch-query teardown (`Timer.run` on cancel) races with the new query setup and the inner never re-emits — the provider stalls on stale data. Proven by widget test ("net worth totals balances across accounts" stayed at the first account's balance). Manual combine-latest has no inner-switching and stays current.
 
+## 2026-10-01 — Transfer row representation: single dual-account row
+
+- Decision: a transfer is stored as **one** `transactions` row: `accountId` = source, `toAccountId` = destination, `amountMinor` + `currencyCode` in the source account's currency, `exchangeRate` = decimal string of destination minor units per source minor unit (null for same-currency transfers), `transferFeeMinor` in source minor units (null = none), `categoryId` always null. Balance math (`AccountBalance.of`): source loses `amountMinor + fee`; destination gains `convertMinorUnits(amountMinor, exchangeRate)`.
+- Alternatives: two mirrored rows (one per leg).
+- Reason: the v2 schema (Task 1) was designed for the single-row form; one row keeps the transfer atomic by construction and matches the existing balance use case. `TransferService` is the only writer — it validates (including exact rate parsing via `AccountBalance.convertMinorUnits`) and inserts/updates inside one Drift transaction, so validation, reads, and the write are atomic.
+
 ## 2026-10-01 — Reorder widget test asserts wiring only, not a physical drag
 
 - Decision: the `AccountsScreen` reorder widget test asserts that drag handles render and `ReorderableListView.onReorderItem` is wired (non-null); it does not perform a physical drag gesture. Reorder persistence is covered by the DAO-level `reorderAccounts` test (Task 1).

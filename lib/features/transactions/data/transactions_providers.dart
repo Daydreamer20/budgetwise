@@ -3,6 +3,7 @@ import 'package:budgetwise/core/database/daos/categories_dao.dart';
 import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
+import 'package:budgetwise/features/transactions/data/transfer_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
@@ -40,3 +41,11 @@ final StreamProviderFamily<Category?, String> categoryStreamProvider =
     StreamProvider.family<Category?, String>((ref, id) {
       return ref.watch(categoriesDaoProvider).watchCategoryById(id);
     });
+
+/// TransferService on the app database.
+///
+/// UI records transfers through [TransferService.createTransfer] (never raw
+/// DAO inserts) so validation and the atomic write stay in one place.
+final Provider<TransferService> transferServiceProvider = Provider(
+  (ref) => TransferService(ref.watch(appDatabaseProvider)),
+);
