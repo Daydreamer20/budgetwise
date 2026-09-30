@@ -31,3 +31,9 @@ Format: date, decision, alternatives considered, reason. New packages MUST be lo
 - Decision: add `drift_flutter ^0.3.1` alongside `drift`.
 - Alternatives: `drift` alone with a hand-rolled executor.
 - Reason: `drift` needs a platform database connection; `drift_flutter` is the maintained Flutter integration that opens the SQLite file correctly on Android/iOS. Not named in PLAN.md §3, so logged here per the hard rule.
+
+## 2026-09-30 — `very_good_analysis` as the lint set
+
+- Decision: add `very_good_analysis ^11.0.0` (dev) and include it in `analysis_options.yaml`, with `strict-casts`, `strict-inference`, `strict-raw-types` enabled and formatter `page_width: 80`.
+- Alternatives: default `flutter_lints`.
+- Reason: PLAN.md Phase 0 Task 2 prescribes `very_good_analysis` for strict analysis. All 12 template violations were fixed (docs, constructor shorthand, param order, sorted deps) — no rules weakened.

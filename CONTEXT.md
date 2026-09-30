@@ -5,10 +5,11 @@ Read this file (plus DECISIONS.md and PLAN.md) at the start of every session.
 ## Done
 
 - **Phase 0, Task 1** (2026-09-30): `flutter create` with org `com.daydreamer20`, project name `budgetwise`, platforms android+ios. Phase-0 packages added (riverpod, drift, go_router, freezed, intl + codegen dev deps). Toolchain pinned in README (Flutter 3.47.5 stable, Dart 3.13.4). `flutter analyze` clean, `flutter test` green. Git repo initialized; initial commit on main.
+- **Phase 0, Task 2** (2026-09-30): strict lint config via `very_good_analysis ^11.0.0` (with `strict-casts`/`strict-inference`/`strict-raw-types`, formatter page_width 80). Fixed all 12 template lint violations (docs, `const new()` constructor shorthand, required-param order, sorted pubspec deps, test file ordering/typing) instead of weakening rules. `dart format` clean, `flutter analyze` clean, `flutter test` green. Git hooks skipped as optional (CI in Task 9 will enforce checks).
 
 ## In Progress
 
-- Nothing — Task 1 complete. Next is **Phase 0, Task 2**: strict `analysis_options.yaml` (very_good_analysis), `dart format` config, optional git hooks.
+- Nothing — Task 2 complete. Next is **Phase 0, Task 3**: folder skeleton per PLAN.md §5.2.
 
 ## Next (Phase 0 remaining tasks)
 

@@ -4,8 +4,13 @@ void main() {
   runApp(const MyApp());
 }
 
+/// Root widget of the BudgetWise application.
+///
+/// Placeholder counter template — replaced by the real app shell in
+/// Phase 0, Tasks 4–5.
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  /// Creates the root widget.
+  const new({super.key});
 
   // This widget is the root of your application.
   @override
@@ -35,8 +40,12 @@ class MyApp extends StatelessWidget {
   }
 }
 
+/// Placeholder home page (counter template).
+///
+/// Replaced by the real home screen in Phase 0, Tasks 4–5.
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+  /// Creates the home page with the given [title].
+  const new({required this.title, super.key});
 
   // This widget is the home page of your application. It is stateful, meaning
   // that it has a State object (defined below) that contains fields that affect
@@ -47,6 +56,7 @@ class MyHomePage extends StatefulWidget {
   // used by the build method of the State. Fields in a Widget subclass are
   // always marked "final".
 
+  /// The title displayed in the app bar.
   final String title;
 
   @override
