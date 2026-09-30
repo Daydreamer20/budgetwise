@@ -1,0 +1,38 @@
+# budgetwise
+
+**BudgetWise** (working title) — an offline-first personal budget monitoring app for Android and iOS, built with Flutter + Dart.
+
+See [PLAN.md](PLAN.md) for the full AI coding-agent development plan (Phases 0–10).
+
+## Pinned toolchain (Phase 0, Task 1)
+
+| Tool | Version |
+|------|---------|
+| Flutter | 3.47.5 (stable channel) |
+| Dart | 3.13.4 |
+
+`pubspec.lock` pins every dependency to its resolved version; do not hand-edit it.
+
+## Phase-0 packages
+
+Runtime:
+
+- `flutter_riverpod ^3.4.3` + `riverpod_annotation ^4.0.7` — state management & DI (codegen)
+- `drift ^2.35.0` + `drift_flutter ^0.3.1` — local SQLite database (type-safe, reactive streams)
+- `go_router ^18.0.2` — declarative routing
+- `freezed_annotation ^3.1.0` — immutable models / sealed UI states
+- `intl ^0.20.3` — localization, currency/date/number formatting
+
+Dev (codegen & testing):
+
+- `build_runner ^2.16.1` — code generation runner
+- `riverpod_generator ^4.0.9` — Riverpod codegen
+- `drift_dev ^2.35.0` — Drift codegen
+- `freezed ^4.0.2` — freezed codegen
+- `json_serializable ^6.14.1` — JSON codegen
+
+## Project setup
+
+- Application ID prefix (org): `com.daydreamer20`
+- Platforms: Android + iOS (web/desktop are out of scope for v1)
+- See [CONTEXT.md](CONTEXT.md) for current progress and [DECISIONS.md](DECISIONS.md) for architecture decisions.
