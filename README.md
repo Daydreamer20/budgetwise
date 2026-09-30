@@ -26,6 +26,7 @@ Runtime:
 - `freezed_annotation ^3.1.0` — immutable models / sealed UI states
 - `intl ^0.20.3` — localization, currency/date/number formatting
 - `meta ^1.19.0` — `@immutable` and other annotations for pure-Dart code
+- `flutter_localizations` (Flutter SDK) — Material/Cupertino localized delegates
 
 Dev (codegen & testing):
 
@@ -57,6 +58,15 @@ Watch mode during development (rebuilds on save):
 ```sh
 dart run build_runner watch --delete-conflicting-outputs
 ```
+
+## Localization
+
+User-facing strings live in `lib/l10n/app_en.arb` (English template).
+`flutter: generate: true` in `pubspec.yaml` makes the Flutter tool generate
+`lib/l10n/app_localizations*.dart` (committed, like other generated code).
+Add a key to the ARB, use it via `AppLocalizations.of(context)!`, and the
+`no hardcoded user-facing strings` test in `test/l10n/` will fail CI if a
+literal `Text('...')` or `label: '...'` slips into `lib/`.
 
 ## CI
 

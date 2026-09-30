@@ -1,4 +1,5 @@
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Simple placeholder body for screens not yet implemented.
@@ -17,6 +18,7 @@ class PlaceholderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: Center(
@@ -32,7 +34,7 @@ class PlaceholderScreen extends StatelessWidget {
             Text(title, style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Coming in a later phase.',
+              l10n.placeholderComingSoon,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),

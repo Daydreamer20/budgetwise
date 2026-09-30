@@ -1,4 +1,5 @@
 import 'package:budgetwise/core/widgets/placeholder_screen.dart';
+import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Placeholder for the lock screen (Phase 0, Task 5).
@@ -10,6 +11,9 @@ class LockScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const PlaceholderScreen(title: 'Locked', icon: Icons.lock_outline);
+    return PlaceholderScreen(
+      title: AppLocalizations.of(context)!.screenLocked,
+      icon: Icons.lock_outline,
+    );
   }
 }

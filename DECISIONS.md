@@ -61,3 +61,15 @@ Format: date, decision, alternatives considered, reason. New packages MUST be lo
 - Decision: add `very_good_analysis ^11.0.0` (dev) and include it in `analysis_options.yaml`, with `strict-casts`, `strict-inference`, `strict-raw-types` enabled and formatter `page_width: 80`.
 - Alternatives: default `flutter_lints`.
 - Reason: PLAN.md Phase 0 Task 2 prescribes `very_good_analysis` for strict analysis. All 12 template violations were fixed (docs, constructor shorthand, param order, sorted deps) — no rules weakened.
+
+## 2026-09-30 — `flutter_localizations` (SDK) for UI strings
+
+- Decision: add `flutter_localizations` (Flutter SDK package, Phase 0, Task 10); English ARB at `lib/l10n/app_en.arb`; `generate: true` in pubspec so the Flutter tool generates `lib/l10n/app_localizations*.dart`, which are committed like other generated code.
+- Alternatives: `easy_localization` / `slang` packages.
+- Reason: PLAN.md Task 10 prescribes ARB + `flutter_localizations`. The SDK solution needs no extra pub dependency and its delegates wire straight into `MaterialApp.router`. Note: in Flutter 3.47 the synthetic `flutter_gen` package is deprecated — `flutter gen-l10n` now emits into `lib/l10n/` directly, which matches the repo's "generated files are committed" convention.
+
+## 2026-09-30 — No-hardcoded-strings enforcement via test, not custom_lint
+
+- Decision: enforce "no hardcoded user-facing UI strings" with `test/l10n/no_hardcoded_strings_test.dart`, which scans `lib/` for `Text('literal')` / `label: 'literal'` and fails listing offenders. Verified with a negative probe (planted literal → test fails; removed after).
+- Alternatives: `custom_lint` plugin with a bespoke rule.
+- Reason: a lint plugin needs IDE/build integration to be useful and wouldn't run in CI without extra setup; the test runs in the existing `flutter test` CI step with zero new dependencies. It covers the patterns that carry user-facing text in practice (`Text`, `label:` incl. `Semantics`); reviewers still watch for exotic cases.

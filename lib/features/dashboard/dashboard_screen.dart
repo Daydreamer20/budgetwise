@@ -1,4 +1,5 @@
 import 'package:budgetwise/core/widgets/placeholder_screen.dart';
+import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Placeholder for the dashboard tab (Phase 0, Task 5).
@@ -10,8 +11,8 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const PlaceholderScreen(
-      title: 'Dashboard',
+    return PlaceholderScreen(
+      title: AppLocalizations.of(context)!.navDashboard,
       icon: Icons.dashboard_outlined,
     );
   }

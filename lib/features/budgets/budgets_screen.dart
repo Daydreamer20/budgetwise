@@ -1,4 +1,5 @@
 import 'package:budgetwise/core/widgets/placeholder_screen.dart';
+import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Placeholder for the budgets tab (Phase 0, Task 5).
@@ -10,8 +11,8 @@ class BudgetsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const PlaceholderScreen(
-      title: 'Budgets',
+    return PlaceholderScreen(
+      title: AppLocalizations.of(context)!.navBudgets,
       icon: Icons.pie_chart_outline,
     );
   }

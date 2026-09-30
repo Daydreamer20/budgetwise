@@ -14,14 +14,16 @@ Read this file (plus DECISIONS.md and PLAN.md) at the start of every session.
 
 - **Phase 0, Task 9** (2026-09-30): GitHub Actions CI (`.github/workflows/ci.yml`) — `verify` job: format check → analyze → test; `build-android` job (needs verify): JDK 17 + `flutter build apk --debug`, uploads `app-debug` artifact. Triggers on push to `main` + PRs, concurrency cancels superseded runs, Flutter pinned to 3.47.5. YAML validated; format/analyze/test steps verified green locally (APK build needs Android SDK — runs in CI).
 
+- **Phase 0, Task 10** (2026-09-30): localization wiring — `flutter_localizations` (SDK) + `flutter: generate: true`; `lib/l10n/app_en.arb` (12 keys, English); generated `lib/l10n/app_localizations*.dart` committed. Delegates + `supportedLocales` wired in `MaterialApp.router`; app title via `onGenerateTitle`. All Task 5 hardcoded strings remediated: 5 bottom-nav labels, 6 placeholder-screen titles, quick-add sheet (title/body/close), `placeholderComingSoon` subtitle. Enforcement: `test/l10n/no_hardcoded_strings_test.dart` scans `lib/` for `Text('literal')`/`label: 'literal'` (negative-probe verified). Note: Flutter 3.47 deprecated the synthetic `flutter_gen` package — `gen-l10n` emits into `lib/l10n/` directly. **Phase 0 is DONE.**
+
 ## In Progress
 
-- Nothing — Task 9 complete. Next is **Phase 0, Task 10**: localization wiring (ARB, `en`) + no-hardcoded-strings lint — the last Phase 0 task.
+- Nothing — Phase 0 complete (Tasks 1–10 all committed locally).
 
-## Next (Phase 0 remaining tasks)
+## Next
 
-1. Task 10 — localization wiring (ARB, `en`) + no-hardcoded-strings lint — then Phase 0 is DONE
-2. Push to GitHub (needs Hekki's go-ahead + git auth): remediate Task 5 hardcoded strings first
+1. Push to GitHub (needs Hekki's go-ahead + git auth) — then CI runs remotely for the first time
+2. Phase 1 kickoff (per PLAN.md) — needs Hekki's go-ahead
 
 ## Known Issues
 
