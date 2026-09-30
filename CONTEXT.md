@@ -12,16 +12,16 @@ Read this file (plus DECISIONS.md and PLAN.md) at the start of every session.
 
 - **Phase 0, Task 6** (2026-09-30): Drift database — `AppDatabase` (`lib/core/database/app_database.dart`, schema v1) with `AppMeta` singleton table (id=1, schemaVersion, seededDefaults, installId) and `Settings` key-value table (key PK, valueText JSON string); `MigrationStrategy` with `onCreate`/`onUpgrade` stub. Codegen via `build_runner` (39 outputs, committed `.g.dart`). Constructor uses `new(super.e)` to satisfy `use_super_parameters` + `matching_super_parameters` (generated ctor names its param `e`). Migration test on in-memory DB: table creation + settings/app_meta round-trip + `PRAGMA user_version == 1`. `build_runner` build/watch instructions added to README.
 
-- **Phase 0, Task 8** (2026-09-30): period math in `lib/core/utils/periods.dart` — `DatePeriod` (immutable, inclusive, `const new` ctor per lint), `monthlyPeriod` (month-start-day 1–31, clamps in short months), `weeklyPeriod` (configurable week start, default Monday), `customPeriod` (validates), next/previous navigation (contiguous, inverse), `daysInMonth`. Calendar-only arithmetic (no `Duration`) so DST transitions can't skew results; `dayCount` via UTC midnights. 31 tests incl. property tests (every date contained in its period, next/previous inverses, contiguity over 24–30 periods) and DST tests verified under `TZ=America/New_York`. Total suite: 95 tests.
+- **Phase 0, Task 9** (2026-09-30): GitHub Actions CI (`.github/workflows/ci.yml`) — `verify` job: format check → analyze → test; `build-android` job (needs verify): JDK 17 + `flutter build apk --debug`, uploads `app-debug` artifact. Triggers on push to `main` + PRs, concurrency cancels superseded runs, Flutter pinned to 3.47.5. YAML validated; format/analyze/test steps verified green locally (APK build needs Android SDK — runs in CI).
 
 ## In Progress
 
-- Nothing — Task 8 complete. Next is **Phase 0, Task 9**: GitHub Actions CI (format → analyze → test → build APK debug).
+- Nothing — Task 9 complete. Next is **Phase 0, Task 10**: localization wiring (ARB, `en`) + no-hardcoded-strings lint — the last Phase 0 task.
 
 ## Next (Phase 0 remaining tasks)
 
-1. Task 9 — GitHub Actions CI: format → analyze → test → build APK (debug)
-2. Task 10 — localization wiring (ARB, `en`) + no-hardcoded-strings lint
+1. Task 10 — localization wiring (ARB, `en`) + no-hardcoded-strings lint — then Phase 0 is DONE
+2. Push to GitHub (needs Hekki's go-ahead + git auth): remediate Task 5 hardcoded strings first
 
 ## Known Issues
 

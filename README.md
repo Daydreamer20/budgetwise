@@ -1,5 +1,7 @@
 # budgetwise
 
+[![CI](https://github.com/Daydreamer20/budgetwise/actions/workflows/ci.yml/badge.svg)](https://github.com/Daydreamer20/budgetwise/actions/workflows/ci.yml)
+
 **BudgetWise** (working title) — an offline-first personal budget monitoring app for Android and iOS, built with Flutter + Dart.
 
 See [PLAN.md](PLAN.md) for the full AI coding-agent development plan (Phases 0–10).
@@ -41,7 +43,6 @@ Dev (codegen & testing):
 - See [CONTEXT.md](CONTEXT.md) for current progress and [DECISIONS.md](DECISIONS.md) for architecture decisions.
 
 ## Code generation
-
 Drift, Riverpod, freezed, and JSON code is generated with `build_runner`.
 Generated files (`*.g.dart`, `*.freezed.dart`) are committed to the repo.
 
@@ -56,6 +57,17 @@ Watch mode during development (rebuilds on save):
 ```sh
 dart run build_runner watch --delete-conflicting-outputs
 ```
+
+## CI
+
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request:
+
+1. `dart format --output=none --set-exit-if-changed .` — formatting check
+2. `flutter analyze` — zero issues required
+3. `flutter test` — full suite must pass
+4. `flutter build apk --debug` — debug APK built and uploaded as the `app-debug` artifact
+
+Flutter is pinned to the version in [Pinned toolchain](#pinned-toolchain-phase-0-task-1) so CI uses the same toolchain verified locally.
 
 Always re-run `dart format .`, `flutter analyze`, and `flutter test` after
 regenerating.
