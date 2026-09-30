@@ -10,17 +10,18 @@ Read this file (plus DECISIONS.md and PLAN.md) at the start of every session.
 - **Phase 0, Task 4** (2026-09-30): Material 3 theme — `AppTheme.light()/dark()` seeded from deep green-teal `0xFF0B6E4F`, optional dynamic-color scheme override (Android 12+ via `dynamic_color`, wired in Task 5); `AppSpacing` 4pt-grid tokens; typography = default M3 type scale. Wired into `main.dart` (light/dark, system mode). 6 tests green (scheme brightness, dynamic override, 4pt grid).
 - **Phase 0, Task 5** (2026-09-30): go_router shell — `lib/app.dart` (`BudgetWiseApp`: ProviderScope + DynamicColorBuilder + MaterialApp.router), `StatefulShellRoute` with 4 branches (Dashboard `/`, Transactions, Budgets, Reports) + center ＋ opening `QuickAddSheet` modally; redirect stub for lock/onboarding via stubbed Riverpod providers (real logic in Phases 7–8). Placeholder screens per feature. 6 router tests (tab navigation, sheet, redirects, index mapping). Note: `dynamic_color` pinned to `^1.7.0` — 2.x uses an incompatible `ColorScheme` type.
 
+- **Phase 0, Task 6** (2026-09-30): Drift database — `AppDatabase` (`lib/core/database/app_database.dart`, schema v1) with `AppMeta` singleton table (id=1, schemaVersion, seededDefaults, installId) and `Settings` key-value table (key PK, valueText JSON string); `MigrationStrategy` with `onCreate`/`onUpgrade` stub. Codegen via `build_runner` (39 outputs, committed `.g.dart`). Constructor uses `new(super.e)` to satisfy `use_super_parameters` + `matching_super_parameters` (generated ctor names its param `e`). Migration test on in-memory DB: table creation + settings/app_meta round-trip + `PRAGMA user_version == 1`. `build_runner` build/watch instructions added to README.
+
 ## In Progress
 
-- Nothing — Task 5 complete. Next is **Phase 0, Task 6**: Drift database class + codegen pipeline, first migration (`app_meta` + `settings`).
+- Nothing — Task 6 complete. Next is **Phase 0, Task 7**: `Money` value type + currency registry + formatters, with unit tests.
 
 ## Next (Phase 0 remaining tasks)
 
-1. Task 6 — Drift database class + codegen pipeline (`app_meta` + `settings` migration)
-2. Task 7 — `Money` value type + currency registry + formatters, with unit tests
-3. Task 8 — `core/utils/periods.dart` period math, fully unit-tested
-4. Task 9 — GitHub Actions CI: format → analyze → test → build APK (debug)
-5. Task 10 — localization wiring (ARB, `en`) + no-hardcoded-strings lint
+1. Task 7 — `Money` value type + currency registry + formatters, with unit tests
+2. Task 8 — `core/utils/periods.dart` period math, fully unit-tested
+3. Task 9 — GitHub Actions CI: format → analyze → test → build APK (debug)
+4. Task 10 — localization wiring (ARB, `en`) + no-hardcoded-strings lint
 
 ## Known Issues
 

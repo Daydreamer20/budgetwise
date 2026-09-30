@@ -38,3 +38,23 @@ Dev (codegen & testing):
 - Application ID prefix (org): `com.daydreamer20`
 - Platforms: Android + iOS (web/desktop are out of scope for v1)
 - See [CONTEXT.md](CONTEXT.md) for current progress and [DECISIONS.md](DECISIONS.md) for architecture decisions.
+
+## Code generation
+
+Drift, Riverpod, freezed, and JSON code is generated with `build_runner`.
+Generated files (`*.g.dart`, `*.freezed.dart`) are committed to the repo.
+
+One-off build (after changing a table, provider, or model):
+
+```sh
+dart run build_runner build --delete-conflicting-outputs
+```
+
+Watch mode during development (rebuilds on save):
+
+```sh
+dart run build_runner watch --delete-conflicting-outputs
+```
+
+Always re-run `dart format .`, `flutter analyze`, and `flutter test` after
+regenerating.
