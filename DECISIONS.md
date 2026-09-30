@@ -32,6 +32,12 @@ Format: date, decision, alternatives considered, reason. New packages MUST be lo
 - Alternatives: `drift` alone with a hand-rolled executor.
 - Reason: `drift` needs a platform database connection; `drift_flutter` is the maintained Flutter integration that opens the SQLite file correctly on Android/iOS. Not named in PLAN.md §3, so logged here per the hard rule.
 
+## 2026-09-30 — `meta` for `@immutable` in pure-Dart code
+
+- Decision: add `meta ^1.19.0` as a direct dependency (Phase 0, Task 7).
+- Alternatives: import `package:flutter/foundation.dart` for `@immutable`.
+- Reason: `core/money` is pure Dart per the plan's layering (no Flutter imports in domain-adjacent code). Depending on `meta` directly satisfies the `depend_on_referenced_packages` lint without pulling Flutter into the money value types.
+
 ## 2026-09-30 — `dynamic_color` pinned to 1.x (`^1.7.0`)
 
 - Decision: downgrade `dynamic_color` from `^2.1.0` to `^1.7.0`.

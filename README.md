@@ -23,6 +23,7 @@ Runtime:
 - `dynamic_color ^1.7.0` — Android 12+ wallpaper-based dynamic theming
 - `freezed_annotation ^3.1.0` — immutable models / sealed UI states
 - `intl ^0.20.3` — localization, currency/date/number formatting
+- `meta ^1.19.0` — `@immutable` and other annotations for pure-Dart code
 
 Dev (codegen & testing):
 
