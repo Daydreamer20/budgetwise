@@ -94,6 +94,204 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
+  /// Title of the add-account sheet and FAB tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Add account'**
+  String get accountsAdd;
+
+  /// Tooltip of the archive button on an account row
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get accountsArchive;
+
+  /// Title of the archived-accounts screen
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get accountsArchived;
+
+  /// Cancel button in dialogs
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get accountsCancel;
+
+  /// Label of the account color picker
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get accountsColor;
+
+  /// Label of the currency code field
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get accountsCurrency;
+
+  /// Example placeholder in the currency code field
+  ///
+  /// In en, this message translates to:
+  /// **'PHP'**
+  String get accountsCurrencyHint;
+
+  /// Validation error for an unknown currency code
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid 3-letter currency code'**
+  String get accountsCurrencyInvalid;
+
+  /// Delete button in the account editor
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get accountsDelete;
+
+  /// Body of the delete-account confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes the account. Its transactions are kept as history.'**
+  String get accountsDeleteBody;
+
+  /// Title of the delete-account confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get accountsDeleteTitle;
+
+  /// Title of the edit-account sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Edit account'**
+  String get accountsEdit;
+
+  /// Title shown when there are no accounts
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet'**
+  String get accountsEmpty;
+
+  /// Subtitle shown when there are no accounts
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first account to start tracking your money.'**
+  String get accountsEmptyHint;
+
+  /// Label of the account icon picker
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get accountsIcon;
+
+  /// Error text when the accounts stream fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load accounts'**
+  String get accountsLoadError;
+
+  /// Button on the dashboard opening the accounts screen
+  ///
+  /// In en, this message translates to:
+  /// **'Manage accounts'**
+  String get accountsManage;
+
+  /// Label of the account name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get accountsName;
+
+  /// Validation error when the account name is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name'**
+  String get accountsNameRequired;
+
+  /// Header label above the per-currency net-worth totals
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth'**
+  String get accountsNetWorth;
+
+  /// Label of the opening balance field
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get accountsOpeningBalance;
+
+  /// Validation error for a malformed amount
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get accountsOpeningBalanceInvalid;
+
+  /// Label of the opening date row
+  ///
+  /// In en, this message translates to:
+  /// **'Opening date'**
+  String get accountsOpeningDate;
+
+  /// Save button in the account editor
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get accountsSave;
+
+  /// Title of the accounts list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get accountsTitle;
+
+  /// Label of the account type dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Account type'**
+  String get accountsType;
+
+  /// Account type label: bank
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get accountsTypeBank;
+
+  /// Account type label: cash
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get accountsTypeCash;
+
+  /// Account type label: credit card
+  ///
+  /// In en, this message translates to:
+  /// **'Credit card'**
+  String get accountsTypeCreditCard;
+
+  /// Account type label: e-wallet
+  ///
+  /// In en, this message translates to:
+  /// **'E-wallet'**
+  String get accountsTypeEwallet;
+
+  /// Account type label: investment
+  ///
+  /// In en, this message translates to:
+  /// **'Investment'**
+  String get accountsTypeInvestment;
+
+  /// Account type label: loan
+  ///
+  /// In en, this message translates to:
+  /// **'Loan'**
+  String get accountsTypeLoan;
+
+  /// Tooltip of the unarchive button on an archived account row
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive'**
+  String get accountsUnarchive;
+
   /// App name, shown in the OS task switcher
   ///
   /// In en, this message translates to:

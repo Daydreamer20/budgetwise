@@ -79,3 +79,15 @@ Format: date, decision, alternatives considered, reason. New packages MUST be lo
 - Decision: enforce "no hardcoded user-facing UI strings" with `test/l10n/no_hardcoded_strings_test.dart`, which scans `lib/` for `Text('literal')` / `label: 'literal'` and fails listing offenders. Verified with a negative probe (planted literal → test fails; removed after).
 - Alternatives: `custom_lint` plugin with a bespoke rule.
 - Reason: a lint plugin needs IDE/build integration to be useful and wouldn't run in CI without extra setup; the test runs in the existing `flutter test` CI step with zero new dependencies. It covers the patterns that carry user-facing text in practice (`Text`, `label:` incl. `Semantics`); reviewers still watch for exotic cases.
+
+## 2026-10-01 — `netWorthProvider` combines drift streams manually, not with `asyncExpand`
+
+- Decision: `netWorthProvider` (accounts × transactions) uses a `StreamController` with independent subscriptions and a combine-latest emit, instead of `watchAccounts().asyncExpand((a) => watchTransactions()...)`.
+- Alternatives: `asyncExpand` (used by `accountBalanceProvider`).
+- Reason: when the outer stream emits rapidly (e.g. two accounts created in quick succession), `asyncExpand` cancels the inner subscription and resubscribes, but drift's watch-query teardown (`Timer.run` on cancel) races with the new query setup and the inner never re-emits — the provider stalls on stale data. Proven by widget test ("net worth totals balances across accounts" stayed at the first account's balance). Manual combine-latest has no inner-switching and stays current.
+
+## 2026-10-01 — Reorder widget test asserts wiring only, not a physical drag
+
+- Decision: the `AccountsScreen` reorder widget test asserts that drag handles render and `ReorderableListView.onReorderItem` is wired (non-null); it does not perform a physical drag gesture. Reorder persistence is covered by the DAO-level `reorderAccounts` test (Task 1).
+- Alternatives: `tester.drag` on the `ReorderableDragStartListener` handle.
+- Reason: a physical drag works functionally (DAO order verified correct in debug runs) but poisons the widget tree afterwards — unmounting (`pumpWidget(Container())`) and subsequent DB writes hang in an infinite microtask loop rooted in `_AutomaticKeepAliveState` during `_InkResponseState.deactivate` (non-deterministic; one run passed, most hang). This is a Flutter framework race in `SliverReorderableList`, not app code, so the widget test documents the wiring and the DAO test covers the behavior.

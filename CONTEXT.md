@@ -20,13 +20,15 @@ Read this file (plus DECISIONS.md and PLAN.md) at the start of every session.
 
 - **Phase 1, Task 2** (2026-09-30): default category seeding — new `lib/core/database/seed/`: `category_seeds.dart` (full Appendix A pack: 16 expense parents + 21 subcategories + 7 income categories, each with Material icon codepoint + opaque ARGB color), `account_seeds.dart` (`AccountSeed` + `defaultCashAccount()` for the Task 8 setup wizard), `seed_service.dart` (`SeedService.seedDefaultsIfNeeded()` — inserts the pack via `CategoriesDao` only when `AppMeta.seededDefaults` is false, creating the singleton meta row when missing, all in one transaction; `createCashAccount()` insert helper). Notes: `IconData.codePoint` is not a const expression, so the pack is a top-level `final` list; icons stored as decimal codepoint strings and colors as "#RRGGBB" (UI reconstructs via `IconData(int.parse(key), fontFamily: 'MaterialIcons')`); seed names are data constants, never `Text()` widgets (no-hardcoded-strings test stays green). 7 new tests (idempotency, Appendix A structure/kinds/ordering, icon+color storage, cash account helper) — **126 tests green**, analyzer clean.
 
+- **Phase 1, Task 3** (2026-10-01): accounts feature — new `lib/features/accounts/`: `domain/account_balance.dart` (pure `AccountBalance.of` — exact BigInt rational FX math, round half-up, no doubles; `ArgumentError` on currency mismatch/missing rate), `data/accounts_providers.dart` (`accountsStreamProvider`, `archivedAccountsStreamProvider`, `accountBalanceProvider` family, `netWorthProvider` per-currency totals), `presentation/` (`accounts_screen.dart` with net-worth header + `ReorderableListView` + archive buttons + FAB, `archived_accounts_screen.dart`, `account_editor_sheet.dart` add/edit form with validation + delete confirm, `account_tile.dart`, `account_format.dart`). `netWorthProvider` combines accounts/transactions streams manually (not `asyncExpand` — rapid outer emissions lose inner subscriptions with drift watch queries). Router: `/accounts` + nested `/accounts/archived` under dashboard branch; dashboard has "Manage accounts" button. 31 new `accounts*` ARB keys. 22 new tests (13 `AccountBalance` unit incl. transfers/fees/FX, 8 widget, 1 DAO) — **148 tests green**, analyzer clean. Notes: `IconData` ctor params are `@mustBeConst` — account icons stored as preset-list index, looked up from `accountPresetIcons`; `StreamProviderFamily` needs `flutter_riverpod/misc.dart` import; `ReorderableListView.onReorderItem` (newIndex already adjusted); widget-test DB cleanup = unmount → pump 10ms → close (drift `Timer.run` on stream cancel). Known: physical drag on `ReorderableListView` races with test unmount (keep-alive microtask loop) — reorder widget test asserts drag-handle wiring only; persistence covered by DAO `reorderAccounts` test.
+
 ## In Progress
 
-- Phase 1, Task 2 complete — Task 3 next (accounts feature: CRUD screens, archive, reorder, balance use case).
+- Phase 1, Task 3 complete — Task 4 next (per PLAN.md).
 
 ## Next
 
-1. Phase 1, Task 3 (per PLAN.md): accounts feature — CRUD screens, archive, reorder; balance use case (`opening + Σtransactions`), unit-tested incl. transfers and fees
+1. Phase 1, Task 4 (per PLAN.md).
 
 ## Known Issues
 

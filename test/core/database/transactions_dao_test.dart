@@ -277,5 +277,53 @@ void main() {
       expect(transfer?.toAccountId, bankId);
       expect(transfer?.amountMinor, 100000);
     });
+
+    test('watchTransactionsForAccount sees both transfer legs', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+
+      final cashId = await _createAccount(db, 'Cash');
+      final bankId = await _createAccount(db, 'Bank');
+      final otherId = await _createAccount(db, 'Other');
+
+      await _createTransaction(
+        db,
+        accountId: cashId,
+        type: TransactionType.expense,
+        amountMinor: 1000,
+        occurredAt: DateTime(2026, 9, 10),
+      );
+      await db.transactionsDao.createTransaction(
+        type: TransactionType.transfer,
+        amountMinor: 5000,
+        currencyCode: 'PHP',
+        accountId: cashId,
+        toAccountId: bankId,
+        occurredAt: DateTime(2026, 9, 12),
+      );
+      await _createTransaction(
+        db,
+        accountId: otherId,
+        type: TransactionType.income,
+        amountMinor: 777,
+        occurredAt: DateTime(2026, 9, 14),
+      );
+
+      final cashLegs = await db.transactionsDao
+          .watchTransactionsForAccount(cashId)
+          .first;
+      expect(cashLegs, hasLength(2));
+
+      final bankLegs = await db.transactionsDao
+          .watchTransactionsForAccount(bankId)
+          .first;
+      expect(bankLegs, hasLength(1));
+      expect(bankLegs.single.type, TransactionType.transfer);
+
+      final otherLegs = await db.transactionsDao
+          .watchTransactionsForAccount(otherId)
+          .first;
+      expect(otherLegs, hasLength(1));
+    });
   });
 }

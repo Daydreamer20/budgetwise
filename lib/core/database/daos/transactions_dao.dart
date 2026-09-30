@@ -55,6 +55,29 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
     return query.watch();
   }
 
+  /// Watches transactions touching [accountId] as source or destination leg,
+  /// ordered by [Transactions.occurredAt] descending.
+  ///
+  /// Balance derivation needs both transfer legs, so this filters on
+  /// [Transactions.accountId] **or** [Transactions.toAccountId].
+  /// Soft-deleted rows are excluded unless [includeDeleted] is true.
+  Stream<List<Transaction>> watchTransactionsForAccount(
+    String accountId, {
+    bool includeDeleted = false,
+  }) {
+    final query = select(transactions)
+      ..orderBy([(t) => OrderingTerm.desc(t.occurredAt)])
+      ..where((t) {
+        var legs =
+            t.accountId.equals(accountId) | t.toAccountId.equals(accountId);
+        if (!includeDeleted) {
+          legs = legs & t.deletedAt.isNull();
+        }
+        return legs;
+      });
+    return query.watch();
+  }
+
   /// Watches a single transaction by [id]; emits null when it is gone.
   Stream<Transaction?> watchTransactionById(String id) {
     return (select(

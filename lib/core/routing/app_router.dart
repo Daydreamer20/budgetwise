@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:budgetwise/features/accounts/presentation/accounts_screen.dart';
+import 'package:budgetwise/features/accounts/presentation/archived_accounts_screen.dart';
 import 'package:budgetwise/features/budgets/budgets_screen.dart';
 import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
 import 'package:budgetwise/features/onboarding/onboarding_screen.dart';
@@ -67,6 +69,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/',
                 builder: (context, state) => const DashboardScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'accounts',
+                    builder: (context, state) => const AccountsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'archived',
+                        builder: (context, state) =>
+                            const ArchivedAccountsScreen(),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),
