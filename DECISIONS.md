@@ -32,6 +32,18 @@ Format: date, decision, alternatives considered, reason. New packages MUST be lo
 - Alternatives: `drift` alone with a hand-rolled executor.
 - Reason: `drift` needs a platform database connection; `drift_flutter` is the maintained Flutter integration that opens the SQLite file correctly on Android/iOS. Not named in PLAN.md §3, so logged here per the hard rule.
 
+## 2026-09-30 — `dynamic_color` for Android dynamic theming
+
+- Decision: add `dynamic_color ^2.1.0` (Phase 0, Task 4).
+- Alternatives: hand-rolled platform channel to read wallpaper colors.
+- Reason: PLAN.md Task 4 requires dynamic color on Android 12+; `dynamic_color` is the official Material package for `DynamicColorBuilder`. `AppTheme.light()/dark()` accept its schemes; wiring into the widget tree happens in Task 5 (`app.dart`).
+
+## 2026-09-30 — Theme seed color `0xFF0B6E4F` (deep green-teal)
+
+- Decision: seed the Material 3 light/dark `ColorScheme`s from deep green-teal.
+- Alternatives: default purple, blue, or a neutral seed.
+- Reason: green-teal evokes money/growth for a budget app and yields accessible tonal palettes in both brightnesses. One seed keeps light/dark consistent; dynamic color overrides it on supported devices.
+
 ## 2026-09-30 — `very_good_analysis` as the lint set
 
 - Decision: add `very_good_analysis ^11.0.0` (dev) and include it in `analysis_options.yaml`, with `strict-casts`, `strict-inference`, `strict-raw-types` enabled and formatter `page_width: 80`.

@@ -20,6 +20,7 @@ Runtime:
 - `flutter_riverpod ^3.4.3` + `riverpod_annotation ^4.0.7` — state management & DI (codegen)
 - `drift ^2.35.0` + `drift_flutter ^0.3.1` — local SQLite database (type-safe, reactive streams)
 - `go_router ^18.0.2` — declarative routing
+- `dynamic_color ^2.1.0` — Android 12+ wallpaper-based dynamic theming
 - `freezed_annotation ^3.1.0` — immutable models / sealed UI states
 - `intl ^0.20.3` — localization, currency/date/number formatting
 
@@ -30,6 +31,7 @@ Dev (codegen & testing):
 - `drift_dev ^2.35.0` — Drift codegen
 - `freezed ^4.0.2` — freezed codegen
 - `json_serializable ^6.14.1` — JSON codegen
+- `very_good_analysis ^11.0.0` — strict lint set (see `analysis_options.yaml`)
 
 ## Project setup
 
