@@ -132,17 +132,127 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeholderComingSoon => 'Coming in a later phase.';
 
   @override
-  String get quickAddBody => 'The quick-add form lands in Phase 2.';
-
-  @override
-  String get quickAddClose => 'Close';
-
-  @override
-  String get quickAddTitle => 'Quick add';
-
-  @override
   String get screenLocked => 'Locked';
 
   @override
   String get screenOnboarding => 'Onboarding';
+
+  @override
+  String get txQuickAdd => 'Quick add';
+
+  @override
+  String get txEditTransaction => 'Edit transaction';
+
+  @override
+  String get txDuplicateTransaction => 'Duplicate transaction';
+
+  @override
+  String get txTransactionDetails => 'Transaction';
+
+  @override
+  String get txType => 'Type';
+
+  @override
+  String get txExpense => 'Expense';
+
+  @override
+  String get txIncome => 'Income';
+
+  @override
+  String get txTransfer => 'Transfer';
+
+  @override
+  String get txAmount => 'Amount';
+
+  @override
+  String get txAccount => 'Account';
+
+  @override
+  String get txFromAccount => 'From account';
+
+  @override
+  String get txToAccount => 'To account';
+
+  @override
+  String get txSelectAccount => 'Select account';
+
+  @override
+  String get txNoAccounts => 'No accounts yet';
+
+  @override
+  String get txCreateAccountFirst =>
+      'Add an account before recording transactions.';
+
+  @override
+  String get txCategory => 'Category';
+
+  @override
+  String get txSelectCategory => 'Select category';
+
+  @override
+  String get txNoCategory => 'No category';
+
+  @override
+  String get txDate => 'Date';
+
+  @override
+  String get txNote => 'Note';
+
+  @override
+  String get txNoteHint => 'Add a note';
+
+  @override
+  String get txPayee => 'Payee';
+
+  @override
+  String get txPayeeHint => 'Who was it with?';
+
+  @override
+  String get txSave => 'Save';
+
+  @override
+  String get txCancel => 'Cancel';
+
+  @override
+  String get txClose => 'Close';
+
+  @override
+  String get txEdit => 'Edit';
+
+  @override
+  String get txDelete => 'Delete';
+
+  @override
+  String get txDuplicate => 'Duplicate';
+
+  @override
+  String get txAmountRequired => 'Enter an amount greater than zero';
+
+  @override
+  String get txAccountRequired => 'Select an account';
+
+  @override
+  String get txCategoryRequired => 'Select a category';
+
+  @override
+  String get txToAccountRequired => 'Select the destination account';
+
+  @override
+  String get txSameAccount => 'Pick a different destination account';
+
+  @override
+  String get txCurrencyMismatch => 'Both accounts must use the same currency';
+
+  @override
+  String get txDeleteTitle => 'Delete transaction?';
+
+  @override
+  String get txDeleteBody =>
+      'The transaction will be hidden but kept. You can undo this right away.';
+
+  @override
+  String get txDeleted => 'Transaction deleted';
+
+  @override
+  String get txUndo => 'Undo';
 }

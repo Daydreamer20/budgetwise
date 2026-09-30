@@ -334,24 +334,6 @@ abstract class AppLocalizations {
   /// **'Coming in a later phase.'**
   String get placeholderComingSoon;
 
-  /// Body text of the quick-add placeholder sheet
-  ///
-  /// In en, this message translates to:
-  /// **'The quick-add form lands in Phase 2.'**
-  String get quickAddBody;
-
-  /// Dismiss button of the quick-add bottom sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get quickAddClose;
-
-  /// Title of the quick-add bottom sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Quick add'**
-  String get quickAddTitle;
-
   /// Title of the lock-screen placeholder
   ///
   /// In en, this message translates to:
@@ -363,6 +345,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Onboarding'**
   String get screenOnboarding;
+
+  /// Title of the quick-add bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get txQuickAdd;
+
+  /// Title of the transaction editor sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transaction'**
+  String get txEditTransaction;
+
+  /// Title of the duplicate-transaction sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate transaction'**
+  String get txDuplicateTransaction;
+
+  /// Title of the transaction detail sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction'**
+  String get txTransactionDetails;
+
+  /// Label of the transaction type switcher
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get txType;
+
+  /// Transaction type: expense
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get txExpense;
+
+  /// Transaction type: income
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get txIncome;
+
+  /// Transaction type: transfer
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get txTransfer;
+
+  /// Label above the amount keypad
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get txAmount;
+
+  /// Label of the account picker row
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get txAccount;
+
+  /// Label of the source account picker for transfers
+  ///
+  /// In en, this message translates to:
+  /// **'From account'**
+  String get txFromAccount;
+
+  /// Label of the destination account picker for transfers
+  ///
+  /// In en, this message translates to:
+  /// **'To account'**
+  String get txToAccount;
+
+  /// Title of the account picker dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Select account'**
+  String get txSelectAccount;
+
+  /// Empty state of the account picker dialog
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet'**
+  String get txNoAccounts;
+
+  /// Hint shown when there are no accounts to pick from
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account before recording transactions.'**
+  String get txCreateAccountFirst;
+
+  /// Label of the category picker row
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get txCategory;
+
+  /// Title of the category picker dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Select category'**
+  String get txSelectCategory;
+
+  /// Placeholder when no category is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get txNoCategory;
+
+  /// Label of the transaction date row
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get txDate;
+
+  /// Label of the note field
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get txNote;
+
+  /// Hint of the note field
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get txNoteHint;
+
+  /// Label of the payee field
+  ///
+  /// In en, this message translates to:
+  /// **'Payee'**
+  String get txPayee;
+
+  /// Hint of the payee field
+  ///
+  /// In en, this message translates to:
+  /// **'Who was it with?'**
+  String get txPayeeHint;
+
+  /// Save button in the quick-add sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get txSave;
+
+  /// Cancel button in dialogs
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get txCancel;
+
+  /// Close button on sheets and dialogs
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get txClose;
+
+  /// Edit action on the transaction detail sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get txEdit;
+
+  /// Delete action on the transaction detail sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get txDelete;
+
+  /// Duplicate action on the transaction detail sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get txDuplicate;
+
+  /// Validation error for an empty or zero amount
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than zero'**
+  String get txAmountRequired;
+
+  /// Validation error when no account is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Select an account'**
+  String get txAccountRequired;
+
+  /// Validation error when no category is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Select a category'**
+  String get txCategoryRequired;
+
+  /// Validation error when no transfer destination is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Select the destination account'**
+  String get txToAccountRequired;
+
+  /// Validation error when transfer source and destination match
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a different destination account'**
+  String get txSameAccount;
+
+  /// Validation error for cross-currency transfers (rates land in a later task)
+  ///
+  /// In en, this message translates to:
+  /// **'Both accounts must use the same currency'**
+  String get txCurrencyMismatch;
+
+  /// Title of the delete-transaction confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete transaction?'**
+  String get txDeleteTitle;
+
+  /// Body of the delete-transaction confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'The transaction will be hidden but kept. You can undo this right away.'**
+  String get txDeleteBody;
+
+  /// Snackbar message after deleting a transaction
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction deleted'**
+  String get txDeleted;
+
+  /// Undo action on the delete snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get txUndo;
 }
 
 class _AppLocalizationsDelegate

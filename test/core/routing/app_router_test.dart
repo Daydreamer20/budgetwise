@@ -1,7 +1,12 @@
 import 'package:budgetwise/app.dart';
+import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/core/routing/app_router.dart';
+import 'package:budgetwise/features/transactions/presentation/quick_add_sheet.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../database/test_database.dart';
 
 /// Pumps the full app inside a [ProviderScope].
 Future<void> pumpApp(WidgetTester tester) async {
@@ -39,18 +44,31 @@ void main() {
     });
 
     testWidgets('center + opens the quick-add sheet modally', (tester) async {
-      await pumpApp(tester);
+      // The real sheet needs a database; use an in-memory one.
+      final db = openTestDatabase();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [appDatabaseProvider.overrideWithValue(db)],
+          child: const BudgetWiseApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('Add'));
       await tester.pumpAndSettle();
-      expect(find.text('Quick add'), findsOneWidget);
+      expect(find.byType(QuickAddSheet), findsOneWidget);
 
-      await tester.tap(find.text('Close'));
+      // Dismiss via the modal barrier.
+      await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
-      expect(find.text('Quick add'), findsNothing);
+      expect(find.byType(QuickAddSheet), findsNothing);
 
       // Still on the dashboard tab after dismissing.
       expect(find.text('Dashboard'), findsWidgets);
+
+      await tester.pumpWidget(Container());
+      await tester.pump(const Duration(milliseconds: 10));
+      await db.close();
     });
 
     testWidgets('redirects to onboarding when it is incomplete', (

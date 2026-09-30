@@ -7,7 +7,7 @@ import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
 import 'package:budgetwise/features/onboarding/onboarding_screen.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/security/lock_screen.dart';
-import 'package:budgetwise/features/transactions/quick_add_sheet.dart';
+import 'package:budgetwise/features/transactions/presentation/quick_add_sheet.dart';
 import 'package:budgetwise/features/transactions/transactions_screen.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -143,6 +143,7 @@ class ScaffoldWithNavBar extends StatelessWidget {
       unawaited(
         showModalBottomSheet<void>(
           context: context,
+          isScrollControlled: true,
           builder: (_) => const QuickAddSheet(),
         ),
       );

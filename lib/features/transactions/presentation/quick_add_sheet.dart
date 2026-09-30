@@ -1,0 +1,638 @@
+import 'dart:async';
+
+import 'package:budgetwise/core/database/app_database.dart';
+import 'package:budgetwise/core/database/database_providers.dart';
+import 'package:budgetwise/core/database/tables/categories.dart';
+import 'package:budgetwise/core/database/tables/transactions.dart';
+import 'package:budgetwise/core/money/currency.dart';
+import 'package:budgetwise/core/money/money.dart';
+import 'package:budgetwise/core/money/money_format.dart';
+import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
+import 'package:budgetwise/features/accounts/presentation/account_format.dart';
+import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
+import 'package:budgetwise/features/transactions/domain/amount_keypad.dart';
+import 'package:budgetwise/features/transactions/presentation/amount_keypad.dart';
+import 'package:budgetwise/features/transactions/presentation/category_format.dart';
+import 'package:budgetwise/l10n/app_localizations.dart';
+import 'package:drift/drift.dart' hide Column;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+
+/// Truncates [date] to local midnight (date part only).
+DateTime _dateOnly(DateTime date) => DateTime(date.year, date.month, date.day);
+
+/// Quick-add sheet for recording a transaction.
+///
+/// Add mode (no [transaction]/[duplicateOf]): a custom amount keypad, a
+/// type switcher (expense/income/transfer), account pickers (from + to for
+/// transfers), a category picker (expense/income only), date, payee and
+/// note. Amounts are kept as integer minor units end-to-end — the keypad
+/// accumulates raw digits and the currency's fraction digits fix the
+/// implicit decimal point.
+///
+/// Edit mode ([transaction] set): the form is prefilled and saving updates
+/// the row. Duplicate mode ([duplicateOf] set): the form is prefilled but
+/// saving inserts a new row.
+class QuickAddSheet extends ConsumerStatefulWidget {
+  /// Creates the sheet; [transaction] and [duplicateOf] are mutually
+  /// exclusive.
+  const new({this.transaction, this.duplicateOf, super.key})
+    : assert(
+        transaction == null || duplicateOf == null,
+        'edit and duplicate modes are mutually exclusive',
+      );
+
+  /// The transaction being edited, or null in add/duplicate mode.
+  final Transaction? transaction;
+
+  /// The transaction to prefill from when duplicating; null otherwise.
+  final Transaction? duplicateOf;
+
+  @override
+  ConsumerState<QuickAddSheet> createState() => _QuickAddSheetState();
+}
+
+class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
+  late TransactionType _type;
+  String _digits = '';
+  String? _accountId;
+  String? _toAccountId;
+  String? _categoryId;
+  late DateTime _date;
+  late final TextEditingController _noteController;
+  late final TextEditingController _payeeController;
+  String? _formError;
+
+  @override
+  void initState() {
+    super.initState();
+    final source = widget.transaction ?? widget.duplicateOf;
+    _type = source?.type ?? TransactionType.expense;
+    _digits = source == null ? '' : source.amountMinor.toString();
+    _accountId = source?.accountId;
+    _toAccountId = source?.toAccountId;
+    _categoryId = source?.categoryId;
+    final occurredAt = source?.occurredAt;
+    _date = occurredAt == null
+        ? _dateOnly(DateTime.now())
+        : _dateOnly(occurredAt);
+    _noteController = TextEditingController(text: source?.note ?? '');
+    _payeeController = TextEditingController(text: source?.payee ?? '');
+  }
+
+  @override
+  void dispose() {
+    _noteController.dispose();
+    _payeeController.dispose();
+    super.dispose();
+  }
+
+  /// The account the amount is entered against: the chosen one, falling
+  /// back to the first account when the user has not picked yet.
+  Account _effectiveAccount(List<Account> accounts) {
+    final id = _accountId;
+    if (id != null) {
+      for (final account in accounts) {
+        if (account.id == id) return account;
+      }
+    }
+    return accounts.first;
+  }
+
+  String _title(AppLocalizations l10n) {
+    if (widget.transaction != null) return l10n.txEditTransaction;
+    if (widget.duplicateOf != null) return l10n.txDuplicateTransaction;
+    return l10n.txQuickAdd;
+  }
+
+  Future<void> _pickAccount({
+    required List<Account> accounts,
+    required bool isDestination,
+    required String? excludeId,
+  }) async {
+    final l10n = AppLocalizations.of(context)!;
+    final options = excludeId == null
+        ? accounts
+        : accounts.where((a) => a.id != excludeId).toList();
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        title: Text(l10n.txSelectAccount),
+        children: [
+          if (options.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Text(l10n.txNoAccounts),
+            ),
+          for (final account in options)
+            SimpleDialogOption(
+              key: Key('account-option-${account.id}'),
+              onPressed: () => Navigator.of(dialogContext).pop(account.id),
+              child: Row(
+                children: [
+                  Icon(accountIconData(account)),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(child: Text(account.name)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+    if (picked != null) {
+      setState(() {
+        if (isDestination) {
+          _toAccountId = picked;
+        } else {
+          _accountId = picked;
+        }
+        _formError = null;
+      });
+    }
+  }
+
+  Future<void> _pickDate() async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _date,
+      firstDate: DateTime(2000),
+      lastDate: DateTime.now().add(const Duration(days: 365)),
+    );
+    if (picked != null) setState(() => _date = _dateOnly(picked));
+  }
+
+  /// Validates the form; returns a localized error or null when valid.
+  String? _validate(List<Account> accounts, AppLocalizations l10n) {
+    final account = _effectiveAccount(accounts);
+    final fractionDigits =
+        Currencies.of(account.currencyCode)?.fractionDigits ?? 2;
+    final keypad = AmountKeypad(
+      fractionDigits: fractionDigits,
+      digits: _digits,
+    );
+    if (keypad.minorUnits <= 0) return l10n.txAmountRequired;
+    if (_type == TransactionType.transfer) {
+      if (_toAccountId == null) return l10n.txToAccountRequired;
+      if (_toAccountId == account.id) return l10n.txSameAccount;
+      Account? destination;
+      for (final a in accounts) {
+        if (a.id == _toAccountId) destination = a;
+      }
+      if (destination != null &&
+          destination.currencyCode != account.currencyCode) {
+        return l10n.txCurrencyMismatch;
+      }
+      return null;
+    }
+    if (_categoryId == null) return l10n.txCategoryRequired;
+    return null;
+  }
+
+  Future<void> _save(List<Account> accounts) async {
+    final l10n = AppLocalizations.of(context)!;
+    final error = _validate(accounts, l10n);
+    if (error != null) {
+      setState(() => _formError = error);
+      return;
+    }
+    final account = _effectiveAccount(accounts);
+    final fractionDigits =
+        Currencies.of(account.currencyCode)?.fractionDigits ?? 2;
+    final minorUnits = AmountKeypad(
+      fractionDigits: fractionDigits,
+      digits: _digits,
+    ).minorUnits;
+    final isTransfer = _type == TransactionType.transfer;
+    final note = _noteController.text.trim();
+    final payee = _payeeController.text.trim();
+    final dao = ref.read(transactionsDaoProvider);
+    final existing = widget.transaction;
+    if (existing == null) {
+      // Single-row insert, wrapped in a DB transaction for atomicity.
+      final db = ref.read(appDatabaseProvider);
+      await db.transaction(
+        () => dao.createTransaction(
+          type: _type,
+          amountMinor: minorUnits,
+          currencyCode: account.currencyCode,
+          accountId: account.id,
+          occurredAt: _date,
+          toAccountId: isTransfer ? _toAccountId : null,
+          categoryId: isTransfer ? null : _categoryId,
+          payee: payee.isEmpty ? null : payee,
+          note: note.isEmpty ? null : note,
+        ),
+      );
+    } else {
+      await dao.updateTransaction(
+        existing.id,
+        TransactionsCompanion(
+          type: Value(_type),
+          amountMinor: Value(minorUnits),
+          currencyCode: Value(account.currencyCode),
+          accountId: Value(account.id),
+          occurredAt: Value(_date),
+          toAccountId: Value(isTransfer ? _toAccountId : null),
+          categoryId: Value(isTransfer ? null : _categoryId),
+          payee: Value(payee.isEmpty ? null : payee),
+          note: Value(note.isEmpty ? null : note),
+        ),
+      );
+    }
+    if (mounted) Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final accountsAsync = ref.watch(accountsStreamProvider);
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+        ),
+        child: accountsAsync.when(
+          loading: () => const Padding(
+            padding: EdgeInsets.all(AppSpacing.xl),
+            child: Center(child: CircularProgressIndicator()),
+          ),
+          error: (_, _) => Padding(
+            padding: const EdgeInsets.all(AppSpacing.xl),
+            child: Center(child: Text(l10n.accountsLoadError)),
+          ),
+          data: (accounts) {
+            if (accounts.isEmpty) {
+              return _NoAccounts(l10n: l10n);
+            }
+            return _buildForm(context, l10n, accounts);
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildForm(
+    BuildContext context,
+    AppLocalizations l10n,
+    List<Account> accounts,
+  ) {
+    final account = _effectiveAccount(accounts);
+    final currencyCode = account.currencyCode;
+    final fractionDigits = Currencies.of(currencyCode)?.fractionDigits ?? 2;
+    final keypad = AmountKeypad(
+      fractionDigits: fractionDigits,
+      digits: _digits,
+    );
+    final localeTag = Localizations.localeOf(context).toLanguageTag();
+    final isTransfer = _type == TransactionType.transfer;
+    final theme = Theme.of(context);
+
+    Account? destination;
+    if (isTransfer && _toAccountId != null) {
+      for (final a in accounts) {
+        if (a.id == _toAccountId) destination = a;
+      }
+    }
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(2),
+                color: theme.colorScheme.surfaceContainerHighest,
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            _title(l10n),
+            style: theme.textTheme.titleLarge,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            formatMoney(
+              Money(minorUnits: keypad.minorUnits, currencyCode: currencyCode),
+              locale: localeTag,
+            ),
+            key: const Key('quickAddAmount'),
+            style: theme.textTheme.displaySmall,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AmountKeypadWidget(
+            onDigit: (digit) => setState(() {
+              _digits = keypad.addDigit(digit).digits;
+              _formError = null;
+            }),
+            onBackspace: () => setState(() {
+              _digits = keypad.backspace().digits;
+              _formError = null;
+            }),
+            onClear: () => setState(() {
+              _digits = keypad.clear().digits;
+              _formError = null;
+            }),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          SegmentedButton<TransactionType>(
+            segments: [
+              for (final type in TransactionType.values)
+                ButtonSegment(
+                  value: type,
+                  label: Text(transactionTypeLabel(type, l10n)),
+                  icon: Icon(transactionTypeIcon(type)),
+                ),
+            ],
+            selected: {_type},
+            onSelectionChanged: (selection) => setState(() {
+              _type = selection.first;
+              _formError = null;
+              if (_type == TransactionType.transfer) {
+                _categoryId = null;
+              } else {
+                _toAccountId = null;
+              }
+            }),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          ListTile(
+            key: const Key('quickAddAccountRow'),
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(accountIconData(account)),
+            title: Text(isTransfer ? l10n.txFromAccount : l10n.txAccount),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [Text(account.name), const Icon(Icons.chevron_right)],
+            ),
+            onTap: () => _pickAccount(
+              accounts: accounts,
+              isDestination: false,
+              excludeId: null,
+            ),
+          ),
+          if (isTransfer)
+            ListTile(
+              key: const Key('quickAddToAccountRow'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.swap_horiz),
+              title: Text(l10n.txToAccount),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    destination?.name ?? l10n.txSelectAccount,
+                    style: destination == null
+                        ? TextStyle(color: theme.colorScheme.onSurfaceVariant)
+                        : null,
+                  ),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
+              onTap: () => _pickAccount(
+                accounts: accounts,
+                isDestination: true,
+                excludeId: account.id,
+              ),
+            ),
+          if (!isTransfer)
+            _CategoryRow(
+              kind: _type == TransactionType.income
+                  ? CategoryKind.income
+                  : CategoryKind.expense,
+              selectedId: _categoryId,
+              onChanged: (id) => setState(() {
+                _categoryId = id;
+                _formError = null;
+              }),
+            ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.txDate),
+            trailing: Text(
+              DateFormat.yMd(localeTag).format(_date),
+              style: theme.textTheme.bodyLarge,
+            ),
+            onTap: _pickDate,
+          ),
+          TextFormField(
+            key: const Key('quickAddPayeeField'),
+            controller: _payeeController,
+            decoration: InputDecoration(
+              labelText: l10n.txPayee,
+              hintText: l10n.txPayeeHint,
+            ),
+            textCapitalization: TextCapitalization.words,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          TextFormField(
+            key: const Key('quickAddNoteField'),
+            controller: _noteController,
+            decoration: InputDecoration(
+              labelText: l10n.txNote,
+              hintText: l10n.txNoteHint,
+            ),
+            textCapitalization: TextCapitalization.sentences,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          if (_formError != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: Text(
+                _formError!,
+                key: const Key('quickAddError'),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.error,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          FilledButton(
+            key: const Key('quickAddSave'),
+            onPressed: () => _save(accounts),
+            child: Text(l10n.txSave),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+      ),
+    );
+  }
+}
+
+/// Category picker row: shows the chosen category, opens a grouped dialog.
+class _CategoryRow extends ConsumerWidget {
+  /// Creates the row for categories of [kind].
+  const new({
+    required this.kind,
+    required this.selectedId,
+    required this.onChanged,
+  });
+
+  /// Which categories to offer (matches the transaction type).
+  final CategoryKind kind;
+
+  /// Currently selected category id, if any.
+  final String? selectedId;
+
+  /// Called with the picked category id.
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final categoriesAsync = ref.watch(categoriesStreamProvider(kind));
+    return categoriesAsync.when(
+      loading: () => const ListTile(
+        contentPadding: EdgeInsets.zero,
+        title: SizedBox.shrink(),
+      ),
+      error: (_, _) => const SizedBox.shrink(),
+      data: (categories) {
+        Category? selected;
+        for (final category in categories) {
+          if (category.id == selectedId) selected = category;
+        }
+        return ListTile(
+          key: const Key('quickAddCategoryRow'),
+          contentPadding: EdgeInsets.zero,
+          leading: selected == null
+              ? const Icon(Icons.label_outline)
+              : Icon(categoryIconData(selected)),
+          title: Text(l10n.txCategory),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                selected?.name ?? l10n.txNoCategory,
+                style: selected == null
+                    ? TextStyle(color: theme.colorScheme.onSurfaceVariant)
+                    : null,
+              ),
+              const Icon(Icons.chevron_right),
+            ],
+          ),
+          onTap: () => _pick(context, l10n, categories),
+        );
+      },
+    );
+  }
+
+  Future<void> _pick(
+    BuildContext context,
+    AppLocalizations l10n,
+    List<Category> categories,
+  ) async {
+    final parents = categories.where((c) => c.parentId == null).toList();
+    final childrenOf = <String, List<Category>>{};
+    for (final category in categories) {
+      final parentId = category.parentId;
+      if (parentId != null) {
+        childrenOf.putIfAbsent(parentId, () => []).add(category);
+      }
+    }
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        title: Text(l10n.txSelectCategory),
+        children: [
+          for (final parent in parents) ...[
+            SimpleDialogOption(
+              key: Key('category-option-${parent.id}'),
+              onPressed: () => Navigator.of(dialogContext).pop(parent.id),
+              child: Row(
+                children: [
+                  Icon(categoryIconData(parent), size: 20),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      parent.name,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            for (final child in childrenOf[parent.id] ?? <Category>[])
+              SimpleDialogOption(
+                key: Key('category-option-${child.id}'),
+                onPressed: () => Navigator.of(dialogContext).pop(child.id),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: AppSpacing.lg),
+                  child: Row(
+                    children: [
+                      Icon(categoryIconData(child), size: 20),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(child: Text(child.name)),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+    if (picked != null) onChanged(picked);
+  }
+}
+
+/// Empty state when the user has no accounts yet.
+class _NoAccounts extends StatelessWidget {
+  /// Creates the empty state.
+  const new({required this.l10n});
+
+  /// Localizations.
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.account_balance_wallet_outlined,
+            size: 48,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            l10n.txCreateAccountFirst,
+            style: theme.textTheme.bodyLarge,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text(l10n.txClose),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              FilledButton(
+                onPressed: () {
+                  final router = GoRouter.of(context)..pop();
+                  unawaited(router.push('/accounts'));
+                },
+                child: Text(l10n.accountsManage),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

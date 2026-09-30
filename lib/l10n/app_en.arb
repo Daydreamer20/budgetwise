@@ -1,1 +1,327 @@
-{"@@locale":"en","@accountsAdd":{"description":"Title of the add-account sheet and FAB tooltip"},"@accountsArchive":{"description":"Tooltip of the archive button on an account row"},"@accountsArchived":{"description":"Title of the archived-accounts screen"},"@accountsCancel":{"description":"Cancel button in dialogs"},"@accountsColor":{"description":"Label of the account color picker"},"@accountsCurrency":{"description":"Label of the currency code field"},"@accountsCurrencyHint":{"description":"Example placeholder in the currency code field"},"@accountsCurrencyInvalid":{"description":"Validation error for an unknown currency code"},"@accountsDelete":{"description":"Delete button in the account editor"},"@accountsDeleteBody":{"description":"Body of the delete-account confirmation dialog"},"@accountsDeleteTitle":{"description":"Title of the delete-account confirmation dialog"},"@accountsEdit":{"description":"Title of the edit-account sheet"},"@accountsEmpty":{"description":"Title shown when there are no accounts"},"@accountsEmptyHint":{"description":"Subtitle shown when there are no accounts"},"@accountsIcon":{"description":"Label of the account icon picker"},"@accountsLoadError":{"description":"Error text when the accounts stream fails"},"@accountsManage":{"description":"Button on the dashboard opening the accounts screen"},"@accountsName":{"description":"Label of the account name field"},"@accountsNameRequired":{"description":"Validation error when the account name is empty"},"@accountsNetWorth":{"description":"Header label above the per-currency net-worth totals"},"@accountsOpeningBalance":{"description":"Label of the opening balance field"},"@accountsOpeningBalanceInvalid":{"description":"Validation error for a malformed amount"},"@accountsOpeningDate":{"description":"Label of the opening date row"},"@accountsSave":{"description":"Save button in the account editor"},"@accountsTitle":{"description":"Title of the accounts list screen"},"@accountsType":{"description":"Label of the account type dropdown"},"@accountsTypeBank":{"description":"Account type label: bank"},"@accountsTypeCash":{"description":"Account type label: cash"},"@accountsTypeCreditCard":{"description":"Account type label: credit card"},"@accountsTypeEwallet":{"description":"Account type label: e-wallet"},"@accountsTypeInvestment":{"description":"Account type label: investment"},"@accountsTypeLoan":{"description":"Account type label: loan"},"@accountsUnarchive":{"description":"Tooltip of the unarchive button on an archived account row"},"@appTitle":{"description":"App name, shown in the OS task switcher"},"@navAdd":{"description":"Bottom-nav label for the center quick-add button"},"@navBudgets":{"description":"Bottom-nav label for the budgets tab"},"@navDashboard":{"description":"Bottom-nav label for the dashboard tab"},"@navReports":{"description":"Bottom-nav label for the reports tab"},"@navTransactions":{"description":"Bottom-nav label for the transactions tab"},"@placeholderComingSoon":{"description":"Subtitle shown on placeholder screens"},"@quickAddBody":{"description":"Body text of the quick-add placeholder sheet"},"@quickAddClose":{"description":"Dismiss button of the quick-add bottom sheet"},"@quickAddTitle":{"description":"Title of the quick-add bottom sheet"},"@screenLocked":{"description":"Title of the lock-screen placeholder"},"@screenOnboarding":{"description":"Title of the onboarding placeholder screen"},"accountsAdd":"Add account","accountsArchive":"Archive","accountsArchived":"Archived","accountsCancel":"Cancel","accountsColor":"Color","accountsCurrency":"Currency","accountsCurrencyHint":"PHP","accountsCurrencyInvalid":"Enter a valid 3-letter currency code","accountsDelete":"Delete","accountsDeleteBody":"This permanently removes the account. Its transactions are kept as history.","accountsDeleteTitle":"Delete account?","accountsEdit":"Edit account","accountsEmpty":"No accounts yet","accountsEmptyHint":"Add your first account to start tracking your money.","accountsIcon":"Icon","accountsLoadError":"Couldn't load accounts","accountsManage":"Manage accounts","accountsName":"Name","accountsNameRequired":"Please enter a name","accountsNetWorth":"Net worth","accountsOpeningBalance":"Opening balance","accountsOpeningBalanceInvalid":"Enter a valid amount","accountsOpeningDate":"Opening date","accountsSave":"Save","accountsTitle":"Accounts","accountsType":"Account type","accountsTypeBank":"Bank","accountsTypeCash":"Cash","accountsTypeCreditCard":"Credit card","accountsTypeEwallet":"E-wallet","accountsTypeInvestment":"Investment","accountsTypeLoan":"Loan","accountsUnarchive":"Unarchive","appTitle":"BudgetWise","navAdd":"Add","navBudgets":"Budgets","navDashboard":"Dashboard","navReports":"Reports","navTransactions":"Transactions","placeholderComingSoon":"Coming in a later phase.","quickAddBody":"The quick-add form lands in Phase 2.","quickAddClose":"Close","quickAddTitle":"Quick add","screenLocked":"Locked","screenOnboarding":"Onboarding"}
+{
+  "@@locale": "en",
+  "@accountsAdd": {
+    "description": "Title of the add-account sheet and FAB tooltip"
+  },
+  "@accountsArchive": {
+    "description": "Tooltip of the archive button on an account row"
+  },
+  "@accountsArchived": {
+    "description": "Title of the archived-accounts screen"
+  },
+  "@accountsCancel": {
+    "description": "Cancel button in dialogs"
+  },
+  "@accountsColor": {
+    "description": "Label of the account color picker"
+  },
+  "@accountsCurrency": {
+    "description": "Label of the currency code field"
+  },
+  "@accountsCurrencyHint": {
+    "description": "Example placeholder in the currency code field"
+  },
+  "@accountsCurrencyInvalid": {
+    "description": "Validation error for an unknown currency code"
+  },
+  "@accountsDelete": {
+    "description": "Delete button in the account editor"
+  },
+  "@accountsDeleteBody": {
+    "description": "Body of the delete-account confirmation dialog"
+  },
+  "@accountsDeleteTitle": {
+    "description": "Title of the delete-account confirmation dialog"
+  },
+  "@accountsEdit": {
+    "description": "Title of the edit-account sheet"
+  },
+  "@accountsEmpty": {
+    "description": "Title shown when there are no accounts"
+  },
+  "@accountsEmptyHint": {
+    "description": "Subtitle shown when there are no accounts"
+  },
+  "@accountsIcon": {
+    "description": "Label of the account icon picker"
+  },
+  "@accountsLoadError": {
+    "description": "Error text when the accounts stream fails"
+  },
+  "@accountsManage": {
+    "description": "Button on the dashboard opening the accounts screen"
+  },
+  "@accountsName": {
+    "description": "Label of the account name field"
+  },
+  "@accountsNameRequired": {
+    "description": "Validation error when the account name is empty"
+  },
+  "@accountsNetWorth": {
+    "description": "Header label above the per-currency net-worth totals"
+  },
+  "@accountsOpeningBalance": {
+    "description": "Label of the opening balance field"
+  },
+  "@accountsOpeningBalanceInvalid": {
+    "description": "Validation error for a malformed amount"
+  },
+  "@accountsOpeningDate": {
+    "description": "Label of the opening date row"
+  },
+  "@accountsSave": {
+    "description": "Save button in the account editor"
+  },
+  "@accountsTitle": {
+    "description": "Title of the accounts list screen"
+  },
+  "@accountsType": {
+    "description": "Label of the account type dropdown"
+  },
+  "@accountsTypeBank": {
+    "description": "Account type label: bank"
+  },
+  "@accountsTypeCash": {
+    "description": "Account type label: cash"
+  },
+  "@accountsTypeCreditCard": {
+    "description": "Account type label: credit card"
+  },
+  "@accountsTypeEwallet": {
+    "description": "Account type label: e-wallet"
+  },
+  "@accountsTypeInvestment": {
+    "description": "Account type label: investment"
+  },
+  "@accountsTypeLoan": {
+    "description": "Account type label: loan"
+  },
+  "@accountsUnarchive": {
+    "description": "Tooltip of the unarchive button on an archived account row"
+  },
+  "@appTitle": {
+    "description": "App name, shown in the OS task switcher"
+  },
+  "@navAdd": {
+    "description": "Bottom-nav label for the center quick-add button"
+  },
+  "@navBudgets": {
+    "description": "Bottom-nav label for the budgets tab"
+  },
+  "@navDashboard": {
+    "description": "Bottom-nav label for the dashboard tab"
+  },
+  "@navReports": {
+    "description": "Bottom-nav label for the reports tab"
+  },
+  "@navTransactions": {
+    "description": "Bottom-nav label for the transactions tab"
+  },
+  "@placeholderComingSoon": {
+    "description": "Subtitle shown on placeholder screens"
+  },
+  "@screenLocked": {
+    "description": "Title of the lock-screen placeholder"
+  },
+  "@screenOnboarding": {
+    "description": "Title of the onboarding placeholder screen"
+  },
+  "accountsAdd": "Add account",
+  "accountsArchive": "Archive",
+  "accountsArchived": "Archived",
+  "accountsCancel": "Cancel",
+  "accountsColor": "Color",
+  "accountsCurrency": "Currency",
+  "accountsCurrencyHint": "PHP",
+  "accountsCurrencyInvalid": "Enter a valid 3-letter currency code",
+  "accountsDelete": "Delete",
+  "accountsDeleteBody": "This permanently removes the account. Its transactions are kept as history.",
+  "accountsDeleteTitle": "Delete account?",
+  "accountsEdit": "Edit account",
+  "accountsEmpty": "No accounts yet",
+  "accountsEmptyHint": "Add your first account to start tracking your money.",
+  "accountsIcon": "Icon",
+  "accountsLoadError": "Couldn't load accounts",
+  "accountsManage": "Manage accounts",
+  "accountsName": "Name",
+  "accountsNameRequired": "Please enter a name",
+  "accountsNetWorth": "Net worth",
+  "accountsOpeningBalance": "Opening balance",
+  "accountsOpeningBalanceInvalid": "Enter a valid amount",
+  "accountsOpeningDate": "Opening date",
+  "accountsSave": "Save",
+  "accountsTitle": "Accounts",
+  "accountsType": "Account type",
+  "accountsTypeBank": "Bank",
+  "accountsTypeCash": "Cash",
+  "accountsTypeCreditCard": "Credit card",
+  "accountsTypeEwallet": "E-wallet",
+  "accountsTypeInvestment": "Investment",
+  "accountsTypeLoan": "Loan",
+  "accountsUnarchive": "Unarchive",
+  "appTitle": "BudgetWise",
+  "navAdd": "Add",
+  "navBudgets": "Budgets",
+  "navDashboard": "Dashboard",
+  "navReports": "Reports",
+  "navTransactions": "Transactions",
+  "placeholderComingSoon": "Coming in a later phase.",
+  "screenLocked": "Locked",
+  "screenOnboarding": "Onboarding",
+  "txQuickAdd": "Quick add",
+  "@txQuickAdd": {
+    "description": "Title of the quick-add bottom sheet"
+  },
+  "txEditTransaction": "Edit transaction",
+  "@txEditTransaction": {
+    "description": "Title of the transaction editor sheet"
+  },
+  "txDuplicateTransaction": "Duplicate transaction",
+  "@txDuplicateTransaction": {
+    "description": "Title of the duplicate-transaction sheet"
+  },
+  "txTransactionDetails": "Transaction",
+  "@txTransactionDetails": {
+    "description": "Title of the transaction detail sheet"
+  },
+  "txType": "Type",
+  "@txType": {
+    "description": "Label of the transaction type switcher"
+  },
+  "txExpense": "Expense",
+  "@txExpense": {
+    "description": "Transaction type: expense"
+  },
+  "txIncome": "Income",
+  "@txIncome": {
+    "description": "Transaction type: income"
+  },
+  "txTransfer": "Transfer",
+  "@txTransfer": {
+    "description": "Transaction type: transfer"
+  },
+  "txAmount": "Amount",
+  "@txAmount": {
+    "description": "Label above the amount keypad"
+  },
+  "txAccount": "Account",
+  "@txAccount": {
+    "description": "Label of the account picker row"
+  },
+  "txFromAccount": "From account",
+  "@txFromAccount": {
+    "description": "Label of the source account picker for transfers"
+  },
+  "txToAccount": "To account",
+  "@txToAccount": {
+    "description": "Label of the destination account picker for transfers"
+  },
+  "txSelectAccount": "Select account",
+  "@txSelectAccount": {
+    "description": "Title of the account picker dialog"
+  },
+  "txNoAccounts": "No accounts yet",
+  "@txNoAccounts": {
+    "description": "Empty state of the account picker dialog"
+  },
+  "txCreateAccountFirst": "Add an account before recording transactions.",
+  "@txCreateAccountFirst": {
+    "description": "Hint shown when there are no accounts to pick from"
+  },
+  "txCategory": "Category",
+  "@txCategory": {
+    "description": "Label of the category picker row"
+  },
+  "txSelectCategory": "Select category",
+  "@txSelectCategory": {
+    "description": "Title of the category picker dialog"
+  },
+  "txNoCategory": "No category",
+  "@txNoCategory": {
+    "description": "Placeholder when no category is chosen"
+  },
+  "txDate": "Date",
+  "@txDate": {
+    "description": "Label of the transaction date row"
+  },
+  "txNote": "Note",
+  "@txNote": {
+    "description": "Label of the note field"
+  },
+  "txNoteHint": "Add a note",
+  "@txNoteHint": {
+    "description": "Hint of the note field"
+  },
+  "txPayee": "Payee",
+  "@txPayee": {
+    "description": "Label of the payee field"
+  },
+  "txPayeeHint": "Who was it with?",
+  "@txPayeeHint": {
+    "description": "Hint of the payee field"
+  },
+  "txSave": "Save",
+  "@txSave": {
+    "description": "Save button in the quick-add sheet"
+  },
+  "txCancel": "Cancel",
+  "@txCancel": {
+    "description": "Cancel button in dialogs"
+  },
+  "txClose": "Close",
+  "@txClose": {
+    "description": "Close button on sheets and dialogs"
+  },
+  "txEdit": "Edit",
+  "@txEdit": {
+    "description": "Edit action on the transaction detail sheet"
+  },
+  "txDelete": "Delete",
+  "@txDelete": {
+    "description": "Delete action on the transaction detail sheet"
+  },
+  "txDuplicate": "Duplicate",
+  "@txDuplicate": {
+    "description": "Duplicate action on the transaction detail sheet"
+  },
+  "txAmountRequired": "Enter an amount greater than zero",
+  "@txAmountRequired": {
+    "description": "Validation error for an empty or zero amount"
+  },
+  "txAccountRequired": "Select an account",
+  "@txAccountRequired": {
+    "description": "Validation error when no account is chosen"
+  },
+  "txCategoryRequired": "Select a category",
+  "@txCategoryRequired": {
+    "description": "Validation error when no category is chosen"
+  },
+  "txToAccountRequired": "Select the destination account",
+  "@txToAccountRequired": {
+    "description": "Validation error when no transfer destination is chosen"
+  },
+  "txSameAccount": "Pick a different destination account",
+  "@txSameAccount": {
+    "description": "Validation error when transfer source and destination match"
+  },
+  "txCurrencyMismatch": "Both accounts must use the same currency",
+  "@txCurrencyMismatch": {
+    "description": "Validation error for cross-currency transfers (rates land in a later task)"
+  },
+  "txDeleteTitle": "Delete transaction?",
+  "@txDeleteTitle": {
+    "description": "Title of the delete-transaction confirmation dialog"
+  },
+  "txDeleteBody": "The transaction will be hidden but kept. You can undo this right away.",
+  "@txDeleteBody": {
+    "description": "Body of the delete-transaction confirmation dialog"
+  },
+  "txDeleted": "Transaction deleted",
+  "@txDeleted": {
+    "description": "Snackbar message after deleting a transaction"
+  },
+  "txUndo": "Undo",
+  "@txUndo": {
+    "description": "Undo action on the delete snackbar"
+  }
+}
