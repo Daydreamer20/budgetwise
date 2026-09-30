@@ -627,6 +627,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get txUndo;
+
+  /// Month header row label for total income
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get txMonthIncome;
+
+  /// Month header row label for total expenses
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get txMonthExpenses;
+
+  /// Month header row label for net (income minus expenses)
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get txMonthNet;
+
+  /// Day group header label for the current day
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get txToday;
+
+  /// Day group header label for the previous day
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get txYesterday;
+
+  /// Button at the end of the transaction list to load the previous month
+  ///
+  /// In en, this message translates to:
+  /// **'Load older'**
+  String get txLoadOlder;
+
+  /// Empty state title on the transaction list
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet'**
+  String get txEmptyTitle;
+
+  /// Empty state body on the transaction list
+  ///
+  /// In en, this message translates to:
+  /// **'Your transactions will appear here. Record your first one to get started.'**
+  String get txEmptyBody;
+
+  /// Button label opening the quick-add sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add transaction'**
+  String get txAddTransaction;
+
+  /// Error message when the transaction list fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load transactions'**
+  String get txLoadFailed;
+
+  /// Accessibility label for the previous-month chevron
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get txPreviousMonth;
+
+  /// Accessibility label for the next-month chevron
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get txNextMonth;
+
+  /// Transfer row title showing source and destination accounts
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to}'**
+  String txTransferAccounts(String from, String to);
 }
 
 class _AppLocalizationsDelegate

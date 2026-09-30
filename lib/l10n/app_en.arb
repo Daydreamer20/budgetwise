@@ -377,5 +377,67 @@
   "txUndo": "Undo",
   "@txUndo": {
     "description": "Undo action on the delete snackbar"
+  },
+  "txMonthIncome": "Income",
+  "@txMonthIncome": {
+    "description": "Month header row label for total income"
+  },
+  "txMonthExpenses": "Expenses",
+  "@txMonthExpenses": {
+    "description": "Month header row label for total expenses"
+  },
+  "txMonthNet": "Net",
+  "@txMonthNet": {
+    "description": "Month header row label for net (income minus expenses)"
+  },
+  "txToday": "Today",
+  "@txToday": {
+    "description": "Day group header label for the current day"
+  },
+  "txYesterday": "Yesterday",
+  "@txYesterday": {
+    "description": "Day group header label for the previous day"
+  },
+  "txLoadOlder": "Load older",
+  "@txLoadOlder": {
+    "description": "Button at the end of the transaction list to load the previous month"
+  },
+  "txEmptyTitle": "No transactions yet",
+  "@txEmptyTitle": {
+    "description": "Empty state title on the transaction list"
+  },
+  "txEmptyBody": "Your transactions will appear here. Record your first one to get started.",
+  "@txEmptyBody": {
+    "description": "Empty state body on the transaction list"
+  },
+  "txAddTransaction": "Add transaction",
+  "@txAddTransaction": {
+    "description": "Button label opening the quick-add sheet"
+  },
+  "txLoadFailed": "Couldn't load transactions",
+  "@txLoadFailed": {
+    "description": "Error message when the transaction list fails to load"
+  },
+  "txPreviousMonth": "Previous month",
+  "@txPreviousMonth": {
+    "description": "Accessibility label for the previous-month chevron"
+  },
+  "txNextMonth": "Next month",
+  "@txNextMonth": {
+    "description": "Accessibility label for the next-month chevron"
+  },
+  "txTransferAccounts": "{from} → {to}",
+  "@txTransferAccounts": {
+    "description": "Transfer row title showing source and destination accounts",
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "example": "Cash"
+      },
+      "to": {
+        "type": "String",
+        "example": "Savings"
+      }
+    }
   }
 }

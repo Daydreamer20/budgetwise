@@ -120,6 +120,9 @@ DatePeriod customPeriod(DateTime start, DateTime end) {
 int daysInMonth(int year, int month) => DateTime(year, month + 1, 0).day;
 
 /// Strips the time-of-day, keeping the calendar date.
+DateTime dateOnly(DateTime date) => _dateOnly(date);
+
+/// Strips the time-of-day, keeping the calendar date.
 DateTime _dateOnly(DateTime date) => DateTime(date.year, date.month, date.day);
 
 /// Start of the month-start-day period in ([year], [month]).
@@ -130,8 +133,14 @@ DateTime _monthlyStart(int year, int month, int monthStartDay) {
 }
 
 /// The calendar day after [date] (DST-safe: no [Duration] arithmetic).
+DateTime dayAfter(DateTime date) => _dayAfter(date);
+
+/// The calendar day after [date] (DST-safe: no [Duration] arithmetic).
 DateTime _dayAfter(DateTime date) =>
     DateTime(date.year, date.month, date.day + 1);
+
+/// The calendar day before [date] (DST-safe: no [Duration] arithmetic).
+DateTime dayBefore(DateTime date) => _dayBefore(date);
 
 /// The calendar day before [date] (DST-safe: no [Duration] arithmetic).
 DateTime _dayBefore(DateTime date) =>

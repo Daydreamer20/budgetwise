@@ -285,4 +285,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get txUndo => 'Undo';
+
+  @override
+  String get txMonthIncome => 'Income';
+
+  @override
+  String get txMonthExpenses => 'Expenses';
+
+  @override
+  String get txMonthNet => 'Net';
+
+  @override
+  String get txToday => 'Today';
+
+  @override
+  String get txYesterday => 'Yesterday';
+
+  @override
+  String get txLoadOlder => 'Load older';
+
+  @override
+  String get txEmptyTitle => 'No transactions yet';
+
+  @override
+  String get txEmptyBody =>
+      'Your transactions will appear here. Record your first one to get started.';
+
+  @override
+  String get txAddTransaction => 'Add transaction';
+
+  @override
+  String get txLoadFailed => 'Couldn\'t load transactions';
+
+  @override
+  String get txPreviousMonth => 'Previous month';
+
+  @override
+  String get txNextMonth => 'Next month';
+
+  @override
+  String txTransferAccounts(String from, String to) {
+    return '$from → $to';
+  }
 }

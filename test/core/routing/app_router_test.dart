@@ -24,23 +24,38 @@ void main() {
     });
 
     testWidgets('navigates between bottom-nav tabs', (tester) async {
-      await pumpApp(tester);
+      // The transactions tab streams from the database; use an in-memory
+      // one like the quick-add test does.
+      final db = openTestDatabase();
+      try {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [appDatabaseProvider.overrideWithValue(db)],
+            child: const BudgetWiseApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Transactions'));
-      await tester.pumpAndSettle();
-      expect(find.text('Transactions'), findsWidgets);
+        await tester.tap(find.text('Transactions'));
+        await tester.pumpAndSettle();
+        expect(find.text('Transactions'), findsWidgets);
 
-      await tester.tap(find.text('Budgets'));
-      await tester.pumpAndSettle();
-      expect(find.text('Budgets'), findsWidgets);
+        await tester.tap(find.text('Budgets'));
+        await tester.pumpAndSettle();
+        expect(find.text('Budgets'), findsWidgets);
 
-      await tester.tap(find.text('Reports'));
-      await tester.pumpAndSettle();
-      expect(find.text('Reports'), findsWidgets);
+        await tester.tap(find.text('Reports'));
+        await tester.pumpAndSettle();
+        expect(find.text('Reports'), findsWidgets);
 
-      await tester.tap(find.text('Dashboard'));
-      await tester.pumpAndSettle();
-      expect(find.text('Dashboard'), findsWidgets);
+        await tester.tap(find.text('Dashboard'));
+        await tester.pumpAndSettle();
+        expect(find.text('Dashboard'), findsWidgets);
+      } finally {
+        await tester.pumpWidget(Container());
+        await tester.pump(const Duration(milliseconds: 10));
+        await db.close();
+      }
     });
 
     testWidgets('center + opens the quick-add sheet modally', (tester) async {
