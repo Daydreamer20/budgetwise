@@ -346,6 +346,48 @@ abstract class AppLocalizations {
   /// **'Onboarding'**
   String get screenOnboarding;
 
+  /// Dashboard section title for the latest transactions
+  ///
+  /// In en, this message translates to:
+  /// **'Recent transactions'**
+  String get dashRecentTitle;
+
+  /// Dashboard button opening the full transaction list
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get dashSeeAll;
+
+  /// Dashboard empty-state title when no accounts exist
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first account'**
+  String get dashNoAccountsTitle;
+
+  /// Dashboard empty-state body when no accounts exist
+  ///
+  /// In en, this message translates to:
+  /// **'Add a cash, bank, or card account to start tracking your money.'**
+  String get dashNoAccountsBody;
+
+  /// Dashboard empty-state title when no transactions exist
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet'**
+  String get dashNoTransactionsTitle;
+
+  /// Dashboard empty-state body when no transactions exist
+  ///
+  /// In en, this message translates to:
+  /// **'Record your first expense or income to see it here.'**
+  String get dashNoTransactionsBody;
+
+  /// Dashboard error message when data fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the dashboard — please try again'**
+  String get dashLoadFailed;
+
   /// Title of the quick-add bottom sheet
   ///
   /// In en, this message translates to:

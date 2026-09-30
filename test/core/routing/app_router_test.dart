@@ -8,19 +8,34 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../database/test_database.dart';
 
-/// Pumps the full app inside a [ProviderScope].
+/// Pumps the full app inside a [ProviderScope] with an in-memory database.
+///
+/// Every tab is DB-backed now, so the real database (path_provider) must be
+/// overridden — without it the streams never resolve and pumpAndSettle
+/// times out.
 Future<void> pumpApp(WidgetTester tester) async {
-  await tester.pumpWidget(const ProviderScope(child: BudgetWiseApp()));
-  await tester.pumpAndSettle();
+  final db = openTestDatabase();
+  try {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        child: const BudgetWiseApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // App bar title + bottom-nav label.
+    expect(find.text('Dashboard'), findsWidgets);
+  } finally {
+    await tester.pumpWidget(Container());
+    await tester.pump(const Duration(milliseconds: 10));
+    await db.close();
+  }
 }
 
 void main() {
   group('AppRouter', () {
     testWidgets('shows the dashboard tab initially', (tester) async {
       await pumpApp(tester);
-
-      // App bar title + bottom-nav label.
-      expect(find.text('Dashboard'), findsWidgets);
     });
 
     testWidgets('navigates between bottom-nav tabs', (tester) async {

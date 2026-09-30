@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
-import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
@@ -11,9 +10,8 @@ import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/transactions/data/transaction_list_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
 import 'package:budgetwise/features/transactions/domain/transaction_groups.dart';
-import 'package:budgetwise/features/transactions/presentation/category_format.dart';
 import 'package:budgetwise/features/transactions/presentation/quick_add_sheet.dart';
-import 'package:budgetwise/features/transactions/presentation/transaction_detail_sheet.dart';
+import 'package:budgetwise/features/transactions/presentation/transaction_tile.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -109,7 +107,7 @@ class _GroupsList extends ConsumerWidget {
         for (final group in groups) ...[
           _DayHeader(group: group),
           for (final transaction in group.transactions)
-            _TransactionTile(
+            TransactionTile(
               transaction: transaction,
               accountsById: accountsById,
               categoriesById: categoriesById,
@@ -295,126 +293,6 @@ class _DayHeader extends StatelessWidget {
             Text(netText, style: theme.textTheme.titleSmall),
         ],
       ),
-    );
-  }
-}
-
-/// One transaction row; tapping opens the detail sheet.
-class _TransactionTile extends StatelessWidget {
-  const new({
-    required this.transaction,
-    required this.accountsById,
-    required this.categoriesById,
-  });
-
-  final Transaction transaction;
-  final Map<String, Account> accountsById;
-  final Map<String, Category> categoriesById;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final localeTag = Localizations.localeOf(context).toLanguageTag();
-    final category = transaction.categoryId == null
-        ? null
-        : categoriesById[transaction.categoryId];
-    final account = accountsById[transaction.accountId];
-
-    final String title;
-    final String subtitle;
-    if (transaction.type == TransactionType.transfer) {
-      final toName = transaction.toAccountId == null
-          ? ''
-          : (accountsById[transaction.toAccountId]?.name ?? '');
-      title = l10n.txTransferAccounts(account?.name ?? '', toName);
-      final note = transaction.note?.trim() ?? '';
-      subtitle = note.isNotEmpty
-          ? note
-          : transactionTypeLabel(transaction.type, l10n);
-    } else {
-      final payee = transaction.payee?.trim() ?? '';
-      final categoryName = category?.name;
-      title = payee.isNotEmpty
-          ? payee
-          : (categoryName ?? transactionTypeLabel(transaction.type, l10n));
-      final note = transaction.note?.trim() ?? '';
-      subtitle = [
-        if (account != null) account.name,
-        if (payee.isNotEmpty && categoryName != null) categoryName,
-        if (note.isNotEmpty && payee.isEmpty) note,
-      ].join(' · ');
-    }
-
-    final signedMinor = transaction.type == TransactionType.expense
-        ? -transaction.amountMinor
-        : transaction.amountMinor;
-    final Color amountColor;
-    switch (transaction.type) {
-      case TransactionType.expense:
-        amountColor = theme.colorScheme.error;
-      case TransactionType.income:
-        amountColor = theme.colorScheme.primary;
-      case TransactionType.transfer:
-        amountColor = theme.colorScheme.onSurfaceVariant;
-    }
-
-    return ListTile(
-      key: Key('txTile-${transaction.id}'),
-      leading: _LeadingIcon(transaction: transaction, category: category),
-      title: Text(title),
-      subtitle: subtitle.isEmpty ? null : Text(subtitle),
-      trailing: Text(
-        formatMoney(
-          Money(
-            minorUnits: signedMinor,
-            currencyCode: transaction.currencyCode,
-          ),
-          locale: localeTag,
-        ),
-        style: theme.textTheme.titleMedium?.copyWith(color: amountColor),
-      ),
-      onTap: () => unawaited(
-        showModalBottomSheet<void>(
-          context: context,
-          isScrollControlled: true,
-          builder: (_) => TransactionDetailSheet(transactionId: transaction.id),
-        ),
-      ),
-    );
-  }
-}
-
-class _LeadingIcon extends StatelessWidget {
-  const new({required this.transaction, required this.category});
-
-  final Transaction transaction;
-  final Category? category;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final IconData icon;
-    final Color background;
-    final Color foreground;
-    if (transaction.type == TransactionType.transfer) {
-      icon = transactionTypeIcon(transaction.type);
-      background = theme.colorScheme.secondaryContainer;
-      foreground = theme.colorScheme.onSecondaryContainer;
-    } else if (category != null) {
-      icon = categoryIconData(category!);
-      background =
-          categoryAvatarColor(category!) ?? theme.colorScheme.primaryContainer;
-      foreground = theme.colorScheme.onPrimaryContainer;
-    } else {
-      icon = Icons.label_outline;
-      background = theme.colorScheme.surfaceContainerHighest;
-      foreground = theme.colorScheme.onSurfaceVariant;
-    }
-    return CircleAvatar(
-      backgroundColor: background,
-      foregroundColor: foreground,
-      child: Icon(icon),
     );
   }
 }

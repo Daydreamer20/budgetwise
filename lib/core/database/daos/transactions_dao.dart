@@ -19,6 +19,7 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
   ///
   /// Optional filters: [accountId], [categoryId], [type], and the
   /// [from] (inclusive) / [to] (exclusive) [Transactions.occurredAt] window.
+  /// [limit] caps the number of rows (newest first).
   /// Soft-deleted rows are excluded unless [includeDeleted] is true.
   Stream<List<Transaction>> watchTransactions({
     String? accountId,
@@ -27,6 +28,7 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
     DateTime? from,
     DateTime? to,
     bool includeDeleted = false,
+    int? limit,
   }) {
     final query = select(transactions)
       ..orderBy([(t) => OrderingTerm.desc(t.occurredAt)])
@@ -52,6 +54,9 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
         }
         return filter;
       });
+    if (limit != null) {
+      query.limit(limit);
+    }
     return query.watch();
   }
 

@@ -168,6 +168,34 @@
   "placeholderComingSoon": "Coming in a later phase.",
   "screenLocked": "Locked",
   "screenOnboarding": "Onboarding",
+  "dashRecentTitle": "Recent transactions",
+  "@dashRecentTitle": {
+    "description": "Dashboard section title for the latest transactions"
+  },
+  "dashSeeAll": "See all",
+  "@dashSeeAll": {
+    "description": "Dashboard button opening the full transaction list"
+  },
+  "dashNoAccountsTitle": "Add your first account",
+  "@dashNoAccountsTitle": {
+    "description": "Dashboard empty-state title when no accounts exist"
+  },
+  "dashNoAccountsBody": "Add a cash, bank, or card account to start tracking your money.",
+  "@dashNoAccountsBody": {
+    "description": "Dashboard empty-state body when no accounts exist"
+  },
+  "dashNoTransactionsTitle": "No transactions yet",
+  "@dashNoTransactionsTitle": {
+    "description": "Dashboard empty-state title when no transactions exist"
+  },
+  "dashNoTransactionsBody": "Record your first expense or income to see it here.",
+  "@dashNoTransactionsBody": {
+    "description": "Dashboard empty-state body when no transactions exist"
+  },
+  "dashLoadFailed": "Couldn't load the dashboard — please try again",
+  "@dashLoadFailed": {
+    "description": "Dashboard error message when data fails to load"
+  },
   "txQuickAdd": "Quick add",
   "@txQuickAdd": {
     "description": "Title of the quick-add bottom sheet"

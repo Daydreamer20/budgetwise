@@ -138,6 +138,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get screenOnboarding => 'Onboarding';
 
   @override
+  String get dashRecentTitle => 'Recent transactions';
+
+  @override
+  String get dashSeeAll => 'See all';
+
+  @override
+  String get dashNoAccountsTitle => 'Add your first account';
+
+  @override
+  String get dashNoAccountsBody =>
+      'Add a cash, bank, or card account to start tracking your money.';
+
+  @override
+  String get dashNoTransactionsTitle => 'No transactions yet';
+
+  @override
+  String get dashNoTransactionsBody =>
+      'Record your first expense or income to see it here.';
+
+  @override
+  String get dashLoadFailed =>
+      'Couldn\'t load the dashboard — please try again';
+
+  @override
   String get txQuickAdd => 'Quick add';
 
   @override

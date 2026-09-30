@@ -1,51 +1,331 @@
+import 'dart:async';
+
+import 'package:budgetwise/core/database/app_database.dart';
+import 'package:budgetwise/core/database/tables/categories.dart';
+import 'package:budgetwise/core/money/money.dart';
+import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
+import 'package:budgetwise/features/dashboard/data/dashboard_providers.dart';
+import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
+import 'package:budgetwise/features/transactions/domain/transaction_groups.dart';
+import 'package:budgetwise/features/transactions/presentation/quick_add_sheet.dart';
+import 'package:budgetwise/features/transactions/presentation/transaction_tile.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
-/// Placeholder for the dashboard tab.
+/// Home dashboard: current-period summary card plus recent transactions.
 ///
-/// Real month-overview content lands in Phase 1, Task 7. Until then it
-/// hosts the entry point to the accounts feature (Phase 1, Task 3).
-class DashboardScreen extends StatelessWidget {
-  /// Creates the dashboard placeholder.
+/// The summary and the recent list stream in reactively — adds, edits and
+/// deletes appear without a restart. Empty states guide the user to add a
+/// first account or a first transaction.
+class DashboardScreen extends ConsumerWidget {
+  /// Creates the dashboard screen.
   const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final accounts = ref.watch(accountsStreamProvider);
+    final recent = ref.watch(recentTransactionsProvider);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.navDashboard)),
+      body: _whenReady(
+        accounts: accounts,
+        recent: recent,
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: () => Center(child: Text(l10n.dashLoadFailed)),
+        data: (accountList, recentList) {
+          if (accountList.isEmpty) {
+            return const _NoAccountsState();
+          }
+          if (recentList.isEmpty) {
+            return const _NoTransactionsState();
+          }
+          return _DashboardBody(accounts: accountList, recent: recentList);
+        },
+      ),
+    );
+  }
+
+  /// Combines the two stream providers into a single loading/error/data
+  /// branch.
+  Widget _whenReady({
+    required AsyncValue<List<Account>> accounts,
+    required AsyncValue<List<Transaction>> recent,
+    required Widget Function() loading,
+    required Widget Function() error,
+    required Widget Function(List<Account>, List<Transaction>) data,
+  }) {
+    if (accounts is AsyncLoading || recent is AsyncLoading) {
+      return loading();
+    }
+    if (accounts is AsyncError || recent is AsyncError) {
+      return error();
+    }
+    return data(accounts.value ?? const [], recent.value ?? const []);
+  }
+}
+
+/// The populated dashboard: period summary card plus recent transactions.
+class _DashboardBody extends ConsumerWidget {
+  const new({required this.accounts, required this.recent});
+
+  final List<Account> accounts;
+  final List<Transaction> recent;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final accountsById = {for (final a in accounts) a.id: a};
+    final categoriesById = {
+      for (final c
+          in ref.watch(categoriesStreamProvider(CategoryKind.expense)).value ??
+              <Category>[])
+        c.id: c,
+      for (final c
+          in ref.watch(categoriesStreamProvider(CategoryKind.income)).value ??
+              <Category>[])
+        c.id: c,
+    };
+    return ListView(
+      children: [
+        _SummaryCard(accounts: accounts),
+        const _RecentSectionHeader(),
+        for (final transaction in recent)
+          TransactionTile(
+            transaction: transaction,
+            accountsById: accountsById,
+            categoriesById: categoriesById,
+          ),
+      ],
+    );
+  }
+}
+
+/// Current-period income/expense/net card, one block per currency.
+///
+/// Currencies with no transactions this period show zeros, so the card
+/// always reflects the accounts the user has.
+class _SummaryCard extends ConsumerWidget {
+  const new({required this.accounts});
+
+  final List<Account> accounts;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final localeTag = Localizations.localeOf(context).toLanguageTag();
+    final period = ref.watch(currentPeriodProvider);
+    final totals = ref.watch(dashboardTotalsProvider);
+    final currencyCodes = {
+      for (final a in accounts) a.currencyCode,
+      ...totals.keys,
+    }.toList()..sort();
+    return Card(
+      margin: const EdgeInsets.all(AppSpacing.md),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              DateFormat.yMMM(localeTag).format(period.start),
+              style: theme.textTheme.titleMedium,
+            ),
+            for (final code in currencyCodes)
+              _TotalsBlock(
+                totals: totals[code] ?? const SignedTotals(),
+                currencyCode: code,
+                localeTag: localeTag,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TotalsBlock extends StatelessWidget {
+  const new({
+    required this.totals,
+    required this.currencyCode,
+    required this.localeTag,
+  });
+
+  final SignedTotals totals;
+  final String currencyCode;
+  final String localeTag;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.navDashboard)),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.dashboard_outlined,
-                size: AppSpacing.xxl,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                l10n.navDashboard,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                l10n.placeholderComingSoon,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+    final theme = Theme.of(context);
+    String amount(int minor, {bool signed = false}) => formatMoney(
+      Money(
+        minorUnits: signed ? minor : minor.abs(),
+        currencyCode: currencyCode,
+      ),
+      locale: localeTag,
+    );
+    Widget row(String kind, String label, String value, Color color) => Padding(
+      key: Key('dashTotal-$kind-$currencyCode'),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label, style: theme.textTheme.bodyMedium),
+          Text(
+            value,
+            style: theme.textTheme.bodyMedium?.copyWith(color: color),
+          ),
+        ],
+      ),
+    );
+    final net = totals.netMinor;
+    return Column(
+      children: [
+        const Divider(),
+        row(
+          'income',
+          l10n.txMonthIncome,
+          amount(totals.incomeMinor),
+          theme.colorScheme.primary,
+        ),
+        row(
+          'expenses',
+          l10n.txMonthExpenses,
+          amount(totals.expenseMinor),
+          theme.colorScheme.error,
+        ),
+        row(
+          'net',
+          l10n.txMonthNet,
+          amount(net, signed: true),
+          net < 0 ? theme.colorScheme.error : theme.colorScheme.primary,
+        ),
+      ],
+    );
+  }
+}
+
+/// Recent-transactions section header with a link to the full list.
+class _RecentSectionHeader extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.sm,
+        AppSpacing.xs,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            l10n.dashRecentTitle,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          TextButton(
+            key: const Key('dashSeeAll'),
+            onPressed: () => context.go('/transactions'),
+            child: Text(l10n.dashSeeAll),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Empty state shown before the user has any account.
+class _NoAccountsState extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.xl),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.account_balance_outlined,
+              size: 64,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(l10n.dashNoAccountsTitle, style: theme.textTheme.titleLarge),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              l10n.dashNoAccountsBody,
+              style: theme.textTheme.bodyMedium,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            FilledButton(
+              key: const Key('dashNoAccountsCta'),
+              onPressed: () => context.go('/accounts'),
+              child: Text(l10n.accountsAdd),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Empty state shown once accounts exist but no transaction was recorded.
+class _NoTransactionsState extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.xl),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.receipt_long_outlined,
+              size: 64,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              l10n.dashNoTransactionsTitle,
+              style: theme.textTheme.titleLarge,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              l10n.dashNoTransactionsBody,
+              style: theme.textTheme.bodyMedium,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            FilledButton(
+              key: const Key('dashNoTransactionsCta'),
+              onPressed: () => unawaited(
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (_) => const QuickAddSheet(),
                 ),
               ),
-              const SizedBox(height: AppSpacing.lg),
-              FilledButton.tonal(
-                onPressed: () => context.go('/accounts'),
-                child: Text(l10n.accountsManage),
-              ),
-            ],
-          ),
+              child: Text(l10n.txAddTransaction),
+            ),
+          ],
         ),
       ),
     );
