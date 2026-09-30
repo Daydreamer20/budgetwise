@@ -1,0 +1,176 @@
+import 'dart:async';
+
+import 'package:budgetwise/features/budgets/budgets_screen.dart';
+import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
+import 'package:budgetwise/features/onboarding/onboarding_screen.dart';
+import 'package:budgetwise/features/reports/reports_screen.dart';
+import 'package:budgetwise/features/security/lock_screen.dart';
+import 'package:budgetwise/features/transactions/quick_add_sheet.dart';
+import 'package:budgetwise/features/transactions/transactions_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+/// Whether the onboarding flow is complete.
+///
+/// Stubbed to `true` so the placeholder tabs stay reachable in Phase 0.
+/// The real implementation lands in Phase 7.
+final onboardingCompleteProvider = Provider<bool>((ref) => true);
+
+/// Whether the app is currently locked.
+///
+/// Stubbed to `false` in Phase 0. The real PIN/biometric lock lands in
+/// Phase 8.
+final appLockedProvider = Provider<bool>((ref) => false);
+
+/// The app's [GoRouter], exposed via Riverpod.
+///
+/// Shell: 4 bottom-nav branches (Dashboard, Transactions, Budgets, Reports)
+/// plus a center ＋ destination that opens the quick-add sheet modally.
+/// The redirect hook stubs the lock/onboarding gating.
+final appRouterProvider = Provider<GoRouter>((ref) {
+  return GoRouter(
+    initialLocation: '/',
+    redirect: (context, state) {
+      final container = ProviderScope.containerOf(context);
+      final onboardingComplete = container.read(onboardingCompleteProvider);
+      final locked = container.read(appLockedProvider);
+      final location = state.matchedLocation;
+
+      if (!onboardingComplete && location != '/onboarding') {
+        return '/onboarding';
+      }
+      if (onboardingComplete && location == '/onboarding') {
+        return '/';
+      }
+      if (locked && location != '/lock') {
+        return '/lock';
+      }
+      if (!locked && location == '/lock') {
+        return '/';
+      }
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(path: '/lock', builder: (context, state) => const LockScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            ScaffoldWithNavBar(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/',
+                builder: (context, state) => const DashboardScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/transactions',
+                builder: (context, state) => const TransactionsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/budgets',
+                builder: (context, state) => const BudgetsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/reports',
+                builder: (context, state) => const ReportsScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+});
+
+/// Bottom-navigation shell around the tab branches.
+///
+/// Five destinations: Dashboard · Transactions · ＋ · Budgets · Reports.
+/// The center ＋ has no branch — tapping it opens [QuickAddSheet] modally
+/// instead of navigating.
+class ScaffoldWithNavBar extends StatelessWidget {
+  /// Creates the shell around [navigationShell].
+  const new({required this.navigationShell, super.key});
+
+  /// The shell whose branch is displayed in the body.
+  final StatefulNavigationShell navigationShell;
+
+  /// Maps a bottom-nav destination index to a shell branch index.
+  ///
+  /// Destination 2 is the center ＋ (no branch); destinations after it
+  /// shift down by one.
+  static int branchForDestination(int destination) =>
+      destination < 2 ? destination : destination - 1;
+
+  /// Maps a shell branch index back to a bottom-nav destination index.
+  static int destinationForBranch(int branch) =>
+      branch < 2 ? branch : branch + 1;
+
+  void _onDestinationSelected(BuildContext context, int destination) {
+    if (destination == 2) {
+      unawaited(
+        showModalBottomSheet<void>(
+          context: context,
+          builder: (_) => const QuickAddSheet(),
+        ),
+      );
+      return;
+    }
+    navigationShell.goBranch(branchForDestination(destination));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: navigationShell,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: destinationForBranch(navigationShell.currentIndex),
+        onDestinationSelected: (destination) =>
+            _onDestinationSelected(context, destination),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.dashboard_outlined),
+            selectedIcon: Icon(Icons.dashboard),
+            label: 'Dashboard',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.receipt_long_outlined),
+            selectedIcon: Icon(Icons.receipt_long),
+            label: 'Transactions',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.add_circle_outline),
+            selectedIcon: Icon(Icons.add_circle),
+            label: 'Add',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.pie_chart_outline),
+            selectedIcon: Icon(Icons.pie_chart),
+            label: 'Budgets',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.bar_chart_outlined),
+            selectedIcon: Icon(Icons.bar_chart),
+            label: 'Reports',
+          ),
+        ],
+      ),
+    );
+  }
+}

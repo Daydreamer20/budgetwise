@@ -32,6 +32,12 @@ Format: date, decision, alternatives considered, reason. New packages MUST be lo
 - Alternatives: `drift` alone with a hand-rolled executor.
 - Reason: `drift` needs a platform database connection; `drift_flutter` is the maintained Flutter integration that opens the SQLite file correctly on Android/iOS. Not named in PLAN.md §3, so logged here per the hard rule.
 
+## 2026-09-30 — `dynamic_color` pinned to 1.x (`^1.7.0`)
+
+- Decision: downgrade `dynamic_color` from `^2.1.0` to `^1.7.0`.
+- Alternatives: adapt to the 2.x API.
+- Reason: `dynamic_color` 2.x moved to the new `material_ui` package whose `ColorScheme` is a different type from Flutter material's `ColorScheme`, breaking `AppTheme.light()/dark()` and `DynamicColorBuilder` wiring. 1.x uses Flutter's `ColorScheme` and works with the current theme code. Revisit if/when the app migrates to the new Material tokens.
+
 ## 2026-09-30 — `dynamic_color` for Android dynamic theming
 
 - Decision: add `dynamic_color ^2.1.0` (Phase 0, Task 4).

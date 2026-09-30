@@ -1,0 +1,15 @@
+import 'package:budgetwise/core/widgets/placeholder_screen.dart';
+import 'package:flutter/material.dart';
+
+/// Placeholder for the lock screen (Phase 0, Task 5).
+///
+/// Real PIN/biometric lock lands in Phase 8.
+class LockScreen extends StatelessWidget {
+  /// Creates the lock-screen placeholder.
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const PlaceholderScreen(title: 'Locked', icon: Icons.lock_outline);
+  }
+}
