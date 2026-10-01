@@ -376,6 +376,24 @@ abstract class AppLocalizations {
   /// **'{spent} of {budget}'**
   String budgetSpentOf(String spent, String budget);
 
+  /// Banner text when a budget crosses an alert threshold
+  ///
+  /// In en, this message translates to:
+  /// **'Budget \'{name}\' reached {percent}'**
+  String budgetThresholdReached(String name, String percent);
+
+  /// Banner subline counting additional pending threshold alerts
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more alert} other{{count} more alerts}}'**
+  String budgetThresholdMore(int count);
+
+  /// Accessibility label of the threshold banner's close button
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get budgetThresholdDismiss;
+
   /// Date range label with preformatted dates
   ///
   /// In en, this message translates to:

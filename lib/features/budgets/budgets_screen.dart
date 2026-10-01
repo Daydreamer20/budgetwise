@@ -5,6 +5,7 @@ import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
+import 'package:budgetwise/features/budgets/data/threshold_alerts.dart';
 import 'package:budgetwise/features/budgets/domain/budget_progress.dart';
 import 'package:budgetwise/features/budgets/presentation/archived_budgets_screen.dart';
 import 'package:budgetwise/features/budgets/presentation/budget_editor_sheet.dart';
@@ -86,14 +87,83 @@ class BudgetsScreen extends ConsumerWidget {
               ),
             );
           }
-          return ListView.builder(
-            padding: const EdgeInsets.all(AppSpacing.sm),
-            itemCount: budgets.length,
-            itemBuilder: (context, index) => _BudgetRow(budget: budgets[index]),
+          return Column(
+            children: [
+              const _ThresholdBanner(),
+              Expanded(
+                child: ListView.builder(
+                  padding: const EdgeInsets.all(AppSpacing.sm),
+                  itemCount: budgets.length,
+                  itemBuilder: (context, index) =>
+                      _BudgetRow(budget: budgets[index]),
+                ),
+              ),
+            ],
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(l10n.budgetLoadError)),
+      ),
+    );
+  }
+}
+
+/// Dismissible banner for the latest unacknowledged threshold alert.
+///
+/// Shows the most recent event ("Budget 'Groceries' reached 80%") with a
+/// "+N more alerts" subline when several are pending. Dismissing
+/// acknowledges just that event; the next pending one (if any) takes its
+/// place. Renders nothing when there are no unacknowledged events.
+class _ThresholdBanner extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final events = ref.watch(thresholdAlertsProvider);
+    if (events.isEmpty) return const SizedBox.shrink();
+    final latest = events.last;
+    final extra = events.length - 1;
+    final rawName = latest.budgetName;
+    final name = (rawName == null || rawName.isEmpty)
+        ? l10n.budgetUnnamed
+        : rawName;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.sm,
+        AppSpacing.sm,
+        AppSpacing.sm,
+        0,
+      ),
+      child: MaterialBanner(
+        key: const Key('thresholdBanner'),
+        leading: const Icon(Icons.notifications_active_outlined),
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              l10n.budgetThresholdReached(
+                name,
+                formatBasisPointsPercent(latest.thresholdBps),
+              ),
+            ),
+            if (extra > 0)
+              Text(
+                l10n.budgetThresholdMore(extra),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            key: const Key('thresholdBannerDismiss'),
+            icon: const Icon(Icons.close),
+            tooltip: l10n.budgetThresholdDismiss,
+            onPressed: () =>
+                ref.read(thresholdAlertsProvider.notifier).acknowledge(latest),
+          ),
+        ],
       ),
     );
   }

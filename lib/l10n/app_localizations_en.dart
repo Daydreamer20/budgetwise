@@ -165,6 +165,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String budgetThresholdReached(String name, String percent) {
+    return 'Budget \'$name\' reached $percent';
+  }
+
+  @override
+  String budgetThresholdMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more alerts',
+      one: '1 more alert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetThresholdDismiss => 'Dismiss';
+
+  @override
   String budgetPeriodRange(String start, String end) {
     return '$start – $end';
   }

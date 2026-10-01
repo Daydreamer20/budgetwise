@@ -394,6 +394,34 @@
   "budgetOver": "Over budget",
   "budgetDaysLeft": "{count, plural, =0{Ends today} =1{1 day left} other{{count} days left}}",
   "budgetSpentOf": "{spent} of {budget}",
+  "budgetThresholdReached": "Budget '{name}' reached {percent}",
+  "@budgetThresholdReached": {
+    "description": "Banner text when a budget crosses an alert threshold",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "percent": {
+        "type": "String",
+        "example": "80%"
+      }
+    }
+  },
+  "budgetThresholdMore": "{count, plural, =1{1 more alert} other{{count} more alerts}}",
+  "@budgetThresholdMore": {
+    "description": "Banner subline counting additional pending threshold alerts",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "budgetThresholdDismiss": "Dismiss",
+  "@budgetThresholdDismiss": {
+    "description": "Accessibility label of the threshold banner's close button"
+  },
   "budgetPeriodRange": "{start} – {end}",
   "budgetName": "Name",
   "budgetNameHint": "e.g. Groceries",
