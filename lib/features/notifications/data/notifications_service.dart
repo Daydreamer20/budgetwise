@@ -38,7 +38,16 @@ abstract class NotificationsService {
   /// [channelTexts] provides the localized Android channel names; when
   /// omitted, channels are (re)created with the English fallback the
   /// first time a notification is scheduled. Idempotent.
-  Future<void> init({NotificationChannelTexts? channelTexts});
+  ///
+  /// [onNotificationTap] fires when the user taps a notification, with
+  /// the decoded payload (null when the payload is missing or
+  /// unparseable — the handler should open the dashboard then). The app
+  /// passes a callback that navigates via `routeForPayload`; tests pass
+  /// their own or assert on the captured callback.
+  Future<void> init({
+    NotificationChannelTexts? channelTexts,
+    ValueChanged<NotificationPayload?>? onNotificationTap,
+  });
 
   /// Runs the platform permission flows: Android 13+ `POST_NOTIFICATIONS`
   /// runtime request, Android 12+ exact-alarm permission check/request,
@@ -82,9 +91,16 @@ class LocalNotificationsService implements NotificationsService {
   bool _pluginInitialized = false;
   NotificationChannelTexts _channelTexts =
       const NotificationChannelTexts.fallback();
+  ValueChanged<NotificationPayload?>? _onNotificationTap;
 
   @override
-  Future<void> init({NotificationChannelTexts? channelTexts}) async {
+  Future<void> init({
+    NotificationChannelTexts? channelTexts,
+    ValueChanged<NotificationPayload?>? onNotificationTap,
+  }) async {
+    // The tap handler is (re)set on every init call, even when the
+    // plugin itself was already initialized.
+    _onNotificationTap = onNotificationTap;
     if (!_pluginInitialized) {
       await _initPlugin();
       _pluginInitialized = true;
@@ -120,13 +136,19 @@ class LocalNotificationsService implements NotificationsService {
     );
     await _plugin.initialize(
       settings: initSettings,
-      // Tap → route handling lands in Task 8; until then the tap is
-      // logged so a silent no-op is visible during development.
+      // Tap → decode the payload and hand it to the registered handler
+      // (the app navigates via `routeForPayload`). With no handler the
+      // tap is logged so a silent no-op is visible during development.
       onDidReceiveNotificationResponse: (response) {
-        debugPrint(
-          'NotificationsService: notification tapped (payload: '
-          '${response.payload})',
-        );
+        final tap = _onNotificationTap;
+        if (tap != null) {
+          tap(NotificationPayload.decode(response.payload));
+        } else {
+          debugPrint(
+            'NotificationsService: notification tapped (payload: '
+            '${response.payload})',
+          );
+        }
       },
     );
   }

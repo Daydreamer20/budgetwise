@@ -6,7 +6,7 @@ import 'package:meta/meta.dart';
 ///
 /// The plugin only transports an opaque string, so every notification the
 /// app schedules encodes a [NotificationPayload] as JSON via [encode] and
-/// Task 8's tap handler will restore it with [decode]. The contract:
+/// the tap handler restores it with [decode]. The contract:
 ///
 /// ```json
 /// {"type": "billReminder", "id": "<rule-or-entity id>"}

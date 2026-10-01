@@ -2,6 +2,20 @@
 
 Format: date, decision, alternatives considered, reason. New packages MUST be logged here (PLAN.md hard rule).
 
+## 2026-10-01 — Notification tap deep-links: payload → route mapping (Phase 4, Task 8)
+
+- Decision: tapping a notification navigates via the pure `routeForPayload` (`features/notifications/data/notification_tap_handler.dart`):
+  - `billReminder` → `/bills` — no per-rule bill screen exists; the reminder is about one of the rules listed on the upcoming-bills screen.
+  - `budgetAlert` → `/budgets/<budgetId>` — the budget's detail screen.
+  - `digest` → `/` — the dashboard.
+  - `recurringPosted` → `/transactions` when the payload id is a batch posting date (`yyyy-MM-dd`); `/bills` when it is a rule id — the ask-first summary carries the oldest pending rule's id and its confirm UI lives on the upcoming-bills screen (the intent `NotificationScheduler.syncAskFirstSummary` documents).
+  - null / unparseable / unknown payload type → `/` — the dashboard (the fallback contract Task 3's payload file states).
+- Wiring: `NotificationsService.init` takes an optional `onNotificationTap` (`ValueChanged<NotificationPayload?>?`). `LocalNotificationsService` decodes the tapped response's payload in `onDidReceiveNotificationResponse` and invokes it (falling back to the old `debugPrint` log when none is registered); `BudgetWiseApp._initNotifications` registers the app's handler, which runs `router.go(routeForPayload(payload))`. The service never imports the router — the app owns navigation. The fake captures the handler at `init` and `simulateTap` decodes exactly like the real plugin callback, so integration tests exercise the production wiring instead of test-only wiring.
+- Rule ids are UUIDs and can never match the `yyyy-MM-dd` batch-date shape, so the `recurringPosted` disambiguation is total — no id can route both ways.
+- Alternatives: one route per payload type (rejected — the batch notice and the ask-first summary share the `recurringPosted` type but mean different things, and the summary must reach the confirm UI); handling cold-start launches via `getNotificationAppLaunchDetails` (deferred — tap-while-alive is covered by the mocked-plugin integration tests; terminated-launch behavior stays on the device-verified list alongside the rest of Task 3/4/7's device items).
+- Reason: the mapping is pure and unit-testable without the plugin; the service stays the single plugin seam; the fake's capture-then-simulate shape proves the app's real startup path registers the handler. Tap deep-links move from Task 7's pending device list to mocked-plugin integration coverage; real-device tap behavior remains device-verified.
+- The timezone-change acceptance criterion stays the documented manual procedure (CONTEXT.md Tasks 3/4, DECISIONS.md Task 7) — verified present during this task, not duplicated. Catch-up idempotency under a moved-forward clock was already covered by Task 2's engine tests (`runCatchUp(now:)` posting exactly the missed occurrences; re-run a no-op) — asserted, not duplicated.
+
 ## 2026-10-01 — Recurring rules: schedule semantics, schema, and folder (Phase 4, Task 1)
 
 - Decision: the recurring feature lives in `lib/features/recurring/` (`domain/`, `data/`; `application/`/`presentation/` arrive with Tasks 2–6), per PLAN.md §5.2. The empty `lib/features/bills/` folder is a stale Phase-0 skeleton placeholder and is left untouched by this task.

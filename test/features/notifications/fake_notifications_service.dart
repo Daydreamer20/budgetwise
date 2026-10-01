@@ -2,6 +2,7 @@ import 'package:budgetwise/features/notifications/data/notification_channels.dar
 import 'package:budgetwise/features/notifications/data/notification_payload.dart';
 import 'package:budgetwise/features/notifications/data/notification_scheduler.dart';
 import 'package:budgetwise/features/notifications/data/notifications_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 /// In-memory fake of [NotificationsService]: records schedules so tests
@@ -17,6 +18,12 @@ class FakeNotificationsService implements NotificationsService {
   /// The channel texts passed to the last [init] call.
   NotificationChannelTexts? lastChannelTexts;
 
+  /// The tap handler passed to the last [init] call, if any.
+  ///
+  /// Tests drive it via [simulateTap], which decodes the encoded payload
+  /// exactly like [LocalNotificationsService]'s plugin callback does.
+  ValueChanged<NotificationPayload?>? capturedTapHandler;
+
   /// How many times [openAppNotificationSettings] was called.
   int openAppNotificationSettingsCalls = 0;
 
@@ -24,8 +31,21 @@ class FakeNotificationsService implements NotificationsService {
   bool permissionGrantResult = true;
 
   @override
-  Future<void> init({NotificationChannelTexts? channelTexts}) async {
+  Future<void> init({
+    NotificationChannelTexts? channelTexts,
+    ValueChanged<NotificationPayload?>? onNotificationTap,
+  }) async {
     lastChannelTexts = channelTexts;
+    capturedTapHandler = onNotificationTap;
+  }
+
+  /// Simulates a notification tap carrying [encodedPayload].
+  ///
+  /// Decodes the payload (null on missing/garbage, matching the real
+  /// service) and invokes the handler captured at [init]. No-op when no
+  /// handler was registered.
+  void simulateTap(String? encodedPayload) {
+    capturedTapHandler?.call(NotificationPayload.decode(encodedPayload));
   }
 
   @override

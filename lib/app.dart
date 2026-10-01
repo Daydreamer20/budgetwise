@@ -4,6 +4,7 @@ import 'package:budgetwise/core/routing/app_router.dart';
 import 'package:budgetwise/core/theme/app_theme.dart';
 import 'package:budgetwise/features/notifications/data/notification_providers.dart';
 import 'package:budgetwise/features/notifications/data/notification_scheduler.dart';
+import 'package:budgetwise/features/notifications/data/notification_tap_handler.dart';
 import 'package:budgetwise/features/recurring/data/recurring_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:dynamic_color/dynamic_color.dart';
@@ -66,7 +67,17 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
   /// names otherwise.
   Future<void> _initNotifications() async {
     try {
-      await ref.read(notificationsServiceProvider).init();
+      await ref
+          .read(notificationsServiceProvider)
+          .init(
+            // A tapped notification deep-links to its entity screen. The
+            // payload → route mapping lives in `routeForPayload`
+            // (unit-tested without the plugin); a missing or unparseable
+            // payload opens the dashboard.
+            onNotificationTap: (payload) {
+              ref.read(appRouterProvider).go(routeForPayload(payload));
+            },
+          );
       debugPrint('NotificationsService: initialized');
     } on Object catch (e) {
       debugPrint('NotificationsService init failed: $e');
