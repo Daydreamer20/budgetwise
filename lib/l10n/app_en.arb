@@ -2876,5 +2876,195 @@
   "stmtNoTransactions": "No transactions in this period.",
   "@stmtNoTransactions": {
     "description": "Message in the statement PDF when the period has no transactions"
+  },
+  "settingsBackupTitle": "Backup & restore",
+  "@settingsBackupTitle": {
+    "description": "Settings row title for backup and restore"
+  },
+  "settingsBackupSubtitle": "Back up or restore your data",
+  "@settingsBackupSubtitle": {
+    "description": "Settings row subtitle for backup and restore"
+  },
+  "backupTitle": "Backup & restore",
+  "@backupTitle": {
+    "description": "Title of the backup screen"
+  },
+  "backupNow": "Back up now",
+  "@backupNow": {
+    "description": "Button starting a manual backup"
+  },
+  "backupNowSubtitle": "Save your database and attachments to a single file",
+  "@backupNowSubtitle": {
+    "description": "Subtitle for the manual backup row"
+  },
+  "backupEncrypt": "Encrypt with password",
+  "@backupEncrypt": {
+    "description": "Toggle label for backup encryption"
+  },
+  "backupEncryptSubtitle": "Protect the backup with AES-256 encryption",
+  "@backupEncryptSubtitle": {
+    "description": "Subtitle for the backup encryption toggle"
+  },
+  "backupPassword": "Password",
+  "@backupPassword": {
+    "description": "Backup password field label"
+  },
+  "backupPasswordConfirm": "Confirm password",
+  "@backupPasswordConfirm": {
+    "description": "Backup password confirmation field label"
+  },
+  "backupPasswordsMismatch": "Passwords do not match",
+  "@backupPasswordsMismatch": {
+    "description": "Error when the two backup passwords differ"
+  },
+  "backupPasswordRequired": "Enter a password",
+  "@backupPasswordRequired": {
+    "description": "Error when encryption is on but no password was entered"
+  },
+  "backupSave": "Save to files",
+  "@backupSave": {
+    "description": "Button saving the backup via the system save dialog"
+  },
+  "backupShare": "Share",
+  "@backupShare": {
+    "description": "Button sharing the backup via the share sheet"
+  },
+  "backupSaved": "Backup saved",
+  "@backupSaved": {
+    "description": "Confirmation that the backup was saved"
+  },
+  "backupShared": "Backup shared",
+  "@backupShared": {
+    "description": "Confirmation that the backup was shared"
+  },
+  "backupFailedDetail": "Backup failed: {reason}",
+  "@backupFailedDetail": {
+    "description": "Error message when backup creation fails, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCancel": "Cancel",
+  "@backupCancel": {
+    "description": "Cancel button in backup dialogs"
+  },
+  "restoreSectionTitle": "Restore",
+  "@restoreSectionTitle": {
+    "description": "Section header for the restore row"
+  },
+  "restoreSubtitle": "Restore from a backup file",
+  "@restoreSubtitle": {
+    "description": "Subtitle for the restore row"
+  },
+  "restorePick": "Choose backup file",
+  "@restorePick": {
+    "description": "Button opening the backup file picker"
+  },
+  "restorePasswordTitle": "Enter backup password",
+  "@restorePasswordTitle": {
+    "description": "Title of the encrypted-backup password prompt"
+  },
+  "restorePasswordSubtitle": "This backup is encrypted",
+  "@restorePasswordSubtitle": {
+    "description": "Subtitle of the encrypted-backup password prompt"
+  },
+  "restoreUnlock": "Unlock",
+  "@restoreUnlock": {
+    "description": "Button confirming the backup password"
+  },
+  "restoreConfirmTitle": "Restore this backup?",
+  "@restoreConfirmTitle": {
+    "description": "Title of the restore confirmation dialog"
+  },
+  "restoreConfirmCreated": "Created {date}",
+  "@restoreConfirmCreated": {
+    "description": "Backup creation date line in the restore confirmation",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Oct 2, 2026"
+      }
+    }
+  },
+  "restoreConfirmSchema": "Schema version {version}",
+  "@restoreConfirmSchema": {
+    "description": "Backup schema version line in the restore confirmation",
+    "placeholders": {
+      "version": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "restoreConfirmEncrypted": "Encrypted backup",
+  "@restoreConfirmEncrypted": {
+    "description": "Line in the restore confirmation for encrypted backups"
+  },
+  "restoreConfirmUnencrypted": "Unencrypted backup",
+  "@restoreConfirmUnencrypted": {
+    "description": "Line in the restore confirmation for unencrypted backups"
+  },
+  "restoreSafetyNote": "Your current data will be replaced. A safety copy is kept automatically.",
+  "@restoreSafetyNote": {
+    "description": "Warning in the restore confirmation dialog"
+  },
+  "restoreConfirm": "Restore",
+  "@restoreConfirm": {
+    "description": "Confirm button starting the restore"
+  },
+  "restoreSuccess": "Restore complete",
+  "@restoreSuccess": {
+    "description": "Confirmation that the restore finished"
+  },
+  "restoreFailedDetail": "Restore failed: {reason}",
+  "@restoreFailedDetail": {
+    "description": "Error message when restore fails, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "backupErrorNotABackup": "This file is not a BudgetWise backup.",
+  "@backupErrorNotABackup": {
+    "description": "Error when the picked file is not a backup"
+  },
+  "backupErrorNeedsPassword": "This backup is encrypted. Enter the password.",
+  "@backupErrorNeedsPassword": {
+    "description": "Error when an encrypted backup is opened without a password"
+  },
+  "backupErrorWrongPasswordOrCorrupt": "Wrong password, or the backup file is damaged.",
+  "@backupErrorWrongPasswordOrCorrupt": {
+    "description": "Error when backup decryption fails"
+  },
+  "backupErrorCorrupt": "This backup file is damaged and cannot be restored.",
+  "@backupErrorCorrupt": {
+    "description": "Error when the backup archive is corrupt"
+  },
+  "backupErrorNewerSchema": "This backup was made by a newer version of BudgetWise. Update the app to restore it.",
+  "@backupErrorNewerSchema": {
+    "description": "Error when the backup schema is newer than the app"
+  },
+  "backupErrorIo": "A file error interrupted the operation.",
+  "@backupErrorIo": {
+    "description": "Error when a filesystem operation fails during backup or restore"
+  },
+  "backupAutoTitle": "Automatic backups",
+  "@backupAutoTitle": {
+    "description": "Settings row title for automatic backups"
+  },
+  "backupAutoSubtitle": "Weekly backups — coming soon",
+  "@backupAutoSubtitle": {
+    "description": "Settings row subtitle for automatic backups"
+  },
+  "backupAutoBody": "Automatic weekly backups, keeping the last few copies, arrive in the next update. Manual backups above work fully today.",
+  "@backupAutoBody": {
+    "description": "Body of the automatic-backup info sheet"
+  },
+  "backupWorking": "Working…",
+  "@backupWorking": {
+    "description": "Progress label while a backup or restore runs"
   }
 }

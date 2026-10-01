@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:budgetwise/features/accounts/presentation/accounts_screen.dart';
 import 'package:budgetwise/features/accounts/presentation/archived_accounts_screen.dart';
+import 'package:budgetwise/features/backup/presentation/backup_screen.dart';
 import 'package:budgetwise/features/budgets/budgets_screen.dart';
 import 'package:budgetwise/features/budgets/presentation/archived_budgets_screen.dart';
 import 'package:budgetwise/features/budgets/presentation/budget_detail_screen.dart';
@@ -110,6 +111,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'import',
             builder: (context, state) => const ImportWizardScreen(),
+          ),
+          GoRoute(
+            path: 'backup',
+            builder: (context, state) => const BackupScreen(),
           ),
         ],
       ),

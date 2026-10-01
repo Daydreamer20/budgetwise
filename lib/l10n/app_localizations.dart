@@ -61,8 +61,7 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,8 +69,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,16 +81,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en')
+  ];
 
   /// Title of the add-account sheet and FAB tooltip
   ///
@@ -3981,10 +3980,261 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No transactions in this period.'**
   String get stmtNoTransactions;
+
+  /// Settings row title for backup and restore
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & restore'**
+  String get settingsBackupTitle;
+
+  /// Settings row subtitle for backup and restore
+  ///
+  /// In en, this message translates to:
+  /// **'Back up or restore your data'**
+  String get settingsBackupSubtitle;
+
+  /// Title of the backup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & restore'**
+  String get backupTitle;
+
+  /// Button starting a manual backup
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupNow;
+
+  /// Subtitle for the manual backup row
+  ///
+  /// In en, this message translates to:
+  /// **'Save your database and attachments to a single file'**
+  String get backupNowSubtitle;
+
+  /// Toggle label for backup encryption
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypt with password'**
+  String get backupEncrypt;
+
+  /// Subtitle for the backup encryption toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Protect the backup with AES-256 encryption'**
+  String get backupEncryptSubtitle;
+
+  /// Backup password field label
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get backupPassword;
+
+  /// Backup password confirmation field label
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get backupPasswordConfirm;
+
+  /// Error when the two backup passwords differ
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get backupPasswordsMismatch;
+
+  /// Error when encryption is on but no password was entered
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a password'**
+  String get backupPasswordRequired;
+
+  /// Button saving the backup via the system save dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Save to files'**
+  String get backupSave;
+
+  /// Button sharing the backup via the share sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get backupShare;
+
+  /// Confirmation that the backup was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSaved;
+
+  /// Confirmation that the backup was shared
+  ///
+  /// In en, this message translates to:
+  /// **'Backup shared'**
+  String get backupShared;
+
+  /// Error message when backup creation fails, with the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Backup failed: {reason}'**
+  String backupFailedDetail(String reason);
+
+  /// Cancel button in backup dialogs
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get backupCancel;
+
+  /// Section header for the restore row
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreSectionTitle;
+
+  /// Subtitle for the restore row
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup file'**
+  String get restoreSubtitle;
+
+  /// Button opening the backup file picker
+  ///
+  /// In en, this message translates to:
+  /// **'Choose backup file'**
+  String get restorePick;
+
+  /// Title of the encrypted-backup password prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Enter backup password'**
+  String get restorePasswordTitle;
+
+  /// Subtitle of the encrypted-backup password prompt
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is encrypted'**
+  String get restorePasswordSubtitle;
+
+  /// Button confirming the backup password
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get restoreUnlock;
+
+  /// Title of the restore confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup?'**
+  String get restoreConfirmTitle;
+
+  /// Backup creation date line in the restore confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date}'**
+  String restoreConfirmCreated(String date);
+
+  /// Backup schema version line in the restore confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Schema version {version}'**
+  String restoreConfirmSchema(int version);
+
+  /// Line in the restore confirmation for encrypted backups
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted backup'**
+  String get restoreConfirmEncrypted;
+
+  /// Line in the restore confirmation for unencrypted backups
+  ///
+  /// In en, this message translates to:
+  /// **'Unencrypted backup'**
+  String get restoreConfirmUnencrypted;
+
+  /// Warning in the restore confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Your current data will be replaced. A safety copy is kept automatically.'**
+  String get restoreSafetyNote;
+
+  /// Confirm button starting the restore
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreConfirm;
+
+  /// Confirmation that the restore finished
+  ///
+  /// In en, this message translates to:
+  /// **'Restore complete'**
+  String get restoreSuccess;
+
+  /// Error message when restore fails, with the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Restore failed: {reason}'**
+  String restoreFailedDetail(String reason);
+
+  /// Error when the picked file is not a backup
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a BudgetWise backup.'**
+  String get backupErrorNotABackup;
+
+  /// Error when an encrypted backup is opened without a password
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is encrypted. Enter the password.'**
+  String get backupErrorNeedsPassword;
+
+  /// Error when backup decryption fails
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password, or the backup file is damaged.'**
+  String get backupErrorWrongPasswordOrCorrupt;
+
+  /// Error when the backup archive is corrupt
+  ///
+  /// In en, this message translates to:
+  /// **'This backup file is damaged and cannot be restored.'**
+  String get backupErrorCorrupt;
+
+  /// Error when the backup schema is newer than the app
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of BudgetWise. Update the app to restore it.'**
+  String get backupErrorNewerSchema;
+
+  /// Error when a filesystem operation fails during backup or restore
+  ///
+  /// In en, this message translates to:
+  /// **'A file error interrupted the operation.'**
+  String get backupErrorIo;
+
+  /// Settings row title for automatic backups
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backups'**
+  String get backupAutoTitle;
+
+  /// Settings row subtitle for automatic backups
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly backups — coming soon'**
+  String get backupAutoSubtitle;
+
+  /// Body of the automatic-backup info sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic weekly backups, keeping the last few copies, arrive in the next update. Manual backups above work fully today.'**
+  String get backupAutoBody;
+
+  /// Progress label while a backup or restore runs
+  ///
+  /// In en, this message translates to:
+  /// **'Working…'**
+  String get backupWorking;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -3993,24 +4243,24 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
+    case 'en': return AppLocalizationsEn();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }
