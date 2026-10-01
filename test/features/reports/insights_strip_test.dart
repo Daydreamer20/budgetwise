@@ -84,6 +84,10 @@ Future<void> _unmount(WidgetTester tester, AppDatabase db) async {
 }
 
 /// The insights tiles, found by key whether or not they are onstage.
+/// The text finders nested inside the tile assertions below also pass
+/// `skipOffstage: false`: cards added above the strip (e.g. the calendar
+/// entry) can push tiles below the viewport, and the assertions are about
+/// the strip's data, not its scroll position.
 Finder _tile(String name) =>
     find.byKey(Key('insightTile-$name'), skipOffstage: false);
 
@@ -102,18 +106,21 @@ void main() {
         expect(
           find.descendant(
             of: _tile('biggest'),
-            matching: find.text('Big Spender'),
+            matching: find.text('Big Spender', skipOffstage: false),
           ),
           findsOneWidget,
         );
         expect(
-          find.descendant(of: _tile('biggest'), matching: find.text(r'$90.00')),
+          find.descendant(
+            of: _tile('biggest'),
+            matching: find.text(r'$90.00', skipOffstage: false),
+          ),
           findsOneWidget,
         );
         expect(
           find.descendant(
             of: _tile('topCategory'),
-            matching: find.text(r'$120.00'),
+            matching: find.text(r'$120.00', skipOffstage: false),
           ),
           findsOneWidget,
         );
@@ -128,25 +135,28 @@ void main() {
         expect(
           find.descendant(
             of: _tile('biggest'),
-            matching: find.text('Small Spender'),
+            matching: find.text('Small Spender', skipOffstage: false),
           ),
-          findsOneWidget,
-        );
-        expect(
-          find.descendant(of: _tile('biggest'), matching: find.text(r'$20.00')),
           findsOneWidget,
         );
         expect(
           find.descendant(
             of: _tile('biggest'),
-            matching: find.text('Big Spender'),
+            matching: find.text(r'$20.00', skipOffstage: false),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: _tile('biggest'),
+            matching: find.text('Big Spender', skipOffstage: false),
           ),
           findsNothing,
         );
         expect(
           find.descendant(
             of: _tile('topCategory'),
-            matching: find.text(r'$20.00'),
+            matching: find.text(r'$20.00', skipOffstage: false),
           ),
           findsOneWidget,
         );

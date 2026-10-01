@@ -422,6 +422,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsEmpty => 'No data for this period yet.';
 
   @override
+  String get reportsCalendarTitle => 'Spending calendar';
+
+  @override
+  String get reportsCalendarSubtitle => 'Daily heatmap of your spending';
+
+  @override
   String get reportsLoadError => 'Couldn\'t load the report.';
 
   @override
@@ -857,4 +863,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetReportLoadError => 'Couldn\'t load the report.';
+
+  @override
+  String get calendarTitle => 'Calendar';
+
+  @override
+  String get calendarPreviousMonth => 'Previous month';
+
+  @override
+  String get calendarNextMonth => 'Next month';
+
+  @override
+  String get calendarEmptyTitle => 'No transactions this month';
+
+  @override
+  String get calendarEmptyBody =>
+      'Add a transaction to start seeing your spending heatmap.';
+
+  @override
+  String get calendarLoadError => 'Couldn\'t load the calendar.';
+
+  @override
+  String get calendarToday => 'Today';
+
+  @override
+  String get calendarDayEmpty => 'No transactions on this day.';
+
+  @override
+  String get calendarDayIncome => 'Income';
+
+  @override
+  String get calendarDayExpenses => 'Expenses';
+
+  @override
+  String get calendarDayNet => 'Net';
 }

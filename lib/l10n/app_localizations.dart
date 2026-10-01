@@ -844,6 +844,18 @@ abstract class AppLocalizations {
   /// **'No data for this period yet.'**
   String get reportsEmpty;
 
+  /// Entry card title opening the spending calendar from Reports
+  ///
+  /// In en, this message translates to:
+  /// **'Spending calendar'**
+  String get reportsCalendarTitle;
+
+  /// Entry card subtitle opening the spending calendar from Reports
+  ///
+  /// In en, this message translates to:
+  /// **'Daily heatmap of your spending'**
+  String get reportsCalendarSubtitle;
+
   /// Error state when a chart fails to load
   ///
   /// In en, this message translates to:
@@ -1659,6 +1671,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load the report.'**
   String get budgetReportLoadError;
+
+  /// Title of the calendar screen in the app bar
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendarTitle;
+
+  /// Tooltip of the previous-month chevron on the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calendarPreviousMonth;
+
+  /// Tooltip of the next-month chevron on the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calendarNextMonth;
+
+  /// Empty state title when the calendar month has no transactions
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions this month'**
+  String get calendarEmptyTitle;
+
+  /// Empty state body when the calendar month has no transactions
+  ///
+  /// In en, this message translates to:
+  /// **'Add a transaction to start seeing your spending heatmap.'**
+  String get calendarEmptyBody;
+
+  /// Error state when the calendar fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the calendar.'**
+  String get calendarLoadError;
+
+  /// Accessibility label marking today's cell in the calendar grid
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calendarToday;
+
+  /// Day sheet message when the tapped day has no transactions
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions on this day.'**
+  String get calendarDayEmpty;
+
+  /// Day sheet row label for total income
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get calendarDayIncome;
+
+  /// Day sheet row label for total expenses
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get calendarDayExpenses;
+
+  /// Day sheet row label for net (income minus expenses)
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get calendarDayNet;
 }
 
 class _AppLocalizationsDelegate

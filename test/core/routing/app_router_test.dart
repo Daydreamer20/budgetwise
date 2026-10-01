@@ -1,6 +1,8 @@
 import 'package:budgetwise/app.dart';
 import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/core/routing/app_router.dart';
+import 'package:budgetwise/features/calendar/presentation/calendar_screen.dart';
+import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/features/setup/data/setup_settings.dart';
 import 'package:budgetwise/features/setup/presentation/setup_wizard_screen.dart';
@@ -186,6 +188,35 @@ void main() {
       expect(ScaffoldWithNavBar.destinationForBranch(1), 1);
       expect(ScaffoldWithNavBar.destinationForBranch(2), 3);
       expect(ScaffoldWithNavBar.destinationForBranch(3), 4);
+    });
+
+    testWidgets('reports calendar entry navigates to the calendar screen', (
+      tester,
+    ) async {
+      final db = openTestDatabase();
+      try {
+        await SetupSettings(db.settingsDao).setSetupComplete();
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [appDatabaseProvider.overrideWithValue(db)],
+            child: const BudgetWiseApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Reports'));
+        await tester.pumpAndSettle();
+        expect(find.byType(ReportsScreen), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('reportsCalendarEntry')));
+        await tester.pumpAndSettle();
+        expect(find.byType(CalendarScreen), findsOneWidget);
+        expect(find.byType(ReportsScreen), findsNothing);
+      } finally {
+        await tester.pumpWidget(Container());
+        await tester.pump(const Duration(milliseconds: 10));
+        await db.close();
+      }
     });
   });
 }

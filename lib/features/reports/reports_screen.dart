@@ -1,5 +1,4 @@
 import 'package:budgetwise/core/database/daos/reports_dao.dart';
-import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/presentation/budget_overlay_card.dart';
 import 'package:budgetwise/features/reports/presentation/daily_spend_chart_card.dart';
 import 'package:budgetwise/features/reports/presentation/donut_chart_card.dart';
@@ -7,10 +6,12 @@ import 'package:budgetwise/features/reports/presentation/income_expense_bar_card
 import 'package:budgetwise/features/reports/presentation/insights_strip_card.dart';
 import 'package:budgetwise/features/reports/presentation/net_worth_chart_card.dart';
 import 'package:budgetwise/features/reports/presentation/period_comparison_card.dart';
+import 'package:budgetwise/features/reports/presentation/report_currency_selector.dart';
 import 'package:budgetwise/features/reports/presentation/report_period_picker.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 /// Reports tab: the chart hub.
 ///
@@ -32,7 +33,8 @@ class ReportsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.reportsTitle)),
       body: ListView(
         children: const [
-          _CurrencySelector(),
+          ReportCurrencySelector(),
+          _CalendarEntry(),
           ReportPeriodPicker(),
           PeriodComparisonCard(),
           InsightsStripCard(),
@@ -48,48 +50,28 @@ class ReportsScreen extends ConsumerWidget {
   }
 }
 
-/// Currency switcher shown above the charts when more than one currency
-/// has data. Hidden while loading or when there is a single currency.
-class _CurrencySelector extends ConsumerWidget {
+/// Entry card opening the spending calendar (`/reports/calendar`).
+///
+/// Keyed for the router test; takes no state, just navigates.
+class _CalendarEntry extends StatelessWidget {
   const new();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final currencies = ref.watch(reportCurrenciesProvider);
-    return currencies.when(
-      loading: () => const SizedBox.shrink(),
-      error: (_, _) => const SizedBox.shrink(),
-      data: (codes) {
-        if (codes.length < 2) return const SizedBox.shrink();
-        final selected = ref.watch(reportCurrencySelectionProvider);
-        final effective = selected ?? codes.first;
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: Row(
-            children: [
-              Text(
-                l10n.reportsCurrency,
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: SegmentedButton<String>(
-                  segments: [
-                    for (final code in codes)
-                      ButtonSegment(value: code, label: Text(code)),
-                  ],
-                  selected: {effective},
-                  onSelectionChanged: (selection) {
-                    ref.read(reportCurrencySelectionProvider.notifier).state =
-                        selection.single;
-                  },
-                ),
-              ),
-            ],
-          ),
-        );
-      },
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Card(
+        key: const Key('reportsCalendarEntry'),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          leading: const Icon(Icons.calendar_month_outlined),
+          title: Text(l10n.reportsCalendarTitle),
+          subtitle: Text(l10n.reportsCalendarSubtitle),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.go('/reports/calendar'),
+        ),
+      ),
     );
   }
 }

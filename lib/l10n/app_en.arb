@@ -1,5 +1,44 @@
 {
   "@@locale": "en",
+  "@calendarTitle": {
+    "description": "Title of the calendar screen in the app bar"
+  },
+  "@calendarPreviousMonth": {
+    "description": "Tooltip of the previous-month chevron on the calendar"
+  },
+  "@calendarNextMonth": {
+    "description": "Tooltip of the next-month chevron on the calendar"
+  },
+  "@calendarEmptyTitle": {
+    "description": "Empty state title when the calendar month has no transactions"
+  },
+  "@calendarEmptyBody": {
+    "description": "Empty state body when the calendar month has no transactions"
+  },
+  "@calendarLoadError": {
+    "description": "Error state when the calendar fails to load"
+  },
+  "@calendarToday": {
+    "description": "Accessibility label marking today's cell in the calendar grid"
+  },
+  "@calendarDayEmpty": {
+    "description": "Day sheet message when the tapped day has no transactions"
+  },
+  "@calendarDayIncome": {
+    "description": "Day sheet row label for total income"
+  },
+  "@calendarDayExpenses": {
+    "description": "Day sheet row label for total expenses"
+  },
+  "@calendarDayNet": {
+    "description": "Day sheet row label for net (income minus expenses)"
+  },
+  "@reportsCalendarTitle": {
+    "description": "Entry card title opening the spending calendar from Reports"
+  },
+  "@reportsCalendarSubtitle": {
+    "description": "Entry card subtitle opening the spending calendar from Reports"
+  },
   "@accountsAdd": {
     "description": "Title of the add-account sheet and FAB tooltip"
   },
@@ -545,6 +584,8 @@
   "@reportsEmpty": {
     "description": "Empty state when a chart has no data to draw"
   },
+  "reportsCalendarTitle": "Spending calendar",
+  "reportsCalendarSubtitle": "Daily heatmap of your spending",
   "reportsLoadError": "Couldn't load the report.",
   "@reportsLoadError": {
     "description": "Error state when a chart fails to load"
@@ -1152,4 +1193,16 @@
   "@budgetReportLoadError": {
     "description": "Error state when the report fails to load"
   }
+,
+  "calendarTitle": "Calendar",
+  "calendarPreviousMonth": "Previous month",
+  "calendarNextMonth": "Next month",
+  "calendarEmptyTitle": "No transactions this month",
+  "calendarEmptyBody": "Add a transaction to start seeing your spending heatmap.",
+  "calendarLoadError": "Couldn't load the calendar.",
+  "calendarToday": "Today",
+  "calendarDayEmpty": "No transactions on this day.",
+  "calendarDayIncome": "Income",
+  "calendarDayExpenses": "Expenses",
+  "calendarDayNet": "Net"
 }
