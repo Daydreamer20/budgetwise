@@ -8,6 +8,8 @@ import 'package:budgetwise/features/budgets/presentation/budget_detail_screen.da
 import 'package:budgetwise/features/budgets/presentation/budget_report_screen.dart';
 import 'package:budgetwise/features/calendar/presentation/calendar_screen.dart';
 import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
+import 'package:budgetwise/features/debts/presentation/debt_detail_screen.dart';
+import 'package:budgetwise/features/debts/presentation/debts_screen.dart';
 import 'package:budgetwise/features/goals/presentation/archived_goals_screen.dart';
 import 'package:budgetwise/features/goals/presentation/goal_detail_screen.dart';
 import 'package:budgetwise/features/goals/presentation/goals_screen.dart';
@@ -134,6 +136,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'subscriptions',
                     builder: (context, state) => const SubscriptionsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'debts',
+                    builder: (context, state) => const DebtsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':debtId',
+                        builder: (context, state) => DebtDetailScreen(
+                          debtId: state.pathParameters['debtId']!,
+                        ),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'goals',

@@ -1563,4 +1563,223 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalArchivedEmpty => 'No archived goals.';
+
+  @override
+  String get debtTitle => 'Debts';
+
+  @override
+  String get debtAdd => 'Add debt';
+
+  @override
+  String get debtEmptyTitle => 'No open debts';
+
+  @override
+  String get debtEmptyBody =>
+      'Record money you lent to someone or borrowed from them, and track repayments here.';
+
+  @override
+  String get debtClosedEmptyTitle => 'No closed debts';
+
+  @override
+  String get debtClosedEmptyBody => 'Debts you close stay here for history.';
+
+  @override
+  String get debtLoadFailed => 'Could not load debts.';
+
+  @override
+  String get debtFilterOpen => 'Open';
+
+  @override
+  String get debtFilterClosed => 'Closed';
+
+  @override
+  String get debtFilterAll => 'All';
+
+  @override
+  String get debtFilterLent => 'Lent';
+
+  @override
+  String get debtFilterBorrowed => 'Borrowed';
+
+  @override
+  String get debtLent => 'Lent';
+
+  @override
+  String get debtBorrowed => 'Borrowed';
+
+  @override
+  String get debtStatusOpen => 'Open';
+
+  @override
+  String get debtStatusClosed => 'Closed';
+
+  @override
+  String get debtOverdue => 'Overdue';
+
+  @override
+  String get debtNew => 'New debt';
+
+  @override
+  String get debtEdit => 'Edit debt';
+
+  @override
+  String get debtSave => 'Save debt';
+
+  @override
+  String get debtSaveFailed =>
+      'Could not save the debt. Check the amount and try again.';
+
+  @override
+  String get debtCounterparty => 'Counterparty';
+
+  @override
+  String get debtCounterpartyRequired => 'Enter who the debt is with';
+
+  @override
+  String get debtAmount => 'Amount';
+
+  @override
+  String get debtAmountInvalid => 'Enter a valid positive amount';
+
+  @override
+  String get debtCurrency => 'Currency';
+
+  @override
+  String get debtDate => 'Date';
+
+  @override
+  String get debtDueDate => 'Due date';
+
+  @override
+  String get debtNoDueDate => 'No due date';
+
+  @override
+  String get debtNoDueDateLabel => 'No due date';
+
+  @override
+  String get debtClearDueDate => 'Clear due date';
+
+  @override
+  String get debtNote => 'Note';
+
+  @override
+  String get debtRemaining => 'Remaining';
+
+  @override
+  String get debtOriginal => 'Principal';
+
+  @override
+  String get debtPaid => 'Paid';
+
+  @override
+  String debtDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get debtDueToday => 'Due today';
+
+  @override
+  String debtOverdueByDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days overdue',
+      one: '1 day overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debtClose => 'Close debt';
+
+  @override
+  String get debtReopen => 'Reopen debt';
+
+  @override
+  String get debtCloseTitle => 'Close this debt?';
+
+  @override
+  String get debtCloseBody =>
+      'The debt will be kept for history. You can reopen it later.';
+
+  @override
+  String debtCloseBodyWithRemainder(String amount) {
+    return 'The remaining $amount will be marked as forgiven. The debt will be kept for history, and you can reopen it later.';
+  }
+
+  @override
+  String get debtDelete => 'Delete debt';
+
+  @override
+  String get debtDeleteTitle => 'Delete this debt?';
+
+  @override
+  String get debtDeleteBody =>
+      'The debt and all of its payments will be permanently deleted.';
+
+  @override
+  String get debtRecordPayment => 'Record payment';
+
+  @override
+  String get debtPaymentTitle => 'Record payment';
+
+  @override
+  String get debtEditPaymentTitle => 'Edit payment';
+
+  @override
+  String get debtPaymentAmount => 'Payment amount';
+
+  @override
+  String get debtPaymentDate => 'Payment date';
+
+  @override
+  String get debtPaymentNote => 'Note';
+
+  @override
+  String get debtLinkTransaction => 'Link a transaction';
+
+  @override
+  String get debtPickTransactionTitle => 'Link a transaction';
+
+  @override
+  String get debtLinked => 'Linked';
+
+  @override
+  String get debtUnlinkTransaction => 'Unlink';
+
+  @override
+  String get debtLinkCurrencyMismatch =>
+      'The linked transaction must use the debt\'s currency';
+
+  @override
+  String get debtDeletePaymentTitle => 'Delete this payment?';
+
+  @override
+  String get debtDeletePaymentBody =>
+      'The payment will be removed and the remaining balance recalculated.';
+
+  @override
+  String get debtHistory => 'Payment history';
+
+  @override
+  String get debtHistoryEmpty => 'No payments recorded yet.';
+
+  @override
+  String get dashDebtsTitle => 'Debts';
+
+  @override
+  String get dashDebtsLent => 'Lent out';
+
+  @override
+  String get dashDebtsBorrowed => 'Borrowed';
+
+  @override
+  String get dashDebtsViewAll => 'View all debts';
+
+  @override
+  String get dashDebtsEmpty => 'No debts tracked';
+
+  @override
+  String get dashDebtsCreate => 'Record a debt';
 }

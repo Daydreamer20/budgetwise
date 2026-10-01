@@ -2095,7 +2095,290 @@
     "description": "Dashboard goals card CTA"
   },
   "goalArchivedEmpty": "No archived goals.",
-  "@goalArchivedEmpty": {
-    "description": "Empty-state body on the archived goals screen"
+  "debtTitle": "Debts",
+  "@debtTitle": {
+    "description": "Debts screen title"
+  },
+  "debtAdd": "Add debt",
+  "@debtAdd": {
+    "description": "Add-debt FAB tooltip"
+  },
+  "debtEmptyTitle": "No open debts",
+  "@debtEmptyTitle": {
+    "description": "Empty-state title when there are no open debts"
+  },
+  "debtEmptyBody": "Record money you lent to someone or borrowed from them, and track repayments here.",
+  "@debtEmptyBody": {
+    "description": "Empty-state body on the debts screen"
+  },
+  "debtClosedEmptyTitle": "No closed debts",
+  "@debtClosedEmptyTitle": {
+    "description": "Empty-state title when there are no closed debts"
+  },
+  "debtClosedEmptyBody": "Debts you close stay here for history.",
+  "@debtClosedEmptyBody": {
+    "description": "Empty-state body for the closed filter"
+  },
+  "debtLoadFailed": "Could not load debts.",
+  "@debtLoadFailed": {
+    "description": "Error message when debts fail to load"
+  },
+  "debtFilterOpen": "Open",
+  "@debtFilterOpen": {
+    "description": "Open-debts filter label"
+  },
+  "debtFilterClosed": "Closed",
+  "@debtFilterClosed": {
+    "description": "Closed-debts filter label"
+  },
+  "debtFilterAll": "All",
+  "@debtFilterAll": {
+    "description": "All-directions filter chip"
+  },
+  "debtFilterLent": "Lent",
+  "@debtFilterLent": {
+    "description": "Lent-direction filter chip"
+  },
+  "debtFilterBorrowed": "Borrowed",
+  "@debtFilterBorrowed": {
+    "description": "Borrowed-direction filter chip"
+  },
+  "debtLent": "Lent",
+  "@debtLent": {
+    "description": "Direction label: the user lent money"
+  },
+  "debtBorrowed": "Borrowed",
+  "@debtBorrowed": {
+    "description": "Direction label: the user borrowed money"
+  },
+  "debtStatusOpen": "Open",
+  "@debtStatusOpen": {
+    "description": "Debt status label: open"
+  },
+  "debtStatusClosed": "Closed",
+  "@debtStatusClosed": {
+    "description": "Debt status label: closed"
+  },
+  "debtOverdue": "Overdue",
+  "@debtOverdue": {
+    "description": "Overdue section header on the debts screen"
+  },
+  "debtNew": "New debt",
+  "@debtNew": {
+    "description": "Debt editor title in add mode"
+  },
+  "debtEdit": "Edit debt",
+  "@debtEdit": {
+    "description": "Debt editor title in edit mode"
+  },
+  "debtSave": "Save debt",
+  "@debtSave": {
+    "description": "Debt editor save button"
+  },
+  "debtSaveFailed": "Could not save the debt. Check the amount and try again.",
+  "@debtSaveFailed": {
+    "description": "Error when the debt fails validation or save"
+  },
+  "debtCounterparty": "Counterparty",
+  "@debtCounterparty": {
+    "description": "Counterparty field label"
+  },
+  "debtCounterpartyRequired": "Enter who the debt is with",
+  "@debtCounterpartyRequired": {
+    "description": "Validation error for a blank counterparty"
+  },
+  "debtAmount": "Amount",
+  "@debtAmount": {
+    "description": "Amount field label"
+  },
+  "debtAmountInvalid": "Enter a valid positive amount",
+  "@debtAmountInvalid": {
+    "description": "Validation error for an invalid amount"
+  },
+  "debtCurrency": "Currency",
+  "@debtCurrency": {
+    "description": "Currency row label"
+  },
+  "debtDate": "Date",
+  "@debtDate": {
+    "description": "Debt date row label"
+  },
+  "debtDueDate": "Due date",
+  "@debtDueDate": {
+    "description": "Due-date row label"
+  },
+  "debtNoDueDate": "No due date",
+  "@debtNoDueDate": {
+    "description": "Due-date placeholder when none is set"
+  },
+  "debtNoDueDateLabel": "No due date",
+  "@debtNoDueDateLabel": {
+    "description": "Due-date label shown when none is set"
+  },
+  "debtClearDueDate": "Clear due date",
+  "@debtClearDueDate": {
+    "description": "Button clearing the due date"
+  },
+  "debtNote": "Note",
+  "@debtNote": {
+    "description": "Note field label"
+  },
+  "debtRemaining": "Remaining",
+  "@debtRemaining": {
+    "description": "Remaining-balance label"
+  },
+  "debtOriginal": "Principal",
+  "@debtOriginal": {
+    "description": "Original principal label"
+  },
+  "debtPaid": "Paid",
+  "@debtPaid": {
+    "description": "Paid-total label"
+  },
+  "debtDueOn": "Due {date}",
+  "@debtDueOn": {
+    "description": "Due-date label for a future due date",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Oct 5, 2026"
+      }
+    }
+  },
+  "debtDueToday": "Due today",
+  "@debtDueToday": {
+    "description": "Due-date label when the due date is today"
+  },
+  "debtOverdueByDays": "{count, plural, =1{1 day overdue} other{{count} days overdue}}",
+  "@debtOverdueByDays": {
+    "description": "Overdue label with day count",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "debtClose": "Close debt",
+  "@debtClose": {
+    "description": "Close-debt action label"
+  },
+  "debtReopen": "Reopen debt",
+  "@debtReopen": {
+    "description": "Reopen-debt action label"
+  },
+  "debtCloseTitle": "Close this debt?",
+  "@debtCloseTitle": {
+    "description": "Close-debt confirm dialog title"
+  },
+  "debtCloseBody": "The debt will be kept for history. You can reopen it later.",
+  "@debtCloseBody": {
+    "description": "Close-debt confirm body when fully paid"
+  },
+  "debtCloseBodyWithRemainder": "The remaining {amount} will be marked as forgiven. The debt will be kept for history, and you can reopen it later.",
+  "@debtCloseBodyWithRemainder": {
+    "description": "Close-debt confirm body when a balance remains",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$25.00"
+      }
+    }
+  },
+  "debtDelete": "Delete debt",
+  "@debtDelete": {
+    "description": "Delete-debt action label"
+  },
+  "debtDeleteTitle": "Delete this debt?",
+  "@debtDeleteTitle": {
+    "description": "Delete-debt confirm dialog title"
+  },
+  "debtDeleteBody": "The debt and all of its payments will be permanently deleted.",
+  "@debtDeleteBody": {
+    "description": "Delete-debt confirm dialog body"
+  },
+  "debtRecordPayment": "Record payment",
+  "@debtRecordPayment": {
+    "description": "Record-payment button label"
+  },
+  "debtPaymentTitle": "Record payment",
+  "@debtPaymentTitle": {
+    "description": "Record-payment sheet title"
+  },
+  "debtEditPaymentTitle": "Edit payment",
+  "@debtEditPaymentTitle": {
+    "description": "Edit-payment sheet title"
+  },
+  "debtPaymentAmount": "Payment amount",
+  "@debtPaymentAmount": {
+    "description": "Payment amount field label"
+  },
+  "debtPaymentDate": "Payment date",
+  "@debtPaymentDate": {
+    "description": "Payment date row label"
+  },
+  "debtPaymentNote": "Note",
+  "@debtPaymentNote": {
+    "description": "Payment note field label"
+  },
+  "debtLinkTransaction": "Link a transaction",
+  "@debtLinkTransaction": {
+    "description": "Link-transaction button label"
+  },
+  "debtPickTransactionTitle": "Link a transaction",
+  "@debtPickTransactionTitle": {
+    "description": "Transaction picker title"
+  },
+  "debtLinked": "Linked",
+  "@debtLinked": {
+    "description": "Linked-transaction badge"
+  },
+  "debtUnlinkTransaction": "Unlink",
+  "@debtUnlinkTransaction": {
+    "description": "Unlink-transaction button"
+  },
+  "debtLinkCurrencyMismatch": "The linked transaction must use the debt's currency",
+  "@debtLinkCurrencyMismatch": {
+    "description": "Error when the linked transaction currency differs"
+  },
+  "debtDeletePaymentTitle": "Delete this payment?",
+  "@debtDeletePaymentTitle": {
+    "description": "Delete-payment confirm dialog title"
+  },
+  "debtDeletePaymentBody": "The payment will be removed and the remaining balance recalculated.",
+  "@debtDeletePaymentBody": {
+    "description": "Delete-payment confirm dialog body"
+  },
+  "debtHistory": "Payment history",
+  "@debtHistory": {
+    "description": "Payment history section title"
+  },
+  "debtHistoryEmpty": "No payments recorded yet.",
+  "@debtHistoryEmpty": {
+    "description": "Empty payment-history text"
+  },
+  "dashDebtsTitle": "Debts",
+  "@dashDebtsTitle": {
+    "description": "Dashboard debts card title"
+  },
+  "dashDebtsLent": "Lent out",
+  "@dashDebtsLent": {
+    "description": "Dashboard debts card lent-outstanding row"
+  },
+  "dashDebtsBorrowed": "Borrowed",
+  "@dashDebtsBorrowed": {
+    "description": "Dashboard debts card borrowed-outstanding row"
+  },
+  "dashDebtsViewAll": "View all debts",
+  "@dashDebtsViewAll": {
+    "description": "Link to the debts screen"
+  },
+  "dashDebtsEmpty": "No debts tracked",
+  "@dashDebtsEmpty": {
+    "description": "Dashboard debts card empty state"
+  },
+  "dashDebtsCreate": "Record a debt",
+  "@dashDebtsCreate": {
+    "description": "Dashboard debts card CTA"
   }
 }

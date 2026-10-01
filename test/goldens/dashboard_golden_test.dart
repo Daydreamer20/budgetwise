@@ -1,3 +1,4 @@
+import 'package:budgetwise/core/database/daos/debts_dao.dart';
 import 'package:budgetwise/core/database/daos/goals_dao.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
@@ -5,6 +6,7 @@ import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_budgets_providers.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_providers.dart';
+import 'package:budgetwise/features/debts/data/debts_providers.dart';
 import 'package:budgetwise/features/goals/data/goals_providers.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
@@ -44,6 +46,11 @@ List<Override> _dashboardOverrides() {
     // the real database and always captures the empty-goals state.
     activeGoalsProvider.overrideWithValue(
       const AsyncValue.data(<GoalWithSaved>[]),
+    ),
+    // Same for the debts card: pinned empty, always the empty-debts
+    // state.
+    openDebtsProvider.overrideWithValue(
+      const AsyncValue.data(<DebtWithRemaining>[]),
     ),
     privacyModeProvider.overrideWithValue(const AsyncValue.data(false)),
   ];

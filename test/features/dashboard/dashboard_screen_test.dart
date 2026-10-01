@@ -111,6 +111,11 @@ String _monthLabel() =>
 void main() {
   group('DashboardScreen', () {
     testWidgets('shows current-period summary totals', (tester) async {
+      // The debts card above the summary pushes the recent-transactions
+      // section below the default 600px test viewport, and ListView only
+      // builds visible children — use a taller surface.
+      tester.view.physicalSize = const Size(800, 1600);
+      tester.view.devicePixelRatio = 1.0;
       final db = openTestDatabase();
       await _seed(db);
       await _pumpScreen(tester, db);
@@ -121,6 +126,7 @@ void main() {
         expect(_totalText(tester, 'net'), r'$40.00');
         expect(find.text('Recent transactions'), findsOneWidget);
       } finally {
+        tester.view.resetPhysicalSize();
         await _closeDatabase(tester, db);
       }
     });

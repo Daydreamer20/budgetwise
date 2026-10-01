@@ -2830,11 +2830,413 @@ abstract class AppLocalizations {
   /// **'Create a goal'**
   String get dashGoalsCreate;
 
-  /// Empty-state body on the archived goals screen
+  /// No description provided for @goalArchivedEmpty.
   ///
   /// In en, this message translates to:
   /// **'No archived goals.'**
   String get goalArchivedEmpty;
+
+  /// Debts screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get debtTitle;
+
+  /// Add-debt FAB tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Add debt'**
+  String get debtAdd;
+
+  /// Empty-state title when there are no open debts
+  ///
+  /// In en, this message translates to:
+  /// **'No open debts'**
+  String get debtEmptyTitle;
+
+  /// Empty-state body on the debts screen
+  ///
+  /// In en, this message translates to:
+  /// **'Record money you lent to someone or borrowed from them, and track repayments here.'**
+  String get debtEmptyBody;
+
+  /// Empty-state title when there are no closed debts
+  ///
+  /// In en, this message translates to:
+  /// **'No closed debts'**
+  String get debtClosedEmptyTitle;
+
+  /// Empty-state body for the closed filter
+  ///
+  /// In en, this message translates to:
+  /// **'Debts you close stay here for history.'**
+  String get debtClosedEmptyBody;
+
+  /// Error message when debts fail to load
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load debts.'**
+  String get debtLoadFailed;
+
+  /// Open-debts filter label
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get debtFilterOpen;
+
+  /// Closed-debts filter label
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get debtFilterClosed;
+
+  /// All-directions filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get debtFilterAll;
+
+  /// Lent-direction filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Lent'**
+  String get debtFilterLent;
+
+  /// Borrowed-direction filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed'**
+  String get debtFilterBorrowed;
+
+  /// Direction label: the user lent money
+  ///
+  /// In en, this message translates to:
+  /// **'Lent'**
+  String get debtLent;
+
+  /// Direction label: the user borrowed money
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed'**
+  String get debtBorrowed;
+
+  /// Debt status label: open
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get debtStatusOpen;
+
+  /// Debt status label: closed
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get debtStatusClosed;
+
+  /// Overdue section header on the debts screen
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get debtOverdue;
+
+  /// Debt editor title in add mode
+  ///
+  /// In en, this message translates to:
+  /// **'New debt'**
+  String get debtNew;
+
+  /// Debt editor title in edit mode
+  ///
+  /// In en, this message translates to:
+  /// **'Edit debt'**
+  String get debtEdit;
+
+  /// Debt editor save button
+  ///
+  /// In en, this message translates to:
+  /// **'Save debt'**
+  String get debtSave;
+
+  /// Error when the debt fails validation or save
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the debt. Check the amount and try again.'**
+  String get debtSaveFailed;
+
+  /// Counterparty field label
+  ///
+  /// In en, this message translates to:
+  /// **'Counterparty'**
+  String get debtCounterparty;
+
+  /// Validation error for a blank counterparty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter who the debt is with'**
+  String get debtCounterpartyRequired;
+
+  /// Amount field label
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get debtAmount;
+
+  /// Validation error for an invalid amount
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid positive amount'**
+  String get debtAmountInvalid;
+
+  /// Currency row label
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get debtCurrency;
+
+  /// Debt date row label
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get debtDate;
+
+  /// Due-date row label
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get debtDueDate;
+
+  /// Due-date placeholder when none is set
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get debtNoDueDate;
+
+  /// Due-date label shown when none is set
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get debtNoDueDateLabel;
+
+  /// Button clearing the due date
+  ///
+  /// In en, this message translates to:
+  /// **'Clear due date'**
+  String get debtClearDueDate;
+
+  /// Note field label
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get debtNote;
+
+  /// Remaining-balance label
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get debtRemaining;
+
+  /// Original principal label
+  ///
+  /// In en, this message translates to:
+  /// **'Principal'**
+  String get debtOriginal;
+
+  /// Paid-total label
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get debtPaid;
+
+  /// Due-date label for a future due date
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String debtDueOn(String date);
+
+  /// Due-date label when the due date is today
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get debtDueToday;
+
+  /// Overdue label with day count
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day overdue} other{{count} days overdue}}'**
+  String debtOverdueByDays(int count);
+
+  /// Close-debt action label
+  ///
+  /// In en, this message translates to:
+  /// **'Close debt'**
+  String get debtClose;
+
+  /// Reopen-debt action label
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen debt'**
+  String get debtReopen;
+
+  /// Close-debt confirm dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Close this debt?'**
+  String get debtCloseTitle;
+
+  /// Close-debt confirm body when fully paid
+  ///
+  /// In en, this message translates to:
+  /// **'The debt will be kept for history. You can reopen it later.'**
+  String get debtCloseBody;
+
+  /// Close-debt confirm body when a balance remains
+  ///
+  /// In en, this message translates to:
+  /// **'The remaining {amount} will be marked as forgiven. The debt will be kept for history, and you can reopen it later.'**
+  String debtCloseBodyWithRemainder(String amount);
+
+  /// Delete-debt action label
+  ///
+  /// In en, this message translates to:
+  /// **'Delete debt'**
+  String get debtDelete;
+
+  /// Delete-debt confirm dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this debt?'**
+  String get debtDeleteTitle;
+
+  /// Delete-debt confirm dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'The debt and all of its payments will be permanently deleted.'**
+  String get debtDeleteBody;
+
+  /// Record-payment button label
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get debtRecordPayment;
+
+  /// Record-payment sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get debtPaymentTitle;
+
+  /// Edit-payment sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit payment'**
+  String get debtEditPaymentTitle;
+
+  /// Payment amount field label
+  ///
+  /// In en, this message translates to:
+  /// **'Payment amount'**
+  String get debtPaymentAmount;
+
+  /// Payment date row label
+  ///
+  /// In en, this message translates to:
+  /// **'Payment date'**
+  String get debtPaymentDate;
+
+  /// Payment note field label
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get debtPaymentNote;
+
+  /// Link-transaction button label
+  ///
+  /// In en, this message translates to:
+  /// **'Link a transaction'**
+  String get debtLinkTransaction;
+
+  /// Transaction picker title
+  ///
+  /// In en, this message translates to:
+  /// **'Link a transaction'**
+  String get debtPickTransactionTitle;
+
+  /// Linked-transaction badge
+  ///
+  /// In en, this message translates to:
+  /// **'Linked'**
+  String get debtLinked;
+
+  /// Unlink-transaction button
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get debtUnlinkTransaction;
+
+  /// Error when the linked transaction currency differs
+  ///
+  /// In en, this message translates to:
+  /// **'The linked transaction must use the debt\'s currency'**
+  String get debtLinkCurrencyMismatch;
+
+  /// Delete-payment confirm dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this payment?'**
+  String get debtDeletePaymentTitle;
+
+  /// Delete-payment confirm dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'The payment will be removed and the remaining balance recalculated.'**
+  String get debtDeletePaymentBody;
+
+  /// Payment history section title
+  ///
+  /// In en, this message translates to:
+  /// **'Payment history'**
+  String get debtHistory;
+
+  /// Empty payment-history text
+  ///
+  /// In en, this message translates to:
+  /// **'No payments recorded yet.'**
+  String get debtHistoryEmpty;
+
+  /// Dashboard debts card title
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get dashDebtsTitle;
+
+  /// Dashboard debts card lent-outstanding row
+  ///
+  /// In en, this message translates to:
+  /// **'Lent out'**
+  String get dashDebtsLent;
+
+  /// Dashboard debts card borrowed-outstanding row
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed'**
+  String get dashDebtsBorrowed;
+
+  /// Link to the debts screen
+  ///
+  /// In en, this message translates to:
+  /// **'View all debts'**
+  String get dashDebtsViewAll;
+
+  /// Dashboard debts card empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No debts tracked'**
+  String get dashDebtsEmpty;
+
+  /// Dashboard debts card CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Record a debt'**
+  String get dashDebtsCreate;
 }
 
 class _AppLocalizationsDelegate
