@@ -936,6 +936,109 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsExportCharts => 'Charts';
 
   @override
+  String get notifTitle => 'Notifications';
+
+  @override
+  String get notifMaster => 'Notifications';
+
+  @override
+  String get notifMasterSubtitle =>
+      'Allow BudgetWise to send reminders and alerts';
+
+  @override
+  String get notifTypesSection => 'Notification types';
+
+  @override
+  String get notifBillReminders => 'Bill reminders';
+
+  @override
+  String get notifBillRemindersSubtitle => 'Reminders before bills are due';
+
+  @override
+  String get notifBudgetAlerts => 'Budget alerts';
+
+  @override
+  String get notifBudgetAlertsSubtitle =>
+      'Alerts when budgets cross thresholds';
+
+  @override
+  String get notifDigest => 'Spending digest';
+
+  @override
+  String get notifDigestSubtitle => 'A summary of your spending';
+
+  @override
+  String get notifRecurringPosted => 'Recurring transactions';
+
+  @override
+  String get notifRecurringPostedSubtitle =>
+      'Notices when recurring transactions post';
+
+  @override
+  String get notifQuietHoursSection => 'Quiet hours';
+
+  @override
+  String get notifQuietHours => 'Quiet hours';
+
+  @override
+  String get notifQuietHoursSubtitle =>
+      'Shift notifications to the end of quiet hours';
+
+  @override
+  String get notifQuietHoursStart => 'Starts';
+
+  @override
+  String get notifQuietHoursEnd => 'Ends';
+
+  @override
+  String get notifDigestSection => 'Digest';
+
+  @override
+  String get notifDigestTime => 'Digest time';
+
+  @override
+  String get notifPermissionDenied => 'Notification permission was denied';
+
+  @override
+  String get notifOpenSettings => 'Open settings';
+
+  @override
+  String get notifChannelBillReminders => 'Bill reminders';
+
+  @override
+  String get notifChannelBillRemindersDesc => 'Reminders for upcoming bills';
+
+  @override
+  String get notifChannelBudgetAlerts => 'Budget alerts';
+
+  @override
+  String get notifChannelBudgetAlertsDesc =>
+      'Alerts when a budget crosses a threshold';
+
+  @override
+  String get notifChannelDigest => 'Spending digest';
+
+  @override
+  String get notifChannelDigestDesc => 'Daily or weekly spending summary';
+
+  @override
+  String get notifChannelRecurringPosted => 'Recurring transactions';
+
+  @override
+  String get notifChannelRecurringPostedDesc =>
+      'Notices when a recurring transaction is posted';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsNotificationsTitle => 'Notifications';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Reminders, alerts and quiet hours';
+
+  @override
   String get privacyToggleOn => 'Hide amounts';
 
   @override

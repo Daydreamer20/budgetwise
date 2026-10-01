@@ -40,7 +40,15 @@ class DashboardScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.navDashboard),
-        actions: const [_PrivacyToggle()],
+        actions: [
+          const _PrivacyToggle(),
+          IconButton(
+            key: const Key('settingsButton'),
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: l10n.settingsTitle,
+            onPressed: () => context.push('/settings'),
+          ),
+        ],
       ),
       body: _whenReady(
         accounts: accounts,

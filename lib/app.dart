@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:budgetwise/core/routing/app_router.dart';
 import 'package:budgetwise/core/theme/app_theme.dart';
+import 'package:budgetwise/features/notifications/data/notification_providers.dart';
 import 'package:budgetwise/features/recurring/data/recurring_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:dynamic_color/dynamic_color.dart';
@@ -11,9 +12,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// Root widget of the BudgetWise app.
 ///
 /// Wires Riverpod, dynamic color (Android 12+), the Material 3 theme,
-/// localization, and the go_router shell together. Also owns the recurring
-/// engine trigger: catch-up runs once at startup and on every app resume,
-/// always off the critical path (fire-and-forget with error logging).
+/// localization, and the go_router shell together. Also owns the
+/// startup triggers: the notifications service init and the recurring
+/// engine catch-up both run once at startup (and the engine again on
+/// every app resume), always off the critical path (fire-and-forget with
+/// error logging).
 class BudgetWiseApp extends ConsumerStatefulWidget {
   /// Creates the app widget.
   const new({super.key});
@@ -28,7 +31,9 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // Fire-and-forget: recurring catch-up must never block app startup.
+    // Fire-and-forget: notifications init and recurring catch-up must
+    // never block app startup.
+    unawaited(_initNotifications());
     unawaited(_runRecurringCatchUp());
   }
 
@@ -42,6 +47,23 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       unawaited(_runRecurringCatchUp());
+    }
+  }
+
+  /// Initializes the notifications plugin and timezone database off the
+  /// critical path.
+  ///
+  /// Channel creation needs localized names, which this widget's context
+  /// cannot provide (it sits above MaterialApp); the settings screen
+  /// creates the channels with localized names when the user enables
+  /// notifications, and `scheduleNotification` falls back to English
+  /// names otherwise.
+  Future<void> _initNotifications() async {
+    try {
+      await ref.read(notificationsServiceProvider).init();
+      debugPrint('NotificationsService: initialized');
+    } on Object catch (e) {
+      debugPrint('NotificationsService init failed: $e');
     }
   }
 

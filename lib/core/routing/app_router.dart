@@ -8,8 +8,10 @@ import 'package:budgetwise/features/budgets/presentation/budget_detail_screen.da
 import 'package:budgetwise/features/budgets/presentation/budget_report_screen.dart';
 import 'package:budgetwise/features/calendar/presentation/calendar_screen.dart';
 import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
+import 'package:budgetwise/features/notifications/presentation/notifications_settings_screen.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/security/lock_screen.dart';
+import 'package:budgetwise/features/settings/presentation/settings_screen.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/features/setup/presentation/setup_wizard_screen.dart';
 import 'package:budgetwise/features/transactions/presentation/quick_add_sheet.dart';
@@ -89,6 +91,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const SetupWizardScreen(),
       ),
       GoRoute(path: '/lock', builder: (context, state) => const LockScreen()),
+      GoRoute(
+        path: '/settings',
+        builder: (context, state) => const SettingsScreen(),
+        routes: [
+          GoRoute(
+            path: 'notifications',
+            builder: (context, state) => const NotificationsSettingsScreen(),
+          ),
+        ],
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             ScaffoldWithNavBar(navigationShell: navigationShell),

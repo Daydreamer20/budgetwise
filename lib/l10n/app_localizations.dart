@@ -1810,6 +1810,198 @@ abstract class AppLocalizations {
   /// **'Charts'**
   String get reportsExportCharts;
 
+  /// Title of the notification settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifTitle;
+
+  /// Master switch label enabling all notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifMaster;
+
+  /// Subtitle of the master notification switch
+  ///
+  /// In en, this message translates to:
+  /// **'Allow BudgetWise to send reminders and alerts'**
+  String get notifMasterSubtitle;
+
+  /// Section header for the per-type notification toggles
+  ///
+  /// In en, this message translates to:
+  /// **'Notification types'**
+  String get notifTypesSection;
+
+  /// Label of the bill-reminder notification toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Bill reminders'**
+  String get notifBillReminders;
+
+  /// Subtitle of the bill-reminder notification toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders before bills are due'**
+  String get notifBillRemindersSubtitle;
+
+  /// Label of the budget-alert notification toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Budget alerts'**
+  String get notifBudgetAlerts;
+
+  /// Subtitle of the budget-alert notification toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts when budgets cross thresholds'**
+  String get notifBudgetAlertsSubtitle;
+
+  /// Label of the spending-digest notification toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Spending digest'**
+  String get notifDigest;
+
+  /// Subtitle of the spending-digest notification toggle
+  ///
+  /// In en, this message translates to:
+  /// **'A summary of your spending'**
+  String get notifDigestSubtitle;
+
+  /// Label of the recurring-posted notification toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transactions'**
+  String get notifRecurringPosted;
+
+  /// Subtitle of the recurring-posted notification toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Notices when recurring transactions post'**
+  String get notifRecurringPostedSubtitle;
+
+  /// Section header for the quiet-hours settings
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get notifQuietHoursSection;
+
+  /// Label of the quiet-hours switch
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get notifQuietHours;
+
+  /// Subtitle of the quiet-hours switch
+  ///
+  /// In en, this message translates to:
+  /// **'Shift notifications to the end of quiet hours'**
+  String get notifQuietHoursSubtitle;
+
+  /// Label of the quiet-hours start time picker
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get notifQuietHoursStart;
+
+  /// Label of the quiet-hours end time picker
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get notifQuietHoursEnd;
+
+  /// Section header for the digest settings
+  ///
+  /// In en, this message translates to:
+  /// **'Digest'**
+  String get notifDigestSection;
+
+  /// Label of the digest time picker
+  ///
+  /// In en, this message translates to:
+  /// **'Digest time'**
+  String get notifDigestTime;
+
+  /// SnackBar message when the OS notification permission is denied
+  ///
+  /// In en, this message translates to:
+  /// **'Notification permission was denied'**
+  String get notifPermissionDenied;
+
+  /// Action opening the OS notification settings after a denied permission
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get notifOpenSettings;
+
+  /// Android notification channel name for bill reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Bill reminders'**
+  String get notifChannelBillReminders;
+
+  /// Android notification channel description for bill reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders for upcoming bills'**
+  String get notifChannelBillRemindersDesc;
+
+  /// Android notification channel name for budget alerts
+  ///
+  /// In en, this message translates to:
+  /// **'Budget alerts'**
+  String get notifChannelBudgetAlerts;
+
+  /// Android notification channel description for budget alerts
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts when a budget crosses a threshold'**
+  String get notifChannelBudgetAlertsDesc;
+
+  /// Android notification channel name for the digest
+  ///
+  /// In en, this message translates to:
+  /// **'Spending digest'**
+  String get notifChannelDigest;
+
+  /// Android notification channel description for the digest
+  ///
+  /// In en, this message translates to:
+  /// **'Daily or weekly spending summary'**
+  String get notifChannelDigestDesc;
+
+  /// Android notification channel name for recurring-posted notices
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transactions'**
+  String get notifChannelRecurringPosted;
+
+  /// Android notification channel description for recurring-posted notices
+  ///
+  /// In en, this message translates to:
+  /// **'Notices when a recurring transaction is posted'**
+  String get notifChannelRecurringPostedDesc;
+
+  /// Title of the settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Settings row opening the notification settings
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotificationsTitle;
+
+  /// Subtitle of the settings row opening the notification settings
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders, alerts and quiet hours'**
+  String get settingsNotificationsSubtitle;
+
   /// Tooltip of the dashboard privacy-mode toggle when amounts are currently visible
   ///
   /// In en, this message translates to:

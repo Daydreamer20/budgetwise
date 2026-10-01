@@ -1253,6 +1253,134 @@
   "@reportsExportCharts": {
     "description": "Header of the chart-images section in the exported PDF"
   },
+  "notifTitle": "Notifications",
+  "@notifTitle": {
+    "description": "Title of the notification settings screen"
+  },
+  "notifMaster": "Notifications",
+  "@notifMaster": {
+    "description": "Master switch label enabling all notifications"
+  },
+  "notifMasterSubtitle": "Allow BudgetWise to send reminders and alerts",
+  "@notifMasterSubtitle": {
+    "description": "Subtitle of the master notification switch"
+  },
+  "notifTypesSection": "Notification types",
+  "@notifTypesSection": {
+    "description": "Section header for the per-type notification toggles"
+  },
+  "notifBillReminders": "Bill reminders",
+  "@notifBillReminders": {
+    "description": "Label of the bill-reminder notification toggle"
+  },
+  "notifBillRemindersSubtitle": "Reminders before bills are due",
+  "@notifBillRemindersSubtitle": {
+    "description": "Subtitle of the bill-reminder notification toggle"
+  },
+  "notifBudgetAlerts": "Budget alerts",
+  "@notifBudgetAlerts": {
+    "description": "Label of the budget-alert notification toggle"
+  },
+  "notifBudgetAlertsSubtitle": "Alerts when budgets cross thresholds",
+  "@notifBudgetAlertsSubtitle": {
+    "description": "Subtitle of the budget-alert notification toggle"
+  },
+  "notifDigest": "Spending digest",
+  "@notifDigest": {
+    "description": "Label of the spending-digest notification toggle"
+  },
+  "notifDigestSubtitle": "A summary of your spending",
+  "@notifDigestSubtitle": {
+    "description": "Subtitle of the spending-digest notification toggle"
+  },
+  "notifRecurringPosted": "Recurring transactions",
+  "@notifRecurringPosted": {
+    "description": "Label of the recurring-posted notification toggle"
+  },
+  "notifRecurringPostedSubtitle": "Notices when recurring transactions post",
+  "@notifRecurringPostedSubtitle": {
+    "description": "Subtitle of the recurring-posted notification toggle"
+  },
+  "notifQuietHoursSection": "Quiet hours",
+  "@notifQuietHoursSection": {
+    "description": "Section header for the quiet-hours settings"
+  },
+  "notifQuietHours": "Quiet hours",
+  "@notifQuietHours": {
+    "description": "Label of the quiet-hours switch"
+  },
+  "notifQuietHoursSubtitle": "Shift notifications to the end of quiet hours",
+  "@notifQuietHoursSubtitle": {
+    "description": "Subtitle of the quiet-hours switch"
+  },
+  "notifQuietHoursStart": "Starts",
+  "@notifQuietHoursStart": {
+    "description": "Label of the quiet-hours start time picker"
+  },
+  "notifQuietHoursEnd": "Ends",
+  "@notifQuietHoursEnd": {
+    "description": "Label of the quiet-hours end time picker"
+  },
+  "notifDigestSection": "Digest",
+  "@notifDigestSection": {
+    "description": "Section header for the digest settings"
+  },
+  "notifDigestTime": "Digest time",
+  "@notifDigestTime": {
+    "description": "Label of the digest time picker"
+  },
+  "notifPermissionDenied": "Notification permission was denied",
+  "@notifPermissionDenied": {
+    "description": "SnackBar message when the OS notification permission is denied"
+  },
+  "notifOpenSettings": "Open settings",
+  "@notifOpenSettings": {
+    "description": "Action opening the OS notification settings after a denied permission"
+  },
+  "notifChannelBillReminders": "Bill reminders",
+  "@notifChannelBillReminders": {
+    "description": "Android notification channel name for bill reminders"
+  },
+  "notifChannelBillRemindersDesc": "Reminders for upcoming bills",
+  "@notifChannelBillRemindersDesc": {
+    "description": "Android notification channel description for bill reminders"
+  },
+  "notifChannelBudgetAlerts": "Budget alerts",
+  "@notifChannelBudgetAlerts": {
+    "description": "Android notification channel name for budget alerts"
+  },
+  "notifChannelBudgetAlertsDesc": "Alerts when a budget crosses a threshold",
+  "@notifChannelBudgetAlertsDesc": {
+    "description": "Android notification channel description for budget alerts"
+  },
+  "notifChannelDigest": "Spending digest",
+  "@notifChannelDigest": {
+    "description": "Android notification channel name for the digest"
+  },
+  "notifChannelDigestDesc": "Daily or weekly spending summary",
+  "@notifChannelDigestDesc": {
+    "description": "Android notification channel description for the digest"
+  },
+  "notifChannelRecurringPosted": "Recurring transactions",
+  "@notifChannelRecurringPosted": {
+    "description": "Android notification channel name for recurring-posted notices"
+  },
+  "notifChannelRecurringPostedDesc": "Notices when a recurring transaction is posted",
+  "@notifChannelRecurringPostedDesc": {
+    "description": "Android notification channel description for recurring-posted notices"
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the settings screen"
+  },
+  "settingsNotificationsTitle": "Notifications",
+  "@settingsNotificationsTitle": {
+    "description": "Settings row opening the notification settings"
+  },
+  "settingsNotificationsSubtitle": "Reminders, alerts and quiet hours",
+  "@settingsNotificationsSubtitle": {
+    "description": "Subtitle of the settings row opening the notification settings"
+  },
   "privacyToggleOn": "Hide amounts",
   "@privacyToggleOn": {
     "description": "Tooltip of the dashboard privacy-mode toggle when amounts are currently visible"

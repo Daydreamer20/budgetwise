@@ -105,15 +105,12 @@ void main() {
       expect(run.pendingCount, 0);
 
       final rows = await db.transactionsDao.getTransactions();
-      expect(
-        rows.map((t) => t.dueDate),
-        [
-          DateTime(2026, 9, 28),
-          DateTime(2026, 9, 29),
-          DateTime(2026, 9, 30),
-          DateTime(2026, 10),
-        ],
-      );
+      expect(rows.map((t) => t.dueDate), [
+        DateTime(2026, 9, 28),
+        DateTime(2026, 9, 29),
+        DateTime(2026, 9, 30),
+        DateTime(2026, 10),
+      ]);
       for (final t in rows) {
         expect(t.recurringRuleId, ruleId);
         expect(t.occurredAt, t.dueDate);
@@ -155,18 +152,15 @@ void main() {
     });
 
     test('maxOccurrences bounds catch-up', () async {
-      await autoPostRule(
-        startDate: DateTime(2026, 9, 26),
-        maxOccurrences: 2,
-      );
+      await autoPostRule(startDate: DateTime(2026, 9, 26), maxOccurrences: 2);
       final run = await engine.runCatchUp(now: DateTime(2026, 10));
 
       expect(run.postedCount, 2);
       final rows = await db.transactionsDao.getTransactions();
-      expect(
-        rows.map((t) => t.dueDate),
-        [DateTime(2026, 9, 26), DateTime(2026, 9, 27)],
-      );
+      expect(rows.map((t) => t.dueDate), [
+        DateTime(2026, 9, 26),
+        DateTime(2026, 9, 27),
+      ]);
       // A later run still posts nothing: the schedule is exhausted.
       final again = await engine.runCatchUp(now: DateTime(2026, 10, 10));
       expect(again.postedCount, 0);
@@ -193,10 +187,7 @@ void main() {
     });
 
     test('disabled rules are ignored', () async {
-      await autoPostRule(
-        startDate: DateTime(2026, 9, 28),
-        isActive: false,
-      );
+      await autoPostRule(startDate: DateTime(2026, 9, 28), isActive: false);
       final run = await engine.runCatchUp(now: DateTime(2026, 10));
 
       expect(run.postedCount, 0);
@@ -204,24 +195,28 @@ void main() {
       expect(await db.transactionsDao.getTransactions(), isEmpty);
     });
 
-    test('a soft-deleted posting still marks the occurrence processed',
-        () async {
-      await autoPostRule(startDate: DateTime(2026, 9, 30));
-      final now = DateTime(2026, 10);
-      await engine.runCatchUp(now: now);
+    test(
+      'a soft-deleted posting still marks the occurrence processed',
+      () async {
+        await autoPostRule(startDate: DateTime(2026, 9, 30));
+        final now = DateTime(2026, 10);
+        await engine.runCatchUp(now: now);
 
-      final rows = await db.transactionsDao.getTransactions();
-      expect(rows, hasLength(2));
-      await db.transactionsDao.softDeleteTransaction(rows.first.id);
+        final rows = await db.transactionsDao.getTransactions();
+        expect(rows, hasLength(2));
+        await db.transactionsDao.softDeleteTransaction(rows.first.id);
 
-      final again = await engine.runCatchUp(now: now);
-      expect(again.postedCount, 0);
-      // Both due dates are still recorded as posted (deleted included).
-      expect(
-        await db.transactionsDao.getPostedDueDates(rows.first.recurringRuleId!),
-        [DateTime(2026, 9, 30), DateTime(2026, 10)],
-      );
-    });
+        final again = await engine.runCatchUp(now: now);
+        expect(again.postedCount, 0);
+        // Both due dates are still recorded as posted (deleted included).
+        expect(
+          await db.transactionsDao.getPostedDueDates(
+            rows.first.recurringRuleId!,
+          ),
+          [DateTime(2026, 9, 30), DateTime(2026, 10)],
+        );
+      },
+    );
 
     test('same-currency recurring transfer posts both legs', () async {
       await service.createRule(
@@ -246,34 +241,35 @@ void main() {
       }
     });
 
-    test('cross-currency recurring transfer is skipped, never posted',
-        () async {
-      final usdAccount = await db.accountsDao.createAccount(
-        name: 'USD savings',
-        type: AccountType.bank,
-        currencyCode: 'USD',
-      );
-      await service.createRule(
-        ruleDraft(
-          type: TransactionType.transfer,
-          accountId: accountId,
-          toAccountId: usdAccount,
-          payee: null,
-          startDate: DateTime(2026, 9, 30),
-        ),
-      );
-      // Must not throw, and must not post a rate-less transfer that would
-      // break balance math.
-      final run = await engine.runCatchUp(now: DateTime(2026, 10));
+    test(
+      'cross-currency recurring transfer is skipped, never posted',
+      () async {
+        final usdAccount = await db.accountsDao.createAccount(
+          name: 'USD savings',
+          type: AccountType.bank,
+          currencyCode: 'USD',
+        );
+        await service.createRule(
+          ruleDraft(
+            type: TransactionType.transfer,
+            accountId: accountId,
+            toAccountId: usdAccount,
+            payee: null,
+            startDate: DateTime(2026, 9, 30),
+          ),
+        );
+        // Must not throw, and must not post a rate-less transfer that would
+        // break balance math.
+        final run = await engine.runCatchUp(now: DateTime(2026, 10));
 
-      expect(run.postedCount, 0);
-      expect(await db.transactionsDao.getTransactions(), isEmpty);
-    });
+        expect(run.postedCount, 0);
+        expect(await db.transactionsDao.getTransactions(), isEmpty);
+      },
+    );
   });
 
   group('double-open race', () {
-    test('two concurrent runs create exactly one row per occurrence',
-        () async {
+    test('two concurrent runs create exactly one row per occurrence', () async {
       await autoPostRule(startDate: DateTime(2026, 9, 28));
       final now = DateTime(2026, 10, 1, 15, 30);
 
@@ -283,43 +279,39 @@ void main() {
       ]);
 
       // Exactly one winner per occurrence across both runs.
-      expect(
-        results[0].postedCount + results[1].postedCount,
-        4,
-      );
+      expect(results[0].postedCount + results[1].postedCount, 4);
       final rows = await db.transactionsDao.getTransactions();
       expect(rows, hasLength(4));
-      expect(
-        rows.map((t) => t.dueDate).toSet(),
-        {
-          DateTime(2026, 9, 28),
-          DateTime(2026, 9, 29),
-          DateTime(2026, 9, 30),
-          DateTime(2026, 10),
-        },
-      );
+      expect(rows.map((t) => t.dueDate).toSet(), {
+        DateTime(2026, 9, 28),
+        DateTime(2026, 9, 29),
+        DateTime(2026, 9, 30),
+        DateTime(2026, 10),
+      });
     });
 
-    test('concurrent occurrence inserts for one rule+date yield one row',
-        () async {
-      final ruleId = await autoPostRule(startDate: DateTime(2026, 10));
-      final day = DateTime(2026, 10);
+    test(
+      'concurrent occurrence inserts for one rule+date yield one row',
+      () async {
+        final ruleId = await autoPostRule(startDate: DateTime(2026, 10));
+        final day = DateTime(2026, 10);
 
-      Future<bool> insert() => db.transactionsDao.insertRecurringOccurrence(
-        type: TransactionType.expense,
-        amountMinor: 50000,
-        currencyCode: 'PHP',
-        accountId: accountId,
-        categoryId: categoryId,
-        dueDate: day,
-        recurringRuleId: ruleId,
-      );
-      final results = await Future.wait([insert(), insert()]);
+        Future<bool> insert() => db.transactionsDao.insertRecurringOccurrence(
+          type: TransactionType.expense,
+          amountMinor: 50000,
+          currencyCode: 'PHP',
+          accountId: accountId,
+          categoryId: categoryId,
+          dueDate: day,
+          recurringRuleId: ruleId,
+        );
+        final results = await Future.wait([insert(), insert()]);
 
-      // Exactly one caller won the race.
-      expect(results.where((won) => won), hasLength(1));
-      expect(await db.transactionsDao.getPostedDueDates(ruleId), [day]);
-    });
+        // Exactly one caller won the race.
+        expect(results.where((won) => won), hasLength(1));
+        expect(await db.transactionsDao.getPostedDueDates(ruleId), [day]);
+      },
+    );
   });
 
   group('ask-first', () {
@@ -342,50 +334,50 @@ void main() {
       expect(await db.transactionsDao.getTransactions(), isEmpty);
 
       final pendings = await engine.pendingConfirmations(now: now);
-      expect(
-        pendings.map((p) => p.dueDate),
-        [DateTime(2026, 9, 29), DateTime(2026, 9, 30), DateTime(2026, 10)],
-      );
+      expect(pendings.map((p) => p.dueDate), [
+        DateTime(2026, 9, 29),
+        DateTime(2026, 9, 30),
+        DateTime(2026, 10),
+      ]);
       for (final p in pendings) {
         expect(p.rule.id, ruleId);
       }
     });
 
-    test('confirm posts the occurrence; double confirm stays idempotent',
-        () async {
-      await askFirstRule(startDate: DateTime(2026, 9, 30));
-      final now = DateTime(2026, 10, 1, 9);
-      final pendings = await engine.pendingConfirmations(now: now);
-      expect(pendings, hasLength(2));
+    test(
+      'confirm posts the occurrence; double confirm stays idempotent',
+      () async {
+        await askFirstRule(startDate: DateTime(2026, 9, 30));
+        final now = DateTime(2026, 10, 1, 9);
+        final pendings = await engine.pendingConfirmations(now: now);
+        expect(pendings, hasLength(2));
 
-      expect(
-        await engine.postOccurrence(
-          rule: pendings.first.rule,
-          dueDate: pendings.first.dueDate,
-        ),
-        isTrue,
-      );
-      // A second confirm of the same occurrence is a no-op.
-      expect(
-        await engine.postOccurrence(
-          rule: pendings.first.rule,
-          dueDate: pendings.first.dueDate,
-        ),
-        isFalse,
-      );
+        expect(
+          await engine.postOccurrence(
+            rule: pendings.first.rule,
+            dueDate: pendings.first.dueDate,
+          ),
+          isTrue,
+        );
+        // A second confirm of the same occurrence is a no-op.
+        expect(
+          await engine.postOccurrence(
+            rule: pendings.first.rule,
+            dueDate: pendings.first.dueDate,
+          ),
+          isFalse,
+        );
 
-      final rows = await db.transactionsDao.getTransactions();
-      expect(rows, hasLength(1));
-      expect(rows.single.dueDate, DateTime(2026, 9, 30));
-      expect(rows.single.occurredAt, DateTime(2026, 9, 30));
-      expect(rows.single.recurringRuleId, pendings.first.rule.id);
+        final rows = await db.transactionsDao.getTransactions();
+        expect(rows, hasLength(1));
+        expect(rows.single.dueDate, DateTime(2026, 9, 30));
+        expect(rows.single.occurredAt, DateTime(2026, 9, 30));
+        expect(rows.single.recurringRuleId, pendings.first.rule.id);
 
-      final after = await engine.pendingConfirmations(now: now);
-      expect(
-        after.map((p) => p.dueDate),
-        [DateTime(2026, 10)],
-      );
-    });
+        final after = await engine.pendingConfirmations(now: now);
+        expect(after.map((p) => p.dueDate), [DateTime(2026, 10)]);
+      },
+    );
 
     test('confirming a newer pending keeps older pendings listed', () async {
       await askFirstRule(startDate: DateTime(2026, 9, 29));
@@ -400,10 +392,10 @@ void main() {
       );
 
       final after = await engine.pendingConfirmations(now: now);
-      expect(
-        after.map((p) => p.dueDate),
-        [DateTime(2026, 9, 29), DateTime(2026, 9, 30)],
-      );
+      expect(after.map((p) => p.dueDate), [
+        DateTime(2026, 9, 29),
+        DateTime(2026, 9, 30),
+      ]);
     });
 
     test('dismiss skips the occurrence permanently', () async {
@@ -421,17 +413,11 @@ void main() {
       );
 
       var pendings = await engine.pendingConfirmations(now: now);
-      expect(
-        pendings.map((p) => p.dueDate),
-        [DateTime(2026, 10)],
-      );
+      expect(pendings.map((p) => p.dueDate), [DateTime(2026, 10)]);
       // An engine re-run does not resurface the dismissed occurrence.
       await engine.runCatchUp(now: now);
       pendings = await engine.pendingConfirmations(now: now);
-      expect(
-        pendings.map((p) => p.dueDate),
-        [DateTime(2026, 10)],
-      );
+      expect(pendings.map((p) => p.dueDate), [DateTime(2026, 10)]);
       expect(await db.transactionsDao.getTransactions(), isEmpty);
     });
 
@@ -479,23 +465,25 @@ void main() {
     });
   });
 
-  test('dateOnly is applied to occurrence dates with time components',
-      () async {
-    await service.createRule(
-      ruleDraft(
-        accountId: accountId,
-        categoryId: categoryId,
-        startDate: DateTime(2026, 9, 30, 18, 45),
-      ),
-    );
-    await engine.runCatchUp(now: DateTime(2026, 10, 1, 9));
+  test(
+    'dateOnly is applied to occurrence dates with time components',
+    () async {
+      await service.createRule(
+        ruleDraft(
+          accountId: accountId,
+          categoryId: categoryId,
+          startDate: DateTime(2026, 9, 30, 18, 45),
+        ),
+      );
+      await engine.runCatchUp(now: DateTime(2026, 10, 1, 9));
 
-    final rows = await db.transactionsDao.getTransactions();
-    expect(
-      rows.map((t) => t.dueDate),
-      [DateTime(2026, 9, 30), DateTime(2026, 10)],
-    );
-    // dateOnly() on an already-clean date is the identity.
-    expect(dateOnly(DateTime(2026, 10)), DateTime(2026, 10));
-  });
+      final rows = await db.transactionsDao.getTransactions();
+      expect(rows.map((t) => t.dueDate), [
+        DateTime(2026, 9, 30),
+        DateTime(2026, 10),
+      ]);
+      // dateOnly() on an already-clean date is the identity.
+      expect(dateOnly(DateTime(2026, 10)), DateTime(2026, 10));
+    },
+  );
 }

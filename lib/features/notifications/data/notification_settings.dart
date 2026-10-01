@@ -1,0 +1,221 @@
+import 'dart:convert';
+
+import 'package:budgetwise/core/database/daos/settings_dao.dart';
+import 'package:budgetwise/features/notifications/data/notification_channels.dart';
+
+/// Settings-table keys owned by the notifications feature.
+class NotificationSettingKeys {
+  new _();
+
+  /// Whether the master notification switch is on (JSON bool).
+  static const String enabled = 'notificationsEnabled';
+
+  /// Whether bill reminders may be scheduled (JSON bool).
+  static const String billReminders = 'notificationsBillReminders';
+
+  /// Whether budget alerts may be scheduled (JSON bool).
+  static const String budgetAlerts = 'notificationsBudgetAlerts';
+
+  /// Whether the spending digest may be scheduled (JSON bool).
+  static const String digest = 'notificationsDigest';
+
+  /// Whether recurring-posted notices may be scheduled (JSON bool).
+  static const String recurringPosted = 'notificationsRecurringPosted';
+
+  /// Whether quiet hours are enforced (JSON bool).
+  static const String quietHoursEnabled = 'notificationsQuietHoursEnabled';
+
+  /// Quiet-hours start as minutes since local midnight (JSON int).
+  static const String quietHoursStart = 'notificationsQuietHoursStart';
+
+  /// Quiet-hours end as minutes since local midnight (JSON int).
+  static const String quietHoursEnd = 'notificationsQuietHoursEnd';
+
+  /// Daily digest time as minutes since local midnight (JSON int).
+  static const String digestTime = 'notificationsDigestTime';
+}
+
+/// Typed access to the notification settings.
+///
+/// Values are stored JSON-encoded in the key-value [SettingsDao]; every
+/// read validates and falls back to a safe default so a missing or
+/// corrupt row can never break the app. Follows the same pattern as the
+/// setup settings service.
+class NotificationSettings {
+  /// Creates the service on the given DAO.
+  new(this._dao);
+
+  final SettingsDao _dao;
+
+  /// Master switch: whether any notification may be scheduled.
+  ///
+  /// Defaults to true; the app still cannot notify until the OS
+  /// permission is granted (see `requestPermissions`).
+  Future<bool> isEnabled() async {
+    final raw = await _dao.getValue(NotificationSettingKeys.enabled);
+    return _decodeBool(raw) ?? true;
+  }
+
+  /// Watches [isEnabled]; emits true while the row is missing.
+  Stream<bool> watchEnabled() {
+    return _dao
+        .watchValue(NotificationSettingKeys.enabled)
+        .map((raw) => _decodeBool(raw) ?? true);
+  }
+
+  /// Persists the master switch.
+  Future<void> setEnabled({required bool enabled}) {
+    return _dao.setValue(NotificationSettingKeys.enabled, jsonEncode(enabled));
+  }
+
+  /// Whether notifications of [channel] may be scheduled (master AND
+  /// the per-type toggle).
+  Future<bool> isTypeEnabled(NotificationChannelId channel) async {
+    if (!await isEnabled()) {
+      return false;
+    }
+    final raw = await _dao.getValue(_keyFor(channel));
+    return _decodeBool(raw) ?? true;
+  }
+
+  /// Watches the per-type toggle for [channel] (master switch excluded;
+  /// the UI combines both).
+  Stream<bool> watchTypeEnabled(NotificationChannelId channel) {
+    return _dao
+        .watchValue(_keyFor(channel))
+        .map((raw) => _decodeBool(raw) ?? true);
+  }
+
+  /// Persists the per-type toggle for [channel].
+  Future<void> setTypeEnabled(
+    NotificationChannelId channel, {
+    required bool enabled,
+  }) {
+    return _dao.setValue(_keyFor(channel), jsonEncode(enabled));
+  }
+
+  /// Whether quiet hours are enforced.
+  Future<bool> isQuietHoursEnabled() async {
+    final raw = await _dao.getValue(NotificationSettingKeys.quietHoursEnabled);
+    return _decodeBool(raw) ?? false;
+  }
+
+  /// Watches [isQuietHoursEnabled]; emits false while the row is missing.
+  Stream<bool> watchQuietHoursEnabled() {
+    return _dao
+        .watchValue(NotificationSettingKeys.quietHoursEnabled)
+        .map((raw) => _decodeBool(raw) ?? false);
+  }
+
+  /// Persists the quiet-hours switch.
+  Future<void> setQuietHoursEnabled({required bool enabled}) {
+    return _dao.setValue(
+      NotificationSettingKeys.quietHoursEnabled,
+      jsonEncode(enabled),
+    );
+  }
+
+  /// Quiet-hours start as minutes since local midnight (default 22:00).
+  Future<int> quietHoursStart() async {
+    final raw = await _dao.getValue(NotificationSettingKeys.quietHoursStart);
+    return _decodeMinutes(raw) ?? 22 * 60;
+  }
+
+  /// Watches [quietHoursStart].
+  Stream<int> watchQuietHoursStart() {
+    return _dao
+        .watchValue(NotificationSettingKeys.quietHoursStart)
+        .map((raw) => _decodeMinutes(raw) ?? 22 * 60);
+  }
+
+  /// Quiet-hours end as minutes since local midnight (default 07:00).
+  Future<int> quietHoursEnd() async {
+    final raw = await _dao.getValue(NotificationSettingKeys.quietHoursEnd);
+    return _decodeMinutes(raw) ?? 7 * 60;
+  }
+
+  /// Watches [quietHoursEnd].
+  Stream<int> watchQuietHoursEnd() {
+    return _dao
+        .watchValue(NotificationSettingKeys.quietHoursEnd)
+        .map((raw) => _decodeMinutes(raw) ?? 7 * 60);
+  }
+
+  /// Persists the quiet-hours window (minutes since local midnight).
+  ///
+  /// Throws [RangeError] when a bound is outside 0–1439.
+  Future<void> setQuietHours({
+    required int startMinutes,
+    required int endMinutes,
+  }) {
+    RangeError.checkValueInInterval(startMinutes, 0, 1439, 'startMinutes');
+    RangeError.checkValueInInterval(endMinutes, 0, 1439, 'endMinutes');
+    return Future.wait(<Future<void>>[
+      _dao.setValue(
+        NotificationSettingKeys.quietHoursStart,
+        jsonEncode(startMinutes),
+      ),
+      _dao.setValue(
+        NotificationSettingKeys.quietHoursEnd,
+        jsonEncode(endMinutes),
+      ),
+    ]);
+  }
+
+  /// Digest time as minutes since local midnight (default 08:00).
+  ///
+  /// Persisted here for Task 4, which schedules the digest.
+  Future<int> digestTime() async {
+    final raw = await _dao.getValue(NotificationSettingKeys.digestTime);
+    return _decodeMinutes(raw) ?? 8 * 60;
+  }
+
+  /// Watches [digestTime].
+  Stream<int> watchDigestTime() {
+    return _dao
+        .watchValue(NotificationSettingKeys.digestTime)
+        .map((raw) => _decodeMinutes(raw) ?? 8 * 60);
+  }
+
+  /// Persists the digest time (minutes since local midnight).
+  ///
+  /// Throws [RangeError] when [minutes] is outside 0–1439.
+  Future<void> setDigestTime(int minutes) {
+    RangeError.checkValueInInterval(minutes, 0, 1439, 'minutes');
+    return _dao.setValue(
+      NotificationSettingKeys.digestTime,
+      jsonEncode(minutes),
+    );
+  }
+
+  String _keyFor(NotificationChannelId channel) => switch (channel) {
+    NotificationChannelId.billReminders =>
+      NotificationSettingKeys.billReminders,
+    NotificationChannelId.budgetAlerts => NotificationSettingKeys.budgetAlerts,
+    NotificationChannelId.digest => NotificationSettingKeys.digest,
+    NotificationChannelId.recurringPosted =>
+      NotificationSettingKeys.recurringPosted,
+  };
+
+  bool? _decodeBool(String? raw) {
+    final value = _decodeJson(raw);
+    return value is bool ? value : null;
+  }
+
+  int? _decodeMinutes(String? raw) {
+    final value = _decodeJson(raw);
+    if (value is int && value >= 0 && value < 1440) {
+      return value;
+    }
+    return null;
+  }
+
+  Object? _decodeJson(String? raw) {
+    if (raw == null) return null;
+    try {
+      return jsonDecode(raw);
+    } on FormatException {
+      return null;
+    }
+  }
+}
