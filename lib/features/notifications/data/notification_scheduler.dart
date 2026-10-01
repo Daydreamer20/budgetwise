@@ -18,6 +18,7 @@ import 'package:budgetwise/features/notifications/data/notification_providers.da
 import 'package:budgetwise/features/notifications/data/notification_settings.dart';
 import 'package:budgetwise/features/notifications/data/notification_strings.dart';
 import 'package:budgetwise/features/notifications/data/notification_timezone.dart';
+import 'package:budgetwise/features/notifications/data/notification_window.dart';
 import 'package:budgetwise/features/notifications/data/notifications_service.dart';
 import 'package:budgetwise/features/recurring/data/recurring_providers.dart';
 import 'package:budgetwise/features/recurring/domain/schedule_generator.dart';
@@ -33,6 +34,11 @@ import 'package:timezone/timezone.dart' as tz;
 /// before re-scheduling, so the per-rule bill reminders use deterministic
 /// per-pass ids and budget alerts (fired immediately in batches) are
 /// indexed within the batch.
+///
+/// On iOS only the [iosScheduledNotificationLimit] most imminent specs
+/// are scheduled at all (see `notification_window.dart`); the ids below
+/// are assigned before that selection, so trimming never renumbers the
+/// survivors — a re-run with unchanged state yields identical ids.
 class NotificationIds {
   new _();
 
@@ -225,6 +231,15 @@ class NotificationScheduler {
   /// plugin still holds, then re-derives bill reminders, the rolling
   /// digest, and the ask-first summary. When the master switch is off,
   /// everything is cancelled and nothing is scheduled.
+  ///
+  /// The bill reminders and the digest form one rolling window: the
+  /// [selectScheduledWindow] keeps only the most imminent specs up to the
+  /// platform cap ([scheduledWindowLimitFor] — 64 on iOS, uncapped on
+  /// Android), so the pending set always covers the upcoming window and a
+  /// later reschedule (app start/resume, rule or settings change) rolls it
+  /// forward as earlier notifications fire. Immediate-fire notifications
+  /// (budget alerts, the posted batch, the ask-first summary) bypass the
+  /// window — they are delivered at once, not kept pending.
   Future<void> rescheduleAll({DateTime? now}) async {
     await _service.cancelAll();
     if (!await _settings.isEnabled()) {
@@ -232,20 +247,54 @@ class NotificationScheduler {
     }
     await ensureLocalTimeZone();
     final effectiveNow = now ?? tz.TZDateTime.now(tz.local);
-    await scheduleBillReminders(now: effectiveNow);
-    await scheduleDigest(now: effectiveNow);
+    const strings = EnglishNotificationStrings();
+    final specs = <ScheduledNotification>[];
+    if (await _policy.canSchedule(NotificationChannelId.billReminders)) {
+      specs.addAll(
+        await _buildBillReminderSpecs(now: effectiveNow, strings: strings),
+      );
+    }
+    ScheduledNotification? digestSpec;
+    if (await _policy.canSchedule(NotificationChannelId.digest)) {
+      digestSpec = await _buildDigestSpec(now: effectiveNow, strings: strings);
+      specs.add(digestSpec);
+    }
+    await _scheduleWindow(specs);
+    if (digestSpec != null) {
+      await _settings.setDigestAnchor(digestSpec.fireAt);
+    }
     await syncAskFirstSummary(now: effectiveNow);
+  }
+
+  /// Schedules [specs] through the rolling window.
+  ///
+  /// Applies the platform cap ([scheduledWindowLimitFor]) via the pure
+  /// [selectScheduledWindow], then schedules the survivors. Ids were
+  /// assigned when the specs were built and are untouched by the
+  /// selection, so identical passes produce identical schedules.
+  Future<void> _scheduleWindow(List<ScheduledNotification> specs) async {
+    final selected = selectScheduledWindow(
+      specs,
+      limit: scheduledWindowLimitFor(defaultTargetPlatform),
+    );
+    for (final spec in selected) {
+      await _service.scheduleNotification(
+        id: spec.id,
+        title: spec.title,
+        body: spec.body,
+        scheduledAt: spec.fireAt,
+        payload: spec.payload,
+        channel: spec.channel,
+      );
+    }
   }
 
   /// Schedules one reminder per active recurring rule.
   ///
-  /// The reminder fires [NotificationSettings.billReminderDaysBefore]
-  /// days before the rule's next unresolved due date at
-  /// [NotificationSettings.billReminderTime] local time. A due date
-  /// counts as resolved when its occurrence was posted (auto-post or a
-  /// confirmed ask-first) or permanently skipped — reminders never nag
-  /// about settled occurrences. Rules whose schedule yields no future
-  /// reminder (ended, exhausted) get none.
+  /// Builds the reminder specs and schedules them through the rolling
+  /// window ([_scheduleWindow]) — on iOS only the most imminent
+  /// [iosScheduledNotificationLimit] survive. See [_buildBillReminderSpecs]
+  /// for the reminder semantics.
   Future<void> scheduleBillReminders({
     DateTime? now,
     NotificationStrings strings = const EnglishNotificationStrings(),
@@ -255,14 +304,36 @@ class NotificationScheduler {
     }
     await ensureLocalTimeZone();
     final effectiveNow = now ?? tz.TZDateTime.now(tz.local);
+    await _scheduleWindow(
+      await _buildBillReminderSpecs(now: effectiveNow, strings: strings),
+    );
+  }
+
+  /// Builds one [ScheduledNotification] per active recurring rule.
+  ///
+  /// The reminder fires [NotificationSettings.billReminderDaysBefore]
+  /// days before the rule's next unresolved due date at
+  /// [NotificationSettings.billReminderTime] local time. A due date
+  /// counts as resolved when its occurrence was posted (auto-post or a
+  /// confirmed ask-first) or permanently skipped — reminders never nag
+  /// about settled occurrences. Rules whose schedule yields no future
+  /// reminder (ended, exhausted) contribute no spec.
+  ///
+  /// Ids are `billReminderBase + index` in rule order and the
+  /// [ScheduledNotification.windowKey] is `'bill:<ruleId>'`, so the
+  /// rolling-window selection can trim by imminence without renumbering.
+  Future<List<ScheduledNotification>> _buildBillReminderSpecs({
+    required DateTime now,
+    required NotificationStrings strings,
+  }) async {
     final daysBefore = await _settings.billReminderDaysBefore();
     final reminderMinutes = await _settings.billReminderTime();
     final rules = await _db.recurringRulesDao.getRules();
-    var index = 0;
+    final specs = <ScheduledNotification>[];
     for (final rule in rules) {
       final dueDate = await _nextRemindableDueDate(
         rule,
-        effectiveNow,
+        now,
         daysBefore,
         reminderMinutes,
       );
@@ -277,39 +348,38 @@ class NotificationScheduler {
           location: tz.local,
         ),
       );
-      final daysUntil = _wholeDaysBetween(dateOnly(effectiveNow), dueDate);
-      await _service.scheduleNotification(
-        id: NotificationIds.billReminderBase + index,
-        title: strings.billReminderTitle(rule.name),
-        body: strings.billReminderBody(
-          amount: formatMoney(
-            Money(
-              minorUnits: rule.amountMinor,
-              currencyCode: rule.currencyCode,
+      final daysUntil = _wholeDaysBetween(dateOnly(now), dueDate);
+      specs.add(
+        ScheduledNotification(
+          windowKey: 'bill:${rule.id}',
+          fireAt: fireAt,
+          id: NotificationIds.billReminderBase + specs.length,
+          title: strings.billReminderTitle(rule.name),
+          body: strings.billReminderBody(
+            amount: formatMoney(
+              Money(
+                minorUnits: rule.amountMinor,
+                currencyCode: rule.currencyCode,
+              ),
             ),
+            daysUntilDue: daysUntil,
           ),
-          daysUntilDue: daysUntil,
+          payload: NotificationPayload(
+            type: NotificationPayloadType.billReminder,
+            id: rule.id,
+          ),
+          channel: NotificationChannelId.billReminders,
         ),
-        scheduledAt: fireAt,
-        payload: NotificationPayload(
-          type: NotificationPayloadType.billReminder,
-          id: rule.id,
-        ),
-        channel: NotificationChannelId.billReminders,
       );
-      index++;
     }
+    return specs;
   }
 
   /// Schedules the next spending digest (exactly one pending at a time).
   ///
-  /// The rolling schedule: after each fire the next digest is derived from
-  /// the stored anchor (see [nextDigestFireTime]), so at most one digest
-  /// notification exists and a missed week never spams catch-up. The body
-  /// reports yesterday's expense spend per currency plus the remaining
-  /// amount of the most at-risk budget, computed from data as of schedule
-  /// time — every app start refreshes the pending digest, so the content
-  /// stays within hours of fresh.
+  /// Builds the digest spec and schedules it through the rolling window
+  /// ([_scheduleWindow]). See [_buildDigestSpec] for the rolling-schedule
+  /// semantics.
   Future<void> scheduleDigest({
     DateTime? now,
     NotificationStrings strings = const EnglishNotificationStrings(),
@@ -319,12 +389,31 @@ class NotificationScheduler {
     }
     await ensureLocalTimeZone();
     final effectiveNow = now ?? tz.TZDateTime.now(tz.local);
+    final spec = await _buildDigestSpec(now: effectiveNow, strings: strings);
+    await _scheduleWindow([spec]);
+    await _settings.setDigestAnchor(spec.fireAt);
+  }
+
+  /// Builds the rolling digest spec.
+  ///
+  /// The rolling schedule: after each fire the next digest is derived from
+  /// the stored anchor (see [nextDigestFireTime]), so at most one digest
+  /// notification exists and a missed week never spams catch-up. The body
+  /// reports yesterday's expense spend per currency plus the remaining
+  /// amount of the most at-risk budget, computed from data as of schedule
+  /// time — every app start refreshes the pending digest, so the content
+  /// stays within hours of fresh. The fixed id is [NotificationIds.digest]
+  /// and the window key is `'digest'`.
+  Future<ScheduledNotification> _buildDigestSpec({
+    required DateTime now,
+    required NotificationStrings strings,
+  }) async {
     final frequency = await _settings.digestFrequency();
     final timeMinutes = await _settings.digestTime();
     final anchor = await _settings.digestAnchor();
     final fireAt = await _policy.resolveScheduledTime(
       nextDigestFireTime(
-        now: effectiveNow,
+        now: now,
         frequency: frequency,
         timeMinutes: timeMinutes,
         anchor: anchor,
@@ -335,18 +424,18 @@ class NotificationScheduler {
       fireDate: dateOnly(fireAt),
       strings: strings,
     );
-    await _service.scheduleNotification(
+    return ScheduledNotification(
+      windowKey: 'digest',
+      fireAt: fireAt,
       id: NotificationIds.digest,
       title: content.title,
       body: content.body,
-      scheduledAt: fireAt,
       payload: NotificationPayload(
         type: NotificationPayloadType.digest,
         id: _isoDate(fireAt),
       ),
       channel: NotificationChannelId.digest,
     );
-    await _settings.setDigestAnchor(fireAt);
   }
 
   /// Composes the digest content for a digest firing on [fireDate].
