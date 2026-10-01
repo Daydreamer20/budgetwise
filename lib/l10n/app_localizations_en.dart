@@ -419,6 +419,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsInsightsBusiestDay => 'Busiest day';
 
   @override
+  String get reportsSavingsRateTitle => 'Net savings rate';
+
+  @override
+  String get reportsSavingsRateOverall => 'Overall';
+
+  @override
   String get reportsEmpty => 'No data for this period yet.';
 
   @override

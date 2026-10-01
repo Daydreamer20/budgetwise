@@ -11,6 +11,7 @@ import 'package:budgetwise/features/reports/domain/net_worth_series.dart';
 import 'package:budgetwise/features/reports/domain/period_comparison.dart';
 import 'package:budgetwise/features/reports/domain/report_periods.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
+import 'package:budgetwise/features/reports/domain/savings_rate.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
@@ -198,6 +199,25 @@ final FutureProvider<IncomeExpenseBarsView?> incomeExpenseBarsViewProvider =
         incomeByDay: income,
         expenseByDay: expense,
         months: months,
+        currencyCode: currency,
+      );
+    });
+
+/// The net-savings-rate view model over the bar buckets of the (bounded)
+/// report window; null without a currency.
+///
+/// Derives from [incomeExpenseBarsViewProvider] — the per-month
+/// income/expense buckets it already builds from the day aggregates —
+/// so no new DAO query is needed and the two cards always agree on the
+/// months. The pure [buildSavingsRateView] does the math; the card widget
+/// only formats and lays out.
+final FutureProvider<SavingsRateView?> savingsRateViewProvider =
+    FutureProvider<SavingsRateView?>((ref) async {
+      final bars = await ref.watch(incomeExpenseBarsViewProvider.future);
+      final currency = ref.watch(effectiveReportCurrencyProvider);
+      if (bars == null || currency == null) return null;
+      return buildSavingsRateView(
+        buckets: bars.buckets,
         currencyCode: currency,
       );
     });

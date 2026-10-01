@@ -34,6 +34,20 @@ String compactMinor(int minorUnits, String currencyCode, String locale) =>
       locale: locale,
     );
 
+/// Formats a net savings rate in basis points (10000 = 100%) with one
+/// decimal: `80.0%`, `-20.0%`, `0.0%`.
+///
+/// A null rate (undefined — zero income, see `savingsRateBasisPoints` in
+/// `domain/savings_rate.dart`) renders as the localized "not available"
+/// placeholder. Unlike [formatChangePercent] there is no `+` sign: the
+/// rate is a level, not a change. Integer math only, never double.
+String formatSavingsRatePercent(int? basisPoints, AppLocalizations l10n) {
+  if (basisPoints == null) return l10n.reportsCompareUndefined;
+  final whole = basisPoints ~/ 100;
+  final frac = (basisPoints.abs() % 100) ~/ 10;
+  return '$whole.$frac%';
+}
+
 /// Income color for charts, from the theme (theme-aware, light/dark safe).
 Color incomeChartColor(ColorScheme scheme) => scheme.primary;
 

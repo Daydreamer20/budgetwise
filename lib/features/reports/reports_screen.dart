@@ -9,6 +9,7 @@ import 'package:budgetwise/features/reports/presentation/period_comparison_card.
 import 'package:budgetwise/features/reports/presentation/report_currency_selector.dart';
 import 'package:budgetwise/features/reports/presentation/report_export_menu.dart';
 import 'package:budgetwise/features/reports/presentation/report_period_picker.dart';
+import 'package:budgetwise/features/reports/presentation/savings_rate_card.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,8 +17,10 @@ import 'package:go_router/go_router.dart';
 
 /// Reports tab: the chart hub.
 ///
-/// Five charts, each fed a pre-aggregated view model from [ReportsDao]
-/// via Riverpod providers — no chart computes its own math. A currency
+/// Five charts plus the insights strip, the net-savings-rate card, and
+/// the period comparison, each fed a pre-aggregated view model from
+/// [ReportsDao] via Riverpod providers — no chart computes its own math.
+/// A currency
 /// selector switches every chart at once; the shared [ReportPeriodPicker]
 /// drives the report window (all chart providers re-run on change) and
 /// the [PeriodComparisonCard] compares the window against the previous
@@ -42,6 +45,7 @@ class ReportsScreen extends ConsumerWidget {
           ReportPeriodPicker(),
           PeriodComparisonCard(),
           InsightsStripCard(),
+          SavingsRateCard(),
           DonutChartCard(),
           IncomeExpenseBarCard(),
           DailySpendChartCard(),

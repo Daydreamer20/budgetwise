@@ -580,6 +580,14 @@
   "@reportsInsightsBusiestDay": {
     "description": "Insights tile label: the day with the highest spend"
   },
+  "reportsSavingsRateTitle": "Net savings rate",
+  "@reportsSavingsRateTitle": {
+    "description": "Title of the net-savings-rate card on the reports screen"
+  },
+  "reportsSavingsRateOverall": "Overall",
+  "@reportsSavingsRateOverall": {
+    "description": "Label above the whole-period savings rate figure on the savings-rate card"
+  },
   "reportsEmpty": "No data for this period yet.",
   "@reportsEmpty": {
     "description": "Empty state when a chart has no data to draw"

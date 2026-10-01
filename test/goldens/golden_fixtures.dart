@@ -13,6 +13,7 @@ import 'package:budgetwise/features/reports/domain/net_worth_series.dart';
 import 'package:budgetwise/features/reports/domain/period_comparison.dart';
 import 'package:budgetwise/features/reports/domain/report_periods.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
+import 'package:budgetwise/features/reports/domain/savings_rate.dart';
 
 /// The pinned "today" every golden fixture is built around.
 ///
@@ -286,6 +287,14 @@ IncomeExpenseBarsView goldenBarsView() => buildIncomeExpenseBars(
     ),
   ],
   months: [goldenSeptember()],
+  currencyCode: 'PHP',
+);
+
+/// Fixture savings-rate view derived from the fixture bars, so the card
+/// and the bar chart always agree in goldens. September 2026: ₱100 income,
+/// ₱70 expense → 30.0%.
+SavingsRateView goldenSavingsRateView() => buildSavingsRateView(
+  buckets: goldenBarsView().buckets,
   currencyCode: 'PHP',
 );
 

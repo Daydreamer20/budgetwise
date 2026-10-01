@@ -32,6 +32,9 @@ List<Override> _reportsOverrides() => [
     AsyncValue.data(goldenNetWorth()),
   ),
   insightsViewProvider.overrideWithValue(AsyncValue.data(goldenInsightsView())),
+  savingsRateViewProvider.overrideWithValue(
+    AsyncValue.data(goldenSavingsRateView()),
+  ),
   periodComparisonViewProvider.overrideWithValue(
     AsyncValue.data(goldenComparisonView()),
   ),

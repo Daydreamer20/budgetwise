@@ -5,6 +5,7 @@ import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/insights.dart';
 import 'package:budgetwise/features/reports/domain/net_worth_series.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
+import 'package:budgetwise/features/reports/domain/savings_rate.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
@@ -164,6 +165,9 @@ Future<void> _pumpReports(
   // When true, the budget overlay provider yields null (no budgets exist),
   // so the card shows the create-a-budget prompt.
   bool noBudgetOverlay = false,
+  // The savings-rate card derives its view from the bars fixture when not
+  // overridden, so the two cards always agree in tests.
+  SavingsRateView? savingsRate,
   // MoneyText masks every amount when true; defaults to false so fixtures
   // assert real figures unless the test is about privacy.
   bool privacyMode = false,
@@ -189,6 +193,15 @@ Future<void> _pumpReports(
         ),
         insightsViewProvider.overrideWithValue(
           AsyncValue.data(insights ?? _insights()),
+        ),
+        savingsRateViewProvider.overrideWithValue(
+          AsyncValue.data(
+            savingsRate ??
+                buildSavingsRateView(
+                  buckets: (bars ?? _bars()).buckets,
+                  currencyCode: 'PHP',
+                ),
+          ),
         ),
         activeBudgetsProvider.overrideWithValue(const AsyncValue.data([])),
         privacyModeProvider.overrideWithValue(AsyncValue.data(privacyMode)),

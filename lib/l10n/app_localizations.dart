@@ -838,6 +838,18 @@ abstract class AppLocalizations {
   /// **'Busiest day'**
   String get reportsInsightsBusiestDay;
 
+  /// Title of the net-savings-rate card on the reports screen
+  ///
+  /// In en, this message translates to:
+  /// **'Net savings rate'**
+  String get reportsSavingsRateTitle;
+
+  /// Label above the whole-period savings rate figure on the savings-rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Overall'**
+  String get reportsSavingsRateOverall;
+
   /// Empty state when a chart has no data to draw
   ///
   /// In en, this message translates to:
