@@ -7,6 +7,7 @@ import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
+import 'package:budgetwise/features/reports/domain/insights.dart';
 import 'package:budgetwise/features/reports/domain/net_worth_series.dart';
 import 'package:budgetwise/features/reports/domain/period_comparison.dart';
 import 'package:budgetwise/features/reports/domain/report_periods.dart';
@@ -81,6 +82,37 @@ List<CurrencyNetWorthSeries> _netWorth() => [
     ],
   ),
 ];
+
+InsightsView _insights() => buildInsightsView(
+  expenseByCategory: const [
+    CategoryTotal(
+      categoryId: 'c1',
+      categoryName: 'Food',
+      currencyCode: 'PHP',
+      totalMinor: 6000,
+      count: 2,
+    ),
+  ],
+  expenseByDay: [
+    DayTotal(
+      day: DateTime(2026, 9, 6),
+      currencyCode: 'PHP',
+      totalMinor: 6000,
+      count: 2,
+    ),
+  ],
+  biggestExpense: LargestTransaction(
+    transactionId: 't-1',
+    amountMinor: 4000,
+    currencyCode: 'PHP',
+    occurredAt: DateTime(2026, 9, 6),
+    payee: 'Jollibee',
+    categoryId: 'c1',
+    categoryName: 'Food',
+  ),
+  period: _month,
+  currencyCode: 'PHP',
+);
 
 /// A MoM comparison fixture: Sep 2026 vs Aug 2026, income 50k/30k,
 /// expenses 10k/6k, Food +150%, Transport disappeared, New appeared.
@@ -167,6 +199,7 @@ Future<ProviderContainer> _pumpReports(
   WidgetTester tester, {
   PeriodComparisonView? comparisonView,
   bool realComparison = false,
+  InsightsView? insights,
 }) async {
   AppDatabase? db;
   final overrides = [
@@ -179,6 +212,9 @@ Future<ProviderContainer> _pumpReports(
       const AsyncValue<BudgetOverlayView?>.data(null),
     ),
     netWorthTrendViewProvider.overrideWithValue(AsyncValue.data(_netWorth())),
+    insightsViewProvider.overrideWithValue(
+      AsyncValue.data(insights ?? _insights()),
+    ),
     activeBudgetsProvider.overrideWithValue(const AsyncValue.data([])),
   ];
   if (realComparison) {

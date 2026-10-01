@@ -808,6 +808,36 @@ abstract class AppLocalizations {
   /// **'Net worth'**
   String get reportsNetWorthTitle;
 
+  /// Title of the reports insights strip card
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get reportsInsightsTitle;
+
+  /// Insights tile label: average daily spend over the period
+  ///
+  /// In en, this message translates to:
+  /// **'Avg daily spend'**
+  String get reportsInsightsAvgDaily;
+
+  /// Insights tile label: the single largest expense in the period
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest expense'**
+  String get reportsInsightsBiggestExpense;
+
+  /// Insights tile label: the highest-spending category
+  ///
+  /// In en, this message translates to:
+  /// **'Top category'**
+  String get reportsInsightsTopCategory;
+
+  /// Insights tile label: the day with the highest spend
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest day'**
+  String get reportsInsightsBusiestDay;
+
   /// Empty state when a chart has no data to draw
   ///
   /// In en, this message translates to:

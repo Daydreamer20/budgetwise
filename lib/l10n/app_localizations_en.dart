@@ -404,6 +404,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsNetWorthTitle => 'Net worth';
 
   @override
+  String get reportsInsightsTitle => 'Insights';
+
+  @override
+  String get reportsInsightsAvgDaily => 'Avg daily spend';
+
+  @override
+  String get reportsInsightsBiggestExpense => 'Biggest expense';
+
+  @override
+  String get reportsInsightsTopCategory => 'Top category';
+
+  @override
+  String get reportsInsightsBusiestDay => 'Busiest day';
+
+  @override
   String get reportsEmpty => 'No data for this period yet.';
 
   @override

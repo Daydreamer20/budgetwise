@@ -4,6 +4,7 @@ import 'package:budgetwise/features/reports/presentation/budget_overlay_card.dar
 import 'package:budgetwise/features/reports/presentation/daily_spend_chart_card.dart';
 import 'package:budgetwise/features/reports/presentation/donut_chart_card.dart';
 import 'package:budgetwise/features/reports/presentation/income_expense_bar_card.dart';
+import 'package:budgetwise/features/reports/presentation/insights_strip_card.dart';
 import 'package:budgetwise/features/reports/presentation/net_worth_chart_card.dart';
 import 'package:budgetwise/features/reports/presentation/period_comparison_card.dart';
 import 'package:budgetwise/features/reports/presentation/report_period_picker.dart';
@@ -34,6 +35,7 @@ class ReportsScreen extends ConsumerWidget {
           _CurrencySelector(),
           ReportPeriodPicker(),
           PeriodComparisonCard(),
+          InsightsStripCard(),
           DonutChartCard(),
           IncomeExpenseBarCard(),
           DailySpendChartCard(),

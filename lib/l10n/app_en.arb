@@ -521,6 +521,26 @@
   "@reportsNetWorthTitle": {
     "description": "Title of the net-worth trend line chart card"
   },
+  "reportsInsightsTitle": "Insights",
+  "@reportsInsightsTitle": {
+    "description": "Title of the reports insights strip card"
+  },
+  "reportsInsightsAvgDaily": "Avg daily spend",
+  "@reportsInsightsAvgDaily": {
+    "description": "Insights tile label: average daily spend over the period"
+  },
+  "reportsInsightsBiggestExpense": "Biggest expense",
+  "@reportsInsightsBiggestExpense": {
+    "description": "Insights tile label: the single largest expense in the period"
+  },
+  "reportsInsightsTopCategory": "Top category",
+  "@reportsInsightsTopCategory": {
+    "description": "Insights tile label: the highest-spending category"
+  },
+  "reportsInsightsBusiestDay": "Busiest day",
+  "@reportsInsightsBusiestDay": {
+    "description": "Insights tile label: the day with the highest spend"
+  },
   "reportsEmpty": "No data for this period yet.",
   "@reportsEmpty": {
     "description": "Empty state when a chart has no data to draw"

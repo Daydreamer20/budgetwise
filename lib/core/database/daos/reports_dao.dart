@@ -284,6 +284,81 @@ class PayeeTotal {
       'PayeeTotal($payee, $currencyCode, $totalMinor, n=$count)';
 }
 
+/// The single largest transaction matching a [ReportFilter] in one currency.
+///
+/// Returned by [ReportsDao.largestTransaction]; the reports insights
+/// strip's "biggest expense" tile. All fields mirror the underlying
+/// transaction row; [categoryId]/[categoryName] are null for
+/// uncategorized transactions.
+@immutable
+class LargestTransaction {
+  /// Creates the largest-transaction result.
+  const new({
+    required this.transactionId,
+    required this.amountMinor,
+    required this.currencyCode,
+    required this.occurredAt,
+    this.payee,
+    this.note,
+    this.categoryId,
+    this.categoryName,
+  });
+
+  /// The transaction row's id.
+  final String transactionId;
+
+  /// Amount in minor units of [currencyCode]; never negative.
+  final int amountMinor;
+
+  /// ISO 4217 currency code of [amountMinor].
+  final String currencyCode;
+
+  /// When the transaction happened (local midnight, date-only).
+  final DateTime occurredAt;
+
+  /// Payee free text; null when unset.
+  final String? payee;
+
+  /// Free-form note; null when unset.
+  final String? note;
+
+  /// Category id; null for uncategorized transactions.
+  final String? categoryId;
+
+  /// Category name; null for uncategorized transactions.
+  final String? categoryName;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LargestTransaction &&
+          other.transactionId == transactionId &&
+          other.amountMinor == amountMinor &&
+          other.currencyCode == currencyCode &&
+          other.occurredAt == occurredAt &&
+          other.payee == payee &&
+          other.note == note &&
+          other.categoryId == categoryId &&
+          other.categoryName == categoryName;
+
+  @override
+  int get hashCode => Object.hash(
+    transactionId,
+    amountMinor,
+    currencyCode,
+    occurredAt,
+    payee,
+    note,
+    categoryId,
+    categoryName,
+  );
+
+  @override
+  String toString() =>
+      'LargestTransaction($transactionId, $currencyCode, $amountMinor, '
+      '$payee)';
+}
+
 /// Total for one transaction type in one currency.
 @immutable
 class TypeTotal {
@@ -388,7 +463,28 @@ class ReportsDao extends DatabaseAccessor<AppDatabase> with _$ReportsDaoMixin {
 
     final where = StringBuffer('t.deleted_at IS NULL');
     final variables = <Variable<Object>>[];
+    _appendFilterConditions(where, variables, filter);
+    if (dimension == ReportDimension.payee) {
+      where.write(' AND t.payee IS NOT NULL');
+    }
 
+    final sql =
+        'SELECT $select FROM transactions t$join '
+        'WHERE $where '
+        'GROUP BY $groupBy '
+        'ORDER BY $orderBy';
+    return ReportQuery(sql: sql, variables: variables);
+  }
+
+  /// Appends the shared filter conditions (period, account / category /
+  /// type sets, payee substring) to [where], pushing bound variables into
+  /// [variables] in order. The soft-delete guard is the caller's own
+  /// prefix — every report query starts from `t.deleted_at IS NULL`.
+  static void _appendFilterConditions(
+    StringBuffer where,
+    List<Variable<Object>> variables,
+    ReportFilter filter,
+  ) {
     void addInClause(String column, Iterable<String> values) {
       final list = values.toList();
       if (list.isEmpty) return;
@@ -418,16 +514,6 @@ class ReportsDao extends DatabaseAccessor<AppDatabase> with _$ReportsDaoMixin {
       where.write(r" AND t.payee LIKE '%' || ? || '%' ESCAPE '\'");
       variables.add(Variable.withString(_escapeLike(payee)));
     }
-    if (dimension == ReportDimension.payee) {
-      where.write(' AND t.payee IS NOT NULL');
-    }
-
-    final sql =
-        'SELECT $select FROM transactions t$join '
-        'WHERE $where '
-        'GROUP BY $groupBy '
-        'ORDER BY $orderBy';
-    return ReportQuery(sql: sql, variables: variables);
   }
 
   /// Escapes the LIKE wildcards `%` and `_` (and the escape char itself).
@@ -535,5 +621,56 @@ class ReportsDao extends DatabaseAccessor<AppDatabase> with _$ReportsDaoMixin {
           count: row.read<int>('tx_count'),
         ),
     ];
+  }
+
+  /// The single largest [ReportFilter]-matching transaction in
+  /// [currencyCode], or null when nothing matches.
+  ///
+  /// Feeds the reports insights strip ("biggest expense"). The currency
+  /// is never converted — one row is meaningless across currencies, so
+  /// the caller picks one (the strip uses the effective report
+  /// currency). Transfers are excluded unless [filter] explicitly
+  /// includes them, the same default as every other aggregate. Equal
+  /// amounts tie-break toward the earlier [Transactions.occurredAt],
+  /// then the row id, so the result is deterministic.
+  Future<LargestTransaction?> largestTransaction(
+    ReportFilter filter, {
+    required String currencyCode,
+  }) async {
+    final variables = <Variable<Object>>[];
+    final where = StringBuffer('t.deleted_at IS NULL');
+    _appendFilterConditions(where, variables, filter);
+    where.write(' AND t.currency_code = ?');
+    variables.add(Variable.withString(currencyCode));
+    final rows = await attachedDatabase
+        .customSelect(
+          'SELECT t.id AS transaction_id, '
+          't.amount_minor AS amount_minor, '
+          't.currency_code AS currency_code, '
+          't.occurred_at AS occurred_at, '
+          't.payee AS payee, '
+          't.note AS note, '
+          't.category_id AS category_id, '
+          'c.name AS category_name '
+          'FROM transactions t '
+          'LEFT JOIN categories c ON c.id = t.category_id '
+          'WHERE $where '
+          'ORDER BY t.amount_minor DESC, t.occurred_at ASC, t.id ASC '
+          'LIMIT 1',
+          variables: variables,
+        )
+        .get();
+    if (rows.isEmpty) return null;
+    final row = rows.single;
+    return LargestTransaction(
+      transactionId: row.read<String>('transaction_id'),
+      amountMinor: row.read<int>('amount_minor'),
+      currencyCode: row.read<String>('currency_code'),
+      occurredAt: row.read<DateTime>('occurred_at'),
+      payee: row.read<String?>('payee'),
+      note: row.read<String?>('note'),
+      categoryId: row.read<String?>('category_id'),
+      categoryName: row.read<String?>('category_name'),
+    );
   }
 }

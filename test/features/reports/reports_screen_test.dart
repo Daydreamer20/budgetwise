@@ -2,6 +2,7 @@ import 'package:budgetwise/core/database/daos/reports_dao.dart';
 import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
+import 'package:budgetwise/features/reports/domain/insights.dart';
 import 'package:budgetwise/features/reports/domain/net_worth_series.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
@@ -10,6 +11,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 
 final _month = DatePeriod(start: DateTime(2026, 9), end: DateTime(2026, 10));
 
@@ -90,6 +92,61 @@ List<CurrencyNetWorthSeries> _netWorth() => [
   ),
 ];
 
+/// The insights fixture: 10000 USD spend over September 2026 (30 days),
+/// so the average is 333 minor ($3.33); the biggest expense is the
+/// 5000 'Jollibee' row.
+InsightsView _insights() => buildInsightsView(
+  expenseByCategory: [
+    const CategoryTotal(
+      categoryId: 'c1',
+      categoryName: 'Food',
+      currencyCode: 'USD',
+      totalMinor: 6000,
+      count: 2,
+    ),
+    const CategoryTotal(
+      categoryId: 'c2',
+      categoryName: 'Transport',
+      currencyCode: 'USD',
+      totalMinor: 4000,
+      count: 1,
+    ),
+  ],
+  expenseByDay: [
+    DayTotal(
+      day: DateTime(2026, 9, 5),
+      currencyCode: 'USD',
+      totalMinor: 2000,
+      count: 1,
+    ),
+    DayTotal(
+      day: DateTime(2026, 9, 6),
+      currencyCode: 'USD',
+      totalMinor: 8000,
+      count: 2,
+    ),
+  ],
+  biggestExpense: LargestTransaction(
+    transactionId: 't-1',
+    amountMinor: 5000,
+    currencyCode: 'USD',
+    occurredAt: DateTime(2026, 9, 6),
+    payee: 'Jollibee',
+    categoryId: 'c1',
+    categoryName: 'Food',
+  ),
+  period: customPeriod(DateTime(2026, 9), DateTime(2026, 9, 30)),
+  currencyCode: 'USD',
+);
+
+InsightsView _emptyInsights() => buildInsightsView(
+  expenseByCategory: const [],
+  expenseByDay: const [],
+  biggestExpense: null,
+  period: customPeriod(DateTime(2026, 9), DateTime(2026, 9, 30)),
+  currencyCode: 'USD',
+);
+
 /// Pumps [ReportsScreen] with the chart providers overridden by fixtures.
 ///
 /// [currencies] controls the currency selector segments; the remaining
@@ -102,6 +159,7 @@ Future<void> _pumpReports(
   DailySpendView? dailySpend,
   BudgetOverlayView? overlay,
   List<CurrencyNetWorthSeries>? netWorth,
+  InsightsView? insights,
   // When true, the budget overlay provider yields null (no budgets exist),
   // so the card shows the create-a-budget prompt.
   bool noBudgetOverlay = false,
@@ -124,6 +182,9 @@ Future<void> _pumpReports(
         ),
         netWorthTrendViewProvider.overrideWithValue(
           AsyncValue.data(netWorth ?? _netWorth()),
+        ),
+        insightsViewProvider.overrideWithValue(
+          AsyncValue.data(insights ?? _insights()),
         ),
         activeBudgetsProvider.overrideWithValue(const AsyncValue.data([])),
       ],
@@ -249,6 +310,79 @@ void main() {
         find.text('Create a budget to see spend against it.'),
         findsOneWidget,
       );
+    });
+
+    testWidgets('insights strip renders the four tiles with fixture data', (
+      tester,
+    ) async {
+      await _pumpReports(tester);
+      await _scrollToCard(tester, 'Insights');
+
+      // Tile labels.
+      for (final label in [
+        'Avg daily spend',
+        'Biggest expense',
+        'Top category',
+        'Busiest day',
+      ]) {
+        expect(find.text(label, skipOffstage: false), findsOneWidget);
+      }
+
+      // Tile values, scoped to each tile so overlapping amounts in the
+      // chart cards can't collide.
+      final avg = find.byKey(const Key('insightTile-avgDaily'));
+      expect(avg, findsOneWidget);
+      expect(
+        find.descendant(of: avg, matching: find.text(r'$3.33')),
+        findsOneWidget,
+      );
+
+      final biggest = find.byKey(const Key('insightTile-biggest'));
+      expect(biggest, findsOneWidget);
+      expect(
+        find.descendant(of: biggest, matching: find.text(r'$50.00')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: biggest, matching: find.text('Jollibee')),
+        findsOneWidget,
+      );
+
+      final top = find.byKey(const Key('insightTile-topCategory'));
+      expect(top, findsOneWidget);
+      expect(
+        find.descendant(of: top, matching: find.text('Food')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: top, matching: find.text(r'$60.00')),
+        findsOneWidget,
+      );
+
+      final busy = find.byKey(const Key('insightTile-busiestDay'));
+      expect(busy, findsOneWidget);
+      final busyDate = DateFormat.yMMMd('en').format(DateTime(2026, 9, 6));
+      expect(
+        find.descendant(of: busy, matching: find.text(busyDate)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: busy, matching: find.text(r'$80.00')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('insights strip shows the empty state when there is no spend', (
+      tester,
+    ) async {
+      await _pumpReports(tester, insights: _emptyInsights());
+      await _scrollToCard(tester, 'Insights');
+
+      expect(
+        find.byKey(const Key('insightTile-avgDaily'), skipOffstage: false),
+        findsNothing,
+      );
+      expect(find.text('No data for this period yet.'), findsOneWidget);
     });
   });
 }

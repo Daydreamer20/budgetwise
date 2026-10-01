@@ -728,4 +728,124 @@ void main() {
       },
     );
   });
+
+  group('ReportsDao.largestTransaction', () {
+    test('returns the largest matching row with its details', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      await _seedDataset(db);
+
+      final biggest = await db.reportsDao.largestTransaction(
+        ReportFilter(
+          period: _september2026(),
+          types: const {TransactionType.expense},
+        ),
+        currencyCode: 'PHP',
+      );
+
+      expect(biggest, isNotNull);
+      expect(biggest!.amountMinor, 20000);
+      expect(biggest.currencyCode, 'PHP');
+      expect(biggest.occurredAt, DateTime(2026, 9, 6));
+      expect(biggest.payee, 'Jollibee');
+      expect(biggest.categoryName, 'Food');
+    });
+
+    test('excludes transfers unless explicitly included', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      await _seedDataset(db);
+
+      // The 25000 PHP transfer is larger than the biggest expense
+      // (20000) — the default filter must still return the expense.
+      final expense = await db.reportsDao.largestTransaction(
+        ReportFilter(
+          period: _september2026(),
+          types: const {TransactionType.expense},
+        ),
+        currencyCode: 'PHP',
+      );
+      expect(expense!.amountMinor, 20000);
+
+      final transfer = await db.reportsDao.largestTransaction(
+        ReportFilter(
+          period: _september2026(),
+          types: const {TransactionType.transfer},
+        ),
+        currencyCode: 'PHP',
+      );
+      expect(transfer!.amountMinor, 25000);
+      expect(transfer.payee, isNull);
+      expect(transfer.categoryName, isNull);
+    });
+
+    test('scopes to the requested currency without converting', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      await _seedDataset(db);
+
+      final biggest = await db.reportsDao.largestTransaction(
+        ReportFilter(
+          period: _september2026(),
+          types: const {TransactionType.expense},
+        ),
+        currencyCode: 'USD',
+      );
+      expect(biggest!.amountMinor, 8000);
+      expect(biggest.payee, 'Uber');
+    });
+
+    test('equal amounts tie-break toward the earlier date', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      final ids = await _seedDataset(db);
+
+      // Matches the dataset's existing 20000 expense (2026-09-06).
+      await db.transactionsDao.createTransaction(
+        type: TransactionType.expense,
+        amountMinor: 20000,
+        currencyCode: 'PHP',
+        accountId: ids.cash,
+        categoryId: ids.food,
+        payee: 'TieTest',
+        occurredAt: DateTime(2026, 9, 7),
+      );
+
+      final biggest = await db.reportsDao.largestTransaction(
+        ReportFilter(
+          period: _september2026(),
+          types: const {TransactionType.expense},
+        ),
+        currencyCode: 'PHP',
+      );
+      expect(biggest!.amountMinor, 20000);
+      expect(biggest.occurredAt, DateTime(2026, 9, 6));
+      expect(biggest.payee, 'Jollibee');
+    });
+
+    test('returns null when nothing matches', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      await _seedDataset(db);
+
+      // A currency with no rows at all.
+      expect(
+        await db.reportsDao.largestTransaction(
+          const ReportFilter(),
+          currencyCode: 'EUR',
+        ),
+        isNull,
+      );
+      // A period holding only the soft-deleted row.
+      expect(
+        await db.reportsDao.largestTransaction(
+          ReportFilter(
+            period: customPeriod(DateTime(2026, 9, 25), DateTime(2026, 9, 25)),
+          ),
+          currencyCode: 'PHP',
+        ),
+        isNull,
+      );
+    });
+  });
 }

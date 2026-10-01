@@ -6,6 +6,7 @@ import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/budgets/data/budget_spend.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
+import 'package:budgetwise/features/reports/domain/insights.dart';
 import 'package:budgetwise/features/reports/domain/net_worth_series.dart';
 import 'package:budgetwise/features/reports/domain/period_comparison.dart';
 import 'package:budgetwise/features/reports/domain/report_periods.dart';
@@ -329,4 +330,68 @@ final FutureProvider<List<CurrencyNetWorthSeries>?> netWorthTrendViewProvider =
         period: window,
       );
       return series.where((s) => s.currencyCode == currency).toList();
+    });
+
+/// Expense totals by category over the insights window (the strip's
+/// source).
+///
+/// The window is the bounded report window — the strip needs a finite
+/// day count for the average, and "all time" is bounded to the last 12
+/// month-start-day months, like the daily-spend card.
+final FutureProvider<List<CategoryTotal>> insightsCategoryExpenseProvider =
+    FutureProvider<List<CategoryTotal>>((ref) {
+      final dao = ref.watch(reportsDaoProvider);
+      final window = ref.watch(reportBoundedWindowProvider);
+      return dao.sumByCategory(
+        ReportFilter(period: window, types: const {TransactionType.expense}),
+      );
+    });
+
+/// Per-day expense totals over the insights window (the strip's source).
+final FutureProvider<List<DayTotal>> insightsDailyExpenseProvider =
+    FutureProvider<List<DayTotal>>((ref) {
+      final dao = ref.watch(reportsDaoProvider);
+      final window = ref.watch(reportBoundedWindowProvider);
+      return dao.sumByDay(
+        ReportFilter(period: window, types: const {TransactionType.expense}),
+      );
+    });
+
+/// The single largest expense row in the insights window and the
+/// effective currency; null when there is no spend.
+final FutureProvider<LargestTransaction?> insightsBiggestExpenseProvider =
+    FutureProvider<LargestTransaction?>((ref) {
+      final dao = ref.watch(reportsDaoProvider);
+      final window = ref.watch(reportBoundedWindowProvider);
+      final currency = ref.watch(effectiveReportCurrencyProvider);
+      if (currency == null) return null;
+      return dao.largestTransaction(
+        ReportFilter(period: window, types: const {TransactionType.expense}),
+        currencyCode: currency,
+      );
+    });
+
+/// The insights strip view model; null when there is no currency.
+///
+/// Every figure derives from the pre-aggregated providers above via the
+/// pure [buildInsightsView] — the strip widget only formats and lays
+/// out. Recomputes whenever the period selection (hence the bounded
+/// window) or the currency changes.
+final FutureProvider<InsightsView?> insightsViewProvider =
+    FutureProvider<InsightsView?>((ref) async {
+      final window = ref.watch(reportBoundedWindowProvider);
+      final currency = ref.watch(effectiveReportCurrencyProvider);
+      if (currency == null) return null;
+      final byCategory = await ref.watch(
+        insightsCategoryExpenseProvider.future,
+      );
+      final byDay = await ref.watch(insightsDailyExpenseProvider.future);
+      final biggest = await ref.watch(insightsBiggestExpenseProvider.future);
+      return buildInsightsView(
+        expenseByCategory: byCategory,
+        expenseByDay: byDay,
+        biggestExpense: biggest,
+        period: window,
+        currencyCode: currency,
+      );
     });
