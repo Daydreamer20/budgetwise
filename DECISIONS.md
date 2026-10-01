@@ -133,3 +133,27 @@ Format: date, decision, alternatives considered, reason. New packages MUST be lo
 - Decision: in widget tests, one-shot row reads use the DAO's future getters (e.g. `getBudget`) — never `watchX(...).first`. Proven by the `budgetViewProvider` golden test: `await db.budgetsDao.watchBudgetById(budgetId).first` completed, but every subsequent `tester.pump()` and drift write hung forever (infinite microtask loop in the FakeAsync zone after the watch subscription cancelled).
 - Alternatives: `.first` with a timeout (timeouts never fire in FakeAsync — the clock only advances on `pump`).
 - Reason: same family as the reorder-test lesson (2026-10-01) — drift stream teardown races the fake-async loop. Long-lived watch subscriptions inside providers are unaffected (the Budgets screen tests pump them fine); only the cancel-after-first-event pattern wedges. Production code is unaffected — this is a test-harness-only interaction.
+
+## 2026-10-01 — Widget tests: size the viewport when new content pushes rows below the fold
+
+- Decision: when a screen legitimately grows taller (e.g. the dashboard budget card added above the recent list), set `tester.view.physicalSize` taller in the affected test and `resetPhysicalSize()` in cleanup — `ListView` only builds visible children, so `find` can't see below-the-fold rows on the default 600px test surface. Proven by the dashboard "recent list is capped" test: 5 tiles seeded, only 3 built, with zero data issues (`recent.length` was 5 in every build).
+- Alternatives: `scrollUntilVisible` per row (works for positive assertions but cacheExtent can build the "should be absent" row and break negative assertions).
+- Reason: the taller surface keeps the test's original assertions byte-for-byte; scrolling changes what exists in the tree and makes capped-list assertions fragile.
+
+## 2026-10-01 — Dashboard budget card placement and derivation
+
+- Decision: the dashboard budget card (Phase 2, Task 4, `features/dashboard/data/dashboard_budgets_providers.dart` + `dashboard_screen.dart`) sits **above** the period summary card — the safe-to-spend figure is the most actionable number on the screen — and derives everything from Task 3's `budgetViewProvider` family via a plain `Provider` (not a second stream): `dashboardBudgetsProvider` watches `activeBudgetsProvider` plus one family per budget and re-derives synchronously on every watched emission, so adds/edits/deletes/undos update the card live. Nothing recomputes progress a second way.
+- Alternatives: a `StreamProvider` with its own manual combine-latest (redundant — `budgetViewProvider` already combines); ranking inside the budgets data layer (the ranking is a dashboard concern, not a budgets one).
+- Reason: the two-level family already solves the hard reactive plumbing; the dashboard layer only ranks and sums, keeping one source of truth for progress.
+
+## 2026-10-01 — Dashboard risk ranking: over → warning → on-track, percent-used descending
+
+- Decision: pure `rankBudgetsByRisk` orders budget views by risk group first — `BudgetHealth.over` (spent > effective), then `BudgetHealth.warning` (≥ 8000 bps used OR behind-pacing), then `BudgetHealth.onTrack` — reusing Task 3's `budgetHealth` so the dashboard ranks exactly what the budgets screen colors; within a group, higher `percentUsedBasisPoints` first; ties broken by budget name for a stable order.
+- Alternatives: percent-used alone (misses the behind-pace case that the health rule deliberately catches); days-remaining as a factor (conflates urgency with risk — a nearly-full period with little spend is not risky).
+- Reason: group-then-percent surfaces the budgets that need action first, and reusing `budgetHealth` keeps the dashboard and budgets screens telling one story.
+
+## 2026-10-01 — "Safe to spend today" formula: clamped per-budget daily pace, per currency
+
+- Decision: `safeToSpendByCurrency` = for each eligible budget, `max(remainingMinor, 0) ~/ daysRemaining`, summed per currency code. `remainingMinor` (`effectiveBudget − spent`, so rollover carry is included) and `daysRemaining` come from the canonical period's `BudgetProgress`; eligible = active and non-archived (the `activeBudgetsProvider` set) with `daysRemaining > 0`. Integer minor units end-to-end; the per-budget division truncates toward zero (both operands non-negative after the clamp, so this is a plain floor — a budget never suggests spending a fraction of a cent). An over-budget budget contributes 0, never a negative number (no "borrowing" from other budgets' room); a budget whose period is over contributes nothing; every eligible currency gets a row even when its total is 0.
+- Alternatives: `remaining ~/ daysRemaining` without the clamp (one blown budget would drag the whole figure down and suggest the user must "unspend"); dividing the summed totals instead of per budget (hides which budgets are exhausted); doubles (banned by the money rules).
+- Reason: per-budget clamping keeps the figure a realistic daily pace — the over-budget budget is already flagged red in the same card, so its punishment is visibility, not a distorted total. Truncation-toward-zero is the conservative direction: it never overstates what is safe.

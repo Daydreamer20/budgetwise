@@ -379,6 +379,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t load the dashboard — please try again';
 
   @override
+  String get dashBudgetsTitle => 'Budgets';
+
+  @override
+  String get dashSafeToSpendTitle => 'Safe to spend today';
+
+  @override
+  String get dashRemaining => 'Remaining';
+
+  @override
+  String get dashSeeAllBudgets => 'See all budgets';
+
+  @override
+  String get dashNoBudgetsTitle => 'No budgets yet';
+
+  @override
+  String get dashNoBudgetsBody =>
+      'Create a budget to track your spending against a plan.';
+
+  @override
+  String get dashCreateBudget => 'Create your first budget';
+
+  @override
   String get txQuickAdd => 'Quick add';
 
   @override

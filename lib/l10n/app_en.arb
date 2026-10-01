@@ -482,6 +482,34 @@
   "@dashLoadFailed": {
     "description": "Dashboard error message when data fails to load"
   },
+  "dashBudgetsTitle": "Budgets",
+  "@dashBudgetsTitle": {
+    "description": "Title of the dashboard card listing the riskiest budgets"
+  },
+  "dashSafeToSpendTitle": "Safe to spend today",
+  "@dashSafeToSpendTitle": {
+    "description": "Label for the per-currency safe daily spend figure on the dashboard budget card"
+  },
+  "dashRemaining": "Remaining",
+  "@dashRemaining": {
+    "description": "Label before the remaining budget amount on a dashboard budget row"
+  },
+  "dashSeeAllBudgets": "See all budgets",
+  "@dashSeeAllBudgets": {
+    "description": "Link from the dashboard budget card to the full budgets screen"
+  },
+  "dashNoBudgetsTitle": "No budgets yet",
+  "@dashNoBudgetsTitle": {
+    "description": "Title of the dashboard empty state when no budgets exist"
+  },
+  "dashNoBudgetsBody": "Create a budget to track your spending against a plan.",
+  "@dashNoBudgetsBody": {
+    "description": "Body of the dashboard empty state when no budgets exist"
+  },
+  "dashCreateBudget": "Create your first budget",
+  "@dashCreateBudget": {
+    "description": "CTA on the dashboard empty state opening the budget editor"
+  },
   "txQuickAdd": "Quick add",
   "@txQuickAdd": {
     "description": "Title of the quick-add bottom sheet"

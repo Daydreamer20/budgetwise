@@ -126,6 +126,11 @@ void main() {
     });
 
     testWidgets('recent list is capped and see-all navigates', (tester) async {
+      // The budget card above the summary pushes tiles below the default
+      // 600px test viewport, and ListView only builds visible children —
+      // use a taller surface so all tiles exist for the assertions.
+      tester.view.physicalSize = const Size(800, 1600);
+      tester.view.devicePixelRatio = 1.0;
       final db = openTestDatabase();
       final seed = await _seed(db, transactionCount: 6);
       final (_, router) = await _pumpScreen(tester, db);
@@ -143,6 +148,7 @@ void main() {
         expect(router.state.matchedLocation, '/transactions');
         expect(find.text('transactions page'), findsOneWidget);
       } finally {
+        tester.view.resetPhysicalSize();
         await _closeDatabase(tester, db);
       }
     });

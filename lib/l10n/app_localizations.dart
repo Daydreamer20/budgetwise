@@ -778,6 +778,48 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load the dashboard — please try again'**
   String get dashLoadFailed;
 
+  /// Title of the dashboard card listing the riskiest budgets
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get dashBudgetsTitle;
+
+  /// Label for the per-currency safe daily spend figure on the dashboard budget card
+  ///
+  /// In en, this message translates to:
+  /// **'Safe to spend today'**
+  String get dashSafeToSpendTitle;
+
+  /// Label before the remaining budget amount on a dashboard budget row
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get dashRemaining;
+
+  /// Link from the dashboard budget card to the full budgets screen
+  ///
+  /// In en, this message translates to:
+  /// **'See all budgets'**
+  String get dashSeeAllBudgets;
+
+  /// Title of the dashboard empty state when no budgets exist
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets yet'**
+  String get dashNoBudgetsTitle;
+
+  /// Body of the dashboard empty state when no budgets exist
+  ///
+  /// In en, this message translates to:
+  /// **'Create a budget to track your spending against a plan.'**
+  String get dashNoBudgetsBody;
+
+  /// CTA on the dashboard empty state opening the budget editor
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first budget'**
+  String get dashCreateBudget;
+
   /// Title of the quick-add bottom sheet
   ///
   /// In en, this message translates to:

@@ -6,6 +6,12 @@ import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
+import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
+import 'package:budgetwise/features/budgets/domain/budget_progress.dart';
+import 'package:budgetwise/features/budgets/presentation/budget_editor_sheet.dart';
+import 'package:budgetwise/features/budgets/presentation/budget_format.dart';
+import 'package:budgetwise/features/budgets/presentation/budget_progress_bar.dart';
+import 'package:budgetwise/features/dashboard/data/dashboard_budgets_providers.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
 import 'package:budgetwise/features/transactions/domain/transaction_groups.dart';
@@ -92,6 +98,7 @@ class _DashboardBody extends ConsumerWidget {
     };
     return ListView(
       children: [
+        const _BudgetCardSection(),
         _SummaryCard(accounts: accounts),
         const _RecentSectionHeader(),
         for (final transaction in recent)
@@ -238,6 +245,237 @@ class _RecentSectionHeader extends StatelessWidget {
             child: Text(l10n.dashSeeAll),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Budget card: top budgets by risk plus the per-currency
+/// "safe to spend today" figure.
+///
+/// Sits above the period summary card — it is the most actionable number
+/// on the screen. Reuses the per-budget progress views from
+/// [budgetViewProvider] via [dashboardBudgetsProvider]; nothing is
+/// recomputed a second way. While any piece is still loading the section
+/// renders nothing; with no active budgets it renders [_NoBudgetsCta].
+class _BudgetCardSection extends ConsumerWidget {
+  /// Creates the section.
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final budgets = ref.watch(dashboardBudgetsProvider);
+    if (budgets == null) return const SizedBox.shrink();
+    if (budgets.topByRisk.isEmpty) return const _NoBudgetsCta();
+    return Card(
+      key: const Key('dashBudgetsCard'),
+      margin: const EdgeInsets.all(AppSpacing.md),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.dashBudgetsTitle, style: theme.textTheme.titleMedium),
+            const SizedBox(height: AppSpacing.sm),
+            _SafeToSpendBlock(safeToSpend: budgets.safeToSpendByCurrency),
+            for (final view in budgets.topByRisk) _BudgetRow(view: view),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                key: const Key('dashBudgetsSeeAll'),
+                onPressed: () => context.go('/budgets'),
+                child: Text(l10n.dashSeeAllBudgets),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The "safe to spend today" figure: one row per currency.
+///
+/// Amounts come from [DashboardBudgets.safeToSpendByCurrency] (minor
+/// units); currency codes are data, not UI strings.
+class _SafeToSpendBlock extends StatelessWidget {
+  /// Creates the block.
+  const new({required this.safeToSpend});
+
+  /// Currency code → safe-to-spend-today in minor units.
+  final Map<String, int> safeToSpend;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final localeTag = Localizations.localeOf(context).toLanguageTag();
+    final codes = safeToSpend.keys.toList()..sort();
+    if (codes.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.dashSafeToSpendTitle, style: theme.textTheme.labelLarge),
+        for (final code in codes)
+          Padding(
+            key: Key('dashSafeToSpend-$code'),
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(code, style: theme.textTheme.bodyMedium),
+                Text(
+                  formatMoney(
+                    Money(
+                      minorUnits: safeToSpend[code] ?? 0,
+                      currencyCode: code,
+                    ),
+                    locale: localeTag,
+                  ),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        const Divider(),
+      ],
+    );
+  }
+}
+
+/// One budget row: name, percent, mini progress bar, remaining.
+///
+/// Tapping opens the budget detail screen; the bar reuses
+/// [BudgetProgressBar] with the Task 3 health colors.
+class _BudgetRow extends StatelessWidget {
+  /// Creates the row.
+  const new({required this.view});
+
+  /// The budget's progress view.
+  final BudgetView view;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final localeTag = Localizations.localeOf(context).toLanguageTag();
+    final budget = view.budget;
+    final progress = view.aggregate.progress;
+    final health = budgetHealth(progress);
+    return InkWell(
+      key: Key('dashBudgetRow-${budget.id}'),
+      onTap: () => context.push('/budgets/${budget.id}'),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    budget.name ?? l10n.budgetUnnamed,
+                    style: theme.textTheme.titleSmall,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Text(
+                  formatBasisPointsPercent(progress.percentUsedBasisPoints),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: budgetHealthColor(health, theme),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            BudgetProgressBar(
+              percentBasisPoints: progress.percentUsedBasisPoints,
+              health: health,
+              height: 6,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(l10n.dashRemaining, style: theme.textTheme.bodySmall),
+                Text(
+                  formatMoney(
+                    Money(
+                      minorUnits: progress.remainingMinor,
+                      currencyCode: budget.currencyCode,
+                    ),
+                    locale: localeTag,
+                  ),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: health == BudgetHealth.over
+                        ? theme.colorScheme.error
+                        : null,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Compact empty state for the dashboard budgets section.
+///
+/// Shown when there are no active budgets; the CTA opens the budget
+/// editor sheet.
+class _NoBudgetsCta extends StatelessWidget {
+  /// Creates the CTA card.
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Card(
+      key: const Key('dashBudgetsEmpty'),
+      margin: const EdgeInsets.all(AppSpacing.md),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    l10n.dashNoBudgetsTitle,
+                    style: theme.textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    l10n.dashNoBudgetsBody,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            FilledButton.tonal(
+              key: const Key('dashNoBudgetsCta'),
+              onPressed: () => unawaited(
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (_) => const BudgetEditorSheet(),
+                ),
+              ),
+              child: Text(l10n.dashCreateBudget),
+            ),
+          ],
+        ),
       ),
     );
   }
