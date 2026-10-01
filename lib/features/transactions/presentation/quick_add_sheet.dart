@@ -9,9 +9,11 @@ import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_decimal.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/accounts/domain/account_balance.dart';
 import 'package:budgetwise/features/accounts/presentation/account_format.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
 import 'package:budgetwise/features/transactions/data/transfer_service.dart';
 import 'package:budgetwise/features/transactions/domain/amount_keypad.dart';
@@ -399,7 +401,8 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
         destination.currencyCode != currencyCode;
 
     // Converted-amount preview for cross-currency transfers, computed with
-    // the same exact math the balance use case applies.
+    // the same exact math the balance use case applies. Masked like every
+    // other amount while privacy mode is on.
     String? receivedPreview;
     final rateText = _rateController.text.trim();
     if (crossCurrency &&
@@ -409,11 +412,17 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
         keypad.minorUnits,
         rateText,
       );
+      final privacyMode = ref.watch(privacyModeProvider).value ?? false;
       receivedPreview = l10n.txReceives(
-        formatMoney(
-          Money(minorUnits: received, currencyCode: destination.currencyCode),
-          locale: localeTag,
-        ),
+        privacyMode
+            ? privacyMaskedAmount
+            : formatMoney(
+                Money(
+                  minorUnits: received,
+                  currencyCode: destination.currencyCode,
+                ),
+                locale: localeTag,
+              ),
       );
     }
 
@@ -440,11 +449,9 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
-            formatMoney(
-              Money(minorUnits: keypad.minorUnits, currencyCode: currencyCode),
-              locale: localeTag,
-            ),
+          MoneyText(
+            minorUnits: keypad.minorUnits,
+            currencyCode: currencyCode,
             key: const Key('quickAddAmount'),
             style: theme.textTheme.displaySmall,
             textAlign: TextAlign.center,

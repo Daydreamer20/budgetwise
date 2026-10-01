@@ -12,6 +12,7 @@ import 'package:budgetwise/features/budgets/domain/budget_progress.dart';
 import 'package:budgetwise/features/budgets/presentation/budget_editor_sheet.dart';
 import 'package:budgetwise/features/budgets/presentation/budget_format.dart';
 import 'package:budgetwise/features/budgets/presentation/budget_progress_bar.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -286,13 +287,13 @@ class _SectionTitle extends StatelessWidget {
 }
 
 /// Header card: period, animated bar, spent/available, pacing, extras.
-class _ProgressHeader extends StatelessWidget {
+class _ProgressHeader extends ConsumerWidget {
   const new({required this.view});
 
   final BudgetView view;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final localeTag = Localizations.localeOf(context).toLanguageTag();
     final theme = Theme.of(context);
@@ -300,11 +301,14 @@ class _ProgressHeader extends StatelessWidget {
     final health = budgetHealth(progress);
     final healthColor = budgetHealthColor(health, theme);
     final currencyCode = view.budget.currencyCode;
+    final privacyMode = ref.watch(privacyModeProvider).value ?? false;
 
-    String money(int minor) => formatMoney(
-      Money(minorUnits: minor, currencyCode: currencyCode),
-      locale: localeTag,
-    );
+    String money(int minor) => privacyMode
+        ? privacyMaskedAmount
+        : formatMoney(
+            Money(minorUnits: minor, currencyCode: currencyCode),
+            locale: localeTag,
+          );
 
     return Card(
       child: Padding(
@@ -430,7 +434,7 @@ class _StatRow extends StatelessWidget {
 }
 
 /// One per-category allocation line with a mini progress bar.
-class _CategoryProgressLine extends StatelessWidget {
+class _CategoryProgressLine extends ConsumerWidget {
   const new({
     required this.line,
     required this.categoryName,
@@ -442,15 +446,18 @@ class _CategoryProgressLine extends StatelessWidget {
   final String currencyCode;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final localeTag = Localizations.localeOf(context).toLanguageTag();
     final theme = Theme.of(context);
     final health = line.overBudget ? BudgetHealth.over : BudgetHealth.onTrack;
-    String money(int minor) => formatMoney(
-      Money(minorUnits: minor, currencyCode: currencyCode),
-      locale: localeTag,
-    );
+    final privacyMode = ref.watch(privacyModeProvider).value ?? false;
+    String money(int minor) => privacyMode
+        ? privacyMaskedAmount
+        : formatMoney(
+            Money(minorUnits: minor, currencyCode: currencyCode),
+            locale: localeTag,
+          );
     return ListTile(
       leading: const Icon(Icons.label_outline),
       title: Text(categoryName ?? line.categoryId),
@@ -483,7 +490,7 @@ class _CategoryProgressLine extends StatelessWidget {
 }
 
 /// One period-history row: range, spent vs effective, remaining.
-class _HistoryLine extends StatelessWidget {
+class _HistoryLine extends ConsumerWidget {
   const new({
     required this.entry,
     required this.periodType,
@@ -495,15 +502,18 @@ class _HistoryLine extends StatelessWidget {
   final String currencyCode;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final localeTag = Localizations.localeOf(context).toLanguageTag();
     final theme = Theme.of(context);
     final health = entry.overBudget ? BudgetHealth.over : BudgetHealth.onTrack;
-    String money(int minor) => formatMoney(
-      Money(minorUnits: minor, currencyCode: currencyCode),
-      locale: localeTag,
-    );
+    final privacyMode = ref.watch(privacyModeProvider).value ?? false;
+    String money(int minor) => privacyMode
+        ? privacyMaskedAmount
+        : formatMoney(
+            Money(minorUnits: minor, currencyCode: currencyCode),
+            locale: localeTag,
+          );
     // Basis points of spent vs effective for the mini bar (integer math).
     final bps = entry.effectiveMinor > 0
         ? (entry.spentMinor * 10000) ~/ entry.effectiveMinor

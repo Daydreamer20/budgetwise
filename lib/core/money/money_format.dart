@@ -1,6 +1,13 @@
+import 'dart:math' as math;
+
 import 'package:budgetwise/core/money/currency.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:intl/intl.dart';
+
+/// Placeholder rendered in place of every money amount while privacy
+/// mode is on (PLAN.md L2). A symbol, not a word, so it needs no
+/// localization and never leaks magnitude (unlike `***.**`).
+const String privacyMaskedAmount = '•••';
 
 /// Formats [money] for display in [locale] (defaults to the system locale).
 ///
@@ -57,4 +64,15 @@ int _pow10(int n) {
     result *= 10;
   }
   return result;
+}
+
+/// Compact display form (e.g. `1.2K`) for chart axis labels: major units
+/// via [NumberFormat.compact], without a currency symbol.
+///
+/// The `double` conversion is display-only — all money math stays in
+/// integer minor units upstream of this function.
+String formatCompactMoney(Money money, {String? locale}) {
+  final digits = Currencies.of(money.currencyCode)?.fractionDigits ?? 2;
+  final major = money.minorUnits / math.pow(10, digits);
+  return NumberFormat.compact(locale: locale).format(major);
 }

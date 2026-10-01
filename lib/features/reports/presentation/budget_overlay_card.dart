@@ -1,12 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:budgetwise/core/database/app_database.dart';
+import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
 import 'package:budgetwise/features/reports/presentation/chart_format.dart';
 import 'package:budgetwise/features/reports/presentation/report_card.dart';
 import 'package:budgetwise/features/reports/presentation/report_line_chart.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -90,38 +92,30 @@ class _BudgetPicker extends ConsumerWidget {
   }
 }
 
-class _OverlayBody extends StatelessWidget {
+class _OverlayBody extends ConsumerWidget {
   const new({required this.view});
 
   final BudgetOverlayView view;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final scheme = Theme.of(context).colorScheme;
     final spendColor = expenseChartColor(scheme);
     final budgetColor = budgetLineChartColor(scheme);
+    final privacyMode = ref.watch(privacyModeProvider).value ?? false;
     final maxMinor = math.max(view.spentTotalMinor, view.budgetLineMinor);
     final maxY = maxMinor <= 0 ? 1.0 : maxMinor * 1.15;
-    final spentText = formatMinor(
-      view.spentTotalMinor,
-      view.currencyCode,
-      locale,
-    );
-    final budgetText = formatMinor(
-      view.budgetLineMinor,
-      view.currencyCode,
-      locale,
-    );
     return Column(
       children: [
         ReportLineChart(
           maxY: maxY,
           labelInterval: (view.points.length / 6).ceil().clamp(1, 31),
           bottomLabel: (index) => view.points[index].date.day.toString(),
-          leftLabel: (value) =>
-              compactMinor(value.round(), view.currencyCode, locale),
+          leftLabel: (value) => privacyMode
+              ? privacyMaskedAmount
+              : compactMinor(value.round(), view.currencyCode, locale),
           lines: [
             ReportLine(
               color: spendColor,
@@ -149,12 +143,14 @@ class _OverlayBody extends StatelessWidget {
         LegendRow(
           color: spendColor,
           label: l10n.reportsSpent,
-          amount: spentText,
+          minorUnits: view.spentTotalMinor,
+          currencyCode: view.currencyCode,
         ),
         LegendRow(
           color: budgetColor,
           label: l10n.reportsBudget,
-          amount: budgetText,
+          minorUnits: view.budgetLineMinor,
+          currencyCode: view.currencyCode,
         ),
       ],
     );

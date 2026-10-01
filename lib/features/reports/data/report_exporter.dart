@@ -32,18 +32,23 @@ class ReportExporter {
   ///
   /// [fonts] embeds subset TTFs so currency symbols like ₱ render; null
   /// falls back to the pdf package's built-in fonts.
+  ///
+  /// [privacyEnabled] masks every amount in the PDF body with the privacy
+  /// mask; chart screenshots already mask themselves via the providers.
   Future<Uint8List> generatePdf({
     required ReportExportData data,
     required Map<ReportChartSlot, Uint8List> chartImages,
     required ReportExportStrings strings,
     required String locale,
     ReportPdfFonts? fonts,
+    bool privacyEnabled = false,
   }) => buildReportPdf(
     data: data,
     chartImages: chartImages,
     strings: strings,
     locale: locale,
     fonts: fonts,
+    privacyEnabled: privacyEnabled,
   ).save();
 
   /// Opens the platform share sheet with the PDF [bytes].

@@ -12,6 +12,7 @@ import 'package:budgetwise/features/calendar/domain/calendar_heat.dart';
 import 'package:budgetwise/features/calendar/presentation/calendar_day_sheet.dart';
 import 'package:budgetwise/features/calendar/presentation/calendar_screen.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
 import 'package:budgetwise/features/transactions/presentation/transaction_detail_sheet.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
@@ -115,6 +116,9 @@ Future<void> _pumpCalendar(
         .overrideWithValue(AsyncValue.data([_food])),
     categoriesStreamProvider(CategoryKind.income)
         .overrideWithValue(const AsyncValue.data([])),
+    // MoneyText reads the privacy flag; pin it off so fixture amounts
+    // render normally without touching the database.
+    privacyModeProvider.overrideWithValue(const AsyncValue.data(false)),
   ];
   for (final entry in dayTransactions.entries) {
     overrides.add(
@@ -228,6 +232,9 @@ void main() {
                 .overrideWithValue(const AsyncValue.data([])),
             calendarDayTransactionsProvider(day)
                 .overrideWithValue(AsyncValue.data([tx1])),
+            // MoneyText reads the privacy flag; pin it off so fixture
+            // amounts render normally without touching the database.
+            privacyModeProvider.overrideWithValue(const AsyncValue.data(false)),
             transactionStreamProvider('t-1')
                 .overrideWithValue(AsyncValue.data(tx1)),
           ],

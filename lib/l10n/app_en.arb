@@ -1252,5 +1252,17 @@
   "reportsExportCharts": "Charts",
   "@reportsExportCharts": {
     "description": "Header of the chart-images section in the exported PDF"
+  },
+  "privacyToggleOn": "Hide amounts",
+  "@privacyToggleOn": {
+    "description": "Tooltip of the dashboard privacy-mode toggle when amounts are currently visible"
+  },
+  "privacyToggleOff": "Show amounts",
+  "@privacyToggleOff": {
+    "description": "Tooltip of the dashboard privacy-mode toggle when amounts are currently hidden"
+  },
+  "privacyToggleDescription": "Hide all money amounts in the app. Tap again to show them.",
+  "@privacyToggleDescription": {
+    "description": "Accessibility description of the dashboard privacy-mode toggle"
   }
 }

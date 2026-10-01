@@ -1,10 +1,13 @@
+import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/utils/periods.dart';
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/period_comparison.dart';
 import 'package:budgetwise/features/reports/domain/report_periods.dart';
 import 'package:budgetwise/features/reports/presentation/chart_format.dart';
 import 'package:budgetwise/features/reports/presentation/report_card.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,6 +52,7 @@ class _ComparisonBody extends ConsumerWidget {
     final localeTag = Localizations.localeOf(context).toLanguageTag();
     final theme = Theme.of(context);
     final mode = ref.watch(reportComparisonModeProvider);
+    final privacyMode = ref.watch(privacyModeProvider).value ?? false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -108,6 +112,7 @@ class _ComparisonBody extends ConsumerWidget {
                 context: context,
                 l10n: l10n,
                 localeTag: localeTag,
+                privacyMode: privacyMode,
                 label: l10n.txMonthIncome,
                 row: view.income,
                 // Higher income is better.
@@ -117,6 +122,7 @@ class _ComparisonBody extends ConsumerWidget {
                 context: context,
                 l10n: l10n,
                 localeTag: localeTag,
+                privacyMode: privacyMode,
                 label: l10n.txMonthExpenses,
                 row: view.expense,
                 // Lower spend is better.
@@ -126,6 +132,7 @@ class _ComparisonBody extends ConsumerWidget {
                 context: context,
                 l10n: l10n,
                 localeTag: localeTag,
+                privacyMode: privacyMode,
                 label: l10n.txMonthNet,
                 row: view.net,
                 // Higher net is better.
@@ -136,6 +143,7 @@ class _ComparisonBody extends ConsumerWidget {
                   context: context,
                   l10n: l10n,
                   localeTag: localeTag,
+                  privacyMode: privacyMode,
                   label: category.categoryName ?? l10n.reportsUncategorized,
                   row: ComparisonRow(
                     currentMinor: category.currentMinor,
@@ -157,6 +165,7 @@ class _ComparisonBody extends ConsumerWidget {
     required String label,
     required ComparisonRow row,
     required bool goodWhenDown,
+    required bool privacyMode,
   }) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -166,20 +175,28 @@ class _ComparisonBody extends ConsumerWidget {
         : (goodWhenDown ? delta < 0 : delta > 0)
         ? scheme.primary
         : scheme.error;
-    final deltaText = formatMinor(delta, view.currencyCode, localeTag);
+    final deltaText = privacyMode
+        ? privacyMaskedAmount
+        : formatMinor(delta, view.currencyCode, localeTag);
     return DataRow(
       cells: [
         DataCell(Text(label)),
         DataCell(
-          Text(
-            formatMinor(row.currentMinor, view.currencyCode, localeTag),
-            textAlign: TextAlign.end,
+          Align(
+            alignment: Alignment.centerRight,
+            child: MoneyText(
+              minorUnits: row.currentMinor,
+              currencyCode: view.currencyCode,
+            ),
           ),
         ),
         DataCell(
-          Text(
-            formatMinor(row.previousMinor, view.currencyCode, localeTag),
-            textAlign: TextAlign.end,
+          Align(
+            alignment: Alignment.centerRight,
+            child: MoneyText(
+              minorUnits: row.previousMinor,
+              currencyCode: view.currencyCode,
+            ),
           ),
         ),
         DataCell(
@@ -189,7 +206,11 @@ class _ComparisonBody extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                delta >= 0 ? '+$deltaText' : deltaText,
+                // The masked delta drops its '+' prefix: "•••" reads the
+                // same for gains and losses.
+                privacyMode
+                    ? deltaText
+                    : (delta >= 0 ? '+$deltaText' : deltaText),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: deltaColor,
                   fontWeight: FontWeight.w600,

@@ -1,11 +1,7 @@
-import 'dart:math' as math;
-
-import 'package:budgetwise/core/money/currency.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 /// Formats [minorUnits] of [currencyCode] with the app's money formatter.
 String formatMinor(int minorUnits, String currencyCode, String locale) =>
@@ -28,16 +24,15 @@ String formatChangePercent(int? basisPoints, AppLocalizations l10n) {
   return '$sign$whole.$frac%';
 }
 
-/// Compact axis-label formatting (e.g. `1.2K`): major units via
-/// [NumberFormat.compact].
+/// Compact axis-label formatting (e.g. `1.2K`).
 ///
-/// The `double` conversion is display-only — all money math stays in
-/// integer minor units upstream of this function.
-String compactMinor(int minorUnits, String currencyCode, String locale) {
-  final digits = Currencies.of(currencyCode)?.fractionDigits ?? 2;
-  final major = minorUnits / math.pow(10, digits);
-  return NumberFormat.compact(locale: locale).format(major);
-}
+/// Delegates to [formatCompactMoney] in core/money — the single home for
+/// number formatting.
+String compactMinor(int minorUnits, String currencyCode, String locale) =>
+    formatCompactMoney(
+      Money(minorUnits: minorUnits, currencyCode: currencyCode),
+      locale: locale,
+    );
 
 /// Income color for charts, from the theme (theme-aware, light/dark safe).
 Color incomeChartColor(ColorScheme scheme) => scheme.primary;

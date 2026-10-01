@@ -2,9 +2,8 @@ import 'dart:async';
 
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
-import 'package:budgetwise/core/money/money.dart';
-import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/budgets/domain/budget_progress.dart';
@@ -13,6 +12,7 @@ import 'package:budgetwise/features/budgets/presentation/budget_format.dart';
 import 'package:budgetwise/features/budgets/presentation/budget_progress_bar.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_budgets_providers.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_providers.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
 import 'package:budgetwise/features/transactions/domain/transaction_groups.dart';
 import 'package:budgetwise/features/transactions/presentation/quick_add_sheet.dart';
@@ -38,7 +38,10 @@ class DashboardScreen extends ConsumerWidget {
     final accounts = ref.watch(accountsStreamProvider);
     final recent = ref.watch(recentTransactionsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navDashboard)),
+      appBar: AppBar(
+        title: Text(l10n.navDashboard),
+        actions: const [_PrivacyToggle()],
+      ),
       body: _whenReady(
         accounts: accounts,
         recent: recent,
@@ -146,7 +149,6 @@ class _SummaryCard extends ConsumerWidget {
               _TotalsBlock(
                 totals: totals[code] ?? const SignedTotals(),
                 currencyCode: code,
-                localeTag: localeTag,
               ),
           ],
         ),
@@ -156,38 +158,29 @@ class _SummaryCard extends ConsumerWidget {
 }
 
 class _TotalsBlock extends StatelessWidget {
-  const new({
-    required this.totals,
-    required this.currencyCode,
-    required this.localeTag,
-  });
+  const new({required this.totals, required this.currencyCode});
 
   final SignedTotals totals;
   final String currencyCode;
-  final String localeTag;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    String amount(int minor, {bool signed = false}) => formatMoney(
-      Money(
-        minorUnits: signed ? minor : minor.abs(),
-        currencyCode: currencyCode,
-      ),
-      locale: localeTag,
+    Widget amount(int minor, {bool signed = false, Color? color}) => MoneyText(
+      minorUnits: minor,
+      currencyCode: currencyCode,
+      signed: signed,
+      style: theme.textTheme.bodyMedium?.copyWith(color: color),
     );
-    Widget row(String kind, String label, String value, Color color) => Padding(
+    Widget row(String kind, String label, Widget value) => Padding(
       key: Key('dashTotal-$kind-$currencyCode'),
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(label, style: theme.textTheme.bodyMedium),
-          Text(
-            value,
-            style: theme.textTheme.bodyMedium?.copyWith(color: color),
-          ),
+          value,
         ],
       ),
     );
@@ -198,22 +191,48 @@ class _TotalsBlock extends StatelessWidget {
         row(
           'income',
           l10n.txMonthIncome,
-          amount(totals.incomeMinor),
-          theme.colorScheme.primary,
+          amount(totals.incomeMinor, color: theme.colorScheme.primary),
         ),
         row(
           'expenses',
           l10n.txMonthExpenses,
-          amount(totals.expenseMinor),
-          theme.colorScheme.error,
+          amount(totals.expenseMinor, color: theme.colorScheme.error),
         ),
         row(
           'net',
           l10n.txMonthNet,
-          amount(net, signed: true),
-          net < 0 ? theme.colorScheme.error : theme.colorScheme.primary,
+          amount(
+            net,
+            signed: true,
+            color: net < 0
+                ? theme.colorScheme.error
+                : theme.colorScheme.primary,
+          ),
         ),
       ],
+    );
+  }
+}
+
+/// One-tap privacy-mode toggle (PLAN.md L2): hides every money amount in
+/// the app behind the privacy mask while on.
+class _PrivacyToggle extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final privacyMode = ref.watch(privacyModeProvider).value ?? false;
+    return IconButton(
+      key: const Key('privacyToggle'),
+      icon: Icon(
+        privacyMode ? Icons.visibility_off : Icons.visibility_outlined,
+        semanticLabel: l10n.privacyToggleDescription,
+      ),
+      tooltip: privacyMode ? l10n.privacyToggleOff : l10n.privacyToggleOn,
+      onPressed: () => unawaited(
+        ref.read(privacySettingsProvider).setPrivacyMode(enabled: !privacyMode),
+      ),
     );
   }
 }
@@ -311,7 +330,6 @@ class _SafeToSpendBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final localeTag = Localizations.localeOf(context).toLanguageTag();
     final codes = safeToSpend.keys.toList()..sort();
     if (codes.isEmpty) return const SizedBox.shrink();
     return Column(
@@ -326,14 +344,9 @@ class _SafeToSpendBlock extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(code, style: theme.textTheme.bodyMedium),
-                Text(
-                  formatMoney(
-                    Money(
-                      minorUnits: safeToSpend[code] ?? 0,
-                      currencyCode: code,
-                    ),
-                    locale: localeTag,
-                  ),
+                MoneyText(
+                  minorUnits: safeToSpend[code] ?? 0,
+                  currencyCode: code,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.primary,
                     fontWeight: FontWeight.bold,
@@ -363,7 +376,6 @@ class _BudgetRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final localeTag = Localizations.localeOf(context).toLanguageTag();
     final budget = view.budget;
     final progress = view.aggregate.progress;
     final health = budgetHealth(progress);
@@ -403,14 +415,9 @@ class _BudgetRow extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(l10n.dashRemaining, style: theme.textTheme.bodySmall),
-                Text(
-                  formatMoney(
-                    Money(
-                      minorUnits: progress.remainingMinor,
-                      currencyCode: budget.currencyCode,
-                    ),
-                    locale: localeTag,
-                  ),
+                MoneyText(
+                  minorUnits: progress.remainingMinor,
+                  currencyCode: budget.currencyCode,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: health == BudgetHealth.over
                         ? theme.colorScheme.error

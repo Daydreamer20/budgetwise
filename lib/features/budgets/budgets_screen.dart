@@ -13,6 +13,7 @@ import 'package:budgetwise/features/budgets/presentation/archived_budgets_screen
 import 'package:budgetwise/features/budgets/presentation/budget_editor_sheet.dart';
 import 'package:budgetwise/features/budgets/presentation/budget_format.dart';
 import 'package:budgetwise/features/budgets/presentation/budget_progress_bar.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -223,25 +224,28 @@ class _BudgetRow extends ConsumerWidget {
 }
 
 /// Progress block under the row title.
-class _RowProgress extends StatelessWidget {
+class _RowProgress extends ConsumerWidget {
   const new({required this.view, required this.localeTag});
 
   final BudgetView view;
   final String localeTag;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final progress = view.aggregate.progress;
     final health = budgetHealth(progress);
     final healthColor = budgetHealthColor(health, theme);
     final currencyCode = view.budget.currencyCode;
+    final privacyMode = ref.watch(privacyModeProvider).value ?? false;
 
-    String money(int minor) => formatMoney(
-      Money(minorUnits: minor, currencyCode: currencyCode),
-      locale: localeTag,
-    );
+    String money(int minor) => privacyMode
+        ? privacyMaskedAmount
+        : formatMoney(
+            Money(minorUnits: minor, currencyCode: currencyCode),
+            locale: localeTag,
+          );
 
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.xs),

@@ -1,10 +1,12 @@
 import 'dart:math' as math;
 
+import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
 import 'package:budgetwise/features/reports/presentation/chart_format.dart';
 import 'package:budgetwise/features/reports/presentation/report_card.dart';
 import 'package:budgetwise/features/reports/presentation/report_line_chart.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -38,34 +40,31 @@ class DailySpendChartCard extends ConsumerWidget {
   }
 }
 
-class _DailySpendBody extends StatelessWidget {
+class _DailySpendBody extends ConsumerWidget {
   const new({required this.view});
 
   final DailySpendView view;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final scheme = Theme.of(context).colorScheme;
+    final privacyMode = ref.watch(privacyModeProvider).value ?? false;
     final maxMinor = view.points.fold<int>(
       0,
       (m, p) => math.max(m, p.spendMinor),
     );
     final maxY = maxMinor <= 0 ? 1.0 : maxMinor * 1.2;
-    final totalText = formatMinor(
-      view.points.fold<int>(0, (s, p) => s + p.spendMinor),
-      view.currencyCode,
-      locale,
-    );
     return Column(
       children: [
         ReportLineChart(
           maxY: maxY,
           labelInterval: (view.points.length / 6).ceil().clamp(1, 31),
           bottomLabel: (index) => view.points[index].date.day.toString(),
-          leftLabel: (value) =>
-              compactMinor(value.round(), view.currencyCode, locale),
+          leftLabel: (value) => privacyMode
+              ? privacyMaskedAmount
+              : compactMinor(value.round(), view.currencyCode, locale),
           lines: [
             ReportLine(
               color: expenseChartColor(scheme),
@@ -82,7 +81,8 @@ class _DailySpendBody extends StatelessWidget {
         LegendRow(
           color: expenseChartColor(scheme),
           label: l10n.reportsTotal,
-          amount: totalText,
+          minorUnits: view.points.fold<int>(0, (s, p) => s + p.spendMinor),
+          currencyCode: view.currencyCode,
         ),
       ],
     );

@@ -122,5 +122,88 @@ void main() {
       // The embedded font travels inside the document.
       expect(withFonts.length, greaterThan(withoutFonts.length));
     });
+
+    test('privacyEnabled masks every amount in the PDF', () async {
+      final data = assembleSampleData();
+      final plainText = _pdfContentText(
+        await buildReportPdf(
+          data: data,
+          chartImages: const {},
+          strings: _strings(),
+          locale: 'en',
+        ).save(),
+      );
+      final maskedText = _pdfContentText(
+        await buildReportPdf(
+          data: data,
+          chartImages: const {},
+          strings: _strings(),
+          locale: 'en',
+          privacyEnabled: true,
+        ).save(),
+      );
+      // Sanity: the plain PDF really carries the fixture figures, so the
+      // decompression helper can't pass vacuously if the pdf package
+      // ever changes its stream encoding.
+      expect(plainText, contains('500.00'));
+      expect(plainText, contains('100.00'));
+      // The masked PDF leaks no amount digits from any section.
+      for (final amount in [
+        '500.00',
+        '100.00',
+        '400.00',
+        '300.00',
+        '80.00',
+        '60.00',
+        '40.00',
+        '20.00',
+        '3.33',
+      ]) {
+        expect(maskedText, isNot(contains(amount)), reason: amount);
+      }
+    });
   });
+}
+
+/// Extracts the raw text of every FlateDecode content stream in [bytes].
+///
+/// The pdf package compresses page content, so amount assertions run on
+/// the decompressed text (e.g. `[(500.00)]TJ`). Only ASCII survives the
+/// built-in fonts — currency glyphs like ₱ are dropped — which is fine:
+/// the privacy property is that no amount *digits* leak.
+String _pdfContentText(Uint8List bytes) {
+  final out = StringBuffer();
+  for (final marker in ['stream\r\n'.codeUnits, 'stream\n'.codeUnits]) {
+    var i = 0;
+    while (true) {
+      i = _indexOf(bytes, marker, i);
+      if (i < 0) break;
+      final start = i + marker.length;
+      var end = _indexOf(bytes, '\nendstream'.codeUnits, start);
+      if (end < 0) end = _indexOf(bytes, '\rendstream'.codeUnits, start);
+      if (end < 0) break;
+      var slice = bytes.sublist(start, end);
+      if (end > 0 && bytes[end - 1] == 0x0d) {
+        slice = bytes.sublist(start, end - 1);
+      }
+      try {
+        out.write(latin1.decode(zlib.decode(slice)));
+      } on Object {
+        // Not a deflated stream (e.g. an embedded PNG); skip.
+      }
+      i = end;
+    }
+  }
+  return out.toString();
+}
+
+int _indexOf(Uint8List haystack, List<int> needle, int from) {
+  outer:
+  for (var i = from; i + needle.length <= haystack.length; i++) {
+    for (var j = 0; j < needle.length; j++) {
+      if (haystack[i + j] != needle[j]) continue outer;
+    }
+    return i;
+  }
+  return -1;
 }

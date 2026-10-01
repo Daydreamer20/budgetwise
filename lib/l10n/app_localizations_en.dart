@@ -934,4 +934,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsExportCharts => 'Charts';
+
+  @override
+  String get privacyToggleOn => 'Hide amounts';
+
+  @override
+  String get privacyToggleOff => 'Show amounts';
+
+  @override
+  String get privacyToggleDescription =>
+      'Hide all money amounts in the app. Tap again to show them.';
 }

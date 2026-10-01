@@ -1,5 +1,5 @@
 import 'package:budgetwise/core/database/app_database.dart';
-import 'package:budgetwise/core/money/money_format.dart';
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/accounts/presentation/account_format.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
@@ -23,10 +23,10 @@ class AccountBalanceText extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final balanceAsync = ref.watch(accountBalanceProvider(accountId));
-    final locale = Localizations.localeOf(context).toLanguageTag();
     return balanceAsync.when(
-      data: (balance) => Text(
-        formatMoney(balance, locale: locale),
+      data: (balance) => MoneyText(
+        minorUnits: balance.minorUnits,
+        currencyCode: balance.currencyCode,
         style:
             style ??
             Theme.of(context).textTheme.titleMedium

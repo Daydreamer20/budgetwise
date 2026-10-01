@@ -1,9 +1,8 @@
 import 'dart:async';
 
 import 'package:budgetwise/core/database/app_database.dart';
-import 'package:budgetwise/core/money/money_format.dart';
-
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/accounts/presentation/account_editor_sheet.dart';
 import 'package:budgetwise/features/accounts/presentation/account_tile.dart';
@@ -80,7 +79,6 @@ class NetWorthHeader extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final netWorthAsync = ref.watch(netWorthProvider);
     return Card(
       margin: const EdgeInsets.all(AppSpacing.md),
@@ -99,8 +97,9 @@ class NetWorthHeader extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final total in totals.values)
-                    Text(
-                      formatMoney(total, locale: locale),
+                    MoneyText(
+                      minorUnits: total.minorUnits,
+                      currencyCode: total.currencyCode,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                 ],

@@ -2,8 +2,7 @@ import 'dart:async';
 
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
-import 'package:budgetwise/core/money/money.dart';
-import 'package:budgetwise/core/money/money_format.dart';
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/transactions/presentation/category_format.dart';
 import 'package:budgetwise/features/transactions/presentation/transaction_detail_sheet.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
@@ -35,7 +34,6 @@ class TransactionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final localeTag = Localizations.localeOf(context).toLanguageTag();
     final category = transaction.categoryId == null
         ? null
         : categoriesById[transaction.categoryId];
@@ -84,14 +82,9 @@ class TransactionTile extends StatelessWidget {
       leading: _LeadingIcon(transaction: transaction, category: category),
       title: Text(title),
       subtitle: subtitle.isEmpty ? null : Text(subtitle),
-      trailing: Text(
-        formatMoney(
-          Money(
-            minorUnits: signedMinor,
-            currencyCode: transaction.currencyCode,
-          ),
-          locale: localeTag,
-        ),
+      trailing: MoneyText(
+        minorUnits: signedMinor,
+        currencyCode: transaction.currencyCode,
         style: theme.textTheme.titleMedium?.copyWith(color: amountColor),
       ),
       onTap: () => unawaited(

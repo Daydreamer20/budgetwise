@@ -1,10 +1,12 @@
 import 'dart:math' as math;
 
+import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/net_worth_series.dart';
 import 'package:budgetwise/features/reports/presentation/chart_format.dart';
 import 'package:budgetwise/features/reports/presentation/report_card.dart';
 import 'package:budgetwise/features/reports/presentation/report_line_chart.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -39,17 +41,18 @@ class NetWorthChartCard extends ConsumerWidget {
   }
 }
 
-class _NetWorthBody extends StatelessWidget {
+class _NetWorthBody extends ConsumerWidget {
   const new({required this.series});
 
   final CurrencyNetWorthSeries series;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final scheme = Theme.of(context).colorScheme;
     final color = incomeChartColor(scheme);
+    final privacyMode = ref.watch(privacyModeProvider).value ?? false;
     final minMinor = series.points.fold<int>(
       0,
       (m, p) => math.min(m, p.netWorthMinor),
@@ -63,11 +66,6 @@ class _NetWorthBody extends StatelessWidget {
     final minY = minMinor - span * 0.15;
     final maxY = (maxMinor + span * 0.15).clamp(1.0, 1e18);
     final monthFormat = DateFormat.MMM(locale);
-    final currentText = formatMinor(
-      series.points.last.netWorthMinor,
-      series.currencyCode,
-      locale,
-    );
     return Column(
       children: [
         ReportLineChart(
@@ -80,8 +78,9 @@ class _NetWorthBody extends StatelessWidget {
             if (date.day != 1) return '';
             return monthFormat.format(date);
           },
-          leftLabel: (value) =>
-              compactMinor(value.round(), series.currencyCode, locale),
+          leftLabel: (value) => privacyMode
+              ? privacyMaskedAmount
+              : compactMinor(value.round(), series.currencyCode, locale),
           lines: [
             ReportLine(
               color: color,
@@ -101,7 +100,8 @@ class _NetWorthBody extends StatelessWidget {
         LegendRow(
           color: color,
           label: l10n.reportsNetWorthNow,
-          amount: currentText,
+          minorUnits: series.points.last.netWorthMinor,
+          currencyCode: series.currencyCode,
         ),
       ],
     );

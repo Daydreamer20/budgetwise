@@ -213,5 +213,32 @@ void main() {
         await _closeDatabase(tester, db);
       }
     });
+
+    testWidgets('privacy toggle masks and restores all amounts', (
+      tester,
+    ) async {
+      final db = openTestDatabase();
+      await _seed(db);
+      await _pumpScreen(tester, db);
+      try {
+        expect(_totalText(tester, 'income'), r'$50.00');
+
+        await tester.tap(find.byKey(const Key('privacyToggle')));
+        await tester.pumpAndSettle();
+
+        expect(_totalText(tester, 'income'), '•••');
+        expect(_totalText(tester, 'expenses'), '•••');
+        expect(_totalText(tester, 'net'), '•••');
+
+        await tester.tap(find.byKey(const Key('privacyToggle')));
+        await tester.pumpAndSettle();
+
+        expect(_totalText(tester, 'income'), r'$50.00');
+        expect(_totalText(tester, 'expenses'), r'$10.00');
+        expect(_totalText(tester, 'net'), r'$40.00');
+      } finally {
+        await _closeDatabase(tester, db);
+      }
+    });
   });
 }

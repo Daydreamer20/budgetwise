@@ -6,6 +6,7 @@ import 'package:budgetwise/features/reports/domain/insights.dart';
 import 'package:budgetwise/features/reports/domain/net_worth_series.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -163,6 +164,9 @@ Future<void> _pumpReports(
   // When true, the budget overlay provider yields null (no budgets exist),
   // so the card shows the create-a-budget prompt.
   bool noBudgetOverlay = false,
+  // MoneyText masks every amount when true; defaults to false so fixtures
+  // assert real figures unless the test is about privacy.
+  bool privacyMode = false,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -187,6 +191,7 @@ Future<void> _pumpReports(
           AsyncValue.data(insights ?? _insights()),
         ),
         activeBudgetsProvider.overrideWithValue(const AsyncValue.data([])),
+        privacyModeProvider.overrideWithValue(AsyncValue.data(privacyMode)),
       ],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -383,6 +388,16 @@ void main() {
         findsNothing,
       );
       expect(find.text('No data for this period yet.'), findsOneWidget);
+    });
+
+    testWidgets('privacy mode masks every chart amount', (tester) async {
+      await _pumpReports(tester, privacyMode: true);
+
+      // Donut legend, comparison table, insights and axis labels all mask.
+      expect(find.text('•••'), findsWidgets);
+      // The donut total and legend amounts leak nothing.
+      expect(find.text('₱100.00'), findsNothing);
+      expect(find.text('₱60.00'), findsNothing);
     });
   });
 }

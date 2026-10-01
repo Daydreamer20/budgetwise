@@ -1809,6 +1809,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Charts'**
   String get reportsExportCharts;
+
+  /// Tooltip of the dashboard privacy-mode toggle when amounts are currently visible
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amounts'**
+  String get privacyToggleOn;
+
+  /// Tooltip of the dashboard privacy-mode toggle when amounts are currently hidden
+  ///
+  /// In en, this message translates to:
+  /// **'Show amounts'**
+  String get privacyToggleOff;
+
+  /// Accessibility description of the dashboard privacy-mode toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Hide all money amounts in the app. Tap again to show them.'**
+  String get privacyToggleDescription;
 }
 
 class _AppLocalizationsDelegate

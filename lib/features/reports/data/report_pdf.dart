@@ -194,11 +194,16 @@ pw.Document buildReportPdf({
   required ReportExportStrings strings,
   required String locale,
   ReportPdfFonts? fonts,
+  // When true every amount renders as the privacy mask (•••). Chart
+  // screenshots are taken from the live cards, which already mask
+  // themselves via the privacy providers.
+  bool privacyEnabled = false,
 }) {
   final document = pw.Document(title: '${strings.title} — ${data.periodLabel}');
   final money = _MoneyFormatter(
     locale: locale,
     currencyCode: data.currencyCode,
+    privacyEnabled: privacyEnabled,
   );
 
   document.addPage(
@@ -264,16 +269,26 @@ pw.ThemeData _pdfTheme(ReportPdfFonts fonts) => pw.ThemeData.withFont(
 );
 
 /// Formats minor-unit amounts with the app's money formatter.
+///
+/// When [privacyEnabled] every call returns the privacy mask instead of
+/// the amount, so exported PDFs hide all figures in privacy mode.
 class _MoneyFormatter {
-  new({required this.locale, required this.currencyCode});
+  new({
+    required this.locale,
+    required this.currencyCode,
+    this.privacyEnabled = false,
+  });
 
   final String locale;
   final String currencyCode;
+  final bool privacyEnabled;
 
-  String call(int minorUnits) => formatMoney(
-    Money(minorUnits: minorUnits, currencyCode: currencyCode),
-    locale: locale,
-  );
+  String call(int minorUnits) => privacyEnabled
+      ? privacyMaskedAmount
+      : formatMoney(
+          Money(minorUnits: minorUnits, currencyCode: currencyCode),
+          locale: locale,
+        );
 }
 
 pw.Widget _sectionTitle(String text) => pw.Padding(

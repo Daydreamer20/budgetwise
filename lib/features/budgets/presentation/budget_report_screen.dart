@@ -1,6 +1,5 @@
-import 'package:budgetwise/core/money/money.dart';
-import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/budgets/data/budget_report_providers.dart';
 import 'package:budgetwise/features/budgets/data/budget_spend.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
@@ -142,12 +141,7 @@ class _ReportTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final localeTag = Localizations.localeOf(context).toLanguageTag();
     final theme = Theme.of(context);
-    String money(int minor) => formatMoney(
-      Money(minorUnits: minor, currencyCode: view.currencyCode),
-      locale: localeTag,
-    );
 
     DataCell amountCell(int minor, {Color? color, bool bold = false}) {
       final style = theme.textTheme.bodyMedium?.copyWith(
@@ -157,7 +151,11 @@ class _ReportTable extends StatelessWidget {
       return DataCell(
         Align(
           alignment: Alignment.centerRight,
-          child: Text(money(minor), style: style),
+          child: MoneyText(
+            minorUnits: minor,
+            currencyCode: view.currencyCode,
+            style: style,
+          ),
         ),
       );
     }

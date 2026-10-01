@@ -1,9 +1,11 @@
 import 'dart:math' as math;
 
+import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
 import 'package:budgetwise/features/reports/presentation/chart_format.dart';
 import 'package:budgetwise/features/reports/presentation/report_card.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -38,18 +40,19 @@ class IncomeExpenseBarCard extends ConsumerWidget {
   }
 }
 
-class _BarsBody extends StatelessWidget {
+class _BarsBody extends ConsumerWidget {
   const new({required this.view});
 
   final IncomeExpenseBarsView view;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final scheme = Theme.of(context).colorScheme;
     final incomeColor = incomeChartColor(scheme);
     final expenseColor = expenseChartColor(scheme);
+    final privacyMode = ref.watch(privacyModeProvider).value ?? false;
     final maxMinor = view.buckets.fold<int>(
       0,
       (m, b) => math.max(m, math.max(b.incomeMinor, b.expenseMinor)),
@@ -81,7 +84,13 @@ class _BarsBody extends StatelessWidget {
                     showTitles: true,
                     reservedSize: 48,
                     getTitlesWidget: (value, _) => Text(
-                      compactMinor(value.round(), view.currencyCode, locale),
+                      privacyMode
+                          ? privacyMaskedAmount
+                          : compactMinor(
+                              value.round(),
+                              view.currencyCode,
+                              locale,
+                            ),
                       style: Theme.of(context).textTheme.labelSmall,
                     ),
                   ),
@@ -140,20 +149,14 @@ class _BarsBody extends StatelessWidget {
         LegendRow(
           color: incomeColor,
           label: l10n.reportsIncome,
-          amount: formatMinor(
-            view.buckets.fold<int>(0, (s, b) => s + b.incomeMinor),
-            view.currencyCode,
-            locale,
-          ),
+          minorUnits: view.buckets.fold<int>(0, (s, b) => s + b.incomeMinor),
+          currencyCode: view.currencyCode,
         ),
         LegendRow(
           color: expenseColor,
           label: l10n.reportsExpense,
-          amount: formatMinor(
-            view.buckets.fold<int>(0, (s, b) => s + b.expenseMinor),
-            view.currencyCode,
-            locale,
-          ),
+          minorUnits: view.buckets.fold<int>(0, (s, b) => s + b.expenseMinor),
+          currencyCode: view.currencyCode,
         ),
       ],
     );

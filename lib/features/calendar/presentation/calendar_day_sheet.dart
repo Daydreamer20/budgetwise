@@ -1,9 +1,8 @@
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
-import 'package:budgetwise/core/money/money.dart';
-import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/utils/periods.dart';
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/calendar/data/calendar_providers.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
@@ -75,7 +74,6 @@ class CalendarDaySheet extends ConsumerWidget {
                   l10n: l10n,
                   totals: dayTotals,
                   currencyCode: currency,
-                  localeTag: localeTag,
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 if (rows.isEmpty)
@@ -116,34 +114,27 @@ class _TotalsRow extends StatelessWidget {
     required this.l10n,
     required this.totals,
     required this.currencyCode,
-    required this.localeTag,
   });
 
   final AppLocalizations l10n;
   final SignedTotals totals;
   final String currencyCode;
-  final String localeTag;
 
-  String _format(int minor) => formatMoney(
-    Money(minorUnits: minor, currencyCode: currencyCode),
-    locale: localeTag,
-  );
+  Widget _amount(int minor, TextStyle? style) =>
+      MoneyText(minorUnits: minor, currencyCode: currencyCode, style: style);
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    Widget row(String label, String value, {Color? color}) => Padding(
+    final amountStyle = theme.textTheme.bodyMedium?.copyWith(
+      fontWeight: FontWeight.w600,
+    );
+    Widget row(String label, Widget value) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Row(
         children: [
           Expanded(child: Text(label, style: theme.textTheme.bodyMedium)),
-          Text(
-            value,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: color,
-            ),
-          ),
+          value,
         ],
       ),
     );
@@ -151,16 +142,20 @@ class _TotalsRow extends StatelessWidget {
       children: [
         row(
           l10n.calendarDayIncome,
-          _format(totals.incomeMinor),
-          color: theme.colorScheme.primary,
+          _amount(
+            totals.incomeMinor,
+            amountStyle?.copyWith(color: theme.colorScheme.primary),
+          ),
         ),
         row(
           l10n.calendarDayExpenses,
-          _format(totals.expenseMinor),
-          color: theme.colorScheme.error,
+          _amount(
+            totals.expenseMinor,
+            amountStyle?.copyWith(color: theme.colorScheme.error),
+          ),
         ),
         const Divider(),
-        row(l10n.calendarDayNet, _format(totals.netMinor)),
+        row(l10n.calendarDayNet, _amount(totals.netMinor, amountStyle)),
       ],
     );
   }

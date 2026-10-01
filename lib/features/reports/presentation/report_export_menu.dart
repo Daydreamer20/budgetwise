@@ -6,6 +6,7 @@ import 'package:budgetwise/features/reports/data/report_exporter.dart';
 import 'package:budgetwise/features/reports/data/report_pdf.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/presentation/report_period_picker.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -125,6 +126,8 @@ Future<void> _exportPdf({
   final window = ref.read(reportWindowProvider);
   final periodLabel = reportRangeLabel(window, locale, l10n);
   final currency = ref.read(effectiveReportCurrencyProvider);
+  // The PDF body respects the same privacy mode as the screen.
+  final privacyEnabled = ref.read(privacyModeProvider).value ?? false;
 
   late final ReportExportData data;
   late final ReportExportStrings strings;
@@ -178,6 +181,7 @@ Future<void> _exportPdf({
     strings: strings,
     locale: locale,
     fonts: await _loadPdfFonts(),
+    privacyEnabled: privacyEnabled,
   );
   await exporter.sharePdf(
     bytes,

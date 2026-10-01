@@ -1,3 +1,4 @@
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
 import 'package:budgetwise/features/reports/presentation/chart_format.dart';
@@ -44,10 +45,8 @@ class _DonutBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final scheme = Theme.of(context).colorScheme;
     final palette = chartPalette(scheme, view.slices.length);
-    final totalText = formatMinor(view.totalMinor, view.currencyCode, locale);
     return Column(
       children: [
         SizedBox(
@@ -65,8 +64,9 @@ class _DonutBody extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        Text(
-          totalText,
+        MoneyText(
+          minorUnits: view.totalMinor,
+          currencyCode: view.currencyCode,
           style: Theme.of(context).textTheme.titleLarge
               ?.copyWith(fontWeight: FontWeight.w700),
         ),
@@ -75,11 +75,8 @@ class _DonutBody extends StatelessWidget {
           LegendRow(
             color: palette[i],
             label: view.slices[i].categoryName ?? l10n.reportsUncategorized,
-            amount: formatMinor(
-              view.slices[i].totalMinor,
-              view.currencyCode,
-              locale,
-            ),
+            minorUnits: view.slices[i].totalMinor,
+            currencyCode: view.currencyCode,
           ),
       ],
     );

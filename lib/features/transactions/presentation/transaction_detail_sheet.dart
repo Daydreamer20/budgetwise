@@ -1,8 +1,7 @@
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
-import 'package:budgetwise/core/money/money.dart';
-import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
 import 'package:budgetwise/features/transactions/presentation/category_format.dart';
@@ -210,14 +209,9 @@ class _DetailBody extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
-            formatMoney(
-              Money(
-                minorUnits: signedMinor,
-                currencyCode: transaction.currencyCode,
-              ),
-              locale: localeTag,
-            ),
+          MoneyText(
+            minorUnits: signedMinor,
+            currencyCode: transaction.currencyCode,
             key: const Key('transactionDetailAmount'),
             style: theme.textTheme.headlineMedium,
             textAlign: TextAlign.center,

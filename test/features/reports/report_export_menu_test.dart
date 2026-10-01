@@ -32,6 +32,7 @@ class FakeReportExporter extends ReportExporter {
   String? sharedCsv;
   String? sharedCsvFilename;
   String? sharedCsvSubject;
+  bool? pdfPrivacyEnabled;
 
   @override
   Future<Map<ReportChartSlot, Uint8List>> captureChartImages(
@@ -45,12 +46,14 @@ class FakeReportExporter extends ReportExporter {
     required ReportExportStrings strings,
     required String locale,
     ReportPdfFonts? fonts,
+    bool privacyEnabled = false,
   }) async {
     pdfData = data;
     pdfChartImages = chartImages;
     pdfStrings = strings;
     pdfLocale = locale;
     pdfFonts = fonts;
+    pdfPrivacyEnabled = privacyEnabled;
     return Uint8List.fromList([1, 2, 3]);
   }
 

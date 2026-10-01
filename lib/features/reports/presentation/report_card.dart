@@ -1,4 +1,5 @@
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:flutter/material.dart';
 
 /// Shared shell for the reports-screen chart cards: a [Card] with a
@@ -87,12 +88,15 @@ class ChartEmpty extends StatelessWidget {
 }
 
 /// One legend row: a color dot, a label, and a trailing amount.
+///
+/// The amount renders through [MoneyText], so privacy mode masks it.
 class LegendRow extends StatelessWidget {
   /// Creates the row.
   const new({
     required this.color,
     required this.label,
-    required this.amount,
+    required this.minorUnits,
+    required this.currencyCode,
     super.key,
   });
 
@@ -102,8 +106,11 @@ class LegendRow extends StatelessWidget {
   /// Row label, already localized.
   final String label;
 
-  /// Trailing amount text, already formatted.
-  final String amount;
+  /// Trailing amount in integer minor units.
+  final int minorUnits;
+
+  /// ISO 4217 currency code of [minorUnits].
+  final String currencyCode;
 
   @override
   Widget build(BuildContext context) {
@@ -122,8 +129,9 @@ class LegendRow extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(child: Text(label, style: theme.textTheme.bodyMedium)),
-          Text(
-            amount,
+          MoneyText(
+            minorUnits: minorUnits,
+            currencyCode: currencyCode,
             style: theme.textTheme.bodyMedium?.copyWith(
               fontWeight: FontWeight.w600,
             ),

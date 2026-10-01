@@ -6,7 +6,9 @@ import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/utils/periods.dart';
+import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
+import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/features/transactions/data/transaction_list_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
@@ -178,11 +180,7 @@ class _MonthHeader extends ConsumerWidget {
               ],
             ),
             for (final code in currencyCodes)
-              _TotalsBlock(
-                totals: totals[code]!,
-                currencyCode: code,
-                localeTag: localeTag,
-              ),
+              _TotalsBlock(totals: totals[code]!, currencyCode: code),
           ],
         ),
       ),
@@ -191,38 +189,30 @@ class _MonthHeader extends ConsumerWidget {
 }
 
 class _TotalsBlock extends StatelessWidget {
-  const new({
-    required this.totals,
-    required this.currencyCode,
-    required this.localeTag,
-  });
+  const new({required this.totals, required this.currencyCode});
 
   final SignedTotals totals;
   final String currencyCode;
-  final String localeTag;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    String amount(int minor, {bool signed = false}) => formatMoney(
-      Money(
-        minorUnits: signed ? minor : minor.abs(),
-        currencyCode: currencyCode,
-      ),
-      locale: localeTag,
-    );
-    Widget row(String kind, String label, String value, Color color) => Padding(
+    Widget amount(int minor, {required Color color, bool signed = false}) =>
+        MoneyText(
+          minorUnits: minor,
+          currencyCode: currencyCode,
+          signed: signed,
+          style: theme.textTheme.bodyMedium?.copyWith(color: color),
+        );
+    Widget row(String kind, String label, Widget value) => Padding(
       key: Key('monthTotal-$kind-$currencyCode'),
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(label, style: theme.textTheme.bodyMedium),
-          Text(
-            value,
-            style: theme.textTheme.bodyMedium?.copyWith(color: color),
-          ),
+          value,
         ],
       ),
     );
@@ -233,20 +223,23 @@ class _TotalsBlock extends StatelessWidget {
         row(
           'income',
           l10n.txMonthIncome,
-          amount(totals.incomeMinor),
-          theme.colorScheme.primary,
+          amount(totals.incomeMinor, color: theme.colorScheme.primary),
         ),
         row(
           'expenses',
           l10n.txMonthExpenses,
-          amount(totals.expenseMinor),
-          theme.colorScheme.error,
+          amount(totals.expenseMinor, color: theme.colorScheme.error),
         ),
         row(
           'net',
           l10n.txMonthNet,
-          amount(net, signed: true),
-          net < 0 ? theme.colorScheme.error : theme.colorScheme.primary,
+          amount(
+            net,
+            signed: true,
+            color: net < 0
+                ? theme.colorScheme.error
+                : theme.colorScheme.primary,
+          ),
         ),
       ],
     );
@@ -254,16 +247,17 @@ class _TotalsBlock extends StatelessWidget {
 }
 
 /// Day section header: date label plus the day's net total.
-class _DayHeader extends StatelessWidget {
+class _DayHeader extends ConsumerWidget {
   const new({required this.group});
 
   final DayGroup group;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final localeTag = Localizations.localeOf(context).toLanguageTag();
+    final privacyMode = ref.watch(privacyModeProvider).value ?? false;
     final today = dateOnly(DateTime.now());
     final label = group.date == today
         ? l10n.txToday
@@ -273,6 +267,8 @@ class _DayHeader extends StatelessWidget {
     final codes = group.totals.keys.toList()..sort();
     final netText = codes.isEmpty
         ? ''
+        : privacyMode
+        ? privacyMaskedAmount
         : codes
               .map(
                 (c) => formatMoney(
