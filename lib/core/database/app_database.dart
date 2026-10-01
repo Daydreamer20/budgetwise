@@ -1,6 +1,7 @@
 import 'package:budgetwise/core/database/daos/accounts_dao.dart';
 import 'package:budgetwise/core/database/daos/budgets_dao.dart';
 import 'package:budgetwise/core/database/daos/categories_dao.dart';
+import 'package:budgetwise/core/database/daos/recurring_rules_dao.dart';
 import 'package:budgetwise/core/database/daos/reports_dao.dart';
 import 'package:budgetwise/core/database/daos/settings_dao.dart';
 import 'package:budgetwise/core/database/daos/transactions_dao.dart';
@@ -8,6 +9,7 @@ import 'package:budgetwise/core/database/tables/accounts.dart';
 import 'package:budgetwise/core/database/tables/app_meta.dart';
 import 'package:budgetwise/core/database/tables/budgets.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
+import 'package:budgetwise/core/database/tables/recurring_rules.dart';
 import 'package:budgetwise/core/database/tables/settings.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:drift/drift.dart';
@@ -22,6 +24,7 @@ part 'app_database.g.dart';
 /// v3 schema: + [Budgets], [BudgetCategories].
 /// v4 schema: + report indexes on [Transactions]
 /// ([Transactions.occurredAt], `accountId`, `categoryId`, `type`, `payee`).
+/// v5 schema: + [RecurringRules].
 /// Every schema change bumps [schemaVersion] and gets a tested [migration]
 /// step.
 @DriftDatabase(
@@ -33,6 +36,7 @@ part 'app_database.g.dart';
     Transactions,
     Budgets,
     BudgetCategories,
+    RecurringRules,
   ],
   daos: [
     AccountsDao,
@@ -41,6 +45,7 @@ part 'app_database.g.dart';
     SettingsDao,
     BudgetsDao,
     ReportsDao,
+    RecurringRulesDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -57,7 +62,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration {
@@ -82,6 +87,9 @@ class AppDatabase extends _$AppDatabase {
           await m.createIndex(idxTransactionsCategoryId);
           await m.createIndex(idxTransactionsType);
           await m.createIndex(idxTransactionsPayee);
+        }
+        if (from < 5) {
+          await m.createTable(recurringRules);
         }
       },
     );

@@ -75,6 +75,11 @@ class AccountsDao extends DatabaseAccessor<AppDatabase>
     return id;
   }
 
+  /// One-shot fetch of the account with [id]; null when it does not exist.
+  Future<Account?> getAccount(String id) {
+    return (select(accounts)..where((a) => a.id.equals(id))).getSingleOrNull();
+  }
+
   /// Updates the account with [id]; [companion] holds the changed fields.
   ///
   /// [Accounts.updatedAt] is always refreshed to now.

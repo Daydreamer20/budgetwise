@@ -71,6 +71,13 @@ class CategoriesDao extends DatabaseAccessor<AppDatabase>
     return id;
   }
 
+  /// One-shot fetch of the category with [id]; null when it does not exist.
+  Future<Category?> getCategory(String id) {
+    return (select(
+      categories,
+    )..where((c) => c.id.equals(id))).getSingleOrNull();
+  }
+
   /// Updates the category with [id]; [companion] holds the changed fields.
   ///
   /// [Categories.updatedAt] is always refreshed to now.
