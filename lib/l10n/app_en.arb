@@ -921,5 +921,45 @@
   "setupPackEmptyBody": "Add your own categories later.",
   "@setupPackEmptyBody": {
     "description": "Description of the start-empty option"
+  },
+  "budgetReportMenu": "Budget vs actual",
+  "@budgetReportMenu": {
+    "description": "Detail-screen menu item opening the budget vs actual report"
+  },
+  "budgetReportTitle": "Budget vs actual",
+  "@budgetReportTitle": {
+    "description": "Title of the budget vs actual report screen"
+  },
+  "budgetReportCategory": "Category",
+  "@budgetReportCategory": {
+    "description": "Report table column header: category name"
+  },
+  "budgetReportBudgeted": "Budgeted",
+  "@budgetReportBudgeted": {
+    "description": "Report table column header: budgeted amount"
+  },
+  "budgetReportActual": "Actual",
+  "@budgetReportActual": {
+    "description": "Report table column header: actual spend"
+  },
+  "budgetReportVariance": "Variance",
+  "@budgetReportVariance": {
+    "description": "Report table column header: budgeted minus actual"
+  },
+  "budgetReportPercentUsed": "% used",
+  "@budgetReportPercentUsed": {
+    "description": "Report table column header: percent of budget used"
+  },
+  "budgetReportTotal": "Total",
+  "@budgetReportTotal": {
+    "description": "Report totals row label"
+  },
+  "budgetReportEmpty": "No spending in this period yet.",
+  "@budgetReportEmpty": {
+    "description": "Report empty state: nothing spent in the selected period"
+  },
+  "budgetReportLoadError": "Couldn't load the report.",
+  "@budgetReportLoadError": {
+    "description": "Error state when the report fails to load"
   }
 }

@@ -692,4 +692,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupPackEmptyBody => 'Add your own categories later.';
+
+  @override
+  String get budgetReportMenu => 'Budget vs actual';
+
+  @override
+  String get budgetReportTitle => 'Budget vs actual';
+
+  @override
+  String get budgetReportCategory => 'Category';
+
+  @override
+  String get budgetReportBudgeted => 'Budgeted';
+
+  @override
+  String get budgetReportActual => 'Actual';
+
+  @override
+  String get budgetReportVariance => 'Variance';
+
+  @override
+  String get budgetReportPercentUsed => '% used';
+
+  @override
+  String get budgetReportTotal => 'Total';
+
+  @override
+  String get budgetReportEmpty => 'No spending in this period yet.';
+
+  @override
+  String get budgetReportLoadError => 'Couldn\'t load the report.';
 }

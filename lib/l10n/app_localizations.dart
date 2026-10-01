@@ -1341,6 +1341,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add your own categories later.'**
   String get setupPackEmptyBody;
+
+  /// Detail-screen menu item opening the budget vs actual report
+  ///
+  /// In en, this message translates to:
+  /// **'Budget vs actual'**
+  String get budgetReportMenu;
+
+  /// Title of the budget vs actual report screen
+  ///
+  /// In en, this message translates to:
+  /// **'Budget vs actual'**
+  String get budgetReportTitle;
+
+  /// Report table column header: category name
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get budgetReportCategory;
+
+  /// Report table column header: budgeted amount
+  ///
+  /// In en, this message translates to:
+  /// **'Budgeted'**
+  String get budgetReportBudgeted;
+
+  /// Report table column header: actual spend
+  ///
+  /// In en, this message translates to:
+  /// **'Actual'**
+  String get budgetReportActual;
+
+  /// Report table column header: budgeted minus actual
+  ///
+  /// In en, this message translates to:
+  /// **'Variance'**
+  String get budgetReportVariance;
+
+  /// Report table column header: percent of budget used
+  ///
+  /// In en, this message translates to:
+  /// **'% used'**
+  String get budgetReportPercentUsed;
+
+  /// Report totals row label
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get budgetReportTotal;
+
+  /// Report empty state: nothing spent in the selected period
+  ///
+  /// In en, this message translates to:
+  /// **'No spending in this period yet.'**
+  String get budgetReportEmpty;
+
+  /// Error state when the report fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the report.'**
+  String get budgetReportLoadError;
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import 'package:budgetwise/features/accounts/presentation/archived_accounts_scre
 import 'package:budgetwise/features/budgets/budgets_screen.dart';
 import 'package:budgetwise/features/budgets/presentation/archived_budgets_screen.dart';
 import 'package:budgetwise/features/budgets/presentation/budget_detail_screen.dart';
+import 'package:budgetwise/features/budgets/presentation/budget_report_screen.dart';
 import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/security/lock_screen.dart';
@@ -135,6 +136,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) => BudgetDetailScreen(
                       budgetId: state.pathParameters['budgetId']!,
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'report',
+                        builder: (context, state) => BudgetReportScreen(
+                          budgetId: state.pathParameters['budgetId']!,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

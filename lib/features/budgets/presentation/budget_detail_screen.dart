@@ -155,6 +155,8 @@ class BudgetDetailScreen extends ConsumerWidget {
               final view = viewAsync.value;
               if (view == null) return;
               switch (action) {
+                case 'report':
+                  unawaited(context.push('/budgets/${view.budget.id}/report'));
                 case 'copy':
                   unawaited(_copyNextPeriod(context, ref, view));
                 case 'template':
@@ -172,6 +174,10 @@ class BudgetDetailScreen extends ConsumerWidget {
               // instead of "copy to next period".
               final isOneTime = budget?.periodType == BudgetPeriodType.custom;
               return [
+                PopupMenuItem(
+                  value: 'report',
+                  child: Text(l10n.budgetReportMenu),
+                ),
                 if (isOneTime)
                   PopupMenuItem(
                     value: 'template',
