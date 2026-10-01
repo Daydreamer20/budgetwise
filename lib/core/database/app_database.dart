@@ -1,6 +1,7 @@
 import 'package:budgetwise/core/database/daos/accounts_dao.dart';
 import 'package:budgetwise/core/database/daos/budgets_dao.dart';
 import 'package:budgetwise/core/database/daos/categories_dao.dart';
+import 'package:budgetwise/core/database/daos/reports_dao.dart';
 import 'package:budgetwise/core/database/daos/settings_dao.dart';
 import 'package:budgetwise/core/database/daos/transactions_dao.dart';
 import 'package:budgetwise/core/database/tables/accounts.dart';
@@ -19,6 +20,8 @@ part 'app_database.g.dart';
 /// v1 schema: [AppMeta] + [Settings].
 /// v2 schema: + [Accounts], [Categories], [Transactions].
 /// v3 schema: + [Budgets], [BudgetCategories].
+/// v4 schema: + report indexes on [Transactions]
+/// ([Transactions.occurredAt], `accountId`, `categoryId`, `type`, `payee`).
 /// Every schema change bumps [schemaVersion] and gets a tested [migration]
 /// step.
 @DriftDatabase(
@@ -31,7 +34,14 @@ part 'app_database.g.dart';
     Budgets,
     BudgetCategories,
   ],
-  daos: [AccountsDao, CategoriesDao, TransactionsDao, SettingsDao, BudgetsDao],
+  daos: [
+    AccountsDao,
+    CategoriesDao,
+    TransactionsDao,
+    SettingsDao,
+    BudgetsDao,
+    ReportsDao,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   /// Creates the database on the given query executor.
@@ -47,7 +57,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration {
@@ -62,6 +72,16 @@ class AppDatabase extends _$AppDatabase {
         if (from < 3) {
           await m.createTable(budgets);
           await m.createTable(budgetCategories);
+        }
+        if (from < 4) {
+          // v4 adds the report indexes declared via @TableIndex on
+          // [Transactions]; create them explicitly for existing databases.
+          // (Fresh installs get them via m.createAll().)
+          await m.createIndex(idxTransactionsOccurredAt);
+          await m.createIndex(idxTransactionsAccountId);
+          await m.createIndex(idxTransactionsCategoryId);
+          await m.createIndex(idxTransactionsType);
+          await m.createIndex(idxTransactionsPayee);
         }
       },
     );

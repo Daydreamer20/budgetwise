@@ -22,6 +22,15 @@ enum TransactionType {
 ///
 /// Amounts are integer minor units in [currencyCode]; never `double`.
 /// Exchange rates are decimal strings, parsed to rationals by callers.
+///
+/// Indexes (v4 schema): the reports aggregates filter on [occurredAt],
+/// [accountId], [categoryId], [type] and [payee], so each gets a dedicated
+/// index — see DECISIONS.md for the index choices and query-plan findings.
+@TableIndex(name: 'idx_transactions_occurred_at', columns: {#occurredAt})
+@TableIndex(name: 'idx_transactions_account_id', columns: {#accountId})
+@TableIndex(name: 'idx_transactions_category_id', columns: {#categoryId})
+@TableIndex(name: 'idx_transactions_type', columns: {#type})
+@TableIndex(name: 'idx_transactions_payee', columns: {#payee})
 class Transactions extends Table {
   /// UUID v4 primary key.
   TextColumn get id => text()();

@@ -2,6 +2,27 @@
 
 Format: date, decision, alternatives considered, reason. New packages MUST be logged here (PLAN.md hard rule).
 
+## 2026-10-01 — Report aggregates: transfer exclusion semantics
+
+- Decision: `ReportsDao` (Phase 3, Task 1) aggregates income/expense by default — `ReportFilter.types` defaults to `{expense, income}` and **transfers are excluded unless the caller explicitly passes `types: {transfer}`** (or the full set). When transfers are explicitly included: a transfer row counts once, under its source account (`accountId`) in `sumByAccount` (the destination leg is balance math, not a report aggregate) and lands in the uncategorized (`categoryId: null`) row in `sumByCategory` (transfers never carry a category).
+- Alternatives: include transfers in every aggregate by default; split transfer amounts across both legs in per-account aggregates.
+- Reason: a transfer is neither income nor expense — including it by default would corrupt every chart total (donut, bars, daily line). This matches the convention already established in Tasks 2–8 (`summarizeByCurrency`, budget spend, threshold evaluation all exclude transfers). Explicit opt-in keeps the one honest use case (a "where did money move" view) possible without a second code path. Single-leg counting keeps each row counted exactly once, so per-account totals reconcile with the transaction list.
+
+## 2026-10-01 — Report indexes: v4 schema, one index per filtered column
+
+- Decision: five dedicated indexes on `transactions`, declared via `@TableIndex` (build-time validated by `drift_dev`): `idx_transactions_occurred_at`, `idx_transactions_account_id`, `idx_transactions_category_id`, `idx_transactions_type`, `idx_transactions_payee`. Schema bumped v3→v4 with a tested `onUpgrade` step (`m.createIndex` × 5; fresh installs get them via `m.createAll()`). No `deleted_at` index (near-zero selectivity — almost every row is live) and no composite indexes (filter combinations vary per chart; SQLite uses one index per query and the single-column set covers every shape).
+- Alternatives: composite indexes like `(deleted_at, type, occurred_at)`; partial indexes; no indexes (table stays small for a long time).
+- Reason: the aggregates always filter `deleted_at IS NULL` + one or more of the five columns and group by a dimension — one index per filtered column gives the planner a usable access path for every filter combination without the write-amplification and maintenance cost of composites. Five narrow indexes on a personal-finance table are cheap; the queries they serve (charts, calendar heatmap, insights) run on every reports-screen visit.
+
+## 2026-10-01 — Query-plan verification: indexes are used; planner picks by selectivity
+
+- Decision: `ReportsDao.buildReportQuery` exposes the exact SQL + bound variables so tests can run `EXPLAIN QUERY PLAN` on the real statements. Verified findings (in-memory DB, ~300 seeded rows, `test/core/database/reports_dao_test.dart`):
+  - Every aggregate query shape (by category/day/account/payee/type, with representative composite filters) produces `SEARCH t USING INDEX idx_transactions_*` — the planner always finds one of the five report indexes; joins to `categories`/`accounts` use their PK auto-indexes (`sqlite_autoindex_*`).
+  - Without table statistics the planner may prefer `idx_transactions_type` even for date-range queries (a 2-value `IN` looks selective); after `ANALYZE transactions` it correctly picks `idx_transactions_occurred_at (occurred_at>? AND occurred_at<?)` for the period filter — the index serves its intended purpose once the planner has statistics.
+  - `GROUP BY`/`ORDER BY` on the grouped expression still use a temp B-tree (expected — the indexes are for access, not grouping); result sets are chart-sized, so this is fine.
+- Alternatives: `INDEXED BY` clauses to force index choice (rejected — ties the DAO to planner behavior and removes the planner's freedom on real data distributions); asserting one specific index per query in tests (rejected — the planner's choice legitimately varies with data; tests assert *a* report index is used, plus one targeted `ANALYZE` case for the date-range index).
+- Reason: the acceptance criterion is "verify query plans ... showing indexes are used" — pinning the planner's exact choice would make tests brittle against data distribution, while asserting *some* report index is used proves the indexes are effective access paths for every aggregate shape.
+
 ## 2026-09-30 — `uuid` for UUID primary keys
 
 - Decision: add `uuid ^4.6.0` as a direct dependency (Phase 1, Task 1).

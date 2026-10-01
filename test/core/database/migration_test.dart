@@ -60,10 +60,21 @@ Future<AppDatabase> openV2Database() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v3), then strip the v3 tables to get a v2-shaped DB.
+  // Trigger onCreate (v4), then strip the v3+v4 additions to get a v2-shaped
+  // DB. (Dropping the transactions table would take its indexes with it,
+  // but the table itself is v2, so drop just the v4 indexes explicitly.)
   await setup.select(setup.appMeta).get();
   await setup.customStatement('DROP TABLE budget_categories');
   await setup.customStatement('DROP TABLE budgets');
+  for (final name in [
+    'idx_transactions_occurred_at',
+    'idx_transactions_account_id',
+    'idx_transactions_category_id',
+    'idx_transactions_type',
+    'idx_transactions_payee',
+  ]) {
+    await setup.customStatement('DROP INDEX $name');
+  }
 
   final accountId = await setup.accountsDao.createAccount(
     name: 'Cash',
@@ -91,6 +102,49 @@ Future<AppDatabase> openV2Database() async {
   return db;
 }
 
+/// Opens [AppDatabase] on a temp file, downgrades it to a genuine v3 shape
+/// (full v3 schema minus the v4 report indexes, user_version 3, seeded
+/// data), closes it, and reopens it — the reopen triggers the real
+/// v3 -> v4 migration.
+Future<AppDatabase> openV3Database() async {
+  final dir = await Directory.systemTemp.createTemp('budgetwise_migration_v4');
+  final file = File('${dir.path}/migration.db');
+
+  final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
+  // Trigger onCreate (v4), then strip the v4 indexes to get a v3-shaped DB.
+  await setup.select(setup.appMeta).get();
+  for (final name in [
+    'idx_transactions_occurred_at',
+    'idx_transactions_account_id',
+    'idx_transactions_category_id',
+    'idx_transactions_type',
+    'idx_transactions_payee',
+  ]) {
+    await setup.customStatement('DROP INDEX $name');
+  }
+
+  final accountId = await setup.accountsDao.createAccount(
+    name: 'Cash',
+    type: AccountType.cash,
+    currencyCode: 'PHP',
+  );
+  await setup.transactionsDao.createTransaction(
+    type: TransactionType.expense,
+    amountMinor: 4200,
+    currencyCode: 'PHP',
+    accountId: accountId,
+    occurredAt: DateTime(2026, 9, 15),
+    payee: 'Jollibee',
+  );
+  await setup.customStatement('PRAGMA user_version = 3');
+  await setup.close();
+
+  final db = AppDatabase(DatabaseConnection(NativeDatabase(file)));
+  // First query triggers the v3 -> v4 migration.
+  await db.select(db.transactions).get();
+  return db;
+}
+
 void main() {
   group('migration v1 -> v2', () {
     test('preserves v1 data and creates the new tables', () async {
@@ -113,10 +167,10 @@ void main() {
       expect(await db.select(db.categories).get(), isEmpty);
       expect(await db.select(db.transactions).get(), isEmpty);
 
-      // Schema version is stamped at 3 (the migration runs every step
+      // Schema version is stamped at 4 (the migration runs every step
       // from the old version up to the current one).
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 3);
+      expect(version.read<int>('user_version'), 4);
     });
 
     test('fresh installs create the current schema directly', () async {
@@ -126,7 +180,7 @@ void main() {
       await db.select(db.transactions).get();
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 3);
+      expect(version.read<int>('user_version'), 4);
     });
   });
 
@@ -149,19 +203,79 @@ void main() {
       expect(await db.select(db.budgets).get(), isEmpty);
       expect(await db.select(db.budgetCategories).get(), isEmpty);
 
-      // Schema version is stamped at 3.
+      // Schema version is stamped at 4.
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 3);
+      expect(version.read<int>('user_version'), 4);
     });
 
-    test('fresh installs create the v3 schema directly', () async {
+    test('fresh installs create the v4 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
       await db.select(db.budgetCategories).get();
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 3);
+      expect(version.read<int>('user_version'), 4);
+    });
+  });
+
+  group('migration v3 -> v4', () {
+    test('preserves v3 data and creates the report indexes', () async {
+      final db = await openV3Database();
+      addTearDown(db.close);
+
+      // v3 data survived the migration.
+      final account = await db.select(db.accounts).getSingle();
+      expect(account.name, 'Cash');
+
+      final transaction = await db.select(db.transactions).getSingle();
+      expect(transaction.amountMinor, 4200);
+      expect(transaction.payee, 'Jollibee');
+
+      // The five v4 report indexes exist now.
+      final indexes = await db
+          .customSelect('PRAGMA index_list(transactions)')
+          .get();
+      final names = {for (final row in indexes) row.read<String>('name')};
+      expect(
+        names,
+        containsAll([
+          'idx_transactions_occurred_at',
+          'idx_transactions_account_id',
+          'idx_transactions_category_id',
+          'idx_transactions_type',
+          'idx_transactions_payee',
+        ]),
+      );
+
+      // Schema version is stamped at 4.
+      final version = await db.customSelect('PRAGMA user_version').getSingle();
+      expect(version.read<int>('user_version'), 4);
+    });
+
+    test('fresh installs create the v4 indexes directly', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+
+      await db.select(db.transactions).get();
+
+      final indexes = await db
+          .customSelect('PRAGMA index_list(transactions)')
+          .get();
+      final names = {for (final row in indexes) row.read<String>('name')};
+      expect(
+        names,
+        containsAll([
+          'idx_transactions_occurred_at',
+          'idx_transactions_account_id',
+          'idx_transactions_category_id',
+          'idx_transactions_type',
+          'idx_transactions_payee',
+        ]),
+      );
+
+      final version = await db.customSelect('PRAGMA user_version').getSingle();
+      expect(version.read<int>('user_version'), 4);
     });
   });
 }

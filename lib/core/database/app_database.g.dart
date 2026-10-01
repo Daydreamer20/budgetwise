@@ -4548,6 +4548,26 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $BudgetCategoriesTable budgetCategories = $BudgetCategoriesTable(
     this,
   );
+  late final Index idxTransactionsOccurredAt = Index(
+    'idx_transactions_occurred_at',
+    'CREATE INDEX idx_transactions_occurred_at ON transactions (occurred_at)',
+  );
+  late final Index idxTransactionsAccountId = Index(
+    'idx_transactions_account_id',
+    'CREATE INDEX idx_transactions_account_id ON transactions (account_id)',
+  );
+  late final Index idxTransactionsCategoryId = Index(
+    'idx_transactions_category_id',
+    'CREATE INDEX idx_transactions_category_id ON transactions (category_id)',
+  );
+  late final Index idxTransactionsType = Index(
+    'idx_transactions_type',
+    'CREATE INDEX idx_transactions_type ON transactions (type)',
+  );
+  late final Index idxTransactionsPayee = Index(
+    'idx_transactions_payee',
+    'CREATE INDEX idx_transactions_payee ON transactions (payee)',
+  );
   late final AccountsDao accountsDao = AccountsDao(this as AppDatabase);
   late final CategoriesDao categoriesDao = CategoriesDao(this as AppDatabase);
   late final TransactionsDao transactionsDao = TransactionsDao(
@@ -4555,6 +4575,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   late final BudgetsDao budgetsDao = BudgetsDao(this as AppDatabase);
+  late final ReportsDao reportsDao = ReportsDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4567,6 +4588,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     transactions,
     budgets,
     budgetCategories,
+    idxTransactionsOccurredAt,
+    idxTransactionsAccountId,
+    idxTransactionsCategoryId,
+    idxTransactionsType,
+    idxTransactionsPayee,
   ];
 }
 
