@@ -24,6 +24,13 @@ class SettingsScreen extends StatelessWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/settings/notifications'),
           ),
+          ListTile(
+            leading: const Icon(Icons.upload_file_outlined),
+            title: Text(l10n.settingsImportTitle),
+            subtitle: Text(l10n.settingsImportSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/settings/import'),
+          ),
         ],
       ),
     );

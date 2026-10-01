@@ -78,6 +78,34 @@ class CategoriesDao extends DatabaseAccessor<AppDatabase>
     )..where((c) => c.id.equals(id))).getSingleOrNull();
   }
 
+  /// One-shot fetch of all categories ordered by [Categories.sortOrder],
+  /// then name.
+  ///
+  /// Filters by [kind] when given; archived categories are excluded
+  /// unless [includeArchived] is true.
+  Future<List<Category>> getCategories({
+    CategoryKind? kind,
+    bool includeArchived = false,
+  }) {
+    final query =
+        select(categories)
+          ..orderBy([
+            (c) => OrderingTerm.asc(c.sortOrder),
+            (c) => OrderingTerm.asc(c.name),
+          ])
+          ..where((c) {
+            Expression<bool> filter = const Constant(true);
+            if (kind != null) {
+              filter = filter & c.kind.equalsValue(kind);
+            }
+            if (!includeArchived) {
+              filter = filter & c.isArchived.equals(false);
+            }
+            return filter;
+          });
+    return query.get();
+  }
+
   /// Updates the category with [id]; [companion] holds the changed fields.
   ///
   /// [Categories.updatedAt] is always refreshed to now.

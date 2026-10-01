@@ -1,0 +1,68 @@
+{
+  "accounts": [
+    {
+      "name": "Checking",
+      "currency": "USD"
+    },
+    {
+      "name": "Cash",
+      "currency": "USD"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Groceries",
+      "kind": "expense"
+    },
+    {
+      "name": "Salary",
+      "kind": "income"
+    },
+    {
+      "name": "Coffee",
+      "kind": "expense"
+    }
+  ],
+  "transactions": [
+    {
+      "date": "2026-09-28",
+      "type": "expense",
+      "amountMinor": 8432,
+      "currency": "USD",
+      "account": "Checking",
+      "category": "Groceries",
+      "payee": "Whole Foods Market",
+      "note": "weekly shop"
+    },
+    {
+      "date": "2026-09-29",
+      "type": "income",
+      "amountMinor": 250000,
+      "currency": "USD",
+      "account": "Checking",
+      "category": "Salary",
+      "payee": "Acme Corp",
+      "note": ""
+    },
+    {
+      "date": "2026-09-30",
+      "type": "expense",
+      "amountMinor": 450,
+      "currency": "USD",
+      "account": "Cash",
+      "category": "Coffee",
+      "payee": "Coffee Shop, Downtown",
+      "note": "oat \"flat\" white"
+    },
+    {
+      "date": "2026-10-01",
+      "type": "expense",
+      "amountMinor": 1299,
+      "currency": "USD",
+      "account": "Checking",
+      "category": "",
+      "payee": "Café Müller",
+      "note": ""
+    }
+  ]
+}

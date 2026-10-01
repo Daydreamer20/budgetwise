@@ -2388,5 +2388,433 @@
   "dashDebtsCreate": "Record a debt",
   "@dashDebtsCreate": {
     "description": "Dashboard debts card CTA"
+  },
+  "settingsImportTitle": "Import CSV",
+  "@settingsImportTitle": {
+    "description": "Settings row title for the CSV import"
+  },
+  "settingsImportSubtitle": "Import transactions from a bank CSV file",
+  "@settingsImportSubtitle": {
+    "description": "Settings row subtitle for the CSV import"
+  },
+  "importTitle": "Import transactions",
+  "@importTitle": {
+    "description": "Title of the CSV import wizard"
+  },
+  "importStepFile": "File",
+  "@importStepFile": {
+    "description": "Import wizard step: pick the file"
+  },
+  "importStepMapping": "Columns",
+  "@importStepMapping": {
+    "description": "Import wizard step: map columns and formats"
+  },
+  "importStepPreview": "Preview",
+  "@importStepPreview": {
+    "description": "Import wizard step: row preview and errors"
+  },
+  "importStepDuplicates": "Duplicates",
+  "@importStepDuplicates": {
+    "description": "Import wizard step: review duplicates"
+  },
+  "importStepReview": "Review",
+  "@importStepReview": {
+    "description": "Import wizard step: review and import"
+  },
+  "importPickFile": "Choose CSV file",
+  "@importPickFile": {
+    "description": "Button opening the file picker in the import wizard"
+  },
+  "importNoFile": "No file chosen yet.",
+  "@importNoFile": {
+    "description": "Import wizard file step empty state"
+  },
+  "importFileRows": "{count, plural, =0{No data rows} =1{1 data row} other{{count} data rows}}",
+  "@importFileRows": {
+    "description": "Number of data rows in the picked import file"
+  },
+  "importFileColumns": "{count, plural, =0{No columns} =1{1 column} other{{count} columns}}",
+  "@importFileColumns": {
+    "description": "Number of columns in the picked import file"
+  },
+  "importDetectedDelimiter": "Detected delimiter: {delimiter}",
+  "@importDetectedDelimiter": {
+    "description": "Auto-detected CSV delimiter shown after picking a file"
+  },
+  "importSuggestedMapping": "Column mapping was guessed from the header row - check it on the next step.",
+  "@importSuggestedMapping": {
+    "description": "Note shown after a file is picked"
+  },
+  "importFileTooLarge": "The file is too large to import (10 MB max).",
+  "@importFileTooLarge": {
+    "description": "Error when the picked import file exceeds the size limit"
+  },
+  "importFileUnreadable": "The file could not be read as a CSV file.",
+  "@importFileUnreadable": {
+    "description": "Error when the picked file fails CSV parsing"
+  },
+  "importDelimiter": "Delimiter",
+  "@importDelimiter": {
+    "description": "Label for the CSV delimiter selector"
+  },
+  "importDelimiterAuto": "Auto-detect",
+  "@importDelimiterAuto": {
+    "description": "Delimiter option: detect from the file"
+  },
+  "importDelimiterComma": "Comma (,)",
+  "@importDelimiterComma": {
+    "description": "Delimiter option"
+  },
+  "importDelimiterSemicolon": "Semicolon (;)",
+  "@importDelimiterSemicolon": {
+    "description": "Delimiter option"
+  },
+  "importDelimiterTab": "Tab",
+  "@importDelimiterTab": {
+    "description": "Delimiter option"
+  },
+  "importHasHeader": "First row is a header",
+  "@importHasHeader": {
+    "description": "Toggle for treating the first CSV row as a header"
+  },
+  "importTargetAccount": "Target account",
+  "@importTargetAccount": {
+    "description": "Label for the import target account picker"
+  },
+  "importTargetAccountHint": "Imported transactions go into this account.",
+  "@importTargetAccountHint": {
+    "description": "Hint for the import target account picker"
+  },
+  "importSelectAccount": "Select account",
+  "@importSelectAccount": {
+    "description": "Placeholder of the import target account picker"
+  },
+  "importDateFormat": "Date format",
+  "@importDateFormat": {
+    "description": "Label for the date format preset selector"
+  },
+  "importDateFormatCustom": "Custom pattern...",
+  "@importDateFormatCustom": {
+    "description": "Date format option opening the custom pattern field"
+  },
+  "importCustomPattern": "Custom date pattern",
+  "@importCustomPattern": {
+    "description": "Label for the custom date pattern field"
+  },
+  "importCustomPatternHint": "e.g. yyyy-MM-dd",
+  "@importCustomPatternHint": {
+    "description": "Hint for the custom date pattern field"
+  },
+  "importAmountMode": "Amount format",
+  "@importAmountMode": {
+    "description": "Label for the amount column mode selector"
+  },
+  "importAmountModeDecimal": "Decimal (12.50)",
+  "@importAmountModeDecimal": {
+    "description": "Amount mode option: human-formatted decimals"
+  },
+  "importAmountModeMinor": "Minor units (1250)",
+  "@importAmountModeMinor": {
+    "description": "Amount mode option: integer minor units"
+  },
+  "importDecimalSeparator": "Decimal separator",
+  "@importDecimalSeparator": {
+    "description": "Label for the decimal separator selector"
+  },
+  "importThousandsSeparator": "Thousands separator",
+  "@importThousandsSeparator": {
+    "description": "Label for the thousands separator selector"
+  },
+  "importThousandsNone": "None",
+  "@importThousandsNone": {
+    "description": "Thousands separator option"
+  },
+  "importThousandsSpace": "Space",
+  "@importThousandsSpace": {
+    "description": "Thousands separator option"
+  },
+  "importThousandsApostrophe": "Apostrophe (')",
+  "@importThousandsApostrophe": {
+    "description": "Thousands separator option"
+  },
+  "importSignConvention": "Amount sign convention",
+  "@importSignConvention": {
+    "description": "Label for the sign convention selector"
+  },
+  "importSignSigned": "Signed (negative = expense)",
+  "@importSignSigned": {
+    "description": "Sign convention option"
+  },
+  "importSignDebitCredit": "Debit / credit columns",
+  "@importSignDebitCredit": {
+    "description": "Sign convention option"
+  },
+  "importSignPositive": "Always positive",
+  "@importSignPositive": {
+    "description": "Sign convention option"
+  },
+  "importTypeSource": "Transaction type",
+  "@importTypeSource": {
+    "description": "Label for the transaction type source selector"
+  },
+  "importTypeFixed": "Same type for all rows",
+  "@importTypeFixed": {
+    "description": "Type source option"
+  },
+  "importTypeColumn": "From a column",
+  "@importTypeColumn": {
+    "description": "Type source option"
+  },
+  "importTypeExpense": "Expense",
+  "@importTypeExpense": {
+    "description": "Transaction type option in the import wizard"
+  },
+  "importTypeIncome": "Income",
+  "@importTypeIncome": {
+    "description": "Transaction type option in the import wizard"
+  },
+  "importTypeValueUnmapped": "Not mapped",
+  "@importTypeValueUnmapped": {
+    "description": "Type column value with no expense/income mapping yet"
+  },
+  "importColumnDate": "Date column",
+  "@importColumnDate": {
+    "description": "Label for the date column picker"
+  },
+  "importColumnAmount": "Amount column",
+  "@importColumnAmount": {
+    "description": "Label for the amount column picker"
+  },
+  "importColumnDebit": "Debit column",
+  "@importColumnDebit": {
+    "description": "Label for the debit column picker"
+  },
+  "importColumnCredit": "Credit column",
+  "@importColumnCredit": {
+    "description": "Label for the credit column picker"
+  },
+  "importColumnType": "Type column",
+  "@importColumnType": {
+    "description": "Label for the type column picker"
+  },
+  "importColumnPayee": "Payee column",
+  "@importColumnPayee": {
+    "description": "Label for the payee column picker"
+  },
+  "importColumnNote": "Note column",
+  "@importColumnNote": {
+    "description": "Label for the note column picker"
+  },
+  "importColumnCategory": "Category column",
+  "@importColumnCategory": {
+    "description": "Label for the category column picker"
+  },
+  "importColumnAccount": "Account column",
+  "@importColumnAccount": {
+    "description": "Label for the account column picker"
+  },
+  "importNoColumn": "-",
+  "@importNoColumn": {
+    "description": "Column picker option: no column mapped"
+  },
+  "importColumnNumbered": "Column {number}",
+  "@importColumnNumbered": {
+    "description": "Column picker label when the file has no header row"
+  },
+  "importSampleRows": "Sample rows",
+  "@importSampleRows": {
+    "description": "Title of the live row preview on the mapping step"
+  },
+  "importPreviewValid": "{count, plural, =0{No valid rows} =1{1 valid row} other{{count} valid rows}}",
+  "@importPreviewValid": {
+    "description": "Count of import rows that parsed cleanly"
+  },
+  "importPreviewErrors": "{count, plural, =0{No errors} =1{1 row with errors} other{{count} rows with errors}}",
+  "@importPreviewErrors": {
+    "description": "Count of import rows with errors"
+  },
+  "importPreviewDuplicates": "{count, plural, =0{No duplicates} =1{1 duplicate} other{{count} duplicates}}",
+  "@importPreviewDuplicates": {
+    "description": "Count of duplicate import rows"
+  },
+  "importPreviewHint": "Rows with errors are skipped automatically.",
+  "@importPreviewHint": {
+    "description": "Hint on the import preview step"
+  },
+  "importNoErrors": "All rows parsed cleanly.",
+  "@importNoErrors": {
+    "description": "Preview step message when no row has errors"
+  },
+  "importRowNumber": "Row {number}",
+  "@importRowNumber": {
+    "description": "Label prefix for one import data row"
+  },
+  "importRowErrorEmptyDate": "Row {row}: date is blank.",
+  "@importRowErrorEmptyDate": {
+    "description": "Import row error"
+  },
+  "importRowErrorInvalidDate": "Row {row}: date does not match the selected format.",
+  "@importRowErrorInvalidDate": {
+    "description": "Import row error"
+  },
+  "importRowErrorEmptyAmount": "Row {row}: amount is blank.",
+  "@importRowErrorEmptyAmount": {
+    "description": "Import row error"
+  },
+  "importRowErrorInvalidAmount": "Row {row}: amount is not a number.",
+  "@importRowErrorInvalidAmount": {
+    "description": "Import row error"
+  },
+  "importRowErrorZeroAmount": "Row {row}: amount is zero.",
+  "@importRowErrorZeroAmount": {
+    "description": "Import row error"
+  },
+  "importRowErrorNegativeAmount": "Row {row}: amount is negative.",
+  "@importRowErrorNegativeAmount": {
+    "description": "Import row error"
+  },
+  "importRowErrorAmbiguousAmount": "Row {row}: both debit and credit have amounts.",
+  "@importRowErrorAmbiguousAmount": {
+    "description": "Import row error"
+  },
+  "importRowErrorEmptyType": "Row {row}: type is blank.",
+  "@importRowErrorEmptyType": {
+    "description": "Import row error"
+  },
+  "importRowErrorUnmappedType": "Row {row}: type value is not mapped to expense or income.",
+  "@importRowErrorUnmappedType": {
+    "description": "Import row error"
+  },
+  "importRowErrorTransferNotSupported": "Row {row}: transfers cannot be imported.",
+  "@importRowErrorTransferNotSupported": {
+    "description": "Import row error"
+  },
+  "importRowErrorUnknownAccount": "Row {row}: the account does not exist.",
+  "@importRowErrorUnknownAccount": {
+    "description": "Import row error"
+  },
+  "importRowWarningUnknownCategory": "Row {row}: category \"{name}\" is unknown - imports uncategorized.",
+  "@importRowWarningUnknownCategory": {
+    "description": "Import row warning"
+  },
+  "importDuplicatesHint": "These rows look like transactions you already have. Unchecked rows are skipped.",
+  "@importDuplicatesHint": {
+    "description": "Hint on the duplicates review step"
+  },
+  "importDuplicatesEmpty": "No duplicates found.",
+  "@importDuplicatesEmpty": {
+    "description": "Duplicates step empty state"
+  },
+  "importDuplicateExisting": "Already in BudgetWise",
+  "@importDuplicateExisting": {
+    "description": "Duplicate reason: matches an existing transaction"
+  },
+  "importDuplicateWithinFile": "Duplicate within this file",
+  "@importDuplicateWithinFile": {
+    "description": "Duplicate reason: matches another row in the file"
+  },
+  "importIncludeDuplicate": "Import anyway",
+  "@importIncludeDuplicate": {
+    "description": "Checkbox label for including a duplicate row"
+  },
+  "importReviewSummary": "{count, plural, =0{No rows} =1{1 row} other{{count} rows}} will be imported into {account}.",
+  "@importReviewSummary": {
+    "description": "Import review step summary"
+  },
+  "importReviewSkipped": "{count} rows will be skipped.",
+  "@importReviewSkipped": {
+    "description": "Import review step skipped-rows line"
+  },
+  "importButton": "Import",
+  "@importButton": {
+    "description": "Final import button"
+  },
+  "importImporting": "Importing...",
+  "@importImporting": {
+    "description": "Progress label while the import writes"
+  },
+  "importDone": "Done",
+  "@importDone": {
+    "description": "Button closing the import wizard after success"
+  },
+  "importStartOver": "Import another file",
+  "@importStartOver": {
+    "description": "Button restarting the import wizard"
+  },
+  "importResult": "{count, plural, =0{No transactions imported} =1{1 transaction imported} other{{count} transactions imported}}",
+  "@importResult": {
+    "description": "Import success message"
+  },
+  "importResultSkipped": "{count} skipped.",
+  "@importResultSkipped": {
+    "description": "Import success message skipped part"
+  },
+  "importFailed": "Import failed. Please try again.",
+  "@importFailed": {
+    "description": "Snackbar when the import write fails"
+  },
+  "importContinue": "Continue",
+  "@importContinue": {
+    "description": "Wizard continue button"
+  },
+  "importBack": "Back",
+  "@importBack": {
+    "description": "Wizard back button"
+  },
+  "importConfigErrorDateColumnRequired": "Select a date column.",
+  "@importConfigErrorDateColumnRequired": {
+    "description": "Import config error"
+  },
+  "importConfigErrorAmountColumnRequired": "Select an amount column.",
+  "@importConfigErrorAmountColumnRequired": {
+    "description": "Import config error"
+  },
+  "importConfigErrorDebitCreditColumnsRequired": "Select a debit or a credit column.",
+  "@importConfigErrorDebitCreditColumnsRequired": {
+    "description": "Import config error"
+  },
+  "importConfigErrorTypeColumnRequired": "Select a type column.",
+  "@importConfigErrorTypeColumnRequired": {
+    "description": "Import config error"
+  },
+  "importConfigErrorSeparatorConflict": "Decimal and thousands separators must differ.",
+  "@importConfigErrorSeparatorConflict": {
+    "description": "Import config error"
+  },
+  "importConfigErrorDateFormatRequired": "Enter a date format pattern.",
+  "@importConfigErrorDateFormatRequired": {
+    "description": "Import config error"
+  },
+  "importConfigErrorColumnOutOfRange": "A mapped column is outside the file.",
+  "@importConfigErrorColumnOutOfRange": {
+    "description": "Import config error"
+  },
+  "importConfigErrorTargetAccountRequired": "Select a target account.",
+  "@importConfigErrorTargetAccountRequired": {
+    "description": "Import config error"
+  },
+  "importConfigErrorNoDataRows": "The file contains no data rows.",
+  "@importConfigErrorNoDataRows": {
+    "description": "Import config error"
+  },
+  "importPreviewFailed": "Could not build the preview. Please try again.",
+  "@importPreviewFailed": {
+    "description": "Error when the import preview fails for an unexpected reason"
+  },
+  "importSectionFormat": "File format",
+  "@importSectionFormat": {
+    "description": "Import mapping step section header"
+  },
+  "importSectionColumns": "Column mapping",
+  "@importSectionColumns": {
+    "description": "Import mapping step section header"
+  },
+  "importFileChosen": "File: {name}",
+  "@importFileChosen": {
+    "description": "Picked import file name line"
+  },
+  "importDuplicateSubtitle": "{date} · {type} · {reason}",
+  "@importDuplicateSubtitle": {
+    "description": "Duplicate row subtitle: date, transaction type, duplicate reason separated by middots"
   }
 }

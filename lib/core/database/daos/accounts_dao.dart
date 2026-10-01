@@ -80,6 +80,27 @@ class AccountsDao extends DatabaseAccessor<AppDatabase>
     return (select(accounts)..where((a) => a.id.equals(id))).getSingleOrNull();
   }
 
+  /// One-shot fetch of all accounts ordered by [Accounts.sortOrder],
+  /// then name.
+  ///
+  /// Archived accounts are excluded unless [includeArchived] is true.
+  Future<List<Account>> getAccounts({bool includeArchived = false}) {
+    final query =
+        select(accounts)
+          ..orderBy([
+            (a) => OrderingTerm.asc(a.sortOrder),
+            (a) => OrderingTerm.asc(a.name),
+          ])
+          ..where((a) {
+            Expression<bool> filter = const Constant(true);
+            if (!includeArchived) {
+              filter = filter & a.isArchived.equals(false);
+            }
+            return filter;
+          });
+    return query.get();
+  }
+
   /// Updates the account with [id]; [companion] holds the changed fields.
   ///
   /// [Accounts.updatedAt] is always refreshed to now.

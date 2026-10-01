@@ -13,6 +13,7 @@ import 'package:budgetwise/features/debts/presentation/debts_screen.dart';
 import 'package:budgetwise/features/goals/presentation/archived_goals_screen.dart';
 import 'package:budgetwise/features/goals/presentation/goal_detail_screen.dart';
 import 'package:budgetwise/features/goals/presentation/goals_screen.dart';
+import 'package:budgetwise/features/import_export/presentation/import_wizard_screen.dart';
 import 'package:budgetwise/features/notifications/presentation/notifications_settings_screen.dart';
 import 'package:budgetwise/features/recurring/presentation/subscriptions_screen.dart';
 import 'package:budgetwise/features/recurring/presentation/upcoming_bills_screen.dart';
@@ -105,6 +106,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'notifications',
             builder: (context, state) => const NotificationsSettingsScreen(),
+          ),
+          GoRoute(
+            path: 'import',
+            builder: (context, state) => const ImportWizardScreen(),
           ),
         ],
       ),

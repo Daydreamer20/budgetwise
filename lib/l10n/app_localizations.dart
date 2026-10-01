@@ -61,8 +61,7 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,8 +69,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,16 +81,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en')
+  ];
 
   /// Title of the add-account sheet and FAB tooltip
   ///
@@ -3249,10 +3248,651 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record a debt'**
   String get dashDebtsCreate;
+
+  /// Settings row title for the CSV import
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV'**
+  String get settingsImportTitle;
+
+  /// Settings row subtitle for the CSV import
+  ///
+  /// In en, this message translates to:
+  /// **'Import transactions from a bank CSV file'**
+  String get settingsImportSubtitle;
+
+  /// Title of the CSV import wizard
+  ///
+  /// In en, this message translates to:
+  /// **'Import transactions'**
+  String get importTitle;
+
+  /// Import wizard step: pick the file
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get importStepFile;
+
+  /// Import wizard step: map columns and formats
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get importStepMapping;
+
+  /// Import wizard step: row preview and errors
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get importStepPreview;
+
+  /// Import wizard step: review duplicates
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicates'**
+  String get importStepDuplicates;
+
+  /// Import wizard step: review and import
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get importStepReview;
+
+  /// Button opening the file picker in the import wizard
+  ///
+  /// In en, this message translates to:
+  /// **'Choose CSV file'**
+  String get importPickFile;
+
+  /// Import wizard file step empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No file chosen yet.'**
+  String get importNoFile;
+
+  /// Number of data rows in the picked import file
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No data rows} =1{1 data row} other{{count} data rows}}'**
+  String importFileRows(num count);
+
+  /// Number of columns in the picked import file
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No columns} =1{1 column} other{{count} columns}}'**
+  String importFileColumns(num count);
+
+  /// Auto-detected CSV delimiter shown after picking a file
+  ///
+  /// In en, this message translates to:
+  /// **'Detected delimiter: {delimiter}'**
+  String importDetectedDelimiter(Object delimiter);
+
+  /// Note shown after a file is picked
+  ///
+  /// In en, this message translates to:
+  /// **'Column mapping was guessed from the header row - check it on the next step.'**
+  String get importSuggestedMapping;
+
+  /// Error when the picked import file exceeds the size limit
+  ///
+  /// In en, this message translates to:
+  /// **'The file is too large to import (10 MB max).'**
+  String get importFileTooLarge;
+
+  /// Error when the picked file fails CSV parsing
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read as a CSV file.'**
+  String get importFileUnreadable;
+
+  /// Label for the CSV delimiter selector
+  ///
+  /// In en, this message translates to:
+  /// **'Delimiter'**
+  String get importDelimiter;
+
+  /// Delimiter option: detect from the file
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detect'**
+  String get importDelimiterAuto;
+
+  /// Delimiter option
+  ///
+  /// In en, this message translates to:
+  /// **'Comma (,)'**
+  String get importDelimiterComma;
+
+  /// Delimiter option
+  ///
+  /// In en, this message translates to:
+  /// **'Semicolon (;)'**
+  String get importDelimiterSemicolon;
+
+  /// Delimiter option
+  ///
+  /// In en, this message translates to:
+  /// **'Tab'**
+  String get importDelimiterTab;
+
+  /// Toggle for treating the first CSV row as a header
+  ///
+  /// In en, this message translates to:
+  /// **'First row is a header'**
+  String get importHasHeader;
+
+  /// Label for the import target account picker
+  ///
+  /// In en, this message translates to:
+  /// **'Target account'**
+  String get importTargetAccount;
+
+  /// Hint for the import target account picker
+  ///
+  /// In en, this message translates to:
+  /// **'Imported transactions go into this account.'**
+  String get importTargetAccountHint;
+
+  /// Placeholder of the import target account picker
+  ///
+  /// In en, this message translates to:
+  /// **'Select account'**
+  String get importSelectAccount;
+
+  /// Label for the date format preset selector
+  ///
+  /// In en, this message translates to:
+  /// **'Date format'**
+  String get importDateFormat;
+
+  /// Date format option opening the custom pattern field
+  ///
+  /// In en, this message translates to:
+  /// **'Custom pattern...'**
+  String get importDateFormatCustom;
+
+  /// Label for the custom date pattern field
+  ///
+  /// In en, this message translates to:
+  /// **'Custom date pattern'**
+  String get importCustomPattern;
+
+  /// Hint for the custom date pattern field
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. yyyy-MM-dd'**
+  String get importCustomPatternHint;
+
+  /// Label for the amount column mode selector
+  ///
+  /// In en, this message translates to:
+  /// **'Amount format'**
+  String get importAmountMode;
+
+  /// Amount mode option: human-formatted decimals
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal (12.50)'**
+  String get importAmountModeDecimal;
+
+  /// Amount mode option: integer minor units
+  ///
+  /// In en, this message translates to:
+  /// **'Minor units (1250)'**
+  String get importAmountModeMinor;
+
+  /// Label for the decimal separator selector
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal separator'**
+  String get importDecimalSeparator;
+
+  /// Label for the thousands separator selector
+  ///
+  /// In en, this message translates to:
+  /// **'Thousands separator'**
+  String get importThousandsSeparator;
+
+  /// Thousands separator option
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get importThousandsNone;
+
+  /// Thousands separator option
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get importThousandsSpace;
+
+  /// Thousands separator option
+  ///
+  /// In en, this message translates to:
+  /// **'Apostrophe (\')'**
+  String get importThousandsApostrophe;
+
+  /// Label for the sign convention selector
+  ///
+  /// In en, this message translates to:
+  /// **'Amount sign convention'**
+  String get importSignConvention;
+
+  /// Sign convention option
+  ///
+  /// In en, this message translates to:
+  /// **'Signed (negative = expense)'**
+  String get importSignSigned;
+
+  /// Sign convention option
+  ///
+  /// In en, this message translates to:
+  /// **'Debit / credit columns'**
+  String get importSignDebitCredit;
+
+  /// Sign convention option
+  ///
+  /// In en, this message translates to:
+  /// **'Always positive'**
+  String get importSignPositive;
+
+  /// Label for the transaction type source selector
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction type'**
+  String get importTypeSource;
+
+  /// Type source option
+  ///
+  /// In en, this message translates to:
+  /// **'Same type for all rows'**
+  String get importTypeFixed;
+
+  /// Type source option
+  ///
+  /// In en, this message translates to:
+  /// **'From a column'**
+  String get importTypeColumn;
+
+  /// Transaction type option in the import wizard
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get importTypeExpense;
+
+  /// Transaction type option in the import wizard
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get importTypeIncome;
+
+  /// Type column value with no expense/income mapping yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not mapped'**
+  String get importTypeValueUnmapped;
+
+  /// Label for the date column picker
+  ///
+  /// In en, this message translates to:
+  /// **'Date column'**
+  String get importColumnDate;
+
+  /// Label for the amount column picker
+  ///
+  /// In en, this message translates to:
+  /// **'Amount column'**
+  String get importColumnAmount;
+
+  /// Label for the debit column picker
+  ///
+  /// In en, this message translates to:
+  /// **'Debit column'**
+  String get importColumnDebit;
+
+  /// Label for the credit column picker
+  ///
+  /// In en, this message translates to:
+  /// **'Credit column'**
+  String get importColumnCredit;
+
+  /// Label for the type column picker
+  ///
+  /// In en, this message translates to:
+  /// **'Type column'**
+  String get importColumnType;
+
+  /// Label for the payee column picker
+  ///
+  /// In en, this message translates to:
+  /// **'Payee column'**
+  String get importColumnPayee;
+
+  /// Label for the note column picker
+  ///
+  /// In en, this message translates to:
+  /// **'Note column'**
+  String get importColumnNote;
+
+  /// Label for the category column picker
+  ///
+  /// In en, this message translates to:
+  /// **'Category column'**
+  String get importColumnCategory;
+
+  /// Label for the account column picker
+  ///
+  /// In en, this message translates to:
+  /// **'Account column'**
+  String get importColumnAccount;
+
+  /// Column picker option: no column mapped
+  ///
+  /// In en, this message translates to:
+  /// **'-'**
+  String get importNoColumn;
+
+  /// Column picker label when the file has no header row
+  ///
+  /// In en, this message translates to:
+  /// **'Column {number}'**
+  String importColumnNumbered(Object number);
+
+  /// Title of the live row preview on the mapping step
+  ///
+  /// In en, this message translates to:
+  /// **'Sample rows'**
+  String get importSampleRows;
+
+  /// Count of import rows that parsed cleanly
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No valid rows} =1{1 valid row} other{{count} valid rows}}'**
+  String importPreviewValid(num count);
+
+  /// Count of import rows with errors
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No errors} =1{1 row with errors} other{{count} rows with errors}}'**
+  String importPreviewErrors(num count);
+
+  /// Count of duplicate import rows
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No duplicates} =1{1 duplicate} other{{count} duplicates}}'**
+  String importPreviewDuplicates(num count);
+
+  /// Hint on the import preview step
+  ///
+  /// In en, this message translates to:
+  /// **'Rows with errors are skipped automatically.'**
+  String get importPreviewHint;
+
+  /// Preview step message when no row has errors
+  ///
+  /// In en, this message translates to:
+  /// **'All rows parsed cleanly.'**
+  String get importNoErrors;
+
+  /// Label prefix for one import data row
+  ///
+  /// In en, this message translates to:
+  /// **'Row {number}'**
+  String importRowNumber(Object number);
+
+  /// Import row error
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: date is blank.'**
+  String importRowErrorEmptyDate(Object row);
+
+  /// Import row error
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: date does not match the selected format.'**
+  String importRowErrorInvalidDate(Object row);
+
+  /// Import row error
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: amount is blank.'**
+  String importRowErrorEmptyAmount(Object row);
+
+  /// Import row error
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: amount is not a number.'**
+  String importRowErrorInvalidAmount(Object row);
+
+  /// Import row error
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: amount is zero.'**
+  String importRowErrorZeroAmount(Object row);
+
+  /// Import row error
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: amount is negative.'**
+  String importRowErrorNegativeAmount(Object row);
+
+  /// Import row error
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: both debit and credit have amounts.'**
+  String importRowErrorAmbiguousAmount(Object row);
+
+  /// Import row error
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: type is blank.'**
+  String importRowErrorEmptyType(Object row);
+
+  /// Import row error
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: type value is not mapped to expense or income.'**
+  String importRowErrorUnmappedType(Object row);
+
+  /// Import row error
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: transfers cannot be imported.'**
+  String importRowErrorTransferNotSupported(Object row);
+
+  /// Import row error
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: the account does not exist.'**
+  String importRowErrorUnknownAccount(Object row);
+
+  /// Import row warning
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: category \"{name}\" is unknown - imports uncategorized.'**
+  String importRowWarningUnknownCategory(Object name, Object row);
+
+  /// Hint on the duplicates review step
+  ///
+  /// In en, this message translates to:
+  /// **'These rows look like transactions you already have. Unchecked rows are skipped.'**
+  String get importDuplicatesHint;
+
+  /// Duplicates step empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No duplicates found.'**
+  String get importDuplicatesEmpty;
+
+  /// Duplicate reason: matches an existing transaction
+  ///
+  /// In en, this message translates to:
+  /// **'Already in BudgetWise'**
+  String get importDuplicateExisting;
+
+  /// Duplicate reason: matches another row in the file
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate within this file'**
+  String get importDuplicateWithinFile;
+
+  /// Checkbox label for including a duplicate row
+  ///
+  /// In en, this message translates to:
+  /// **'Import anyway'**
+  String get importIncludeDuplicate;
+
+  /// Import review step summary
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No rows} =1{1 row} other{{count} rows}} will be imported into {account}.'**
+  String importReviewSummary(Object account, num count);
+
+  /// Import review step skipped-rows line
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rows will be skipped.'**
+  String importReviewSkipped(Object count);
+
+  /// Final import button
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get importButton;
+
+  /// Progress label while the import writes
+  ///
+  /// In en, this message translates to:
+  /// **'Importing...'**
+  String get importImporting;
+
+  /// Button closing the import wizard after success
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get importDone;
+
+  /// Button restarting the import wizard
+  ///
+  /// In en, this message translates to:
+  /// **'Import another file'**
+  String get importStartOver;
+
+  /// Import success message
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No transactions imported} =1{1 transaction imported} other{{count} transactions imported}}'**
+  String importResult(num count);
+
+  /// Import success message skipped part
+  ///
+  /// In en, this message translates to:
+  /// **'{count} skipped.'**
+  String importResultSkipped(Object count);
+
+  /// Snackbar when the import write fails
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed. Please try again.'**
+  String get importFailed;
+
+  /// Wizard continue button
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get importContinue;
+
+  /// Wizard back button
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get importBack;
+
+  /// Import config error
+  ///
+  /// In en, this message translates to:
+  /// **'Select a date column.'**
+  String get importConfigErrorDateColumnRequired;
+
+  /// Import config error
+  ///
+  /// In en, this message translates to:
+  /// **'Select an amount column.'**
+  String get importConfigErrorAmountColumnRequired;
+
+  /// Import config error
+  ///
+  /// In en, this message translates to:
+  /// **'Select a debit or a credit column.'**
+  String get importConfigErrorDebitCreditColumnsRequired;
+
+  /// Import config error
+  ///
+  /// In en, this message translates to:
+  /// **'Select a type column.'**
+  String get importConfigErrorTypeColumnRequired;
+
+  /// Import config error
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal and thousands separators must differ.'**
+  String get importConfigErrorSeparatorConflict;
+
+  /// Import config error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a date format pattern.'**
+  String get importConfigErrorDateFormatRequired;
+
+  /// Import config error
+  ///
+  /// In en, this message translates to:
+  /// **'A mapped column is outside the file.'**
+  String get importConfigErrorColumnOutOfRange;
+
+  /// Import config error
+  ///
+  /// In en, this message translates to:
+  /// **'Select a target account.'**
+  String get importConfigErrorTargetAccountRequired;
+
+  /// Import config error
+  ///
+  /// In en, this message translates to:
+  /// **'The file contains no data rows.'**
+  String get importConfigErrorNoDataRows;
+
+  /// Error when the import preview fails for an unexpected reason
+  ///
+  /// In en, this message translates to:
+  /// **'Could not build the preview. Please try again.'**
+  String get importPreviewFailed;
+
+  /// Import mapping step section header
+  ///
+  /// In en, this message translates to:
+  /// **'File format'**
+  String get importSectionFormat;
+
+  /// Import mapping step section header
+  ///
+  /// In en, this message translates to:
+  /// **'Column mapping'**
+  String get importSectionColumns;
+
+  /// Picked import file name line
+  ///
+  /// In en, this message translates to:
+  /// **'File: {name}'**
+  String importFileChosen(Object name);
+
+  /// Duplicate row subtitle: date, transaction type, duplicate reason separated by middots
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {type} · {reason}'**
+  String importDuplicateSubtitle(Object date, Object reason, Object type);
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -3261,24 +3901,24 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
+    case 'en': return AppLocalizationsEn();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }
