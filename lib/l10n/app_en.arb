@@ -1563,5 +1563,101 @@
   "privacyToggleDescription": "Hide all money amounts in the app. Tap again to show them.",
   "@privacyToggleDescription": {
     "description": "Accessibility description of the dashboard privacy-mode toggle"
+  },
+  "billsTitle": "Upcoming bills",
+  "@billsTitle": {
+    "description": "Title of the upcoming bills screen"
+  },
+  "billsOverdue": "Overdue",
+  "@billsOverdue": {
+    "description": "Section header for past-due bill occurrences"
+  },
+  "billsUpcoming": "Upcoming",
+  "@billsUpcoming": {
+    "description": "Section header for bill occurrences due in the next 30 days"
+  },
+  "billsPaid": "Paid",
+  "@billsPaid": {
+    "description": "Section header for already-paid bill occurrences"
+  },
+  "billsMarkPaid": "Mark paid",
+  "@billsMarkPaid": {
+    "description": "Button that records a bill occurrence as paid"
+  },
+  "billsMarkedPaid": "Marked as paid",
+  "@billsMarkedPaid": {
+    "description": "Confirmation shown after a bill is marked paid"
+  },
+  "billsDueToday": "Due today",
+  "@billsDueToday": {
+    "description": "Due-date label for a bill due today"
+  },
+  "billsDueTomorrow": "Due tomorrow",
+  "@billsDueTomorrow": {
+    "description": "Due-date label for a bill due tomorrow"
+  },
+  "billsDueInDays": "{count, plural, other{In {count} days}}",
+  "@billsDueInDays": {
+    "description": "Due-date label for a bill due 2-7 days out",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "billsOverdueByDays": "{count, plural, =1{1 day overdue} other{{count} days overdue}}",
+  "@billsOverdueByDays": {
+    "description": "Due-date label for a past-due bill",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "billsDueOn": "Due {date}",
+  "@billsDueOn": {
+    "description": "Due-date label for a bill more than 7 days out",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Oct 15, 2026"
+      }
+    }
+  },
+  "billsPaidOn": "Paid {date}",
+  "@billsPaidOn": {
+    "description": "Label for a paid bill occurrence with its due date",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Oct 15, 2026"
+      }
+    }
+  },
+  "billsUnnamedRule": "Unnamed bill",
+  "@billsUnnamedRule": {
+    "description": "Fallback name for a recurring rule without a name"
+  },
+  "billsEmptyNoRulesTitle": "No recurring bills",
+  "@billsEmptyNoRulesTitle": {
+    "description": "Empty-state title when no recurring rules exist"
+  },
+  "billsEmptyNoRulesBody": "Bills you set up as recurring rules will appear here with their due dates.",
+  "@billsEmptyNoRulesBody": {
+    "description": "Empty-state body when no recurring rules exist"
+  },
+  "billsEmptyCaughtUpTitle": "All caught up",
+  "@billsEmptyCaughtUpTitle": {
+    "description": "Empty-state title when no bills are due"
+  },
+  "billsEmptyCaughtUpBody": "No bills due in the next 30 days.",
+  "@billsEmptyCaughtUpBody": {
+    "description": "Empty-state body when no bills are due"
+  },
+  "billsLoadError": "Couldn't load bills",
+  "@billsLoadError": {
+    "description": "Error shown when the bills list fails to load"
   }
 }

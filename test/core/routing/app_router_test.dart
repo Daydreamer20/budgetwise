@@ -2,6 +2,8 @@ import 'package:budgetwise/app.dart';
 import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/core/routing/app_router.dart';
 import 'package:budgetwise/features/calendar/presentation/calendar_screen.dart';
+import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
+import 'package:budgetwise/features/recurring/presentation/upcoming_bills_screen.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/features/setup/data/setup_settings.dart';
@@ -10,6 +12,7 @@ import 'package:budgetwise/features/transactions/presentation/quick_add_sheet.da
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../database/test_database.dart';
 
@@ -212,6 +215,36 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(CalendarScreen), findsOneWidget);
         expect(find.byType(ReportsScreen), findsNothing);
+      } finally {
+        await tester.pumpWidget(Container());
+        await tester.pump(const Duration(milliseconds: 10));
+        await db.close();
+      }
+    });
+
+    testWidgets('/bills deep link shows the upcoming bills screen', (
+      tester,
+    ) async {
+      // A bill-reminder notification tap routes here (Task 8 wires the
+      // payload → route mapping); the route itself must resolve.
+      final db = openTestDatabase();
+      try {
+        await SetupSettings(db.settingsDao).setSetupComplete();
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [appDatabaseProvider.overrideWithValue(db)],
+            child: const BudgetWiseApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        GoRouter.of(tester.element(find.byType(DashboardScreen))).go('/bills');
+        await tester.pumpAndSettle();
+
+        expect(find.byType(UpcomingBillsScreen), findsOneWidget);
+        expect(find.text('Upcoming bills'), findsOneWidget);
+        // The dashboard tab stays selected under the nested route.
+        expect(find.byType(DashboardScreen), findsNothing);
       } finally {
         await tester.pumpWidget(Container());
         await tester.pump(const Duration(milliseconds: 10));

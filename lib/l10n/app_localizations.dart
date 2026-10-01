@@ -61,7 +61,8 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -69,7 +70,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -81,17 +83,16 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en')
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   /// Title of the add-account sheet and FAB tooltip
   ///
@@ -2162,9 +2163,118 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide all money amounts in the app. Tap again to show them.'**
   String get privacyToggleDescription;
+
+  /// Title of the upcoming bills screen
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming bills'**
+  String get billsTitle;
+
+  /// Section header for past-due bill occurrences
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get billsOverdue;
+
+  /// Section header for bill occurrences due in the next 30 days
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get billsUpcoming;
+
+  /// Section header for already-paid bill occurrences
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get billsPaid;
+
+  /// Button that records a bill occurrence as paid
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get billsMarkPaid;
+
+  /// Confirmation shown after a bill is marked paid
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as paid'**
+  String get billsMarkedPaid;
+
+  /// Due-date label for a bill due today
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get billsDueToday;
+
+  /// Due-date label for a bill due tomorrow
+  ///
+  /// In en, this message translates to:
+  /// **'Due tomorrow'**
+  String get billsDueTomorrow;
+
+  /// Due-date label for a bill due 2-7 days out
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{In {count} days}}'**
+  String billsDueInDays(int count);
+
+  /// Due-date label for a past-due bill
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day overdue} other{{count} days overdue}}'**
+  String billsOverdueByDays(int count);
+
+  /// Due-date label for a bill more than 7 days out
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String billsDueOn(String date);
+
+  /// Label for a paid bill occurrence with its due date
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {date}'**
+  String billsPaidOn(String date);
+
+  /// Fallback name for a recurring rule without a name
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed bill'**
+  String get billsUnnamedRule;
+
+  /// Empty-state title when no recurring rules exist
+  ///
+  /// In en, this message translates to:
+  /// **'No recurring bills'**
+  String get billsEmptyNoRulesTitle;
+
+  /// Empty-state body when no recurring rules exist
+  ///
+  /// In en, this message translates to:
+  /// **'Bills you set up as recurring rules will appear here with their due dates.'**
+  String get billsEmptyNoRulesBody;
+
+  /// Empty-state title when no bills are due
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up'**
+  String get billsEmptyCaughtUpTitle;
+
+  /// Empty-state body when no bills are due
+  ///
+  /// In en, this message translates to:
+  /// **'No bills due in the next 30 days.'**
+  String get billsEmptyCaughtUpBody;
+
+  /// Error shown when the bills list fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load bills'**
+  String get billsLoadError;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -2173,24 +2283,24 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
+    case 'en':
+      return AppLocalizationsEn();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

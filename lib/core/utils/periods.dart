@@ -135,6 +135,15 @@ DateTime _monthlyStart(int year, int month, int monthStartDay) {
 /// The calendar day after [date] (DST-safe: no [Duration] arithmetic).
 DateTime dayAfter(DateTime date) => _dayAfter(date);
 
+/// Adds [days] calendar days to [date] (DST-safe: no [Duration]
+/// arithmetic).
+///
+/// The result is date-only. Negative [days] moves backwards in time.
+DateTime addDays(DateTime date, int days) {
+  final d = dateOnly(date);
+  return DateTime(d.year, d.month, d.day + days);
+}
+
 /// The calendar day after [date] (DST-safe: no [Duration] arithmetic).
 DateTime _dayAfter(DateTime date) =>
     DateTime(date.year, date.month, date.day + 1);

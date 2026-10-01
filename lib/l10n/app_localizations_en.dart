@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -36,7 +37,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountsDelete => 'Delete';
 
   @override
-  String get accountsDeleteBody => 'This permanently removes the account. Its transactions are kept as history.';
+  String get accountsDeleteBody =>
+      'This permanently removes the account. Its transactions are kept as history.';
 
   @override
   String get accountsDeleteTitle => 'Delete account?';
@@ -48,7 +50,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountsEmpty => 'No accounts yet';
 
   @override
-  String get accountsEmptyHint => 'Add your first account to start tracking your money.';
+  String get accountsEmptyHint =>
+      'Add your first account to start tracking your money.';
 
   @override
   String get accountsIcon => 'Icon';
@@ -114,7 +117,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetEmptyTitle => 'No budgets yet';
 
   @override
-  String get budgetEmptyBody => 'Create a budget to track your spending against a monthly, weekly, or one-time period.';
+  String get budgetEmptyBody =>
+      'Create a budget to track your spending against a monthly, weekly, or one-time period.';
 
   @override
   String get budgetAdd => 'New budget';
@@ -218,7 +222,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetStartDate => 'Start date';
 
   @override
-  String get budgetMonthlyAnchorHint => 'Covers the whole month containing this date.';
+  String get budgetMonthlyAnchorHint =>
+      'Covers the whole month containing this date.';
 
   @override
   String get budgetWeeklyAnchorHint => 'Covers 7 days starting on this date.';
@@ -227,7 +232,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetEndDate => 'End date';
 
   @override
-  String get budgetEndBeforeStart => 'The end date must be after the start date.';
+  String get budgetEndBeforeStart =>
+      'The end date must be after the start date.';
 
   @override
   String budgetOneTimeRange(Object range) {
@@ -241,7 +247,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetUseAsTemplate => 'Use as template';
 
   @override
-  String get budgetCopyAlreadyExists => 'A budget for the next period already exists';
+  String get budgetCopyAlreadyExists =>
+      'A budget for the next period already exists';
 
   @override
   String get budgetMonthStartDay => 'Month starts on day';
@@ -280,7 +287,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetRollover => 'Rollover';
 
   @override
-  String get budgetRolloverBody => 'Leftover amounts carry into the next period; overspending reduces it.';
+  String get budgetRolloverBody =>
+      'Leftover amounts carry into the next period; overspending reduces it.';
 
   @override
   String get budgetAlertThreshold => 'Alert at';
@@ -289,7 +297,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetAlertThresholdHint => 'e.g. 0.8 alerts at 80%';
 
   @override
-  String get budgetAlertThresholdInvalid => 'Enter a decimal above 0 and at most 1';
+  String get budgetAlertThresholdInvalid =>
+      'Enter a decimal above 0 and at most 1';
 
   @override
   String get budgetSave => 'Save';
@@ -298,7 +307,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetCancel => 'Cancel';
 
   @override
-  String get budgetSaveFailed => 'Couldn\'t save the budget. Check the fields and try again.';
+  String get budgetSaveFailed =>
+      'Couldn\'t save the budget. Check the fields and try again.';
 
   @override
   String get budgetHistoryTitle => 'Period history';
@@ -351,7 +361,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetDeleteTitle => 'Delete this budget?';
 
   @override
-  String get budgetDeleteBody => 'Its history will be removed. This can\'t be undone.';
+  String get budgetDeleteBody =>
+      'Its history will be removed. This can\'t be undone.';
 
   @override
   String get appTitle => 'BudgetWise';
@@ -528,16 +539,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashNoAccountsTitle => 'Add your first account';
 
   @override
-  String get dashNoAccountsBody => 'Add a cash, bank, or card account to start tracking your money.';
+  String get dashNoAccountsBody =>
+      'Add a cash, bank, or card account to start tracking your money.';
 
   @override
   String get dashNoTransactionsTitle => 'No transactions yet';
 
   @override
-  String get dashNoTransactionsBody => 'Record your first expense or income to see it here.';
+  String get dashNoTransactionsBody =>
+      'Record your first expense or income to see it here.';
 
   @override
-  String get dashLoadFailed => 'Couldn\'t load the dashboard — please try again';
+  String get dashLoadFailed =>
+      'Couldn\'t load the dashboard — please try again';
 
   @override
   String get dashBudgetsTitle => 'Budgets';
@@ -555,7 +569,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashNoBudgetsTitle => 'No budgets yet';
 
   @override
-  String get dashNoBudgetsBody => 'Create a budget to track your spending against a plan.';
+  String get dashNoBudgetsBody =>
+      'Create a budget to track your spending against a plan.';
 
   @override
   String get dashCreateBudget => 'Create your first budget';
@@ -603,7 +618,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get txNoAccounts => 'No accounts yet';
 
   @override
-  String get txCreateAccountFirst => 'Add an account before recording transactions.';
+  String get txCreateAccountFirst =>
+      'Add an account before recording transactions.';
 
   @override
   String get txCategory => 'Category';
@@ -699,7 +715,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get txDeleteTitle => 'Delete transaction?';
 
   @override
-  String get txDeleteBody => 'The transaction will be hidden but kept. You can undo this right away.';
+  String get txDeleteBody =>
+      'The transaction will be hidden but kept. You can undo this right away.';
 
   @override
   String get txDeleted => 'Transaction deleted';
@@ -729,7 +746,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get txEmptyTitle => 'No transactions yet';
 
   @override
-  String get txEmptyBody => 'Your transactions will appear here. Record your first one to get started.';
+  String get txEmptyBody =>
+      'Your transactions will appear here. Record your first one to get started.';
 
   @override
   String get txAddTransaction => 'Add transaction';
@@ -769,7 +787,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupCurrencyTitle => 'Choose your currency';
 
   @override
-  String get setupCurrencyBody => 'This becomes the default currency for new accounts.';
+  String get setupCurrencyBody =>
+      'This becomes the default currency for new accounts.';
 
   @override
   String get setupCurrencySearch => 'Search currencies';
@@ -778,7 +797,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupMonthDayTitle => 'When does your month start?';
 
   @override
-  String get setupMonthDayBody => 'Reports and the dashboard group your transactions by this month definition.';
+  String get setupMonthDayBody =>
+      'Reports and the dashboard group your transactions by this month definition.';
 
   @override
   String setupMonthDaySummary(int day) {
@@ -798,13 +818,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupPackTitle => 'Choose your categories';
 
   @override
-  String get setupPackBody => 'Categories organize your transactions. Start with the standard set or a blank slate.';
+  String get setupPackBody =>
+      'Categories organize your transactions. Start with the standard set or a blank slate.';
 
   @override
   String get setupPackStandard => 'Standard pack';
 
   @override
-  String get setupPackStandardBody => '16 expense groups with subcategories and 7 income categories, ready to use.';
+  String get setupPackStandardBody =>
+      '16 expense groups with subcategories and 7 income categories, ready to use.';
 
   @override
   String get setupPackEmpty => 'Start empty';
@@ -855,7 +877,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarEmptyTitle => 'No transactions this month';
 
   @override
-  String get calendarEmptyBody => 'Add a transaction to start seeing your spending heatmap.';
+  String get calendarEmptyBody =>
+      'Add a transaction to start seeing your spending heatmap.';
 
   @override
   String get calendarLoadError => 'Couldn\'t load the calendar.';
@@ -888,7 +911,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsExporting => 'Preparing your export…';
 
   @override
-  String get reportsExportFailed => 'Couldn\'t create the export. Please try again.';
+  String get reportsExportFailed =>
+      'Couldn\'t create the export. Please try again.';
 
   @override
   String get reportsExportPdfTitle => 'Spending report';
@@ -918,7 +942,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifMaster => 'Notifications';
 
   @override
-  String get notifMasterSubtitle => 'Allow BudgetWise to send reminders and alerts';
+  String get notifMasterSubtitle =>
+      'Allow BudgetWise to send reminders and alerts';
 
   @override
   String get notifTypesSection => 'Notification types';
@@ -933,7 +958,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifBudgetAlerts => 'Budget alerts';
 
   @override
-  String get notifBudgetAlertsSubtitle => 'Alerts when budgets cross thresholds';
+  String get notifBudgetAlertsSubtitle =>
+      'Alerts when budgets cross thresholds';
 
   @override
   String get notifDigest => 'Spending digest';
@@ -945,7 +971,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifRecurringPosted => 'Recurring transactions';
 
   @override
-  String get notifRecurringPostedSubtitle => 'Notices when recurring transactions post';
+  String get notifRecurringPostedSubtitle =>
+      'Notices when recurring transactions post';
 
   @override
   String get notifQuietHoursSection => 'Quiet hours';
@@ -954,7 +981,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifQuietHours => 'Quiet hours';
 
   @override
-  String get notifQuietHoursSubtitle => 'Shift notifications to the end of quiet hours';
+  String get notifQuietHoursSubtitle =>
+      'Shift notifications to the end of quiet hours';
 
   @override
   String get notifQuietHoursStart => 'Starts';
@@ -1095,7 +1123,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifChannelBudgetAlerts => 'Budget alerts';
 
   @override
-  String get notifChannelBudgetAlertsDesc => 'Alerts when a budget crosses a threshold';
+  String get notifChannelBudgetAlertsDesc =>
+      'Alerts when a budget crosses a threshold';
 
   @override
   String get notifChannelDigest => 'Spending digest';
@@ -1107,7 +1136,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifChannelRecurringPosted => 'Recurring transactions';
 
   @override
-  String get notifChannelRecurringPostedDesc => 'Notices when a recurring transaction is posted';
+  String get notifChannelRecurringPostedDesc =>
+      'Notices when a recurring transaction is posted';
 
   @override
   String get settingsTitle => 'Settings';
@@ -1116,7 +1146,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsNotificationsTitle => 'Notifications';
 
   @override
-  String get settingsNotificationsSubtitle => 'Reminders, alerts and quiet hours';
+  String get settingsNotificationsSubtitle =>
+      'Reminders, alerts and quiet hours';
 
   @override
   String get privacyToggleOn => 'Hide amounts';
@@ -1125,5 +1156,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyToggleOff => 'Show amounts';
 
   @override
-  String get privacyToggleDescription => 'Hide all money amounts in the app. Tap again to show them.';
+  String get privacyToggleDescription =>
+      'Hide all money amounts in the app. Tap again to show them.';
+
+  @override
+  String get billsTitle => 'Upcoming bills';
+
+  @override
+  String get billsOverdue => 'Overdue';
+
+  @override
+  String get billsUpcoming => 'Upcoming';
+
+  @override
+  String get billsPaid => 'Paid';
+
+  @override
+  String get billsMarkPaid => 'Mark paid';
+
+  @override
+  String get billsMarkedPaid => 'Marked as paid';
+
+  @override
+  String get billsDueToday => 'Due today';
+
+  @override
+  String get billsDueTomorrow => 'Due tomorrow';
+
+  @override
+  String billsDueInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String billsOverdueByDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days overdue',
+      one: '1 day overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String billsDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String billsPaidOn(String date) {
+    return 'Paid $date';
+  }
+
+  @override
+  String get billsUnnamedRule => 'Unnamed bill';
+
+  @override
+  String get billsEmptyNoRulesTitle => 'No recurring bills';
+
+  @override
+  String get billsEmptyNoRulesBody =>
+      'Bills you set up as recurring rules will appear here with their due dates.';
+
+  @override
+  String get billsEmptyCaughtUpTitle => 'All caught up';
+
+  @override
+  String get billsEmptyCaughtUpBody => 'No bills due in the next 30 days.';
+
+  @override
+  String get billsLoadError => 'Couldn\'t load bills';
 }

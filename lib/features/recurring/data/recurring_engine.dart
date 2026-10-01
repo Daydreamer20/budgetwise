@@ -227,11 +227,19 @@ class RecurringEngine {
 
   /// Whether the engine may post occurrences for [rule].
   ///
+  /// Public so UI (e.g. the upcoming-bills screen) can gate the "mark
+  /// paid" action on the same rule the engine uses: cross-currency
+  /// recurring transfers and rules pointing at a missing account are
+  /// never posted.
+  ///
   /// Cross-currency recurring transfers are skipped: the rule template
   /// carries no exchange rate, and posting one would break balance math
   /// (the balance use case throws on a rate-less cross-currency transfer).
   /// A rule pointing at a deleted account is skipped too. Either way the
   /// reason is logged and the run continues with the next rule.
+  Future<bool> isPostable(RecurringRule rule) => _isPostable(rule);
+
+  /// Engine-side postability check (see [isPostable]).
   Future<bool> _isPostable(RecurringRule rule) async {
     if (rule.type != TransactionType.transfer) return true;
     final from = await _db.accountsDao.getAccount(rule.accountId);
