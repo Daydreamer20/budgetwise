@@ -27,6 +27,13 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push('/settings/notifications'),
           ),
           ListTile(
+            leading: const Icon(Icons.lock_outlined),
+            title: Text(l10n.settingsSecurityTitle),
+            subtitle: Text(l10n.settingsSecuritySubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/settings/security'),
+          ),
+          ListTile(
             leading: const Icon(Icons.upload_file_outlined),
             title: Text(l10n.settingsImportTitle),
             subtitle: Text(l10n.settingsImportSubtitle),

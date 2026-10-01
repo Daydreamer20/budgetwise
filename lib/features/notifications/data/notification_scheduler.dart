@@ -27,6 +27,7 @@ import 'package:budgetwise/features/notifications/data/notification_window.dart'
 import 'package:budgetwise/features/notifications/data/notifications_service.dart';
 import 'package:budgetwise/features/recurring/data/recurring_providers.dart';
 import 'package:budgetwise/features/recurring/domain/schedule_generator.dart';
+import 'package:budgetwise/features/security/data/lock_settings.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -266,6 +267,30 @@ class NotificationScheduler {
   NotificationSchedulingPolicy get _policy =>
       _ref.read(notificationPolicyProvider);
 
+  LockSettings get _lockSettings => _ref.read(lockSettingsProvider);
+
+  /// Resolves the strings bundle for a scheduling pass.
+  ///
+  /// When the app lock is enabled and the caller used the default
+  /// English bundle (the production path — tests inject their own
+  /// fakes), every notification is scheduled with masked generic
+  /// content ([MaskedNotificationStrings]) so amounts, names, counts,
+  /// and dates never leak onto the device lock screen. A notification
+  /// scheduled while unlocked can still be on screen (or fire) after
+  /// the app locks, so masking follows the *enabled* state, not the
+  /// momentary lock state. Payloads are untouched: the OS never
+  /// displays them, so tap → unlock → deep-link still lands on the
+  /// right screen.
+  Future<NotificationStrings> _maskingStrings(
+    NotificationStrings strings,
+  ) async {
+    if (identical(strings, const EnglishNotificationStrings()) &&
+        await _lockSettings.isLockEnabled()) {
+      return const MaskedNotificationStrings();
+    }
+    return strings;
+  }
+
   /// Recomputes every scheduled notification from current state.
   ///
   /// The boot-time entry point (also run on app start/resume and whenever
@@ -295,22 +320,33 @@ class NotificationScheduler {
     }
     await ensureLocalTimeZone();
     final effectiveNow = now ?? tz.TZDateTime.now(tz.local);
-    const strings = EnglishNotificationStrings();
+    final effectiveStrings = await _maskingStrings(
+      const EnglishNotificationStrings(),
+    );
     final specs = <ScheduledNotification>[];
     if (await _policy.canSchedule(NotificationChannelId.billReminders)) {
       specs.addAll(
-        await _buildBillReminderSpecs(now: effectiveNow, strings: strings),
+        await _buildBillReminderSpecs(
+          now: effectiveNow,
+          strings: effectiveStrings,
+        ),
       );
     }
     ScheduledNotification? digestSpec;
     if (await _policy.canSchedule(NotificationChannelId.digest)) {
-      digestSpec = await _buildDigestSpec(now: effectiveNow, strings: strings);
+      digestSpec = await _buildDigestSpec(
+        now: effectiveNow,
+        strings: effectiveStrings,
+      );
       specs.add(digestSpec);
     }
     if (autoBackupFireAt != null &&
         await _policy.canSchedule(NotificationChannelId.autoBackup)) {
       specs.add(
-        _buildAutoBackupSpec(fireAt: autoBackupFireAt, strings: strings),
+        _buildAutoBackupSpec(
+          fireAt: autoBackupFireAt,
+          strings: effectiveStrings,
+        ),
       );
     }
     await _scheduleWindow(specs);
@@ -353,13 +389,17 @@ class NotificationScheduler {
     DateTime? now,
     NotificationStrings strings = const EnglishNotificationStrings(),
   }) async {
+    final effectiveStrings = await _maskingStrings(strings);
     if (!await _policy.canSchedule(NotificationChannelId.billReminders)) {
       return;
     }
     await ensureLocalTimeZone();
     final effectiveNow = now ?? tz.TZDateTime.now(tz.local);
     await _scheduleWindow(
-      await _buildBillReminderSpecs(now: effectiveNow, strings: strings),
+      await _buildBillReminderSpecs(
+        now: effectiveNow,
+        strings: effectiveStrings,
+      ),
     );
   }
 
@@ -438,12 +478,16 @@ class NotificationScheduler {
     DateTime? now,
     NotificationStrings strings = const EnglishNotificationStrings(),
   }) async {
+    final effectiveStrings = await _maskingStrings(strings);
     if (!await _policy.canSchedule(NotificationChannelId.digest)) {
       return;
     }
     await ensureLocalTimeZone();
     final effectiveNow = now ?? tz.TZDateTime.now(tz.local);
-    final spec = await _buildDigestSpec(now: effectiveNow, strings: strings);
+    final spec = await _buildDigestSpec(
+      now: effectiveNow,
+      strings: effectiveStrings,
+    );
     await _scheduleWindow([spec]);
     await _settings.setDigestAnchor(spec.fireAt);
   }
@@ -639,6 +683,7 @@ class NotificationScheduler {
     DateTime? now,
     NotificationStrings strings = const EnglishNotificationStrings(),
   }) async {
+    final effectiveStrings = await _maskingStrings(strings);
     if (events.isEmpty) {
       return;
     }
@@ -653,8 +698,8 @@ class NotificationScheduler {
     for (final event in events) {
       await _service.scheduleNotification(
         id: NotificationIds.budgetAlertBase + index,
-        title: strings.budgetAlertTitle(),
-        body: strings.budgetAlertBody(
+        title: effectiveStrings.budgetAlertTitle(),
+        body: effectiveStrings.budgetAlertBody(
           budgetName: event.budgetName,
           thresholdBps: event.thresholdBps,
         ),
@@ -682,6 +727,7 @@ class NotificationScheduler {
     DateTime? now,
     NotificationStrings strings = const EnglishNotificationStrings(),
   }) async {
+    final effectiveStrings = await _maskingStrings(strings);
     if (events.isEmpty) {
       return;
     }
@@ -696,8 +742,8 @@ class NotificationScheduler {
     for (final event in events) {
       await _service.scheduleNotification(
         id: NotificationIds.goalMilestoneBase + index,
-        title: strings.goalMilestoneTitle(),
-        body: strings.goalMilestoneBody(
+        title: effectiveStrings.goalMilestoneTitle(),
+        body: effectiveStrings.goalMilestoneBody(
           goalName: event.goalName,
           milestoneBps: event.milestoneBps,
         ),
@@ -724,6 +770,7 @@ class NotificationScheduler {
     DateTime? now,
     NotificationStrings strings = const EnglishNotificationStrings(),
   }) async {
+    final effectiveStrings = await _maskingStrings(strings);
     if (count <= 0) {
       return;
     }
@@ -736,8 +783,8 @@ class NotificationScheduler {
     );
     await _service.scheduleNotification(
       id: NotificationIds.recurringPostedBatch,
-      title: strings.recurringPostedTitle(),
-      body: strings.recurringPostedBody(count),
+      title: effectiveStrings.recurringPostedTitle(),
+      body: effectiveStrings.recurringPostedBody(count),
       scheduledAt: fireAt,
       payload: NotificationPayload(
         type: NotificationPayloadType.recurringPosted,
@@ -761,6 +808,7 @@ class NotificationScheduler {
     DateTime? now,
     NotificationStrings strings = const EnglishNotificationStrings(),
   }) async {
+    final effectiveStrings = await _maskingStrings(strings);
     await ensureLocalTimeZone();
     final effectiveNow = now ?? tz.TZDateTime.now(tz.local);
     final pendings = await _ref
@@ -787,8 +835,8 @@ class NotificationScheduler {
     );
     await _service.scheduleNotification(
       id: NotificationIds.askFirstSummary,
-      title: strings.askFirstSummaryTitle(),
-      body: strings.askFirstSummaryBody(pendings.length),
+      title: effectiveStrings.askFirstSummaryTitle(),
+      body: effectiveStrings.askFirstSummaryBody(pendings.length),
       scheduledAt: fireAt,
       payload: NotificationPayload(
         type: NotificationPayloadType.recurringPosted,

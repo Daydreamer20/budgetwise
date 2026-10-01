@@ -97,6 +97,16 @@ abstract class NotificationStrings {
 
   /// Body of the weekly automatic-backup reminder.
   String autoBackupTriggerBody();
+
+  /// Generic notification title used when the app lock is enabled.
+  ///
+  /// Mirrors the `notifLockedTitle` ARB key.
+  String lockedTitle();
+
+  /// Generic notification body used when the app lock is enabled.
+  ///
+  /// Mirrors the `notifLockedBody` ARB key.
+  String lockedBody();
 }
 
 /// English [NotificationStrings], mirroring the `notif*` ARB keys.
@@ -186,4 +196,84 @@ class EnglishNotificationStrings extends NotificationStrings {
 
   @override
   String autoBackupTriggerBody() => 'Open BudgetWise to back up your data';
+
+  @override
+  String lockedTitle() => 'BudgetWise reminder';
+
+  @override
+  String lockedBody() => 'Unlock to view the details';
+}
+
+/// [NotificationStrings] that hides all user content.
+///
+/// Used when the app lock is enabled: every title becomes the generic
+/// "BudgetWise reminder" and every body the generic "Unlock to view the
+/// details" — no amounts, names, counts, or dates. Payloads are untouched
+/// (the OS never displays them), so tap → unlock → deep-link still lands
+/// on the right screen. The automatic-backup reminder is already generic
+/// and passes through unchanged.
+@immutable
+class MaskedNotificationStrings extends EnglishNotificationStrings {
+  /// Creates the masked strings bundle.
+  const new();
+
+  @override
+  String billReminderTitle(String? ruleName) => lockedTitle();
+
+  @override
+  String billReminderBody({
+    required String amount,
+    required int daysUntilDue,
+  }) => lockedBody();
+
+  @override
+  String budgetAlertTitle() => lockedTitle();
+
+  @override
+  String budgetAlertBody({
+    required String? budgetName,
+    required int thresholdBps,
+  }) => lockedBody();
+
+  @override
+  String digestTitle({required bool weekly}) => lockedTitle();
+
+  @override
+  String digestSpendPart(String spend) => lockedBody();
+
+  @override
+  String digestNoSpendPart() => lockedBody();
+
+  @override
+  String digestBudgetRemaining({
+    required String? budgetName,
+    required String amount,
+  }) => lockedBody();
+
+  @override
+  String digestBudgetOver({
+    required String? budgetName,
+    required String amount,
+  }) => lockedBody();
+
+  @override
+  String recurringPostedTitle() => lockedTitle();
+
+  @override
+  String recurringPostedBody(int count) => lockedBody();
+
+  @override
+  String askFirstSummaryTitle() => lockedTitle();
+
+  @override
+  String askFirstSummaryBody(int count) => lockedBody();
+
+  @override
+  String goalMilestoneTitle() => lockedTitle();
+
+  @override
+  String goalMilestoneBody({
+    required String goalName,
+    required int milestoneBps,
+  }) => lockedBody();
 }

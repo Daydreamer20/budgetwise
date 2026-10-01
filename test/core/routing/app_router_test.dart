@@ -5,6 +5,7 @@ import 'package:budgetwise/features/calendar/presentation/calendar_screen.dart';
 import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
 import 'package:budgetwise/features/recurring/presentation/upcoming_bills_screen.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
+import 'package:budgetwise/features/security/data/app_lock.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/features/setup/data/setup_settings.dart';
 import 'package:budgetwise/features/setup/presentation/setup_wizard_screen.dart';
@@ -15,6 +16,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../database/test_database.dart';
+
+/// An [AppLock] that stays locked forever: it never schedules the initial
+/// state resolution, so the lock gate never opens.
+class _NeverUnlockingAppLock extends AppLock {
+  @override
+  AppLockState build() => const AppLockState(locked: true, initialized: true);
+}
 
 /// Pumps the full app inside a [ProviderScope] with an in-memory database.
 ///
@@ -161,11 +169,15 @@ void main() {
     testWidgets('redirects to the lock screen when locked', (tester) async {
       final db = openTestDatabase();
       try {
+        await SetupSettings(db.settingsDao).setSetupComplete();
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
               appDatabaseProvider.overrideWithValue(db),
-              appLockedProvider.overrideWithValue(true),
+              // The router reads the AppLock state machine directly, so the
+              // override targets appLockProvider (with a notifier that never
+              // resolves, keeping the cold-start locked state).
+              appLockProvider.overrideWith(_NeverUnlockingAppLock.new),
             ],
             child: const BudgetWiseApp(),
           ),

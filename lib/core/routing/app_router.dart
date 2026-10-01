@@ -19,7 +19,9 @@ import 'package:budgetwise/features/notifications/presentation/notifications_set
 import 'package:budgetwise/features/recurring/presentation/subscriptions_screen.dart';
 import 'package:budgetwise/features/recurring/presentation/upcoming_bills_screen.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
-import 'package:budgetwise/features/security/lock_screen.dart';
+import 'package:budgetwise/features/security/data/app_lock.dart';
+import 'package:budgetwise/features/security/presentation/lock_screen.dart';
+import 'package:budgetwise/features/security/presentation/security_settings_screen.dart';
 import 'package:budgetwise/features/settings/presentation/settings_screen.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/features/setup/presentation/setup_wizard_screen.dart';
@@ -30,28 +32,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// Whether the app is currently locked.
-///
-/// Stubbed to `false` in Phase 0. The real PIN/biometric lock lands in
-/// Phase 8.
-final appLockedProvider = Provider<bool>((ref) => false);
-
-/// Notifies the router when the setup-complete status changes so the
-/// redirect re-evaluates — e.g. right after the wizard finishes and the
-/// user must land on the dashboard.
-class _SetupStatusRefresh extends ChangeNotifier {
+/// Notifies the router when the setup-complete status or the lock state
+/// changes so the redirect re-evaluates — e.g. right after the wizard
+/// finishes and the user must land on the dashboard, or right after an
+/// unlock when the user must land where they were headed.
+class _RouterRefresh extends ChangeNotifier {
   new(Ref ref) {
-    _subscription = ref.listen<AsyncValue<bool>>(
+    _setupSubscription = ref.listen<AsyncValue<bool>>(
       setupCompleteProvider,
+      (_, _) => notifyListeners(),
+    );
+    _lockSubscription = ref.listen<AppLockState>(
+      appLockProvider,
       (_, _) => notifyListeners(),
     );
   }
 
-  late final ProviderSubscription<AsyncValue<bool>> _subscription;
+  late final ProviderSubscription<AsyncValue<bool>> _setupSubscription;
+  late final ProviderSubscription<AppLockState> _lockSubscription;
 
   @override
   void dispose() {
-    _subscription.close();
+    _setupSubscription.close();
+    _lockSubscription.close();
     super.dispose();
   }
 }
@@ -63,7 +66,7 @@ class _SetupStatusRefresh extends ChangeNotifier {
 /// The redirect hook gates on the persisted setup flag (first-launch
 /// wizard) and the app lock.
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final refresh = _SetupStatusRefresh(ref);
+  final refresh = _RouterRefresh(ref);
   ref.onDispose(refresh.dispose);
   return GoRouter(
     initialLocation: '/',
@@ -71,28 +74,51 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final container = ProviderScope.containerOf(context);
       final setupStatus = container.read(setupCompleteProvider);
-      final locked = container.read(appLockedProvider);
+      // Read the lock state machine directly (not via appLockedProvider):
+      // the redirect runs synchronously inside the router's refresh
+      // notification, and a computed dependent may still hold its cached
+      // value at that point.
+      final locked = container.read(appLockProvider).locked;
       final location = state.matchedLocation;
 
-      // While the setup flag is still loading there is nothing to
-      // redirect on yet; the refresh listenable re-runs this once the
-      // database answers.
-      final onboardingComplete = setupStatus.value;
-      if (onboardingComplete != null) {
-        if (!onboardingComplete && location != '/onboarding') {
-          return '/onboarding';
+      String? lockRedirect() {
+        if (locked && location != '/lock') {
+          // Remember where the user was headed so a successful unlock can
+          // return there. Every route funnels through /lock while locked,
+          // so deep links cannot bypass the gate. The write is deferred
+          // past the build: the redirect runs inside the widget build,
+          // where modifying a provider is not allowed.
+          final pendingLocation = location;
+          unawaited(
+            Future.microtask(
+              () => container.read(postUnlockLocationProvider.notifier).state =
+                  pendingLocation,
+            ),
+          );
+          return '/lock';
         }
-        if (onboardingComplete && location == '/onboarding') {
+        if (!locked && location == '/lock') {
           return '/';
         }
+        return null;
       }
-      if (locked && location != '/lock') {
-        return '/lock';
+
+      final onboardingComplete = setupStatus.value;
+      if (onboardingComplete == null) {
+        // The setup flag is still loading; the refresh listenable re-runs
+        // this once the database answers. Meanwhile the lock gate applies
+        // so content is never shown before the lock state is known.
+        return lockRedirect();
       }
-      if (!locked && location == '/lock') {
+      if (!onboardingComplete) {
+        // The setup wizard takes precedence over the lock: a fresh install
+        // has no PIN yet, so there is nothing to lock.
+        return location == '/onboarding' ? null : '/onboarding';
+      }
+      if (location == '/onboarding') {
         return '/';
       }
-      return null;
+      return lockRedirect();
     },
     routes: [
       GoRoute(
@@ -107,6 +133,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'notifications',
             builder: (context, state) => const NotificationsSettingsScreen(),
+          ),
+          GoRoute(
+            path: 'security',
+            builder: (context, state) => const SecuritySettingsScreen(),
           ),
           GoRoute(
             path: 'import',

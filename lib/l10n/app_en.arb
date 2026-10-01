@@ -3202,5 +3202,149 @@
   "backupWorking": "Working…",
   "@backupWorking": {
     "description": "Progress label while a backup or restore runs"
+  },
+  "lockSubtitle": "Enter your PIN to unlock BudgetWise",
+  "@lockSubtitle": {
+    "description": "Subtitle on the lock screen under the title"
+  },
+  "lockWrongPin": "Wrong PIN — try again",
+  "@lockWrongPin": {
+    "description": "Error shown on the lock screen after a wrong PIN"
+  },
+  "lockForgotPin": "Forgot PIN?",
+  "@lockForgotPin": {
+    "description": "Button opening the forgot-PIN wipe flow"
+  },
+  "lockUseBiometrics": "Use biometrics",
+  "@lockUseBiometrics": {
+    "description": "Button triggering a biometric unlock on the lock screen"
+  },
+  "lockBiometricReason": "Unlock BudgetWise",
+  "@lockBiometricReason": {
+    "description": "Reason shown in the OS biometric dialog"
+  },
+  "lockPinDotsLabel": "{entered} of {total} digits entered",
+  "@lockPinDotsLabel": {
+    "description": "Accessibility label for the PIN entry dots"
+  },
+  "lockSetPinTitle": "Set a PIN",
+  "@lockSetPinTitle": {
+    "description": "Title of the PIN setup sheet"
+  },
+  "lockSetPinSubtitle": "Choose a 6-digit PIN to protect the app",
+  "@lockSetPinSubtitle": {
+    "description": "Subtitle of the PIN setup sheet"
+  },
+  "lockConfirmPinTitle": "Confirm your PIN",
+  "@lockConfirmPinTitle": {
+    "description": "Title of the PIN confirmation step"
+  },
+  "lockConfirmPinSubtitle": "Enter the same PIN again",
+  "@lockConfirmPinSubtitle": {
+    "description": "Subtitle of the PIN confirmation step"
+  },
+  "lockPinsMismatch": "PINs don’t match — try again",
+  "@lockPinsMismatch": {
+    "description": "Error when the PIN confirmation does not match"
+  },
+  "lockVerifyPinTitle": "Enter your PIN",
+  "@lockVerifyPinTitle": {
+    "description": "Title of the PIN verification sheet"
+  },
+  "lockVerifyPinSubtitle": "Enter your current PIN to continue",
+  "@lockVerifyPinSubtitle": {
+    "description": "Subtitle of the PIN verification sheet"
+  },
+  "lockChangePin": "Change PIN",
+  "@lockChangePin": {
+    "description": "Row opening the change-PIN flow"
+  },
+  "lockForgotTitle": "Forgot your PIN?",
+  "@lockForgotTitle": {
+    "description": "Title of the first forgot-PIN confirmation dialog"
+  },
+  "lockForgotBody1": "The only way back in is to erase all BudgetWise data on this device and start over. Transactions, budgets, goals, backups stored on this device, and settings will be permanently deleted.",
+  "@lockForgotBody1": {
+    "description": "Body of the first forgot-PIN confirmation dialog"
+  },
+  "lockForgotContinue": "Erase everything",
+  "@lockForgotContinue": {
+    "description": "Destructive button continuing to the second wipe confirmation"
+  },
+  "lockForgotTitle2": "Erase all data?",
+  "@lockForgotTitle2": {
+    "description": "Title of the second (final) forgot-PIN confirmation dialog"
+  },
+  "lockForgotBody2": "This is the last warning — there is no undo. Erase everything and return to the setup wizard?",
+  "@lockForgotBody2": {
+    "description": "Body of the second forgot-PIN confirmation dialog"
+  },
+  "lockForgotConfirm": "Yes, erase everything",
+  "@lockForgotConfirm": {
+    "description": "Final confirmation button triggering the data wipe"
+  },
+  "lockWiping": "Erasing…",
+  "@lockWiping": {
+    "description": "Progress label while the forgot-PIN wipe runs"
+  },
+  "settingsSecurityTitle": "App lock & security",
+  "@settingsSecurityTitle": {
+    "description": "Title of the security settings screen"
+  },
+  "settingsSecuritySubtitle": "PIN, biometrics, and auto-lock",
+  "@settingsSecuritySubtitle": {
+    "description": "Subtitle of the security settings row"
+  },
+  "securityLockEnabled": "App lock",
+  "@securityLockEnabled": {
+    "description": "Label of the master app-lock switch"
+  },
+  "securityLockEnabledSubtitle": "Require a PIN to open the app",
+  "@securityLockEnabledSubtitle": {
+    "description": "Subtitle of the master app-lock switch"
+  },
+  "securityAutoLock": "Lock automatically",
+  "@securityAutoLock": {
+    "description": "Section label for the auto-lock delay options"
+  },
+  "securityAutoLockImmediate": "Immediately",
+  "@securityAutoLockImmediate": {
+    "description": "Auto-lock option: lock as soon as the app is backgrounded"
+  },
+  "securityAutoLockMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@securityAutoLockMinutes": {
+    "description": "Auto-lock delay option in minutes"
+  },
+  "securityBiometrics": "Biometric unlock",
+  "@securityBiometrics": {
+    "description": "Label of the biometric-unlock switch"
+  },
+  "securityBiometricsSubtitle": "Use fingerprint or face unlock instead of typing the PIN",
+  "@securityBiometricsSubtitle": {
+    "description": "Subtitle of the biometric-unlock switch"
+  },
+  "securityBiometricsUnavailable": "No biometrics set up on this device",
+  "@securityBiometricsUnavailable": {
+    "description": "Shown when the device has no enrolled biometrics"
+  },
+  "securityChangePin": "Change PIN",
+  "@securityChangePin": {
+    "description": "Row opening the change-PIN flow"
+  },
+  "securityForgotPin": "Forgot PIN",
+  "@securityForgotPin": {
+    "description": "Danger row opening the forgot-PIN wipe flow"
+  },
+  "securityForgotPinSubtitle": "Erase all app data and start over",
+  "@securityForgotPinSubtitle": {
+    "description": "Subtitle of the forgot-PIN row"
+  },
+  "notifLockedTitle": "BudgetWise reminder",
+  "@notifLockedTitle": {
+    "description": "Generic notification title used when the app lock is enabled"
+  },
+  "notifLockedBody": "Unlock to view the details",
+  "@notifLockedBody": {
+    "description": "Generic notification body used when the app lock is enabled"
   }
 }

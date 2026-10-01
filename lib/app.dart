@@ -9,6 +9,9 @@ import 'package:budgetwise/features/notifications/data/notification_providers.da
 import 'package:budgetwise/features/notifications/data/notification_scheduler.dart';
 import 'package:budgetwise/features/notifications/data/notification_tap_handler.dart';
 import 'package:budgetwise/features/recurring/data/recurring_providers.dart';
+import 'package:budgetwise/features/security/data/app_lock.dart';
+import 'package:budgetwise/features/security/data/lock_settings.dart';
+import 'package:budgetwise/features/security/data/window_security.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
@@ -45,10 +48,11 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
       // Arms the automatic-backup keep-count trigger: lowering the keep
       // count prunes old automatic backups immediately.
       ..read(autoBackupTriggersProvider);
-    // Fire-and-forget: notifications init and the boot sequence must
-    // never block app startup.
+    // Fire-and-forget: notifications init, the boot sequence, and the
+    // app-switcher privacy must never block app startup.
     unawaited(_initNotifications());
     unawaited(_bootSequence());
+    unawaited(_initWindowSecurity());
   }
 
   @override
@@ -59,7 +63,13 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
+    if (state == AppLifecycleState.paused) {
+      // Backgrounding starts the auto-lock timer (immediate when the
+      // delay is 0).
+      unawaited(ref.read(appLockProvider.notifier).onBackgrounded());
+    } else if (state == AppLifecycleState.resumed) {
+      // Foregrounding locks when the auto-lock delay has elapsed.
+      unawaited(ref.read(appLockProvider.notifier).onForegrounded());
       unawaited(_bootSequence());
     }
   }
@@ -88,6 +98,29 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
       debugPrint('NotificationsService: initialized');
     } on Object catch (e) {
       debugPrint('NotificationsService init failed: $e');
+    }
+  }
+
+  /// Applies the native app-switcher privacy (Android FLAG_SECURE /
+  /// iOS blur overlay) whenever the app lock is enabled, and keeps it in
+  /// sync with the setting afterwards.
+  ///
+  /// The flag follows the *enabled* state rather than the momentary lock
+  /// state: with a grace-period auto-lock the app can be backgrounded
+  /// while still unlocked, and the app-switcher thumbnail is captured at
+  /// background time.
+  Future<void> _initWindowSecurity() async {
+    try {
+      final security = ref.read(windowSecurityProvider);
+      await security.setSecure(
+        secure: await ref.read(lockSettingsProvider).isLockEnabled(),
+      );
+      ref.listen(lockEnabledProvider, (_, next) {
+        final secure = next.value ?? false;
+        unawaited(security.setSecure(secure: secure));
+      });
+    } on Object catch (e) {
+      debugPrint('WindowSecurity init failed: $e');
     }
   }
 

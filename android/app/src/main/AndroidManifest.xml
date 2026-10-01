@@ -6,6 +6,9 @@
     <!-- flutter_local_notifications: lets the plugin know when the device
          reboots so Task 4's scheduler can reschedule notifications. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- local_auth (Phase 7): biometric authentication needs no runtime
+         permission, but the manifest declaration is required on Android. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <application
         android:label="budgetwise"
         android:name="${applicationName}"

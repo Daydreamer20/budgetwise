@@ -4,6 +4,9 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<!-- local_auth (Phase 7): required for Face ID / Touch ID prompts. -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>BudgetWise uses biometrics to unlock the app quickly when app lock is enabled.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

@@ -4437,6 +4437,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Working…'**
   String get backupWorking;
+
+  /// Subtitle on the lock screen under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN to unlock BudgetWise'**
+  String get lockSubtitle;
+
+  /// Error shown on the lock screen after a wrong PIN
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN — try again'**
+  String get lockWrongPin;
+
+  /// Button opening the forgot-PIN wipe flow
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN?'**
+  String get lockForgotPin;
+
+  /// Button triggering a biometric unlock on the lock screen
+  ///
+  /// In en, this message translates to:
+  /// **'Use biometrics'**
+  String get lockUseBiometrics;
+
+  /// Reason shown in the OS biometric dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock BudgetWise'**
+  String get lockBiometricReason;
+
+  /// Accessibility label for the PIN entry dots
+  ///
+  /// In en, this message translates to:
+  /// **'{entered} of {total} digits entered'**
+  String lockPinDotsLabel(Object entered, Object total);
+
+  /// Title of the PIN setup sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Set a PIN'**
+  String get lockSetPinTitle;
+
+  /// Subtitle of the PIN setup sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a 6-digit PIN to protect the app'**
+  String get lockSetPinSubtitle;
+
+  /// Title of the PIN confirmation step
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your PIN'**
+  String get lockConfirmPinTitle;
+
+  /// Subtitle of the PIN confirmation step
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the same PIN again'**
+  String get lockConfirmPinSubtitle;
+
+  /// Error when the PIN confirmation does not match
+  ///
+  /// In en, this message translates to:
+  /// **'PINs don’t match — try again'**
+  String get lockPinsMismatch;
+
+  /// Title of the PIN verification sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN'**
+  String get lockVerifyPinTitle;
+
+  /// Subtitle of the PIN verification sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current PIN to continue'**
+  String get lockVerifyPinSubtitle;
+
+  /// Row opening the change-PIN flow
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get lockChangePin;
+
+  /// Title of the first forgot-PIN confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your PIN?'**
+  String get lockForgotTitle;
+
+  /// Body of the first forgot-PIN confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'The only way back in is to erase all BudgetWise data on this device and start over. Transactions, budgets, goals, backups stored on this device, and settings will be permanently deleted.'**
+  String get lockForgotBody1;
+
+  /// Destructive button continuing to the second wipe confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Erase everything'**
+  String get lockForgotContinue;
+
+  /// Title of the second (final) forgot-PIN confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Erase all data?'**
+  String get lockForgotTitle2;
+
+  /// Body of the second forgot-PIN confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'This is the last warning — there is no undo. Erase everything and return to the setup wizard?'**
+  String get lockForgotBody2;
+
+  /// Final confirmation button triggering the data wipe
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, erase everything'**
+  String get lockForgotConfirm;
+
+  /// Progress label while the forgot-PIN wipe runs
+  ///
+  /// In en, this message translates to:
+  /// **'Erasing…'**
+  String get lockWiping;
+
+  /// Title of the security settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'App lock & security'**
+  String get settingsSecurityTitle;
+
+  /// Subtitle of the security settings row
+  ///
+  /// In en, this message translates to:
+  /// **'PIN, biometrics, and auto-lock'**
+  String get settingsSecuritySubtitle;
+
+  /// Label of the master app-lock switch
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get securityLockEnabled;
+
+  /// Subtitle of the master app-lock switch
+  ///
+  /// In en, this message translates to:
+  /// **'Require a PIN to open the app'**
+  String get securityLockEnabledSubtitle;
+
+  /// Section label for the auto-lock delay options
+  ///
+  /// In en, this message translates to:
+  /// **'Lock automatically'**
+  String get securityAutoLock;
+
+  /// Auto-lock option: lock as soon as the app is backgrounded
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately'**
+  String get securityAutoLockImmediate;
+
+  /// Auto-lock delay option in minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String securityAutoLockMinutes(num count);
+
+  /// Label of the biometric-unlock switch
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric unlock'**
+  String get securityBiometrics;
+
+  /// Subtitle of the biometric-unlock switch
+  ///
+  /// In en, this message translates to:
+  /// **'Use fingerprint or face unlock instead of typing the PIN'**
+  String get securityBiometricsSubtitle;
+
+  /// Shown when the device has no enrolled biometrics
+  ///
+  /// In en, this message translates to:
+  /// **'No biometrics set up on this device'**
+  String get securityBiometricsUnavailable;
+
+  /// Row opening the change-PIN flow
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get securityChangePin;
+
+  /// Danger row opening the forgot-PIN wipe flow
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN'**
+  String get securityForgotPin;
+
+  /// Subtitle of the forgot-PIN row
+  ///
+  /// In en, this message translates to:
+  /// **'Erase all app data and start over'**
+  String get securityForgotPinSubtitle;
+
+  /// Generic notification title used when the app lock is enabled
+  ///
+  /// In en, this message translates to:
+  /// **'BudgetWise reminder'**
+  String get notifLockedTitle;
+
+  /// Generic notification body used when the app lock is enabled
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock to view the details'**
+  String get notifLockedBody;
 }
 
 class _AppLocalizationsDelegate

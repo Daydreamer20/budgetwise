@@ -2519,4 +2519,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupWorking => 'Working…';
+
+  @override
+  String get lockSubtitle => 'Enter your PIN to unlock BudgetWise';
+
+  @override
+  String get lockWrongPin => 'Wrong PIN — try again';
+
+  @override
+  String get lockForgotPin => 'Forgot PIN?';
+
+  @override
+  String get lockUseBiometrics => 'Use biometrics';
+
+  @override
+  String get lockBiometricReason => 'Unlock BudgetWise';
+
+  @override
+  String lockPinDotsLabel(Object entered, Object total) {
+    return '$entered of $total digits entered';
+  }
+
+  @override
+  String get lockSetPinTitle => 'Set a PIN';
+
+  @override
+  String get lockSetPinSubtitle => 'Choose a 6-digit PIN to protect the app';
+
+  @override
+  String get lockConfirmPinTitle => 'Confirm your PIN';
+
+  @override
+  String get lockConfirmPinSubtitle => 'Enter the same PIN again';
+
+  @override
+  String get lockPinsMismatch => 'PINs don’t match — try again';
+
+  @override
+  String get lockVerifyPinTitle => 'Enter your PIN';
+
+  @override
+  String get lockVerifyPinSubtitle => 'Enter your current PIN to continue';
+
+  @override
+  String get lockChangePin => 'Change PIN';
+
+  @override
+  String get lockForgotTitle => 'Forgot your PIN?';
+
+  @override
+  String get lockForgotBody1 =>
+      'The only way back in is to erase all BudgetWise data on this device and start over. Transactions, budgets, goals, backups stored on this device, and settings will be permanently deleted.';
+
+  @override
+  String get lockForgotContinue => 'Erase everything';
+
+  @override
+  String get lockForgotTitle2 => 'Erase all data?';
+
+  @override
+  String get lockForgotBody2 =>
+      'This is the last warning — there is no undo. Erase everything and return to the setup wizard?';
+
+  @override
+  String get lockForgotConfirm => 'Yes, erase everything';
+
+  @override
+  String get lockWiping => 'Erasing…';
+
+  @override
+  String get settingsSecurityTitle => 'App lock & security';
+
+  @override
+  String get settingsSecuritySubtitle => 'PIN, biometrics, and auto-lock';
+
+  @override
+  String get securityLockEnabled => 'App lock';
+
+  @override
+  String get securityLockEnabledSubtitle => 'Require a PIN to open the app';
+
+  @override
+  String get securityAutoLock => 'Lock automatically';
+
+  @override
+  String get securityAutoLockImmediate => 'Immediately';
+
+  @override
+  String securityAutoLockMinutes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get securityBiometrics => 'Biometric unlock';
+
+  @override
+  String get securityBiometricsSubtitle =>
+      'Use fingerprint or face unlock instead of typing the PIN';
+
+  @override
+  String get securityBiometricsUnavailable =>
+      'No biometrics set up on this device';
+
+  @override
+  String get securityChangePin => 'Change PIN';
+
+  @override
+  String get securityForgotPin => 'Forgot PIN';
+
+  @override
+  String get securityForgotPinSubtitle => 'Erase all app data and start over';
+
+  @override
+  String get notifLockedTitle => 'BudgetWise reminder';
+
+  @override
+  String get notifLockedBody => 'Unlock to view the details';
 }
