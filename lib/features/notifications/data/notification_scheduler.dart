@@ -7,6 +7,8 @@ import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/utils/periods.dart';
+import 'package:budgetwise/features/backup/data/backup_settings.dart';
+import 'package:budgetwise/features/backup/domain/auto_backup_schedule.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/budgets/data/threshold_alerts.dart';
 import 'package:budgetwise/features/budgets/domain/thresholds.dart';
@@ -52,6 +54,10 @@ class NotificationIds {
 
   /// The "recurring transactions posted" batch notice.
   static const int recurringPostedBatch = 3;
+
+  /// The weekly automatic-backup reminder (Phase 6, Task 4). Exactly one
+  /// pending at a time; the plugin replaces it on re-schedule.
+  static const int autoBackup = 4;
 
   /// Base id for bill reminders; the i-th rule in a reschedule pass gets
   /// `billReminderBase + i`.
@@ -205,6 +211,12 @@ const List<String> _rescheduleSettingKeys = [
   NotificationSettingKeys.digestFrequency,
   NotificationSettingKeys.billReminderDaysBefore,
   NotificationSettingKeys.billReminderTime,
+  // Automatic-backup schedule keys: a change re-derives the weekly
+  // trigger (the keep count and folder only affect backup runs, not the
+  // schedule, so they are not watched here).
+  BackupSettingKeys.autoBackupEnabled,
+  BackupSettingKeys.autoBackupDayOfWeek,
+  BackupSettingKeys.autoBackupTimeMinutes,
 ];
 
 /// A composed digest notification.
@@ -253,19 +265,25 @@ class NotificationScheduler {
   /// The boot-time entry point (also run on app start/resume and whenever
   /// rules or notification settings change): cancels everything the
   /// plugin still holds, then re-derives bill reminders, the rolling
-  /// digest, and the ask-first summary. When the master switch is off,
-  /// everything is cancelled and nothing is scheduled.
+  /// digest, the ask-first summary, and the automatic-backup trigger.
+  /// When the master switch is off, everything is cancelled and nothing
+  /// is scheduled — except the auto-backup bookkeeping, which still runs
+  /// so the stored next-run stays in sync with the backup schedule (the
+  /// service drops the reminder notification itself when notifications
+  /// are disabled; the backup engine's due-check does not need it).
   ///
-  /// The bill reminders and the digest form one rolling window: the
-  /// [selectScheduledWindow] keeps only the most imminent specs up to the
-  /// platform cap ([scheduledWindowLimitFor] — 64 on iOS, uncapped on
-  /// Android), so the pending set always covers the upcoming window and a
-  /// later reschedule (app start/resume, rule or settings change) rolls it
-  /// forward as earlier notifications fire. Immediate-fire notifications
-  /// (budget alerts, the posted batch, the ask-first summary) bypass the
-  /// window — they are delivered at once, not kept pending.
+  /// The bill reminders, the digest, and the auto-backup trigger form one
+  /// rolling window: the [selectScheduledWindow] keeps only the most
+  /// imminent specs up to the platform cap ([scheduledWindowLimitFor] —
+  /// 64 on iOS, uncapped on Android), so the pending set always covers
+  /// the upcoming window and a later reschedule (app start/resume, rule
+  /// or settings change) rolls it forward as earlier notifications fire.
+  /// Immediate-fire notifications (budget alerts, the posted batch, the
+  /// ask-first summary) bypass the window — they are delivered at once,
+  /// not kept pending.
   Future<void> rescheduleAll({DateTime? now}) async {
     await _service.cancelAll();
+    final autoBackupFireAt = await _syncAutoBackupNextRun(now);
     if (!await _settings.isEnabled()) {
       return;
     }
@@ -282,6 +300,12 @@ class NotificationScheduler {
     if (await _policy.canSchedule(NotificationChannelId.digest)) {
       digestSpec = await _buildDigestSpec(now: effectiveNow, strings: strings);
       specs.add(digestSpec);
+    }
+    if (autoBackupFireAt != null &&
+        await _policy.canSchedule(NotificationChannelId.autoBackup)) {
+      specs.add(
+        _buildAutoBackupSpec(fireAt: autoBackupFireAt, strings: strings),
+      );
     }
     await _scheduleWindow(specs);
     if (digestSpec != null) {
@@ -459,6 +483,89 @@ class NotificationScheduler {
         id: _isoDate(fireAt),
       ),
       channel: NotificationChannelId.digest,
+    );
+  }
+
+  /// (Re)schedules the weekly automatic-backup trigger notification.
+  ///
+  /// Public so the backup engine can refresh the trigger right after a
+  /// backup run or a settings change without rebuilding every schedule.
+  /// When automatic backups are disabled this cancels the trigger and
+  /// clears the stored next-run instead.
+  ///
+  /// The notification is a *reminder*, not the backup mechanism: local
+  /// notifications cannot execute code, so the backup itself runs from
+  /// the engine's due-check on app start/resume (see `AutoBackupEngine`).
+  /// Backups are not time-critical, so the inexact-alarm fallback the
+  /// [NotificationsService] applies without the exact-alarm grant is the
+  /// desired behavior here — the engine's catch-up makes exactness
+  /// unnecessary (see DECISIONS.md).
+  Future<void> scheduleAutoBackupTrigger({
+    DateTime? now,
+    NotificationStrings strings = const EnglishNotificationStrings(),
+  }) async {
+    final fireAt = await _syncAutoBackupNextRun(now);
+    if (fireAt == null) {
+      return;
+    }
+    await ensureLocalTimeZone();
+    await _scheduleWindow([
+      _buildAutoBackupSpec(fireAt: fireAt, strings: strings),
+    ]);
+  }
+
+  /// Recomputes the next automatic-backup fire time and persists it as
+  /// the engine due-check's next-run.
+  ///
+  /// Returns the (quiet-hours-shifted) fire time, or null when automatic
+  /// backups are disabled — in which case the pending trigger is
+  /// cancelled and the stored next-run cleared. Runs on every
+  /// [rescheduleAll] pass so the stored next-run tracks the backup
+  /// schedule even when the notifications master switch is off.
+  Future<tz.TZDateTime?> _syncAutoBackupNextRun(DateTime? now) async {
+    final backupSettings = BackupSettings(_db.settingsDao);
+    if (!await backupSettings.isAutoBackupEnabled()) {
+      await _service.cancelNotification(NotificationIds.autoBackup);
+      await backupSettings.setAutoBackupNextRun(null);
+      return null;
+    }
+    await ensureLocalTimeZone();
+    final effectiveNow = now ?? tz.TZDateTime.now(tz.local);
+    final schedule = AutoBackupSchedule(
+      dayOfWeek: await backupSettings.autoBackupDayOfWeek(),
+      timeMinutes: await backupSettings.autoBackupTimeMinutes(),
+    );
+    final fireAt = await _policy.resolveScheduledTime(
+      nextAutoBackupFireTime(
+        now: effectiveNow,
+        schedule: schedule,
+        location: tz.local,
+      ),
+    );
+    await backupSettings.setAutoBackupNextRun(fireAt);
+    return fireAt;
+  }
+
+  /// Builds the automatic-backup trigger spec for [fireAt].
+  ///
+  /// The fixed id is [NotificationIds.autoBackup] and the window key is
+  /// `'autoBackup'`; the payload carries the `autoBackup` type so a tap
+  /// deep-links to the backup settings screen.
+  ScheduledNotification _buildAutoBackupSpec({
+    required tz.TZDateTime fireAt,
+    required NotificationStrings strings,
+  }) {
+    return ScheduledNotification(
+      windowKey: 'autoBackup',
+      fireAt: fireAt,
+      id: NotificationIds.autoBackup,
+      title: strings.autoBackupTriggerTitle(),
+      body: strings.autoBackupTriggerBody(),
+      payload: const NotificationPayload(
+        type: NotificationPayloadType.autoBackup,
+        id: '',
+      ),
+      channel: NotificationChannelId.autoBackup,
     );
   }
 

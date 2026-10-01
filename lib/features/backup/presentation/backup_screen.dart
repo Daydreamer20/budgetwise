@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:budgetwise/features/backup/data/auto_backup_providers.dart';
 import 'package:budgetwise/features/backup/data/backup_providers.dart';
 import 'package:budgetwise/features/backup/domain/backup_format.dart';
+import 'package:budgetwise/features/backup/presentation/auto_backup_sheet.dart';
 import 'package:budgetwise/features/backup/presentation/backup_sheet.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -58,13 +60,22 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             onTap: _working ? null : _startRestore,
           ),
           const Divider(),
-          ListTile(
-            key: const Key('autoBackupButton'),
-            leading: const Icon(Icons.schedule_outlined),
-            title: Text(l10n.backupAutoTitle),
-            subtitle: Text(l10n.backupAutoSubtitle),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: _openAutoBackupInfo,
+          Consumer(
+            builder: (context, ref, _) {
+              final l10n = AppLocalizations.of(context)!;
+              final enabled =
+                  ref.watch(autoBackupEnabledProvider).value ?? false;
+              return ListTile(
+                key: const Key('autoBackupButton'),
+                leading: const Icon(Icons.schedule_outlined),
+                title: Text(l10n.backupAutoTitle),
+                subtitle: Text(
+                  enabled ? l10n.autoBackupStateOn : l10n.backupAutoSubtitle,
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: _openAutoBackupSheet,
+              );
+            },
           ),
         ],
       ),
@@ -79,37 +90,13 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     );
   }
 
-  void _openAutoBackupInfo() {
-    final l10n = AppLocalizations.of(context)!;
+  /// Opens the automatic-backup settings sheet (Phase 6, Task 4).
+  void _openAutoBackupSheet() {
     unawaited(
       showModalBottomSheet<void>(
         context: context,
-        builder: (sheetContext) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.backupAutoTitle,
-                  style: Theme.of(sheetContext).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 12),
-                Text(l10n.backupAutoBody),
-                const SizedBox(height: 16),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    key: const Key('autoBackupCloseButton'),
-                    onPressed: () => Navigator.of(sheetContext).pop(),
-                    child: Text(l10n.backupCancel),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
+        isScrollControlled: true,
+        builder: (sheetContext) => const AutoBackupSheet(),
       ),
     );
   }

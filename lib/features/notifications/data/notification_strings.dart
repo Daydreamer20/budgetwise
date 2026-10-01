@@ -10,8 +10,8 @@ import 'package:meta/meta.dart';
 /// `AppLocalizations`-backed subclass the way the notifications settings
 /// screen builds localized channel texts. The matching ARB keys
 /// (`notifBillReminder*`, `notifBudgetAlert*`, `notifDigest*`,
-/// `notifRecurringPosted*`, `notifAskFirst*`) are the source of truth for
-/// the English wording below.
+/// `notifRecurringPosted*`, `notifAskFirst*`, `notifAutoBackup*`) are the
+/// source of truth for the English wording below.
 @immutable
 abstract class NotificationStrings {
   /// Creates the bundle.
@@ -91,6 +91,12 @@ abstract class NotificationStrings {
     required String goalName,
     required int milestoneBps,
   });
+
+  /// Title of the weekly automatic-backup reminder.
+  String autoBackupTriggerTitle();
+
+  /// Body of the weekly automatic-backup reminder.
+  String autoBackupTriggerBody();
 }
 
 /// English [NotificationStrings], mirroring the `notif*` ARB keys.
@@ -174,4 +180,10 @@ class EnglishNotificationStrings extends NotificationStrings {
     required String goalName,
     required int milestoneBps,
   }) => "Goal '$goalName' reached ${formatPercent(milestoneBps)}";
+
+  @override
+  String autoBackupTriggerTitle() => 'Time for your weekly backup';
+
+  @override
+  String autoBackupTriggerBody() => 'Open BudgetWise to back up your data';
 }

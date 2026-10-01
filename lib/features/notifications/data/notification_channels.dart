@@ -19,6 +19,13 @@ enum NotificationChannelId {
 
   /// Savings-goal milestone alerts (Phase 5, Task 2). Not urgent: default.
   goalMilestones,
+
+  /// Automatic-backup reminders (Phase 6, Task 4). Not urgent: default.
+  ///
+  /// The notification is a reminder only — local notifications cannot
+  /// execute code, so the backup itself runs from the engine's due-check
+  /// on app start/resume (see `AutoBackupEngine`).
+  autoBackup,
 }
 
 /// Extension with the stable channel ids and per-channel configuration.
@@ -31,6 +38,7 @@ extension NotificationChannelIdX on NotificationChannelId {
     NotificationChannelId.digest => 'budgetwise_digest',
     NotificationChannelId.recurringPosted => 'budgetwise_recurring_posted',
     NotificationChannelId.goalMilestones => 'budgetwise_goal_milestones',
+    NotificationChannelId.autoBackup => 'budgetwise_auto_backup',
   };
 
   /// The payload `type` string for notifications on this channel.
@@ -40,6 +48,7 @@ extension NotificationChannelIdX on NotificationChannelId {
     NotificationChannelId.digest => 'digest',
     NotificationChannelId.recurringPosted => 'recurringPosted',
     NotificationChannelId.goalMilestones => 'goalMilestone',
+    NotificationChannelId.autoBackup => 'autoBackup',
   };
 
   /// Whether notifications on this channel are time-sensitive.
@@ -48,7 +57,8 @@ extension NotificationChannelIdX on NotificationChannelId {
     NotificationChannelId.budgetAlerts => true,
     NotificationChannelId.digest ||
     NotificationChannelId.recurringPosted ||
-    NotificationChannelId.goalMilestones => false,
+    NotificationChannelId.goalMilestones ||
+    NotificationChannelId.autoBackup => false,
   };
 }
 
@@ -72,6 +82,8 @@ class NotificationChannelTexts {
     required this.recurringPostedDescription,
     required this.goalMilestonesName,
     required this.goalMilestonesDescription,
+    required this.autoBackupName,
+    required this.autoBackupDescription,
   });
 
   /// English fallback used when no localized texts were ever provided.
@@ -87,7 +99,9 @@ class NotificationChannelTexts {
           'Notices when a recurring transaction is posted',
       goalMilestonesName = 'Goal milestones',
       goalMilestonesDescription =
-          'Alerts when a savings goal reaches a milestone';
+          'Alerts when a savings goal reaches a milestone',
+      autoBackupName = 'Automatic backups',
+      autoBackupDescription = 'Weekly automatic-backup reminders';
 
   /// Looks up the display name for [channel].
   String nameFor(NotificationChannelId channel) => switch (channel) {
@@ -96,6 +110,7 @@ class NotificationChannelTexts {
     NotificationChannelId.digest => digestName,
     NotificationChannelId.recurringPosted => recurringPostedName,
     NotificationChannelId.goalMilestones => goalMilestonesName,
+    NotificationChannelId.autoBackup => autoBackupName,
   };
 
   /// Looks up the description for [channel].
@@ -105,6 +120,7 @@ class NotificationChannelTexts {
     NotificationChannelId.digest => digestDescription,
     NotificationChannelId.recurringPosted => recurringPostedDescription,
     NotificationChannelId.goalMilestones => goalMilestonesDescription,
+    NotificationChannelId.autoBackup => autoBackupDescription,
   };
 
   /// Display name for the bill-reminders channel.
@@ -136,4 +152,10 @@ class NotificationChannelTexts {
 
   /// Description for the goal-milestones channel.
   final String goalMilestonesDescription;
+
+  /// Display name for the automatic-backups channel.
+  final String autoBackupName;
+
+  /// Description for the automatic-backups channel.
+  final String autoBackupDescription;
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:budgetwise/core/routing/app_router.dart';
 import 'package:budgetwise/core/theme/app_theme.dart';
+import 'package:budgetwise/features/backup/data/auto_backup_providers.dart';
 import 'package:budgetwise/features/notifications/data/notification_providers.dart';
 import 'package:budgetwise/features/notifications/data/notification_scheduler.dart';
 import 'package:budgetwise/features/notifications/data/notification_tap_handler.dart';
@@ -37,7 +38,11 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
     // budget alerts, and rule/settings/pending changes re-derive the
     // schedules. Scheduling never writes to watched state, so the
     // listeners cannot loop.
-    ref.read(notificationTriggersProvider);
+    ref
+      ..read(notificationTriggersProvider)
+      // Arms the automatic-backup keep-count trigger: lowering the keep
+      // count prunes old automatic backups immediately.
+      ..read(autoBackupTriggersProvider);
     // Fire-and-forget: notifications init and the boot sequence must
     // never block app startup.
     unawaited(_initNotifications());
@@ -85,16 +90,20 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
   }
 
   /// The startup/resume sequence: recurring catch-up first, then
-  /// notification bookkeeping.
+  /// notification bookkeeping, then the automatic-backup due-check.
   ///
   /// 1. `runCatchUp()` posts due auto-post occurrences and computes the
   ///    ask-first pendings.
   /// 2. `rescheduleAll()` re-derives bill reminders, the rolling digest,
-  ///    and the ask-first summary from the post-catch-up state (and clears
-  ///    the plugin's pending set when the master switch is off).
+  ///    the ask-first summary, and the automatic-backup trigger from the
+  ///    post-catch-up state (and clears the plugin's pending set when the
+  ///    master switch is off).
   /// 3. `notifyRecurringPosted()` fires one grouped notice per catch-up
   ///    run that posted at least one occurrence — deliberately after
   ///    `rescheduleAll()` so its `cancelAll()` cannot eat the notice.
+  /// 4. `runDueBackup()` runs the automatic backup when its stored
+  ///    next-run has passed (catch-up for a missed week — at most one
+  ///    run, never a backfill).
   ///
   /// Errors are logged, never surfaced: a failing engine or scheduler
   /// must not break app startup or resume. Afterwards the
@@ -128,6 +137,11 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
       } on Object catch (e) {
         debugPrint('Recurring-posted notice failed: $e');
       }
+    }
+    try {
+      await ref.read(autoBackupEngineProvider).runDueBackup();
+    } on Object catch (e) {
+      debugPrint('Auto-backup due check failed: $e');
     }
   }
 

@@ -30,3 +30,14 @@ Future<Directory> attachmentsDirectory() async {
   final docs = await getApplicationDocumentsDirectory();
   return Directory(p.join(docs.path, 'attachments'));
 }
+
+/// The default automatic-backup folder: `<docs>/backups`.
+///
+/// Used when the user has not chosen a folder. It lives inside the app
+/// sandbox, so it is always writable without storage permissions — a
+/// user-chosen folder outside the sandbox may lose writability, which the
+/// auto-backup engine treats as a revocation (see `AutoBackupEngine`).
+Future<Directory> defaultAutoBackupDirectory() async {
+  final docs = await getApplicationDocumentsDirectory();
+  return Directory(p.join(docs.path, 'backups'));
+}

@@ -89,4 +89,9 @@ class NotificationPayloadType {
   /// A savings goal crossed a milestone (the goal id goes in the
   /// payload's `id` field).
   static const String goalMilestone = 'goalMilestone';
+
+  /// An automatic backup is due (Phase 6, Task 4; no entity, so
+  /// [NotificationPayload.id] is empty — the tap opens the backup
+  /// settings screen).
+  static const String autoBackup = 'autoBackup';
 }

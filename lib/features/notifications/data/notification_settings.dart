@@ -35,6 +35,11 @@ class NotificationSettingKeys {
   /// Whether goal milestone alerts may be scheduled (JSON bool).
   static const String goalMilestones = 'notificationsGoalMilestones';
 
+  /// Whether the weekly automatic-backup reminder may be scheduled
+  /// (JSON bool). Phase 6, Task 4 — the backup itself does not need
+  /// this; only the reminder notification does.
+  static const String autoBackup = 'notificationsAutoBackup';
+
   /// Fired goal milestones per goal id, as `{"<goalId>": [2500, 5000]}`
   /// (JSON object of int lists). Internal bookkeeping — a milestone
   /// fires once per (goal, milestone) ever, so the set survives app
@@ -411,6 +416,7 @@ class NotificationSettings {
       NotificationSettingKeys.recurringPosted,
     NotificationChannelId.goalMilestones =>
       NotificationSettingKeys.goalMilestones,
+    NotificationChannelId.autoBackup => NotificationSettingKeys.autoBackup,
   };
 
   bool? _decodeBool(String? raw) {

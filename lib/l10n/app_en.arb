@@ -1548,6 +1548,30 @@
   "@notifChannelRecurringPostedDesc": {
     "description": "Android notification channel description for recurring-posted notices"
   },
+  "notifChannelAutoBackup": "Automatic backups",
+  "@notifChannelAutoBackup": {
+    "description": "Android notification channel name for automatic-backup reminders"
+  },
+  "notifChannelAutoBackupDesc": "Weekly automatic-backup reminders",
+  "@notifChannelAutoBackupDesc": {
+    "description": "Android notification channel description for automatic-backup reminders"
+  },
+  "notifAutoBackup": "Automatic backups",
+  "@notifAutoBackup": {
+    "description": "Notification settings toggle title for automatic-backup reminders"
+  },
+  "notifAutoBackupSubtitle": "Weekly backup reminders",
+  "@notifAutoBackupSubtitle": {
+    "description": "Notification settings toggle subtitle for automatic-backup reminders"
+  },
+  "notifAutoBackupTitle": "Time for your weekly backup",
+  "@notifAutoBackupTitle": {
+    "description": "Title of the weekly automatic-backup reminder notification"
+  },
+  "notifAutoBackupBody": "Open BudgetWise to back up your data",
+  "@notifAutoBackupBody": {
+    "description": "Body of the weekly automatic-backup reminder notification"
+  },
   "settingsTitle": "Settings",
   "@settingsTitle": {
     "description": "Title of the settings screen"
@@ -3055,13 +3079,97 @@
   "@backupAutoTitle": {
     "description": "Settings row title for automatic backups"
   },
-  "backupAutoSubtitle": "Weekly backups — coming soon",
+  "backupAutoSubtitle": "Weekly backups to a folder you choose",
   "@backupAutoSubtitle": {
     "description": "Settings row subtitle for automatic backups"
   },
-  "backupAutoBody": "Automatic weekly backups, keeping the last few copies, arrive in the next update. Manual backups above work fully today.",
-  "@backupAutoBody": {
-    "description": "Body of the automatic-backup info sheet"
+  "autoBackupStateOn": "On",
+  "@autoBackupStateOn": {
+    "description": "Automatic-backup settings row state when enabled"
+  },
+  "autoBackupStateOff": "Off",
+  "@autoBackupStateOff": {
+    "description": "Automatic-backup settings row state when disabled"
+  },
+  "autoBackupEnabled": "Automatic backup",
+  "@autoBackupEnabled": {
+    "description": "Toggle title enabling automatic backups"
+  },
+  "autoBackupEnabledSubtitle": "Back up your data automatically every week",
+  "@autoBackupEnabledSubtitle": {
+    "description": "Subtitle of the automatic-backup toggle"
+  },
+  "autoBackupUnencryptedNote": "Automatic backups are stored unencrypted.",
+  "@autoBackupUnencryptedNote": {
+    "description": "Note that automatic backups are not encrypted"
+  },
+  "autoBackupDay": "Day",
+  "@autoBackupDay": {
+    "description": "Label of the automatic-backup weekday picker"
+  },
+  "autoBackupTime": "Time",
+  "@autoBackupTime": {
+    "description": "Label of the automatic-backup time picker"
+  },
+  "autoBackupFolder": "Backup folder",
+  "@autoBackupFolder": {
+    "description": "Label of the automatic-backup folder row"
+  },
+  "autoBackupFolderDefault": "Default folder",
+  "@autoBackupFolderDefault": {
+    "description": "Shown when no custom backup folder is chosen"
+  },
+  "autoBackupFolderChange": "Change",
+  "@autoBackupFolderChange": {
+    "description": "Button opening the backup folder picker"
+  },
+  "autoBackupPickFolder": "Choose backup folder",
+  "@autoBackupPickFolder": {
+    "description": "Title of the backup folder picker dialog"
+  },
+  "autoBackupKeepCount": "Backups to keep",
+  "@autoBackupKeepCount": {
+    "description": "Label of the keep-last-N stepper"
+  },
+  "autoBackupKeepCountHint": "Older automatic backups are deleted automatically",
+  "@autoBackupKeepCountHint": {
+    "description": "Hint under the keep-last-N stepper"
+  },
+  "autoBackupLastBackup": "Last backup",
+  "@autoBackupLastBackup": {
+    "description": "Label of the last automatic-backup run row"
+  },
+  "autoBackupNextBackup": "Next backup",
+  "@autoBackupNextBackup": {
+    "description": "Label of the next automatic-backup run row"
+  },
+  "autoBackupNever": "Never",
+  "@autoBackupNever": {
+    "description": "Shown when no automatic backup has run yet"
+  },
+  "autoBackupRunNow": "Back up now",
+  "@autoBackupRunNow": {
+    "description": "Button running an automatic backup immediately"
+  },
+  "autoBackupRunning": "Creating backup…",
+  "@autoBackupRunning": {
+    "description": "Progress label while an automatic backup runs"
+  },
+  "autoBackupDone": "Backup saved",
+  "@autoBackupDone": {
+    "description": "Confirmation that the automatic backup was saved"
+  },
+  "autoBackupFailedDetail": "Automatic backup failed: {reason}",
+  "@autoBackupFailedDetail": {
+    "description": "Error when an automatic backup fails, with the reason"
+  },
+  "autoBackupErrorFolderUnwritable": "The backup folder can’t be written to. Automatic backups were turned off — choose a folder you can write to, then turn them back on.",
+  "@autoBackupErrorFolderUnwritable": {
+    "description": "Explanation shown when the backup folder is not writable"
+  },
+  "autoBackupReminderNeedsNotifications": "The weekly reminder needs notifications turned on.",
+  "@autoBackupReminderNeedsNotifications": {
+    "description": "Hint shown when auto-backup is on but notifications are off"
   },
   "backupWorking": "Working…",
   "@backupWorking": {

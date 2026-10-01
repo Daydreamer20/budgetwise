@@ -26,6 +26,10 @@ String routeForPayload(NotificationPayload? payload) {
       return _recurringPostedRoute(payload.id);
     case NotificationPayloadType.goalMilestone:
       return '/goals/${payload.id}';
+    case NotificationPayloadType.autoBackup:
+      // The backup ran (or will run) from the engine's due-check; the
+      // tap opens the backup settings so the user can see the result.
+      return '/settings/backup';
     default:
       return '/';
   }

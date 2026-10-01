@@ -87,9 +87,7 @@ void main() {
       }
     });
 
-    testWidgets('automatic backups shows the coming-soon sheet', (
-      tester,
-    ) async {
+    testWidgets('automatic backups opens the settings sheet', (tester) async {
       final db = await _pumpBackupApp(
         tester,
         picker: _FakePicker(Uint8List(0)),
@@ -98,14 +96,13 @@ void main() {
         await _openBackupScreen(tester);
         await tester.tap(find.byKey(const Key('autoBackupButton')));
         await tester.pumpAndSettle();
+        // The Task 4 settings sheet replaced the coming-soon placeholder.
         expect(find.text('Automatic backups'), findsWidgets);
-        expect(
-          find.textContaining('arrive in the next update'),
-          findsOneWidget,
-        );
+        expect(find.textContaining('arrive in the next update'), findsNothing);
+        expect(find.byKey(const Key('autoBackupToggle')), findsOneWidget);
         await tester.tap(find.byKey(const Key('autoBackupCloseButton')));
         await tester.pumpAndSettle();
-        expect(find.textContaining('arrive in the next update'), findsNothing);
+        expect(find.byKey(const Key('autoBackupToggle')), findsNothing);
       } finally {
         await _closeDatabase(tester, db);
       }

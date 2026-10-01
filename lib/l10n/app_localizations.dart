@@ -61,7 +61,8 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -69,7 +70,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -81,17 +83,16 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en')
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   /// Title of the add-account sheet and FAB tooltip
   ///
@@ -2138,6 +2139,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notices when a recurring transaction is posted'**
   String get notifChannelRecurringPostedDesc;
+
+  /// Android notification channel name for automatic-backup reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backups'**
+  String get notifChannelAutoBackup;
+
+  /// Android notification channel description for automatic-backup reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly automatic-backup reminders'**
+  String get notifChannelAutoBackupDesc;
+
+  /// Notification settings toggle title for automatic-backup reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backups'**
+  String get notifAutoBackup;
+
+  /// Notification settings toggle subtitle for automatic-backup reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly backup reminders'**
+  String get notifAutoBackupSubtitle;
+
+  /// Title of the weekly automatic-backup reminder notification
+  ///
+  /// In en, this message translates to:
+  /// **'Time for your weekly backup'**
+  String get notifAutoBackupTitle;
+
+  /// Body of the weekly automatic-backup reminder notification
+  ///
+  /// In en, this message translates to:
+  /// **'Open BudgetWise to back up your data'**
+  String get notifAutoBackupBody;
 
   /// Title of the settings screen
   ///
@@ -4218,14 +4255,140 @@ abstract class AppLocalizations {
   /// Settings row subtitle for automatic backups
   ///
   /// In en, this message translates to:
-  /// **'Weekly backups — coming soon'**
+  /// **'Weekly backups to a folder you choose'**
   String get backupAutoSubtitle;
 
-  /// Body of the automatic-backup info sheet
+  /// Automatic-backup settings row state when enabled
   ///
   /// In en, this message translates to:
-  /// **'Automatic weekly backups, keeping the last few copies, arrive in the next update. Manual backups above work fully today.'**
-  String get backupAutoBody;
+  /// **'On'**
+  String get autoBackupStateOn;
+
+  /// Automatic-backup settings row state when disabled
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get autoBackupStateOff;
+
+  /// Toggle title enabling automatic backups
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup'**
+  String get autoBackupEnabled;
+
+  /// Subtitle of the automatic-backup toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Back up your data automatically every week'**
+  String get autoBackupEnabledSubtitle;
+
+  /// Note that automatic backups are not encrypted
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backups are stored unencrypted.'**
+  String get autoBackupUnencryptedNote;
+
+  /// Label of the automatic-backup weekday picker
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get autoBackupDay;
+
+  /// Label of the automatic-backup time picker
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get autoBackupTime;
+
+  /// Label of the automatic-backup folder row
+  ///
+  /// In en, this message translates to:
+  /// **'Backup folder'**
+  String get autoBackupFolder;
+
+  /// Shown when no custom backup folder is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Default folder'**
+  String get autoBackupFolderDefault;
+
+  /// Button opening the backup folder picker
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get autoBackupFolderChange;
+
+  /// Title of the backup folder picker dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Choose backup folder'**
+  String get autoBackupPickFolder;
+
+  /// Label of the keep-last-N stepper
+  ///
+  /// In en, this message translates to:
+  /// **'Backups to keep'**
+  String get autoBackupKeepCount;
+
+  /// Hint under the keep-last-N stepper
+  ///
+  /// In en, this message translates to:
+  /// **'Older automatic backups are deleted automatically'**
+  String get autoBackupKeepCountHint;
+
+  /// Label of the last automatic-backup run row
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup'**
+  String get autoBackupLastBackup;
+
+  /// Label of the next automatic-backup run row
+  ///
+  /// In en, this message translates to:
+  /// **'Next backup'**
+  String get autoBackupNextBackup;
+
+  /// Shown when no automatic backup has run yet
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get autoBackupNever;
+
+  /// Button running an automatic backup immediately
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get autoBackupRunNow;
+
+  /// Progress label while an automatic backup runs
+  ///
+  /// In en, this message translates to:
+  /// **'Creating backup…'**
+  String get autoBackupRunning;
+
+  /// Confirmation that the automatic backup was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get autoBackupDone;
+
+  /// Error when an automatic backup fails, with the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup failed: {reason}'**
+  String autoBackupFailedDetail(Object reason);
+
+  /// Explanation shown when the backup folder is not writable
+  ///
+  /// In en, this message translates to:
+  /// **'The backup folder can’t be written to. Automatic backups were turned off — choose a folder you can write to, then turn them back on.'**
+  String get autoBackupErrorFolderUnwritable;
+
+  /// Hint shown when auto-backup is on but notifications are off
+  ///
+  /// In en, this message translates to:
+  /// **'The weekly reminder needs notifications turned on.'**
+  String get autoBackupReminderNeedsNotifications;
 
   /// Progress label while a backup or restore runs
   ///
@@ -4234,7 +4397,8 @@ abstract class AppLocalizations {
   String get backupWorking;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -4243,24 +4407,24 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
+    case 'en':
+      return AppLocalizationsEn();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }
