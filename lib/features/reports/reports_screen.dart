@@ -7,6 +7,7 @@ import 'package:budgetwise/features/reports/presentation/insights_strip_card.dar
 import 'package:budgetwise/features/reports/presentation/net_worth_chart_card.dart';
 import 'package:budgetwise/features/reports/presentation/period_comparison_card.dart';
 import 'package:budgetwise/features/reports/presentation/report_currency_selector.dart';
+import 'package:budgetwise/features/reports/presentation/report_export_menu.dart';
 import 'package:budgetwise/features/reports/presentation/report_period_picker.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +31,10 @@ class ReportsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.reportsTitle)),
+      appBar: AppBar(
+        title: Text(l10n.reportsTitle),
+        actions: const [ReportExportMenu()],
+      ),
       body: ListView(
         children: const [
           ReportCurrencySelector(),

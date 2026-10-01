@@ -1737,6 +1737,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Net'**
   String get calendarDayNet;
+
+  /// Tooltip of the reports screen export menu button
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get reportsExportMenu;
+
+  /// Reports export menu item: generate a PDF of the current report
+  ///
+  /// In en, this message translates to:
+  /// **'Export as PDF'**
+  String get reportsExportPdf;
+
+  /// Reports export menu item: export the filtered transactions as CSV
+  ///
+  /// In en, this message translates to:
+  /// **'Export as CSV'**
+  String get reportsExportCsv;
+
+  /// Progress dialog text while a report export is being generated
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your export…'**
+  String get reportsExporting;
+
+  /// Error message when a report export fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the export. Please try again.'**
+  String get reportsExportFailed;
+
+  /// Title of the exported report PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Spending report'**
+  String get reportsExportPdfTitle;
+
+  /// Header of the income/expense/net summary section in the exported PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get reportsExportSummary;
+
+  /// Label of the net (income minus expenses) row in the exported PDF summary
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get reportsExportNet;
+
+  /// Column header for the category name in the exported PDF breakdown table
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get reportsExportCategory;
+
+  /// Column header for the amount in the exported PDF tables
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get reportsExportAmount;
+
+  /// Column header for the percent share in the exported PDF category table
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get reportsExportShare;
+
+  /// Header of the chart-images section in the exported PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Charts'**
+  String get reportsExportCharts;
 }
 
 class _AppLocalizationsDelegate

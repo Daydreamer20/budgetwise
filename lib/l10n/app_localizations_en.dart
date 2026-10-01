@@ -897,4 +897,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarDayNet => 'Net';
+
+  @override
+  String get reportsExportMenu => 'Export';
+
+  @override
+  String get reportsExportPdf => 'Export as PDF';
+
+  @override
+  String get reportsExportCsv => 'Export as CSV';
+
+  @override
+  String get reportsExporting => 'Preparing your export…';
+
+  @override
+  String get reportsExportFailed =>
+      'Couldn\'t create the export. Please try again.';
+
+  @override
+  String get reportsExportPdfTitle => 'Spending report';
+
+  @override
+  String get reportsExportSummary => 'Summary';
+
+  @override
+  String get reportsExportNet => 'Net';
+
+  @override
+  String get reportsExportCategory => 'Category';
+
+  @override
+  String get reportsExportAmount => 'Amount';
+
+  @override
+  String get reportsExportShare => 'Share';
+
+  @override
+  String get reportsExportCharts => 'Charts';
 }

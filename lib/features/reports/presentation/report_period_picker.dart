@@ -59,7 +59,7 @@ class ReportPeriodPicker extends ConsumerWidget {
           ),
           child: Text(
             key: const Key('reportPeriodRange'),
-            _rangeLabel(window, localeTag, l10n),
+            reportRangeLabel(window, localeTag, l10n),
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -102,7 +102,10 @@ String _presetLabel(AppLocalizations l10n, ReportPeriodPreset preset) =>
 
 /// Localized "start – end" label for the resolved window; "All time"
 /// when the window is unbounded.
-String _rangeLabel(
+///
+/// Public so the PDF export renders the same period label the picker
+/// shows.
+String reportRangeLabel(
   DatePeriod? window,
   String localeTag,
   AppLocalizations l10n,

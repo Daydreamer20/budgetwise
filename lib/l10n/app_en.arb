@@ -1204,5 +1204,53 @@
   "calendarDayEmpty": "No transactions on this day.",
   "calendarDayIncome": "Income",
   "calendarDayExpenses": "Expenses",
-  "calendarDayNet": "Net"
+  "calendarDayNet": "Net",
+  "reportsExportMenu": "Export",
+  "@reportsExportMenu": {
+    "description": "Tooltip of the reports screen export menu button"
+  },
+  "reportsExportPdf": "Export as PDF",
+  "@reportsExportPdf": {
+    "description": "Reports export menu item: generate a PDF of the current report"
+  },
+  "reportsExportCsv": "Export as CSV",
+  "@reportsExportCsv": {
+    "description": "Reports export menu item: export the filtered transactions as CSV"
+  },
+  "reportsExporting": "Preparing your export…",
+  "@reportsExporting": {
+    "description": "Progress dialog text while a report export is being generated"
+  },
+  "reportsExportFailed": "Couldn't create the export. Please try again.",
+  "@reportsExportFailed": {
+    "description": "Error message when a report export fails"
+  },
+  "reportsExportPdfTitle": "Spending report",
+  "@reportsExportPdfTitle": {
+    "description": "Title of the exported report PDF"
+  },
+  "reportsExportSummary": "Summary",
+  "@reportsExportSummary": {
+    "description": "Header of the income/expense/net summary section in the exported PDF"
+  },
+  "reportsExportNet": "Net",
+  "@reportsExportNet": {
+    "description": "Label of the net (income minus expenses) row in the exported PDF summary"
+  },
+  "reportsExportCategory": "Category",
+  "@reportsExportCategory": {
+    "description": "Column header for the category name in the exported PDF breakdown table"
+  },
+  "reportsExportAmount": "Amount",
+  "@reportsExportAmount": {
+    "description": "Column header for the amount in the exported PDF tables"
+  },
+  "reportsExportShare": "Share",
+  "@reportsExportShare": {
+    "description": "Column header for the percent share in the exported PDF category table"
+  },
+  "reportsExportCharts": "Charts",
+  "@reportsExportCharts": {
+    "description": "Header of the chart-images section in the exported PDF"
+  }
 }

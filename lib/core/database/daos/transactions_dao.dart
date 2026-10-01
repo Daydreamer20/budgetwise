@@ -90,6 +90,47 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
     )..where((t) => t.id.equals(id))).watchSingleOrNull();
   }
 
+  /// One-shot fetch of transactions, ordered by [Transactions.occurredAt]
+  /// ascending (then id) so exports read chronologically.
+  ///
+  /// Optional filters mirror [watchTransactions]: a [types] set (empty
+  /// matches no rows; null means all types), the [from] (inclusive) / [to]
+  /// (exclusive) [Transactions.occurredAt] window, and [currencyCode].
+  /// Soft-deleted rows are excluded.
+  Future<List<Transaction>> getTransactions({
+    Set<TransactionType>? types,
+    DateTime? from,
+    DateTime? to,
+    String? currencyCode,
+  }) {
+    final query = select(transactions)
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.occurredAt),
+        (t) => OrderingTerm.asc(t.id),
+      ])
+      ..where((t) {
+        Expression<bool> filter = const Constant(true);
+        if (types != null) {
+          Expression<bool> typeFilter = const Constant(false);
+          for (final type in types) {
+            typeFilter = typeFilter | t.type.equalsValue(type);
+          }
+          filter = filter & typeFilter;
+        }
+        if (from != null) {
+          filter = filter & t.occurredAt.isBiggerOrEqualValue(from);
+        }
+        if (to != null) {
+          filter = filter & t.occurredAt.isSmallerThanValue(to);
+        }
+        if (currencyCode != null) {
+          filter = filter & t.currencyCode.equals(currencyCode);
+        }
+        return filter & t.deletedAt.isNull();
+      });
+    return query.get();
+  }
+
   /// Inserts a transaction and returns its generated UUID.
   ///
   /// [amountMinor] is in minor units of [currencyCode] and must be
