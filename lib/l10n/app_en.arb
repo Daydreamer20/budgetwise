@@ -1771,5 +1771,331 @@
   "subLoadError": "Couldn't load subscriptions",
   "@subLoadError": {
     "description": "Error shown when the subscriptions view fails to load"
+  },
+  "goalTitle": "Savings goals",
+  "@goalTitle": {
+    "description": "Goals screen title"
+  },
+  "goalAdd": "New goal",
+  "@goalAdd": {
+    "description": "FAB tooltip for adding a goal"
+  },
+  "goalArchived": "Archived goals",
+  "@goalArchived": {
+    "description": "Title of the archived goals screen"
+  },
+  "goalEmptyTitle": "No savings goals yet",
+  "@goalEmptyTitle": {
+    "description": "Empty-state title on the goals screen"
+  },
+  "goalEmptyBody": "Create a goal to start tracking your savings progress.",
+  "@goalEmptyBody": {
+    "description": "Empty-state body on the goals screen"
+  },
+  "goalLoadFailed": "Couldn't load goals",
+  "@goalLoadFailed": {
+    "description": "Error shown when goals fail to load"
+  },
+  "goalOf": "{saved} of {target}",
+  "@goalOf": {
+    "description": "Saved vs target summary with preformatted amounts",
+    "placeholders": {
+      "saved": {
+        "type": "String",
+        "example": "$25.00"
+      },
+      "target": {
+        "type": "String",
+        "example": "$100.00"
+      }
+    }
+  },
+  "goalTargetDateLabel": "Target: {date}",
+  "@goalTargetDateLabel": {
+    "description": "Target date label with preformatted date",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Sep 1, 2027"
+      }
+    }
+  },
+  "goalComplete": "Goal reached",
+  "@goalComplete": {
+    "description": "Label when a goal is fully funded"
+  },
+  "goalRemainingToGo": "{amount} to go",
+  "@goalRemainingToGo": {
+    "description": "Remaining amount with preformatted amount",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$75.00"
+      }
+    }
+  },
+  "goalOverTarget": "{amount} over target",
+  "@goalOverTarget": {
+    "description": "Overfunded amount with preformatted amount",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$10.00"
+      }
+    }
+  },
+  "goalName": "Goal name",
+  "@goalName": {
+    "description": "Label for the goal name field"
+  },
+  "goalNameRequired": "Enter a name for the goal",
+  "@goalNameRequired": {
+    "description": "Validation error for a blank goal name"
+  },
+  "goalTargetAmount": "Target amount",
+  "@goalTargetAmount": {
+    "description": "Label for the goal target amount field"
+  },
+  "goalAmountInvalid": "Enter a valid amount greater than zero",
+  "@goalAmountInvalid": {
+    "description": "Validation error for the target amount"
+  },
+  "goalCurrency": "Currency",
+  "@goalCurrency": {
+    "description": "Label for the currency picker"
+  },
+  "goalTargetDate": "Target date",
+  "@goalTargetDate": {
+    "description": "Label for the target date row"
+  },
+  "goalNoTargetDate": "No target date",
+  "@goalNoTargetDate": {
+    "description": "Label when a goal has no target date"
+  },
+  "goalClearDate": "Clear date",
+  "@goalClearDate": {
+    "description": "Button to clear the target date"
+  },
+  "goalLinkedAccount": "Linked account",
+  "@goalLinkedAccount": {
+    "description": "Label for the linked account row"
+  },
+  "goalNoLinkedAccount": "No linked account",
+  "@goalNoLinkedAccount": {
+    "description": "Label when no account is linked"
+  },
+  "goalIcon": "Icon",
+  "@goalIcon": {
+    "description": "Label for the icon picker"
+  },
+  "goalColor": "Color",
+  "@goalColor": {
+    "description": "Label for the color picker"
+  },
+  "goalSave": "Save goal",
+  "@goalSave": {
+    "description": "Save button in the goal editor"
+  },
+  "goalSaveFailed": "Couldn't save the goal. Check the values and try again.",
+  "@goalSaveFailed": {
+    "description": "Error when saving a goal fails"
+  },
+  "goalEdit": "Edit goal",
+  "@goalEdit": {
+    "description": "Menu item to edit a goal"
+  },
+  "goalNew": "New goal",
+  "@goalNew": {
+    "description": "Title of the goal editor in add mode"
+  },
+  "goalHistory": "History",
+  "@goalHistory": {
+    "description": "Contribution history section title"
+  },
+  "goalHistoryEmpty": "No contributions yet.",
+  "@goalHistoryEmpty": {
+    "description": "Empty contribution history"
+  },
+  "goalContribute": "Contribute",
+  "@goalContribute": {
+    "description": "Contribute button"
+  },
+  "goalWithdraw": "Withdraw",
+  "@goalWithdraw": {
+    "description": "Withdraw button"
+  },
+  "goalArchive": "Archive goal",
+  "@goalArchive": {
+    "description": "Menu item to archive a goal"
+  },
+  "goalUnarchive": "Unarchive goal",
+  "@goalUnarchive": {
+    "description": "Menu item to unarchive a goal"
+  },
+  "goalDelete": "Delete goal",
+  "@goalDelete": {
+    "description": "Menu item to delete a goal"
+  },
+  "goalDeleteTitle": "Delete this goal?",
+  "@goalDeleteTitle": {
+    "description": "Delete confirmation title"
+  },
+  "goalDeleteBody": "This permanently deletes the goal and all of its contributions.",
+  "@goalDeleteBody": {
+    "description": "Delete confirmation body"
+  },
+  "goalDeleteContributionTitle": "Delete this entry?",
+  "@goalDeleteContributionTitle": {
+    "description": "Delete confirmation title for a contribution"
+  },
+  "goalDeleteContributionBody": "This permanently deletes the contribution.",
+  "@goalDeleteContributionBody": {
+    "description": "Delete confirmation body for a contribution"
+  },
+  "goalLinked": "Linked",
+  "@goalLinked": {
+    "description": "Badge shown on contributions linked to a transaction"
+  },
+  "goalContributeTitle": "Add contribution",
+  "@goalContributeTitle": {
+    "description": "Title of the contribution sheet"
+  },
+  "goalWithdrawTitle": "Withdraw",
+  "@goalWithdrawTitle": {
+    "description": "Title of the withdrawal sheet"
+  },
+  "goalEditContributionTitle": "Edit entry",
+  "@goalEditContributionTitle": {
+    "description": "Title of the contribution sheet in edit mode"
+  },
+  "goalAmount": "Amount",
+  "@goalAmount": {
+    "description": "Label for the amount field"
+  },
+  "goalDate": "Date",
+  "@goalDate": {
+    "description": "Label for the date field"
+  },
+  "goalNote": "Note (optional)",
+  "@goalNote": {
+    "description": "Label for the note field"
+  },
+  "goalLinkTransaction": "Link a transaction",
+  "@goalLinkTransaction": {
+    "description": "Button to link a transaction"
+  },
+  "goalChangeTransaction": "Change transaction",
+  "@goalChangeTransaction": {
+    "description": "Button to change the linked transaction"
+  },
+  "goalUnlinkTransaction": "Unlink",
+  "@goalUnlinkTransaction": {
+    "description": "Button to remove the transaction link"
+  },
+  "goalPickTransactionTitle": "Choose a transaction",
+  "@goalPickTransactionTitle": {
+    "description": "Title of the transaction picker dialog"
+  },
+  "goalLinkCurrencyMismatch": "That transaction uses a different currency than the goal.",
+  "@goalLinkCurrencyMismatch": {
+    "description": "Error when the linked transaction currency mismatches"
+  },
+  "goalWithdrawTooMuch": "You can't withdraw more than the saved amount.",
+  "@goalWithdrawTooMuch": {
+    "description": "Error when a withdrawal exceeds the saved total"
+  },
+  "goalProjectionTitle": "On-track projection",
+  "@goalProjectionTitle": {
+    "description": "Projection card title"
+  },
+  "goalRequiredMonthly": "Needed per month",
+  "@goalRequiredMonthly": {
+    "description": "Required monthly saving label"
+  },
+  "goalActualPace": "Your pace",
+  "@goalActualPace": {
+    "description": "Actual saving pace label"
+  },
+  "goalProjectedCompletion": "Projected completion",
+  "@goalProjectedCompletion": {
+    "description": "Projected completion date label"
+  },
+  "goalOnTrack": "On track",
+  "@goalOnTrack": {
+    "description": "Verdict when the pace meets the required saving"
+  },
+  "goalOffTrack": "Off track",
+  "@goalOffTrack": {
+    "description": "Verdict when the pace is below the required saving"
+  },
+  "goalNoPace": "No saving history yet",
+  "@goalNoPace": {
+    "description": "Shown when no day has elapsed to measure a pace"
+  },
+  "goalNoTargetDateHint": "Add a target date to see the required monthly saving.",
+  "@goalNoTargetDateHint": {
+    "description": "Hint when the goal has no target date"
+  },
+  "goalPastDue": "Past the target date",
+  "@goalPastDue": {
+    "description": "Verdict when the target date passed unfunded"
+  },
+  "goalFunded": "Funded",
+  "@goalFunded": {
+    "description": "Verdict when the goal is fully funded"
+  },
+  "notifGoalMilestones": "Goal milestones",
+  "@notifGoalMilestones": {
+    "description": "Per-type toggle title for goal milestone alerts"
+  },
+  "notifGoalMilestonesSubtitle": "Alerts when a savings goal reaches 25%, 50%, 75% or 100%",
+  "@notifGoalMilestonesSubtitle": {
+    "description": "Per-type toggle subtitle for goal milestone alerts"
+  },
+  "notifChannelGoalMilestones": "Goal milestones",
+  "@notifChannelGoalMilestones": {
+    "description": "Android channel name for goal milestones"
+  },
+  "notifChannelGoalMilestonesDesc": "Milestone alerts for savings goals",
+  "@notifChannelGoalMilestonesDesc": {
+    "description": "Android channel description for goal milestones"
+  },
+  "notifGoalMilestoneTitle": "Savings goal milestone",
+  "@notifGoalMilestoneTitle": {
+    "description": "Notification title for a goal milestone"
+  },
+  "notifGoalMilestoneBody": "Goal '{name}' reached {percent}",
+  "@notifGoalMilestoneBody": {
+    "description": "Notification body for a goal milestone",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Emergency fund"
+      },
+      "percent": {
+        "type": "String",
+        "example": "50%"
+      }
+    }
+  },
+  "dashGoalsTitle": "Savings goals",
+  "@dashGoalsTitle": {
+    "description": "Dashboard goals card title"
+  },
+  "dashGoalsViewAll": "View all goals",
+  "@dashGoalsViewAll": {
+    "description": "Link to the goals screen"
+  },
+  "dashGoalsEmpty": "No savings goals yet",
+  "@dashGoalsEmpty": {
+    "description": "Dashboard goals card empty state"
+  },
+  "dashGoalsCreate": "Create a goal",
+  "@dashGoalsCreate": {
+    "description": "Dashboard goals card CTA"
+  },
+  "goalArchivedEmpty": "No archived goals.",
+  "@goalArchivedEmpty": {
+    "description": "Empty-state body on the archived goals screen"
   }
 }

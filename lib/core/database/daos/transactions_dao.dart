@@ -251,17 +251,52 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
 
   /// Updates the transaction with [id]; [companion] holds changed fields.
   ///
-  /// [Transactions.updatedAt] is always refreshed to now.
+  /// [Transactions.updatedAt] is always refreshed to now. When a
+  /// money-relevant field (amount, currency, type, or account) changes,
+  /// linked goal contributions and debt payments detach gracefully (the
+  /// goals/debts DAOs' detachTransaction) — the entries survive as
+  /// manual rows instead of dangling (see DECISIONS.md). Note/payee/date/
+  /// category edits keep the link.
   Future<void> updateTransaction(
     String id,
     TransactionsCompanion companion,
   ) async {
+    final existing = await (select(
+      transactions,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
     await (update(transactions)..where((t) => t.id.equals(id))).write(
       companion.copyWith(updatedAt: Value(DateTime.now())),
     );
+    if (existing != null && _moneyFieldsChanged(existing, companion)) {
+      await attachedDatabase.goalsDao.detachTransaction(id);
+      await attachedDatabase.debtsDao.detachTransaction(id);
+    }
+  }
+
+  /// Whether [companion] changes a money-relevant field of [existing].
+  ///
+  /// Only fields that alter what the transaction *is* as money detach
+  /// links; cosmetic edits (payee, note, date, category) keep them.
+  bool _moneyFieldsChanged(
+    Transaction existing,
+    TransactionsCompanion companion,
+  ) {
+    return (companion.amountMinor.present &&
+            companion.amountMinor.value != existing.amountMinor) ||
+        (companion.currencyCode.present &&
+            companion.currencyCode.value != existing.currencyCode) ||
+        (companion.type.present && companion.type.value != existing.type) ||
+        (companion.accountId.present &&
+            companion.accountId.value != existing.accountId) ||
+        (companion.toAccountId.present &&
+            companion.toAccountId.value != existing.toAccountId);
   }
 
   /// Soft-deletes the transaction with [id] (sets [Transactions.deletedAt]).
+  ///
+  /// Linked goal contributions and debt payments detach gracefully (see
+  /// [updateTransaction]); the undo path ([restoreTransaction]) does not
+  /// re-attach — the entries stay manual by design.
   Future<void> softDeleteTransaction(String id) async {
     await (update(transactions)..where((t) => t.id.equals(id))).write(
       TransactionsCompanion(
@@ -269,6 +304,8 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
         updatedAt: Value(DateTime.now()),
       ),
     );
+    await attachedDatabase.goalsDao.detachTransaction(id);
+    await attachedDatabase.debtsDao.detachTransaction(id);
   }
 
   /// Restores a soft-deleted transaction (clears [Transactions.deletedAt]).
@@ -282,7 +319,13 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
   }
 
   /// Hard-deletes the transaction with [id].
+  ///
+  /// Linked goal contributions and debt payments detach first (the
+  /// declared DB-level `SET NULL` never fires — foreign-key enforcement
+  /// is off in this app), so the entries survive as manual rows.
   Future<void> deleteTransaction(String id) async {
+    await attachedDatabase.goalsDao.detachTransaction(id);
+    await attachedDatabase.debtsDao.detachTransaction(id);
     await (delete(transactions)..where((t) => t.id.equals(id))).go();
   }
 }

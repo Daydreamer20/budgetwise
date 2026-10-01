@@ -1,9 +1,11 @@
+import 'package:budgetwise/core/database/daos/goals_dao.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_budgets_providers.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_providers.dart';
+import 'package:budgetwise/features/goals/data/goals_providers.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
 import 'package:budgetwise/features/transactions/domain/transaction_groups.dart';
@@ -38,6 +40,11 @@ List<Override> _dashboardOverrides() {
     ),
     activeBudgetsProvider.overrideWithValue(AsyncValue.data(goldenBudgets())),
     dashboardBudgetsProvider.overrideWithValue(goldenDashboardBudgets()),
+    // The goals card's stream: pinned empty so the golden never touches
+    // the real database and always captures the empty-goals state.
+    activeGoalsProvider.overrideWithValue(
+      const AsyncValue.data(<GoalWithSaved>[]),
+    ),
     privacyModeProvider.overrideWithValue(const AsyncValue.data(false)),
   ];
 }

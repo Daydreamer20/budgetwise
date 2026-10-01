@@ -10,6 +10,8 @@ import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/features/budgets/data/threshold_alerts.dart';
 import 'package:budgetwise/features/budgets/domain/thresholds.dart';
+import 'package:budgetwise/features/goals/data/goal_milestone_alerts.dart';
+import 'package:budgetwise/features/goals/domain/goal_progress.dart';
 import 'package:budgetwise/features/notifications/data/notification_channels.dart';
 import 'package:budgetwise/features/notifications/data/notification_payload.dart';
 import 'package:budgetwise/features/notifications/data/notification_providers.dart';
@@ -38,6 +40,31 @@ class _TestThresholdAlerts extends ThresholdAlerts {
     state = [...state, event];
   }
 }
+
+/// Controllable [GoalMilestoneAlerts] stand-in for the triggers tests.
+///
+/// Extends the real notifier so the provider override type-checks; the
+/// `build` override skips the goal-stream wiring the real one sets up.
+class _TestGoalMilestoneAlerts extends GoalMilestoneAlerts {
+  @override
+  List<GoalMilestoneEvent> build() => <GoalMilestoneEvent>[];
+
+  /// Appends [event], firing listeners.
+  void push(GoalMilestoneEvent event) {
+    state = [...state, event];
+  }
+}
+
+/// A goal milestone event for scheduler tests.
+GoalMilestoneEvent milestoneEvent(
+  String goalId,
+  String goalName,
+  int milestoneBps,
+) => GoalMilestoneEvent(
+  goalId: goalId,
+  goalName: goalName,
+  milestoneBps: milestoneBps,
+);
 
 void main() {
   late tz.Location manila;
@@ -706,6 +733,76 @@ void main() {
     });
   });
 
+  group('notifyGoalMilestones', () {
+    test('fires one notification per event immediately', () async {
+      await scheduler.notifyGoalMilestones([
+        milestoneEvent('g1', 'Emergency fund', 5000),
+        milestoneEvent('g2', 'Trip', 10000),
+      ], now: DateTime(2026, 10, 1, 12));
+
+      final scheduled = fake.scheduled
+          .where((s) => s.channel == NotificationChannelId.goalMilestones)
+          .toList();
+      expect(scheduled, hasLength(2));
+      expect(scheduled[0].id, NotificationIds.goalMilestoneBase);
+      expect(scheduled[1].id, NotificationIds.goalMilestoneBase + 1);
+      expect(scheduled[0].title, 'Savings goal milestone');
+      expect(scheduled[0].body, "Goal 'Emergency fund' reached 50%");
+      expect(scheduled[1].body, "Goal 'Trip' reached 100%");
+      // Milestones are immediate: no quiet-hours or future scheduling.
+      expect(scheduled[0].scheduledAt, at(2026, 10, 1, 12, 0));
+      expect(
+        scheduled[0].payload,
+        const NotificationPayload(
+          type: NotificationPayloadType.goalMilestone,
+          id: 'g1',
+        ),
+      );
+    });
+
+    test('rounds the milestone percentage to a whole number', () async {
+      await scheduler.notifyGoalMilestones([
+        milestoneEvent('g1', 'Fund', 2500),
+      ], now: DateTime(2026, 10, 1, 12));
+
+      expect(fake.scheduled.single.body, "Goal 'Fund' reached 25%");
+    });
+
+    test('shifts the fire time out of quiet hours', () async {
+      final settings = container.read(notificationSettingsProvider);
+      await settings.setQuietHoursEnabled(enabled: true);
+      await settings.setQuietHours(startMinutes: 22 * 60, endMinutes: 7 * 60);
+
+      await scheduler.notifyGoalMilestones([
+        milestoneEvent('g1', 'Fund', 5000),
+      ], now: DateTime(2026, 10, 1, 23, 30));
+
+      // 23:30 is inside quiet hours → shifted to 07:00 next day.
+      expect(fake.scheduled.single.scheduledAt, at(2026, 10, 2, 7, 0));
+    });
+
+    test('schedules nothing when goal milestones are disabled', () async {
+      await container
+          .read(notificationSettingsProvider)
+          .setTypeEnabled(NotificationChannelId.goalMilestones, enabled: false);
+
+      await scheduler.notifyGoalMilestones([
+        milestoneEvent('g1', 'Fund', 5000),
+      ], now: DateTime(2026, 10, 1, 12));
+
+      expect(fake.scheduled, isEmpty);
+    });
+
+    test('an empty batch schedules nothing', () async {
+      await scheduler.notifyGoalMilestones(
+        const [],
+        now: DateTime(2026, 10, 1, 12),
+      );
+
+      expect(fake.scheduled, isEmpty);
+    });
+  });
+
   group('notificationTriggersProvider', () {
     void rebuildContainer({List<Override> extraOverrides = const []}) {
       container.dispose();
@@ -730,6 +827,28 @@ void main() {
           .toList();
       expect(scheduled, hasLength(1));
       expect(scheduled.single.body, "Budget 'Groceries' reached 80%");
+    });
+
+    test('milestone events fire goal milestone notifications', () async {
+      rebuildContainer(
+        extraOverrides: [
+          goalMilestoneAlertsProvider.overrideWith(
+            _TestGoalMilestoneAlerts.new,
+          ),
+        ],
+      );
+      container.read(notificationTriggersProvider);
+      (container.read(goalMilestoneAlertsProvider.notifier)
+              as _TestGoalMilestoneAlerts)
+          .push(milestoneEvent('g1', 'Emergency fund', 2500));
+      // The trigger listener schedules fire-and-forget; flush it.
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+
+      final scheduled = fake.scheduled
+          .where((s) => s.channel == NotificationChannelId.goalMilestones)
+          .toList();
+      expect(scheduled, hasLength(1));
+      expect(scheduled.single.body, "Goal 'Emergency fund' reached 25%");
     });
 
     test('settings changes re-derive the schedules', () async {
@@ -796,12 +915,58 @@ void main() {
       expect(await settings().askFirstSummaryShownFor(), ['r1|2026-10-01']);
     });
 
+    test('goal milestone toggle defaults to on and round-trips', () async {
+      const channel = NotificationChannelId.goalMilestones;
+      expect(await settings().isTypeEnabled(channel), isTrue);
+      await settings().setTypeEnabled(channel, enabled: false);
+      expect(await settings().isTypeEnabled(channel), isFalse);
+      await settings().setTypeEnabled(channel, enabled: true);
+      expect(await settings().isTypeEnabled(channel), isTrue);
+    });
+
+    test('fired goal milestones round-trip and merge per goal', () async {
+      expect(await settings().goalMilestonesFired(), isEmpty);
+
+      await settings().setGoalMilestonesFired({
+        'g1': {2500},
+      });
+      expect(await settings().goalMilestonesFired(), {
+        'g1': {2500},
+      });
+
+      // Setting a second goal merges without touching the first.
+      await settings().setGoalMilestonesFired({
+        'g1': {2500, 5000},
+        'g2': {2500},
+      });
+      expect(await settings().goalMilestonesFired(), {
+        'g1': {2500, 5000},
+        'g2': {2500},
+      });
+
+      // Pruning is a plain set-write with the goal omitted.
+      await settings().setGoalMilestonesFired({
+        'g2': {2500},
+      });
+      expect(await settings().goalMilestonesFired(), {
+        'g2': {2500},
+      });
+    });
+
     test('out-of-range persisted values fall back to defaults', () async {
       await db.settingsDao.setValue(
         NotificationSettingKeys.billReminderDaysBefore,
         '99',
       );
       expect(await settings().billReminderDaysBefore(), 1);
+    });
+
+    test('a corrupt fired-milestones row falls back to empty', () async {
+      await db.settingsDao.setValue(
+        NotificationSettingKeys.goalMilestonesFired,
+        'not-json{',
+      );
+      expect(await settings().goalMilestonesFired(), isEmpty);
     });
   });
 
@@ -862,6 +1027,21 @@ void main() {
         'Untitled budget: X over budget',
       );
       expect(strings.unnamedBudget(), 'Untitled budget');
+    });
+
+    test('goal milestone texts', () {
+      expect(strings.goalMilestoneTitle(), 'Savings goal milestone');
+      expect(
+        strings.goalMilestoneBody(
+          goalName: 'Emergency fund',
+          milestoneBps: 2500,
+        ),
+        "Goal 'Emergency fund' reached 25%",
+      );
+      expect(
+        strings.goalMilestoneBody(goalName: 'Trip', milestoneBps: 10000),
+        "Goal 'Trip' reached 100%",
+      );
     });
 
     test('posted and ask-first texts pluralize', () {

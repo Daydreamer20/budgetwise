@@ -24,6 +24,8 @@ String routeForPayload(NotificationPayload? payload) {
       return '/';
     case NotificationPayloadType.recurringPosted:
       return _recurringPostedRoute(payload.id);
+    case NotificationPayloadType.goalMilestone:
+      return '/goals/${payload.id}';
     default:
       return '/';
   }

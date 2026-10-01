@@ -12,6 +12,7 @@ import 'package:budgetwise/features/budgets/presentation/budget_format.dart';
 import 'package:budgetwise/features/budgets/presentation/budget_progress_bar.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_budgets_providers.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_providers.dart';
+import 'package:budgetwise/features/goals/presentation/dashboard_goals_card.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
 import 'package:budgetwise/features/transactions/domain/transaction_groups.dart';
@@ -110,6 +111,7 @@ class _DashboardBody extends ConsumerWidget {
     return ListView(
       children: [
         const _BudgetCardSection(),
+        const DashboardGoalsCard(),
         _SummaryCard(accounts: accounts),
         const _RecentSectionHeader(),
         for (final transaction in recent)

@@ -24,6 +24,14 @@ void main() {
       expect(routeForPayload(payload), '/budgets/budget-id-456');
     });
 
+    test('a goal milestone opens that goal\u2019s detail screen', () {
+      const payload = NotificationPayload(
+        type: NotificationPayloadType.goalMilestone,
+        id: 'goal-id-789',
+      );
+      expect(routeForPayload(payload), '/goals/goal-id-789');
+    });
+
     test('a digest opens the dashboard', () {
       const payload = NotificationPayload(
         type: NotificationPayloadType.digest,

@@ -85,4 +85,8 @@ class NotificationPayloadType {
   /// A recurring rule posted automatically (the rule id goes in the
   /// payload's `id` field).
   static const String recurringPosted = 'recurringPosted';
+
+  /// A savings goal crossed a milestone (the goal id goes in the
+  /// payload's `id` field).
+  static const String goalMilestone = 'goalMilestone';
 }

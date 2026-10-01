@@ -1328,4 +1328,239 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subLoadError => 'Couldn\'t load subscriptions';
+
+  @override
+  String get goalTitle => 'Savings goals';
+
+  @override
+  String get goalAdd => 'New goal';
+
+  @override
+  String get goalArchived => 'Archived goals';
+
+  @override
+  String get goalEmptyTitle => 'No savings goals yet';
+
+  @override
+  String get goalEmptyBody =>
+      'Create a goal to start tracking your savings progress.';
+
+  @override
+  String get goalLoadFailed => 'Couldn\'t load goals';
+
+  @override
+  String goalOf(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String goalTargetDateLabel(String date) {
+    return 'Target: $date';
+  }
+
+  @override
+  String get goalComplete => 'Goal reached';
+
+  @override
+  String goalRemainingToGo(String amount) {
+    return '$amount to go';
+  }
+
+  @override
+  String goalOverTarget(String amount) {
+    return '$amount over target';
+  }
+
+  @override
+  String get goalName => 'Goal name';
+
+  @override
+  String get goalNameRequired => 'Enter a name for the goal';
+
+  @override
+  String get goalTargetAmount => 'Target amount';
+
+  @override
+  String get goalAmountInvalid => 'Enter a valid amount greater than zero';
+
+  @override
+  String get goalCurrency => 'Currency';
+
+  @override
+  String get goalTargetDate => 'Target date';
+
+  @override
+  String get goalNoTargetDate => 'No target date';
+
+  @override
+  String get goalClearDate => 'Clear date';
+
+  @override
+  String get goalLinkedAccount => 'Linked account';
+
+  @override
+  String get goalNoLinkedAccount => 'No linked account';
+
+  @override
+  String get goalIcon => 'Icon';
+
+  @override
+  String get goalColor => 'Color';
+
+  @override
+  String get goalSave => 'Save goal';
+
+  @override
+  String get goalSaveFailed =>
+      'Couldn\'t save the goal. Check the values and try again.';
+
+  @override
+  String get goalEdit => 'Edit goal';
+
+  @override
+  String get goalNew => 'New goal';
+
+  @override
+  String get goalHistory => 'History';
+
+  @override
+  String get goalHistoryEmpty => 'No contributions yet.';
+
+  @override
+  String get goalContribute => 'Contribute';
+
+  @override
+  String get goalWithdraw => 'Withdraw';
+
+  @override
+  String get goalArchive => 'Archive goal';
+
+  @override
+  String get goalUnarchive => 'Unarchive goal';
+
+  @override
+  String get goalDelete => 'Delete goal';
+
+  @override
+  String get goalDeleteTitle => 'Delete this goal?';
+
+  @override
+  String get goalDeleteBody =>
+      'This permanently deletes the goal and all of its contributions.';
+
+  @override
+  String get goalDeleteContributionTitle => 'Delete this entry?';
+
+  @override
+  String get goalDeleteContributionBody =>
+      'This permanently deletes the contribution.';
+
+  @override
+  String get goalLinked => 'Linked';
+
+  @override
+  String get goalContributeTitle => 'Add contribution';
+
+  @override
+  String get goalWithdrawTitle => 'Withdraw';
+
+  @override
+  String get goalEditContributionTitle => 'Edit entry';
+
+  @override
+  String get goalAmount => 'Amount';
+
+  @override
+  String get goalDate => 'Date';
+
+  @override
+  String get goalNote => 'Note (optional)';
+
+  @override
+  String get goalLinkTransaction => 'Link a transaction';
+
+  @override
+  String get goalChangeTransaction => 'Change transaction';
+
+  @override
+  String get goalUnlinkTransaction => 'Unlink';
+
+  @override
+  String get goalPickTransactionTitle => 'Choose a transaction';
+
+  @override
+  String get goalLinkCurrencyMismatch =>
+      'That transaction uses a different currency than the goal.';
+
+  @override
+  String get goalWithdrawTooMuch =>
+      'You can\'t withdraw more than the saved amount.';
+
+  @override
+  String get goalProjectionTitle => 'On-track projection';
+
+  @override
+  String get goalRequiredMonthly => 'Needed per month';
+
+  @override
+  String get goalActualPace => 'Your pace';
+
+  @override
+  String get goalProjectedCompletion => 'Projected completion';
+
+  @override
+  String get goalOnTrack => 'On track';
+
+  @override
+  String get goalOffTrack => 'Off track';
+
+  @override
+  String get goalNoPace => 'No saving history yet';
+
+  @override
+  String get goalNoTargetDateHint =>
+      'Add a target date to see the required monthly saving.';
+
+  @override
+  String get goalPastDue => 'Past the target date';
+
+  @override
+  String get goalFunded => 'Funded';
+
+  @override
+  String get notifGoalMilestones => 'Goal milestones';
+
+  @override
+  String get notifGoalMilestonesSubtitle =>
+      'Alerts when a savings goal reaches 25%, 50%, 75% or 100%';
+
+  @override
+  String get notifChannelGoalMilestones => 'Goal milestones';
+
+  @override
+  String get notifChannelGoalMilestonesDesc =>
+      'Milestone alerts for savings goals';
+
+  @override
+  String get notifGoalMilestoneTitle => 'Savings goal milestone';
+
+  @override
+  String notifGoalMilestoneBody(String name, String percent) {
+    return 'Goal \'$name\' reached $percent';
+  }
+
+  @override
+  String get dashGoalsTitle => 'Savings goals';
+
+  @override
+  String get dashGoalsViewAll => 'View all goals';
+
+  @override
+  String get dashGoalsEmpty => 'No savings goals yet';
+
+  @override
+  String get dashGoalsCreate => 'Create a goal';
+
+  @override
+  String get goalArchivedEmpty => 'No archived goals.';
 }

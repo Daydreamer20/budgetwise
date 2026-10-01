@@ -81,6 +81,16 @@ abstract class NotificationStrings {
   /// Body of the ask-first summary: how many occurrences await
   /// confirmation.
   String askFirstSummaryBody(int count);
+
+  /// Title of a savings-goal milestone alert.
+  String goalMilestoneTitle();
+
+  /// Body of a savings-goal milestone alert: which goal reached which
+  /// milestone.
+  String goalMilestoneBody({
+    required String goalName,
+    required int milestoneBps,
+  });
 }
 
 /// English [NotificationStrings], mirroring the `notif*` ARB keys.
@@ -155,4 +165,13 @@ class EnglishNotificationStrings extends NotificationStrings {
     1 => '1 transaction needs your confirmation',
     _ => '$count transactions need your confirmation',
   };
+
+  @override
+  String goalMilestoneTitle() => 'Savings goal milestone';
+
+  @override
+  String goalMilestoneBody({
+    required String goalName,
+    required int milestoneBps,
+  }) => "Goal '$goalName' reached ${formatPercent(milestoneBps)}";
 }

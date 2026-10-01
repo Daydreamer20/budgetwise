@@ -11,6 +11,8 @@ import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/budgets/data/threshold_alerts.dart';
 import 'package:budgetwise/features/budgets/domain/thresholds.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_budgets_providers.dart';
+import 'package:budgetwise/features/goals/data/goal_milestone_alerts.dart';
+import 'package:budgetwise/features/goals/domain/goal_progress.dart';
 import 'package:budgetwise/features/notifications/data/notification_channels.dart';
 import 'package:budgetwise/features/notifications/data/notification_payload.dart';
 import 'package:budgetwise/features/notifications/data/notification_policy.dart';
@@ -58,6 +60,10 @@ class NotificationIds {
   /// Base id for budget threshold alerts; the i-th event in a batch gets
   /// `budgetAlertBase + i`.
   static const int budgetAlertBase = 2000;
+
+  /// Base id for goal milestone alerts; the i-th event in a batch gets
+  /// `goalMilestoneBase + i`.
+  static const int goalMilestoneBase = 3000;
 }
 
 /// The app's [NotificationScheduler], built from the standard providers.
@@ -70,6 +76,7 @@ final Provider<NotificationScheduler> notificationSchedulerProvider =
 ///
 /// Read once at app startup (see `BudgetWiseApp.initState`). Wires:
 /// * budget threshold events → [NotificationScheduler.notifyBudgetAlerts];
+/// * goal milestone events → [NotificationScheduler.notifyGoalMilestones];
 /// * recurring-rule changes → [NotificationScheduler.rescheduleAll];
 /// * ask-first pending changes → [NotificationScheduler.syncAskFirstSummary];
 /// * notification-settings changes → [NotificationScheduler.rescheduleAll].
@@ -158,6 +165,23 @@ final Provider<void> notificationTriggersProvider = Provider<void>((ref) {
         await scheduler.syncAskFirstSummary();
       } on Object catch (e) {
         debugPrint('Notification ask-first sync failed: $e');
+      }
+    })
+    ..listen<List<GoalMilestoneEvent>>(goalMilestoneAlertsProvider, (
+      previous,
+      next,
+    ) async {
+      final seen = previous ?? const <GoalMilestoneEvent>[];
+      final fresh = [
+        for (final event in next)
+          if (!seen.contains(event)) event,
+      ];
+      if (fresh.isNotEmpty) {
+        try {
+          await scheduler.notifyGoalMilestones(fresh);
+        } on Object catch (e) {
+          debugPrint('Notification goal milestone failed: $e');
+        }
       }
     });
 });
@@ -527,6 +551,49 @@ class NotificationScheduler {
           id: event.budgetId,
         ),
         channel: NotificationChannelId.budgetAlerts,
+      );
+      index++;
+    }
+  }
+
+  /// Fires one notification per goal milestone [events] batch entry.
+  ///
+  /// Called by the [notificationTriggersProvider] listener with exactly
+  /// the events [GoalMilestoneAlerts] newly emitted — dedupe is the
+  /// tracker's job (once per goal/milestone ever, persisted in the
+  /// Settings table); this method never re-fires on its own. Each
+  /// notification fires immediately (subject to quiet-hours shifting),
+  /// like the budget threshold alerts.
+  Future<void> notifyGoalMilestones(
+    List<GoalMilestoneEvent> events, {
+    DateTime? now,
+    NotificationStrings strings = const EnglishNotificationStrings(),
+  }) async {
+    if (events.isEmpty) {
+      return;
+    }
+    if (!await _policy.canSchedule(NotificationChannelId.goalMilestones)) {
+      return;
+    }
+    await ensureLocalTimeZone();
+    final fireAt = await _policy.resolveScheduledTime(
+      _zonedNow(now ?? tz.TZDateTime.now(tz.local), tz.local),
+    );
+    var index = 0;
+    for (final event in events) {
+      await _service.scheduleNotification(
+        id: NotificationIds.goalMilestoneBase + index,
+        title: strings.goalMilestoneTitle(),
+        body: strings.goalMilestoneBody(
+          goalName: event.goalName,
+          milestoneBps: event.milestoneBps,
+        ),
+        scheduledAt: fireAt,
+        payload: NotificationPayload(
+          type: NotificationPayloadType.goalMilestone,
+          id: event.goalId,
+        ),
+        channel: NotificationChannelId.goalMilestones,
       );
       index++;
     }

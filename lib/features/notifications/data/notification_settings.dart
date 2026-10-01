@@ -32,6 +32,15 @@ class NotificationSettingKeys {
   /// Whether recurring-posted notices may be scheduled (JSON bool).
   static const String recurringPosted = 'notificationsRecurringPosted';
 
+  /// Whether goal milestone alerts may be scheduled (JSON bool).
+  static const String goalMilestones = 'notificationsGoalMilestones';
+
+  /// Fired goal milestones per goal id, as `{"<goalId>": [2500, 5000]}`
+  /// (JSON object of int lists). Internal bookkeeping — a milestone
+  /// fires once per (goal, milestone) ever, so the set survives app
+  /// restarts (see DECISIONS.md).
+  static const String goalMilestonesFired = 'notificationsGoalMilestonesFired';
+
   /// Whether quiet hours are enforced (JSON bool).
   static const String quietHoursEnabled = 'notificationsQuietHoursEnabled';
 
@@ -351,6 +360,48 @@ class NotificationSettings {
     );
   }
 
+  /// The fired goal milestones per goal id (basis points), or empty when
+  /// no milestone was ever fired.
+  ///
+  /// Corrupt rows fall back to empty — at worst a milestone re-fires once
+  /// after data corruption, which the tracker's in-memory set then
+  /// suppresses for the rest of the session.
+  Future<Map<String, Set<int>>> goalMilestonesFired() async {
+    final raw = await _dao.getValue(
+      NotificationSettingKeys.goalMilestonesFired,
+    );
+    final value = _decodeJson(raw);
+    if (value is Map) {
+      final fired = <String, Set<int>>{};
+      for (final entry in value.entries) {
+        final key = entry.key;
+        final list = entry.value;
+        if (key is String && list is List) {
+          final basisPoints = <int>{
+            for (final item in list)
+              if (item is int) item,
+          };
+          if (basisPoints.isNotEmpty) {
+            fired[key] = basisPoints;
+          }
+        }
+      }
+      return fired;
+    }
+    return <String, Set<int>>{};
+  }
+
+  /// Persists the fired goal milestones.
+  Future<void> setGoalMilestonesFired(Map<String, Set<int>> fired) {
+    return _dao.setValue(
+      NotificationSettingKeys.goalMilestonesFired,
+      jsonEncode({
+        for (final entry in fired.entries)
+          entry.key: entry.value.toList()..sort(),
+      }),
+    );
+  }
+
   String _keyFor(NotificationChannelId channel) => switch (channel) {
     NotificationChannelId.billReminders =>
       NotificationSettingKeys.billReminders,
@@ -358,6 +409,8 @@ class NotificationSettings {
     NotificationChannelId.digest => NotificationSettingKeys.digest,
     NotificationChannelId.recurringPosted =>
       NotificationSettingKeys.recurringPosted,
+    NotificationChannelId.goalMilestones =>
+      NotificationSettingKeys.goalMilestones,
   };
 
   bool? _decodeBool(String? raw) {

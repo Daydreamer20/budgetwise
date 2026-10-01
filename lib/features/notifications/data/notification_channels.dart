@@ -16,6 +16,9 @@ enum NotificationChannelId {
 
   /// "Recurring transaction posted" notices (Phase 4, Task 4). Default.
   recurringPosted,
+
+  /// Savings-goal milestone alerts (Phase 5, Task 2). Not urgent: default.
+  goalMilestones,
 }
 
 /// Extension with the stable channel ids and per-channel configuration.
@@ -27,6 +30,7 @@ extension NotificationChannelIdX on NotificationChannelId {
     NotificationChannelId.budgetAlerts => 'budgetwise_budget_alerts',
     NotificationChannelId.digest => 'budgetwise_digest',
     NotificationChannelId.recurringPosted => 'budgetwise_recurring_posted',
+    NotificationChannelId.goalMilestones => 'budgetwise_goal_milestones',
   };
 
   /// The payload `type` string for notifications on this channel.
@@ -35,6 +39,7 @@ extension NotificationChannelIdX on NotificationChannelId {
     NotificationChannelId.budgetAlerts => 'budgetAlert',
     NotificationChannelId.digest => 'digest',
     NotificationChannelId.recurringPosted => 'recurringPosted',
+    NotificationChannelId.goalMilestones => 'goalMilestone',
   };
 
   /// Whether notifications on this channel are time-sensitive.
@@ -42,7 +47,8 @@ extension NotificationChannelIdX on NotificationChannelId {
     NotificationChannelId.billReminders ||
     NotificationChannelId.budgetAlerts => true,
     NotificationChannelId.digest ||
-    NotificationChannelId.recurringPosted => false,
+    NotificationChannelId.recurringPosted ||
+    NotificationChannelId.goalMilestones => false,
   };
 }
 
@@ -64,6 +70,8 @@ class NotificationChannelTexts {
     required this.digestDescription,
     required this.recurringPostedName,
     required this.recurringPostedDescription,
+    required this.goalMilestonesName,
+    required this.goalMilestonesDescription,
   });
 
   /// English fallback used when no localized texts were ever provided.
@@ -76,7 +84,10 @@ class NotificationChannelTexts {
       digestDescription = 'Daily or weekly spending summary',
       recurringPostedName = 'Recurring transactions',
       recurringPostedDescription =
-          'Notices when a recurring transaction is posted';
+          'Notices when a recurring transaction is posted',
+      goalMilestonesName = 'Goal milestones',
+      goalMilestonesDescription =
+          'Alerts when a savings goal reaches a milestone';
 
   /// Looks up the display name for [channel].
   String nameFor(NotificationChannelId channel) => switch (channel) {
@@ -84,6 +95,7 @@ class NotificationChannelTexts {
     NotificationChannelId.budgetAlerts => budgetAlertsName,
     NotificationChannelId.digest => digestName,
     NotificationChannelId.recurringPosted => recurringPostedName,
+    NotificationChannelId.goalMilestones => goalMilestonesName,
   };
 
   /// Looks up the description for [channel].
@@ -92,6 +104,7 @@ class NotificationChannelTexts {
     NotificationChannelId.budgetAlerts => budgetAlertsDescription,
     NotificationChannelId.digest => digestDescription,
     NotificationChannelId.recurringPosted => recurringPostedDescription,
+    NotificationChannelId.goalMilestones => goalMilestonesDescription,
   };
 
   /// Display name for the bill-reminders channel.
@@ -117,4 +130,10 @@ class NotificationChannelTexts {
 
   /// Description for the recurring-posted channel.
   final String recurringPostedDescription;
+
+  /// Display name for the goal-milestones channel.
+  final String goalMilestonesName;
+
+  /// Description for the goal-milestones channel.
+  final String goalMilestonesDescription;
 }

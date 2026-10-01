@@ -2403,6 +2403,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load subscriptions'**
   String get subLoadError;
+
+  /// Goals screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get goalTitle;
+
+  /// FAB tooltip for adding a goal
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get goalAdd;
+
+  /// Title of the archived goals screen
+  ///
+  /// In en, this message translates to:
+  /// **'Archived goals'**
+  String get goalArchived;
+
+  /// Empty-state title on the goals screen
+  ///
+  /// In en, this message translates to:
+  /// **'No savings goals yet'**
+  String get goalEmptyTitle;
+
+  /// Empty-state body on the goals screen
+  ///
+  /// In en, this message translates to:
+  /// **'Create a goal to start tracking your savings progress.'**
+  String get goalEmptyBody;
+
+  /// Error shown when goals fail to load
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load goals'**
+  String get goalLoadFailed;
+
+  /// Saved vs target summary with preformatted amounts
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String goalOf(String saved, String target);
+
+  /// Target date label with preformatted date
+  ///
+  /// In en, this message translates to:
+  /// **'Target: {date}'**
+  String goalTargetDateLabel(String date);
+
+  /// Label when a goal is fully funded
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get goalComplete;
+
+  /// Remaining amount with preformatted amount
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String goalRemainingToGo(String amount);
+
+  /// Overfunded amount with preformatted amount
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over target'**
+  String goalOverTarget(String amount);
+
+  /// Label for the goal name field
+  ///
+  /// In en, this message translates to:
+  /// **'Goal name'**
+  String get goalName;
+
+  /// Validation error for a blank goal name
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for the goal'**
+  String get goalNameRequired;
+
+  /// Label for the goal target amount field
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount'**
+  String get goalTargetAmount;
+
+  /// Validation error for the target amount
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount greater than zero'**
+  String get goalAmountInvalid;
+
+  /// Label for the currency picker
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get goalCurrency;
+
+  /// Label for the target date row
+  ///
+  /// In en, this message translates to:
+  /// **'Target date'**
+  String get goalTargetDate;
+
+  /// Label when a goal has no target date
+  ///
+  /// In en, this message translates to:
+  /// **'No target date'**
+  String get goalNoTargetDate;
+
+  /// Button to clear the target date
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get goalClearDate;
+
+  /// Label for the linked account row
+  ///
+  /// In en, this message translates to:
+  /// **'Linked account'**
+  String get goalLinkedAccount;
+
+  /// Label when no account is linked
+  ///
+  /// In en, this message translates to:
+  /// **'No linked account'**
+  String get goalNoLinkedAccount;
+
+  /// Label for the icon picker
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get goalIcon;
+
+  /// Label for the color picker
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get goalColor;
+
+  /// Save button in the goal editor
+  ///
+  /// In en, this message translates to:
+  /// **'Save goal'**
+  String get goalSave;
+
+  /// Error when saving a goal fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the goal. Check the values and try again.'**
+  String get goalSaveFailed;
+
+  /// Menu item to edit a goal
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get goalEdit;
+
+  /// Title of the goal editor in add mode
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get goalNew;
+
+  /// Contribution history section title
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get goalHistory;
+
+  /// Empty contribution history
+  ///
+  /// In en, this message translates to:
+  /// **'No contributions yet.'**
+  String get goalHistoryEmpty;
+
+  /// Contribute button
+  ///
+  /// In en, this message translates to:
+  /// **'Contribute'**
+  String get goalContribute;
+
+  /// Withdraw button
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get goalWithdraw;
+
+  /// Menu item to archive a goal
+  ///
+  /// In en, this message translates to:
+  /// **'Archive goal'**
+  String get goalArchive;
+
+  /// Menu item to unarchive a goal
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive goal'**
+  String get goalUnarchive;
+
+  /// Menu item to delete a goal
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get goalDelete;
+
+  /// Delete confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this goal?'**
+  String get goalDeleteTitle;
+
+  /// Delete confirmation body
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes the goal and all of its contributions.'**
+  String get goalDeleteBody;
+
+  /// Delete confirmation title for a contribution
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get goalDeleteContributionTitle;
+
+  /// Delete confirmation body for a contribution
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes the contribution.'**
+  String get goalDeleteContributionBody;
+
+  /// Badge shown on contributions linked to a transaction
+  ///
+  /// In en, this message translates to:
+  /// **'Linked'**
+  String get goalLinked;
+
+  /// Title of the contribution sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add contribution'**
+  String get goalContributeTitle;
+
+  /// Title of the withdrawal sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get goalWithdrawTitle;
+
+  /// Title of the contribution sheet in edit mode
+  ///
+  /// In en, this message translates to:
+  /// **'Edit entry'**
+  String get goalEditContributionTitle;
+
+  /// Label for the amount field
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get goalAmount;
+
+  /// Label for the date field
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get goalDate;
+
+  /// Label for the note field
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get goalNote;
+
+  /// Button to link a transaction
+  ///
+  /// In en, this message translates to:
+  /// **'Link a transaction'**
+  String get goalLinkTransaction;
+
+  /// Button to change the linked transaction
+  ///
+  /// In en, this message translates to:
+  /// **'Change transaction'**
+  String get goalChangeTransaction;
+
+  /// Button to remove the transaction link
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get goalUnlinkTransaction;
+
+  /// Title of the transaction picker dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a transaction'**
+  String get goalPickTransactionTitle;
+
+  /// Error when the linked transaction currency mismatches
+  ///
+  /// In en, this message translates to:
+  /// **'That transaction uses a different currency than the goal.'**
+  String get goalLinkCurrencyMismatch;
+
+  /// Error when a withdrawal exceeds the saved total
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t withdraw more than the saved amount.'**
+  String get goalWithdrawTooMuch;
+
+  /// Projection card title
+  ///
+  /// In en, this message translates to:
+  /// **'On-track projection'**
+  String get goalProjectionTitle;
+
+  /// Required monthly saving label
+  ///
+  /// In en, this message translates to:
+  /// **'Needed per month'**
+  String get goalRequiredMonthly;
+
+  /// Actual saving pace label
+  ///
+  /// In en, this message translates to:
+  /// **'Your pace'**
+  String get goalActualPace;
+
+  /// Projected completion date label
+  ///
+  /// In en, this message translates to:
+  /// **'Projected completion'**
+  String get goalProjectedCompletion;
+
+  /// Verdict when the pace meets the required saving
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get goalOnTrack;
+
+  /// Verdict when the pace is below the required saving
+  ///
+  /// In en, this message translates to:
+  /// **'Off track'**
+  String get goalOffTrack;
+
+  /// Shown when no day has elapsed to measure a pace
+  ///
+  /// In en, this message translates to:
+  /// **'No saving history yet'**
+  String get goalNoPace;
+
+  /// Hint when the goal has no target date
+  ///
+  /// In en, this message translates to:
+  /// **'Add a target date to see the required monthly saving.'**
+  String get goalNoTargetDateHint;
+
+  /// Verdict when the target date passed unfunded
+  ///
+  /// In en, this message translates to:
+  /// **'Past the target date'**
+  String get goalPastDue;
+
+  /// Verdict when the goal is fully funded
+  ///
+  /// In en, this message translates to:
+  /// **'Funded'**
+  String get goalFunded;
+
+  /// Per-type toggle title for goal milestone alerts
+  ///
+  /// In en, this message translates to:
+  /// **'Goal milestones'**
+  String get notifGoalMilestones;
+
+  /// Per-type toggle subtitle for goal milestone alerts
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts when a savings goal reaches 25%, 50%, 75% or 100%'**
+  String get notifGoalMilestonesSubtitle;
+
+  /// Android channel name for goal milestones
+  ///
+  /// In en, this message translates to:
+  /// **'Goal milestones'**
+  String get notifChannelGoalMilestones;
+
+  /// Android channel description for goal milestones
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone alerts for savings goals'**
+  String get notifChannelGoalMilestonesDesc;
+
+  /// Notification title for a goal milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goal milestone'**
+  String get notifGoalMilestoneTitle;
+
+  /// Notification body for a goal milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Goal \'{name}\' reached {percent}'**
+  String notifGoalMilestoneBody(String name, String percent);
+
+  /// Dashboard goals card title
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get dashGoalsTitle;
+
+  /// Link to the goals screen
+  ///
+  /// In en, this message translates to:
+  /// **'View all goals'**
+  String get dashGoalsViewAll;
+
+  /// Dashboard goals card empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No savings goals yet'**
+  String get dashGoalsEmpty;
+
+  /// Dashboard goals card CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Create a goal'**
+  String get dashGoalsCreate;
+
+  /// Empty-state body on the archived goals screen
+  ///
+  /// In en, this message translates to:
+  /// **'No archived goals.'**
+  String get goalArchivedEmpty;
 }
 
 class _AppLocalizationsDelegate

@@ -56,6 +56,8 @@ NotificationChannelTexts _channelTexts(AppLocalizations l10n) {
     digestDescription: l10n.notifChannelDigestDesc,
     recurringPostedName: l10n.notifChannelRecurringPosted,
     recurringPostedDescription: l10n.notifChannelRecurringPostedDesc,
+    goalMilestonesName: l10n.notifChannelGoalMilestones,
+    goalMilestonesDescription: l10n.notifChannelGoalMilestonesDesc,
   );
 }
 
@@ -157,6 +159,7 @@ class _TypeSwitch extends ConsumerWidget {
     NotificationChannelId.budgetAlerts => l10n.notifBudgetAlerts,
     NotificationChannelId.digest => l10n.notifDigest,
     NotificationChannelId.recurringPosted => l10n.notifRecurringPosted,
+    NotificationChannelId.goalMilestones => l10n.notifGoalMilestones,
   };
 
   String _subtitle(AppLocalizations l10n) => switch (channel) {
@@ -164,6 +167,7 @@ class _TypeSwitch extends ConsumerWidget {
     NotificationChannelId.budgetAlerts => l10n.notifBudgetAlertsSubtitle,
     NotificationChannelId.digest => l10n.notifDigestSubtitle,
     NotificationChannelId.recurringPosted => l10n.notifRecurringPostedSubtitle,
+    NotificationChannelId.goalMilestones => l10n.notifGoalMilestonesSubtitle,
   };
 }
 
