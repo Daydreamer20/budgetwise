@@ -207,5 +207,89 @@ void main() {
         dateOnly.projectedCompletionDate,
       );
     });
+
+    test(
+      'funded goal without a target date: onTrack null, projected today',
+      () {
+        final projection = projectGoal(
+          input(
+            savedMinor: 100000,
+            targetMinor: 100000,
+            startDate: DateTime(2026),
+            today: DateTime(2026, 10),
+          ),
+        );
+
+        // No target date → on-track is undefined, but the goal is funded so
+        // the projected completion is still today.
+        expect(projection.onTrack, isNull);
+        expect(projection.projectedCompletionDate, DateTime(2026, 10));
+        expect(projection.requiredMonthlyMinor, isNull);
+        expect(projection.daysRemaining, isNull);
+      },
+    );
+
+    test('target date is today: onTrack false, required null', () {
+      // elapsed = 61 days → pace = round_half_up(50000×304375/610000)
+      //   = 24949; daysRemaining = 0 → required is null and onTrack is
+      //   false; projected = 10-01 + ceil(50000×304375/(24949×10000))
+      //   = 10-01 + 61 = 12-01.
+      final projection = projectGoal(
+        input(
+          savedMinor: 50000,
+          targetMinor: 100000,
+          startDate: DateTime(2026, 8),
+          today: DateTime(2026, 10),
+          targetDate: DateTime(2026, 10),
+        ),
+      );
+
+      expect(projection.daysRemaining, 0);
+      expect(projection.requiredMonthlyMinor, isNull);
+      expect(projection.onTrack, isFalse);
+      expect(projection.actualPaceMonthlyMinor, 24949);
+      expect(projection.projectedCompletionDate, DateTime(2026, 12));
+    });
+
+    test('zero pace: onTrack false, no projected completion', () {
+      // elapsed = 61 days, saved = 0 → pace = 0; daysRemaining = 91 →
+      // required = ceil(100000×304375/910000) = 33448; 0 < 33448 so
+      // onTrack is false, and a zero pace cannot project a completion.
+      final projection = projectGoal(
+        input(
+          savedMinor: 0,
+          targetMinor: 100000,
+          startDate: DateTime(2026, 8),
+          today: DateTime(2026, 10),
+          targetDate: DateTime(2026, 12, 31),
+        ),
+      );
+
+      expect(projection.actualPaceMonthlyMinor, 0);
+      expect(projection.requiredMonthlyMinor, 33448);
+      expect(projection.onTrack, isFalse);
+      expect(projection.projectedCompletionDate, isNull);
+    });
+
+    test('future start date: pace null, onTrack null', () {
+      // elapsed clamps to 0 → pace is null; daysRemaining = 91 →
+      // required = ceil(90000×304375/910000) = 30104; without a pace
+      // onTrack is undefined and no completion can be projected.
+      final projection = projectGoal(
+        input(
+          savedMinor: 10000,
+          targetMinor: 100000,
+          startDate: DateTime(2026, 12),
+          today: DateTime(2026, 10),
+          targetDate: DateTime(2026, 12, 31),
+        ),
+      );
+
+      expect(projection.actualPaceMonthlyMinor, isNull);
+      expect(projection.requiredMonthlyMinor, 30104);
+      expect(projection.daysRemaining, 91);
+      expect(projection.onTrack, isNull);
+      expect(projection.projectedCompletionDate, isNull);
+    });
   });
 }

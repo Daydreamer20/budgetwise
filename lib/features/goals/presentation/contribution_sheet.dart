@@ -163,61 +163,68 @@ class _ContributionSheetState extends ConsumerState<ContributionSheet> {
 
   Future<void> _pickTransaction(AppLocalizations l10n) async {
     final localeTag = Localizations.localeOf(context).toLanguageTag();
-    final transactionsAsync = ref.read(transactionsStreamProvider);
     await showModalBottomSheet<void>(
       context: context,
-      builder: (context) => transactionsAsync.when(
-        data: (transactions) {
-          final recent = transactions
-              .where(
-                (tx) =>
-                    tx.currencyCode == widget.goal.currencyCode &&
-                    tx.deletedAt == null,
-              )
-              .take(contributionLinkPickerLimit)
-              .toList();
-          return ListView(
-            shrinkWrap: true,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: Text(
-                  l10n.goalPickTransactionTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+      // Watched (not read once) so the list rebuilds when the
+      // transactions stream emits after the sheet opens. A snapshot via
+      // ref.read would stay stuck on the loading spinner when the
+      // provider is still cold (same repair as the debts link picker).
+      builder: (context) => Consumer(
+        builder: (context, ref, _) => ref
+            .watch(transactionsStreamProvider)
+            .when(
+              data: (transactions) {
+                final recent = transactions
+                    .where(
+                      (tx) =>
+                          tx.currencyCode == widget.goal.currencyCode &&
+                          tx.deletedAt == null,
+                    )
+                    .take(contributionLinkPickerLimit)
+                    .toList();
+                return ListView(
+                  shrinkWrap: true,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(AppSpacing.md),
+                      child: Text(
+                        l10n.goalPickTransactionTitle,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    for (final tx in recent)
+                      ListTile(
+                        key: Key('goalLinkTx-${tx.id}'),
+                        title: Text(
+                          tx.payee?.isNotEmpty == true
+                              ? tx.payee!
+                              : (tx.note ?? tx.id),
+                        ),
+                        subtitle: Text(
+                          DateFormat.yMd(localeTag).format(tx.occurredAt),
+                        ),
+                        trailing: MoneyText(
+                          minorUnits: tx.amountMinor,
+                          currencyCode: tx.currencyCode,
+                        ),
+                        selected: _linked?.id == tx.id,
+                        onTap: () {
+                          setState(() => _linked = tx);
+                          Navigator.of(context).pop();
+                        },
+                      ),
+                  ],
+                );
+              },
+              loading: () => const Padding(
+                padding: EdgeInsets.all(AppSpacing.lg),
+                child: Center(child: CircularProgressIndicator()),
               ),
-              for (final tx in recent)
-                ListTile(
-                  key: Key('goalLinkTx-${tx.id}'),
-                  title: Text(
-                    tx.payee?.isNotEmpty == true
-                        ? tx.payee!
-                        : (tx.note ?? tx.id),
-                  ),
-                  subtitle: Text(
-                    DateFormat.yMd(localeTag).format(tx.occurredAt),
-                  ),
-                  trailing: MoneyText(
-                    minorUnits: tx.amountMinor,
-                    currencyCode: tx.currencyCode,
-                  ),
-                  selected: _linked?.id == tx.id,
-                  onTap: () {
-                    setState(() => _linked = tx);
-                    Navigator.of(context).pop();
-                  },
-                ),
-            ],
-          );
-        },
-        loading: () => const Padding(
-          padding: EdgeInsets.all(AppSpacing.lg),
-          child: Center(child: CircularProgressIndicator()),
-        ),
-        error: (_, _) => Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Center(child: Text(l10n.goalLoadFailed)),
-        ),
+              error: (_, _) => Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Center(child: Text(l10n.goalLoadFailed)),
+              ),
+            ),
       ),
     );
   }
