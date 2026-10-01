@@ -2271,6 +2271,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load bills'**
   String get billsLoadError;
+
+  /// Title of the subscriptions screen
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get subTitle;
+
+  /// Label for the normalized combined monthly subscription burn
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly burn'**
+  String get subMonthlyBurn;
+
+  /// Label for the normalized combined yearly subscription burn
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly burn'**
+  String get subYearlyBurn;
+
+  /// Section header for monthly subscriptions
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get subMonthlyGroup;
+
+  /// Section header for yearly subscriptions
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get subYearlyGroup;
+
+  /// Section header for subscriptions with a daily or weekly cadence
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get subOtherGroup;
+
+  /// Section header for active recurring rules not flagged as subscriptions
+  ///
+  /// In en, this message translates to:
+  /// **'Other recurring rules'**
+  String get subOtherRules;
+
+  /// Accessibility label of the switch that flags a recurring rule as a subscription
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subSubscriptionSwitch;
+
+  /// Fallback name for a subscription rule without a name
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed subscription'**
+  String get subUnnamedRule;
+
+  /// Cadence label for a daily subscription
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get subDaily;
+
+  /// Cadence label for a weekly subscription
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get subWeekly;
+
+  /// Cadence label for a monthly subscription
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get subMonthly;
+
+  /// Cadence label for a yearly subscription
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get subYearly;
+
+  /// Cadence label for a subscription every N days
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{Every {count} days}}'**
+  String subEveryNDays(int count);
+
+  /// Cadence label for a subscription every N weeks
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{Every {count} weeks}}'**
+  String subEveryNWeeks(int count);
+
+  /// Cadence label for a subscription every N months
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{Every {count} months}}'**
+  String subEveryNMonths(int count);
+
+  /// Cadence label for a subscription every N years
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{Every {count} years}}'**
+  String subEveryNYears(int count);
+
+  /// Empty-state title when no recurring rules exist at all
+  ///
+  /// In en, this message translates to:
+  /// **'No recurring rules'**
+  String get subEmptyNoRulesTitle;
+
+  /// Empty-state body when no recurring rules exist at all
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring rules you create will appear here. Flag them as subscriptions to track what they cost.'**
+  String get subEmptyNoRulesBody;
+
+  /// Title shown when recurring rules exist but none are flagged as subscriptions
+  ///
+  /// In en, this message translates to:
+  /// **'No subscriptions yet'**
+  String get subEmptyNoSubscriptionsTitle;
+
+  /// Body shown when recurring rules exist but none are flagged as subscriptions
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the Subscription switch on a recurring rule below to see its monthly and yearly cost here.'**
+  String get subEmptyNoSubscriptionsBody;
+
+  /// Error shown when the subscriptions view fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load subscriptions'**
+  String get subLoadError;
 }
 
 class _AppLocalizationsDelegate

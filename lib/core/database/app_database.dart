@@ -29,6 +29,7 @@ part 'app_database.g.dart';
 /// v6 schema: + [Transactions.dueDate] + the unique
 /// ([Transactions.recurringRuleId], [Transactions.dueDate]) index
 /// + [RecurringSkippedOccurrences].
+/// v7 schema: + [RecurringRules.isSubscription] (default false).
 /// Every schema change bumps [schemaVersion] and gets a tested [migration]
 /// step.
 @DriftDatabase(
@@ -67,7 +68,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration {
@@ -113,6 +114,16 @@ class AppDatabase extends _$AppDatabase {
           }
           await m.createIndex(idxTransactionsRecurringRuleDue);
           await m.createTable(recurringSkippedOccurrences);
+        }
+        if (from < 7) {
+          // v7 adds RecurringRules.isSubscription (default false), the
+          // flag the subscriptions view filters on. When from < 5 the
+          // from<5 step above just created the table with the current
+          // DDL, which already includes the column. Existing rows get
+          // the default (false) — nobody is silently subscribed.
+          if (from >= 5) {
+            await m.addColumn(recurringRules, recurringRules.isSubscription);
+          }
         }
       },
     );

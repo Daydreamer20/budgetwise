@@ -49,6 +49,7 @@ class RecurringRuleDraft {
     this.endDate,
     this.maxOccurrences,
     this.isActive = true,
+    this.isSubscription = false,
   });
 
   /// Display name; null/blank means "unnamed rule".
@@ -99,6 +100,9 @@ class RecurringRuleDraft {
 
   /// Whether the rule starts active (unpaused).
   final bool isActive;
+
+  /// Whether the rule is flagged as a subscription (subscriptions view).
+  final bool isSubscription;
 
   /// The pure schedule view of this draft.
   RecurrenceSchedule get schedule => RecurrenceSchedule(
@@ -164,6 +168,7 @@ class RecurringService {
       maxOccurrences: draft.maxOccurrences,
       mode: draft.mode,
       isActive: draft.isActive,
+      isSubscription: draft.isSubscription,
     );
   }
 
@@ -192,6 +197,7 @@ class RecurringService {
         maxOccurrences: Value(draft.maxOccurrences),
         mode: Value(draft.mode),
         isActive: Value(draft.isActive),
+        isSubscription: Value(draft.isSubscription),
       ),
     );
   }

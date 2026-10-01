@@ -146,6 +146,34 @@ void main() {
       expect((await db.recurringRulesDao.getRule(id))!.isActive, isTrue);
     });
 
+    test('isSubscription defaults to false and round-trips', () async {
+      final id = await createRule();
+      expect((await db.recurringRulesDao.getRule(id))!.isSubscription, isFalse);
+
+      final flaggedId = await db.recurringRulesDao.createRule(
+        type: TransactionType.expense,
+        amountMinor: 1000,
+        currencyCode: 'PHP',
+        accountId: accountId,
+        frequency: RecurrenceFrequency.monthly,
+        startDate: DateTime(2026, 1, 5),
+        mode: RecurringMode.autoPost,
+        isSubscription: true,
+      );
+      expect(
+        (await db.recurringRulesDao.getRule(flaggedId))!.isSubscription,
+        isTrue,
+      );
+    });
+
+    test('setRuleSubscription toggles the flag', () async {
+      final id = await createRule();
+      await db.recurringRulesDao.setRuleSubscription(id, isSubscription: true);
+      expect((await db.recurringRulesDao.getRule(id))!.isSubscription, isTrue);
+      await db.recurringRulesDao.setRuleSubscription(id, isSubscription: false);
+      expect((await db.recurringRulesDao.getRule(id))!.isSubscription, isFalse);
+    });
+
     test('deleteRule removes the row', () async {
       final id = await createRule();
       await db.recurringRulesDao.deleteRule(id);

@@ -1232,4 +1232,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billsLoadError => 'Couldn\'t load bills';
+
+  @override
+  String get subTitle => 'Subscriptions';
+
+  @override
+  String get subMonthlyBurn => 'Monthly burn';
+
+  @override
+  String get subYearlyBurn => 'Yearly burn';
+
+  @override
+  String get subMonthlyGroup => 'Monthly';
+
+  @override
+  String get subYearlyGroup => 'Yearly';
+
+  @override
+  String get subOtherGroup => 'Other';
+
+  @override
+  String get subOtherRules => 'Other recurring rules';
+
+  @override
+  String get subSubscriptionSwitch => 'Subscription';
+
+  @override
+  String get subUnnamedRule => 'Unnamed subscription';
+
+  @override
+  String get subDaily => 'Daily';
+
+  @override
+  String get subWeekly => 'Weekly';
+
+  @override
+  String get subMonthly => 'Monthly';
+
+  @override
+  String get subYearly => 'Yearly';
+
+  @override
+  String subEveryNDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subEveryNWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count weeks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subEveryNMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count months',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subEveryNYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count years',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subEmptyNoRulesTitle => 'No recurring rules';
+
+  @override
+  String get subEmptyNoRulesBody =>
+      'Recurring rules you create will appear here. Flag them as subscriptions to track what they cost.';
+
+  @override
+  String get subEmptyNoSubscriptionsTitle => 'No subscriptions yet';
+
+  @override
+  String get subEmptyNoSubscriptionsBody =>
+      'Turn on the Subscription switch on a recurring rule below to see its monthly and yearly cost here.';
+
+  @override
+  String get subLoadError => 'Couldn\'t load subscriptions';
 }

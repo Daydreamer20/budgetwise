@@ -1659,5 +1659,117 @@
   "billsLoadError": "Couldn't load bills",
   "@billsLoadError": {
     "description": "Error shown when the bills list fails to load"
+  },
+  "subTitle": "Subscriptions",
+  "@subTitle": {
+    "description": "Title of the subscriptions screen"
+  },
+  "subMonthlyBurn": "Monthly burn",
+  "@subMonthlyBurn": {
+    "description": "Label for the normalized combined monthly subscription burn"
+  },
+  "subYearlyBurn": "Yearly burn",
+  "@subYearlyBurn": {
+    "description": "Label for the normalized combined yearly subscription burn"
+  },
+  "subMonthlyGroup": "Monthly",
+  "@subMonthlyGroup": {
+    "description": "Section header for monthly subscriptions"
+  },
+  "subYearlyGroup": "Yearly",
+  "@subYearlyGroup": {
+    "description": "Section header for yearly subscriptions"
+  },
+  "subOtherGroup": "Other",
+  "@subOtherGroup": {
+    "description": "Section header for subscriptions with a daily or weekly cadence"
+  },
+  "subOtherRules": "Other recurring rules",
+  "@subOtherRules": {
+    "description": "Section header for active recurring rules not flagged as subscriptions"
+  },
+  "subSubscriptionSwitch": "Subscription",
+  "@subSubscriptionSwitch": {
+    "description": "Accessibility label of the switch that flags a recurring rule as a subscription"
+  },
+  "subUnnamedRule": "Unnamed subscription",
+  "@subUnnamedRule": {
+    "description": "Fallback name for a subscription rule without a name"
+  },
+  "subDaily": "Daily",
+  "@subDaily": {
+    "description": "Cadence label for a daily subscription"
+  },
+  "subWeekly": "Weekly",
+  "@subWeekly": {
+    "description": "Cadence label for a weekly subscription"
+  },
+  "subMonthly": "Monthly",
+  "@subMonthly": {
+    "description": "Cadence label for a monthly subscription"
+  },
+  "subYearly": "Yearly",
+  "@subYearly": {
+    "description": "Cadence label for a yearly subscription"
+  },
+  "subEveryNDays": "{count, plural, other{Every {count} days}}",
+  "@subEveryNDays": {
+    "description": "Cadence label for a subscription every N days",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "subEveryNWeeks": "{count, plural, other{Every {count} weeks}}",
+  "@subEveryNWeeks": {
+    "description": "Cadence label for a subscription every N weeks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "subEveryNMonths": "{count, plural, other{Every {count} months}}",
+  "@subEveryNMonths": {
+    "description": "Cadence label for a subscription every N months",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "subEveryNYears": "{count, plural, other{Every {count} years}}",
+  "@subEveryNYears": {
+    "description": "Cadence label for a subscription every N years",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "subEmptyNoRulesTitle": "No recurring rules",
+  "@subEmptyNoRulesTitle": {
+    "description": "Empty-state title when no recurring rules exist at all"
+  },
+  "subEmptyNoRulesBody": "Recurring rules you create will appear here. Flag them as subscriptions to track what they cost.",
+  "@subEmptyNoRulesBody": {
+    "description": "Empty-state body when no recurring rules exist at all"
+  },
+  "subEmptyNoSubscriptionsTitle": "No subscriptions yet",
+  "@subEmptyNoSubscriptionsTitle": {
+    "description": "Title shown when recurring rules exist but none are flagged as subscriptions"
+  },
+  "subEmptyNoSubscriptionsBody": "Turn on the Subscription switch on a recurring rule below to see its monthly and yearly cost here.",
+  "@subEmptyNoSubscriptionsBody": {
+    "description": "Body shown when recurring rules exist but none are flagged as subscriptions"
+  },
+  "subLoadError": "Couldn't load subscriptions",
+  "@subLoadError": {
+    "description": "Error shown when the subscriptions view fails to load"
   }
 }

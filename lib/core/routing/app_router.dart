@@ -9,6 +9,7 @@ import 'package:budgetwise/features/budgets/presentation/budget_report_screen.da
 import 'package:budgetwise/features/calendar/presentation/calendar_screen.dart';
 import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
 import 'package:budgetwise/features/notifications/presentation/notifications_settings_screen.dart';
+import 'package:budgetwise/features/recurring/presentation/subscriptions_screen.dart';
 import 'package:budgetwise/features/recurring/presentation/upcoming_bills_screen.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/security/lock_screen.dart';
@@ -126,6 +127,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'bills',
                     builder: (context, state) => const UpcomingBillsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'subscriptions',
+                    builder: (context, state) => const SubscriptionsScreen(),
                   ),
                 ],
               ),

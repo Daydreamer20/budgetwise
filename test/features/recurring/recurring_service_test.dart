@@ -26,6 +26,7 @@ RecurringRuleDraft draft({
   int? maxOccurrences,
   RecurringMode mode = RecurringMode.autoPost,
   bool isActive = true,
+  bool isSubscription = false,
 }) => RecurringRuleDraft(
   name: name,
   type: type,
@@ -43,6 +44,7 @@ RecurringRuleDraft draft({
   maxOccurrences: maxOccurrences,
   mode: mode,
   isActive: isActive,
+  isSubscription: isSubscription,
 );
 
 void main() {
@@ -107,6 +109,21 @@ void main() {
       expect(rule.maxOccurrences, isNull);
       expect(rule.mode, RecurringMode.autoPost);
       expect(rule.isActive, isTrue);
+    });
+
+    test('isSubscription round-trips on create and update', () async {
+      final id = await service.createRule(
+        draft(accountId: accountId, isSubscription: true),
+      );
+      expect((await db.recurringRulesDao.getRule(id))!.isSubscription, isTrue);
+
+      await service.updateRule(
+        id,
+        // The draft default is not a subscription: the update must clear
+        // the flag (and the write path is exercised either way).
+        draft(accountId: accountId),
+      );
+      expect((await db.recurringRulesDao.getRule(id))!.isSubscription, isFalse);
     });
 
     test('blank name/payee/note are stored as null', () async {

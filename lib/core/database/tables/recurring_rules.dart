@@ -104,6 +104,12 @@ class RecurringRules extends Table {
   /// Paused rules stay stored but the engine skips them.
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
 
+  /// Whether this rule is a subscription: flagged subscriptions appear in
+  /// the subscriptions view with monthly/yearly burn totals. Defaults to
+  /// false; existing rows migrate as non-subscriptions.
+  BoolColumn get isSubscription =>
+      boolean().withDefault(const Constant(false))();
+
   /// Row creation timestamp.
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 

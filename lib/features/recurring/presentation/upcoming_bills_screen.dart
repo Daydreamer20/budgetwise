@@ -11,6 +11,7 @@ import 'package:budgetwise/features/transactions/presentation/category_format.da
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 /// Upcoming bills: the next [billsWindowDays] days of recurring-rule
 /// occurrences, plus overdue and paid states.
@@ -35,6 +36,14 @@ class UpcomingBillsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.billsTitle, key: const Key('billsTitle')),
+        actions: [
+          IconButton(
+            key: const Key('subscriptionsButton'),
+            icon: const Icon(Icons.subscriptions_outlined),
+            tooltip: l10n.subTitle,
+            onPressed: () => context.go('/subscriptions'),
+          ),
+        ],
       ),
       body: billsAsync.when(
         data: (bills) {

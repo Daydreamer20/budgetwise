@@ -31,6 +31,7 @@ RecurringRule testRule({
   maxOccurrences: maxOccurrences,
   mode: mode,
   isActive: true,
+  isSubscription: false,
   createdAt: DateTime(2026, 9, 15),
   updatedAt: DateTime(2026, 9, 15),
 );

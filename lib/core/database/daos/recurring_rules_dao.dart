@@ -93,6 +93,7 @@ class RecurringRulesDao extends DatabaseAccessor<AppDatabase>
     DateTime? endDate,
     int? maxOccurrences,
     bool isActive = true,
+    bool isSubscription = false,
   }) async {
     final id = const Uuid().v4();
     await into(recurringRules).insert(
@@ -114,6 +115,7 @@ class RecurringRulesDao extends DatabaseAccessor<AppDatabase>
         maxOccurrences: Value(maxOccurrences),
         mode: mode,
         isActive: Value(isActive),
+        isSubscription: Value(isSubscription),
       ),
     );
     return id;
@@ -133,6 +135,22 @@ class RecurringRulesDao extends DatabaseAccessor<AppDatabase>
     await (update(recurringRules)..where((r) => r.id.equals(id))).write(
       RecurringRulesCompanion(
         isActive: Value(active),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
+
+  /// Flags or unflags the rule with [id] as a subscription.
+  ///
+  /// Flagged active rules appear in the subscriptions view; the flag has
+  /// no effect on the engine or the bills screen.
+  Future<void> setRuleSubscription(
+    String id, {
+    required bool isSubscription,
+  }) async {
+    await (update(recurringRules)..where((r) => r.id.equals(id))).write(
+      RecurringRulesCompanion(
+        isSubscription: Value(isSubscription),
         updatedAt: Value(DateTime.now()),
       ),
     );

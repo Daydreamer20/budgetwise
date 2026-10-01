@@ -4787,6 +4787,21 @@ class $RecurringRulesTable extends RecurringRules
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _isSubscriptionMeta = const VerificationMeta(
+    'isSubscription',
+  );
+  @override
+  late final GeneratedColumn<bool> isSubscription = GeneratedColumn<bool>(
+    'is_subscription',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_subscription" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -4830,6 +4845,7 @@ class $RecurringRulesTable extends RecurringRules
     maxOccurrences,
     mode,
     isActive,
+    isSubscription,
     createdAt,
     updatedAt,
   ];
@@ -4948,6 +4964,15 @@ class $RecurringRulesTable extends RecurringRules
         isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
       );
     }
+    if (data.containsKey('is_subscription')) {
+      context.handle(
+        _isSubscriptionMeta,
+        isSubscription.isAcceptableOrUnknown(
+          data['is_subscription']!,
+          _isSubscriptionMeta,
+        ),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -5043,6 +5068,10 @@ class $RecurringRulesTable extends RecurringRules
         DriftSqlType.bool,
         data['${effectivePrefix}is_active'],
       )!,
+      isSubscription: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_subscription'],
+      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -5122,6 +5151,11 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
   /// Paused rules stay stored but the engine skips them.
   final bool isActive;
 
+  /// Whether this rule is a subscription: flagged subscriptions appear in
+  /// the subscriptions view with monthly/yearly burn totals. Defaults to
+  /// false; existing rows migrate as non-subscriptions.
+  final bool isSubscription;
+
   /// Row creation timestamp.
   final DateTime createdAt;
 
@@ -5145,6 +5179,7 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
     this.maxOccurrences,
     required this.mode,
     required this.isActive,
+    required this.isSubscription,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -5194,6 +5229,7 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
       );
     }
     map['is_active'] = Variable<bool>(isActive);
+    map['is_subscription'] = Variable<bool>(isSubscription);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -5228,6 +5264,7 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
           : Value(maxOccurrences),
       mode: Value(mode),
       isActive: Value(isActive),
+      isSubscription: Value(isSubscription),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -5262,6 +5299,7 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
         serializer.fromJson<String>(json['mode']),
       ),
       isActive: serializer.fromJson<bool>(json['isActive']),
+      isSubscription: serializer.fromJson<bool>(json['isSubscription']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -5293,6 +5331,7 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
         $RecurringRulesTable.$convertermode.toJson(mode),
       ),
       'isActive': serializer.toJson<bool>(isActive),
+      'isSubscription': serializer.toJson<bool>(isSubscription),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -5316,6 +5355,7 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
     Value<int?> maxOccurrences = const Value.absent(),
     RecurringMode? mode,
     bool? isActive,
+    bool? isSubscription,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) => RecurringRule(
@@ -5338,6 +5378,7 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
         : this.maxOccurrences,
     mode: mode ?? this.mode,
     isActive: isActive ?? this.isActive,
+    isSubscription: isSubscription ?? this.isSubscription,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -5370,6 +5411,9 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
           : this.maxOccurrences,
       mode: data.mode.present ? data.mode.value : this.mode,
       isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      isSubscription: data.isSubscription.present
+          ? data.isSubscription.value
+          : this.isSubscription,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -5395,6 +5439,7 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
           ..write('maxOccurrences: $maxOccurrences, ')
           ..write('mode: $mode, ')
           ..write('isActive: $isActive, ')
+          ..write('isSubscription: $isSubscription, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -5420,6 +5465,7 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
     maxOccurrences,
     mode,
     isActive,
+    isSubscription,
     createdAt,
     updatedAt,
   );
@@ -5444,6 +5490,7 @@ class RecurringRule extends DataClass implements Insertable<RecurringRule> {
           other.maxOccurrences == this.maxOccurrences &&
           other.mode == this.mode &&
           other.isActive == this.isActive &&
+          other.isSubscription == this.isSubscription &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -5466,6 +5513,7 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
   final Value<int?> maxOccurrences;
   final Value<RecurringMode> mode;
   final Value<bool> isActive;
+  final Value<bool> isSubscription;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -5487,6 +5535,7 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     this.maxOccurrences = const Value.absent(),
     this.mode = const Value.absent(),
     this.isActive = const Value.absent(),
+    this.isSubscription = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -5509,6 +5558,7 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     this.maxOccurrences = const Value.absent(),
     required RecurringMode mode,
     this.isActive = const Value.absent(),
+    this.isSubscription = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -5538,6 +5588,7 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     Expression<int>? maxOccurrences,
     Expression<String>? mode,
     Expression<bool>? isActive,
+    Expression<bool>? isSubscription,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -5560,6 +5611,7 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
       if (maxOccurrences != null) 'max_occurrences': maxOccurrences,
       if (mode != null) 'mode': mode,
       if (isActive != null) 'is_active': isActive,
+      if (isSubscription != null) 'is_subscription': isSubscription,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -5584,6 +5636,7 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     Value<int?>? maxOccurrences,
     Value<RecurringMode>? mode,
     Value<bool>? isActive,
+    Value<bool>? isSubscription,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -5606,6 +5659,7 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
       maxOccurrences: maxOccurrences ?? this.maxOccurrences,
       mode: mode ?? this.mode,
       isActive: isActive ?? this.isActive,
+      isSubscription: isSubscription ?? this.isSubscription,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -5672,6 +5726,9 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
     if (isActive.present) {
       map['is_active'] = Variable<bool>(isActive.value);
     }
+    if (isSubscription.present) {
+      map['is_subscription'] = Variable<bool>(isSubscription.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -5704,6 +5761,7 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
           ..write('maxOccurrences: $maxOccurrences, ')
           ..write('mode: $mode, ')
           ..write('isActive: $isActive, ')
+          ..write('isSubscription: $isSubscription, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -9623,6 +9681,7 @@ typedef $$RecurringRulesTableCreateCompanionBuilder =
       Value<int?> maxOccurrences,
       required RecurringMode mode,
       Value<bool> isActive,
+      Value<bool> isSubscription,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -9646,6 +9705,7 @@ typedef $$RecurringRulesTableUpdateCompanionBuilder =
       Value<int?> maxOccurrences,
       Value<RecurringMode> mode,
       Value<bool> isActive,
+      Value<bool> isSubscription,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -9820,6 +9880,11 @@ class $$RecurringRulesTableFilterComposer
 
   ColumnFilters<bool> get isActive => $composableBuilder(
     column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isSubscription => $composableBuilder(
+    column: $table.isSubscription,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -10011,6 +10076,11 @@ class $$RecurringRulesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get isSubscription => $composableBuilder(
+    column: $table.isSubscription,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -10147,6 +10217,11 @@ class $$RecurringRulesTableAnnotationComposer
 
   GeneratedColumn<bool> get isActive =>
       $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<bool> get isSubscription => $composableBuilder(
+    column: $table.isSubscription,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -10305,6 +10380,7 @@ class $$RecurringRulesTableTableManager
                 Value<int?> maxOccurrences = const Value.absent(),
                 Value<RecurringMode> mode = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
+                Value<bool> isSubscription = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -10326,6 +10402,7 @@ class $$RecurringRulesTableTableManager
                 maxOccurrences: maxOccurrences,
                 mode: mode,
                 isActive: isActive,
+                isSubscription: isSubscription,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -10349,6 +10426,7 @@ class $$RecurringRulesTableTableManager
                 Value<int?> maxOccurrences = const Value.absent(),
                 required RecurringMode mode,
                 Value<bool> isActive = const Value.absent(),
+                Value<bool> isSubscription = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -10370,6 +10448,7 @@ class $$RecurringRulesTableTableManager
                 maxOccurrences: maxOccurrences,
                 mode: mode,
                 isActive: isActive,
+                isSubscription: isSubscription,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
