@@ -145,3 +145,84 @@ DateTime dayBefore(DateTime date) => _dayBefore(date);
 /// The calendar day before [date] (DST-safe: no [Duration] arithmetic).
 DateTime _dayBefore(DateTime date) =>
     DateTime(date.year, date.month, date.day - 1);
+
+/// The month-start-day-aware monthly periods covering [period], oldest →
+/// newest.
+///
+/// The first period is the one containing the start of [period], the last
+/// the one containing the end of [period].
+List<DatePeriod> monthlyPeriodsCovering(
+  DatePeriod period, {
+  int monthStartDay = 1,
+}) {
+  final months = <DatePeriod>[];
+  var current = monthlyPeriod(period.start, monthStartDay: monthStartDay);
+  final last = monthlyPeriod(period.end, monthStartDay: monthStartDay);
+  while (!current.start.isAfter(last.start)) {
+    months.add(current);
+    current = nextMonthlyPeriod(current, monthStartDay: monthStartDay);
+  }
+  return months;
+}
+
+/// The window immediately before [period], with the same shape.
+///
+/// When [period] exactly covers whole month-start-day months (e.g. the
+/// "last 3 months" preset), the result covers the same number of whole
+/// months, ending the day before [period] starts. Otherwise (custom
+/// ranges) it is the equal-length day range ending the day before
+/// [period] starts.
+DatePeriod previousEqualPeriod(DatePeriod period, {int monthStartDay = 1}) {
+  final firstMonth = monthlyPeriod(period.start, monthStartDay: monthStartDay);
+  final lastMonth = monthlyPeriod(period.end, monthStartDay: monthStartDay);
+  if (firstMonth.start == period.start && lastMonth.end == period.end) {
+    var count = 0;
+    var cursor = firstMonth;
+    while (!cursor.start.isAfter(lastMonth.start)) {
+      count++;
+      cursor = nextMonthlyPeriod(cursor, monthStartDay: monthStartDay);
+    }
+    var start = firstMonth;
+    for (var i = 0; i < count; i++) {
+      start = previousMonthlyPeriod(start, monthStartDay: monthStartDay);
+    }
+    return DatePeriod(start: start.start, end: dayBefore(period.start));
+  }
+  final end = dayBefore(period.start);
+  final start = DateTime(end.year, end.month, end.day - (period.dayCount - 1));
+  return DatePeriod(start: start, end: end);
+}
+
+/// [period] shifted back one calendar year, preserving month-start-day
+/// alignment.
+///
+/// Whole-month windows shift by whole months (the same month-start-day
+/// months a year earlier); custom ranges shift calendar dates with the
+/// day clamped to the target month (Feb 29 → Feb 28).
+DatePeriod samePeriodLastYear(DatePeriod period, {int monthStartDay = 1}) {
+  final firstMonth = monthlyPeriod(period.start, monthStartDay: monthStartDay);
+  final lastMonth = monthlyPeriod(period.end, monthStartDay: monthStartDay);
+  if (firstMonth.start == period.start && lastMonth.end == period.end) {
+    // Step back whole months (twelve of them) rather than shifting
+    // calendar dates: clamped month-start days (e.g. the 31st in
+    // February) would otherwise land the shifted end date in a different
+    // month than the shifted start.
+    DatePeriod stepBackAYear(DatePeriod p) {
+      var shifted = p;
+      for (var i = 0; i < 12; i++) {
+        shifted = previousMonthlyPeriod(shifted, monthStartDay: monthStartDay);
+      }
+      return shifted;
+    }
+
+    final shiftedFirst = stepBackAYear(firstMonth);
+    final shiftedLast = stepBackAYear(lastMonth);
+    return DatePeriod(start: shiftedFirst.start, end: shiftedLast.end);
+  }
+  DateTime shift(DateTime d) => DateTime(
+    d.year - 1,
+    d.month,
+    math.min(d.day, daysInMonth(d.year - 1, d.month)),
+  );
+  return DatePeriod(start: shift(period.start), end: shift(period.end));
+}

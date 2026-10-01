@@ -573,6 +573,100 @@
   "@reportsCurrency": {
     "description": "Label of the currency selector above the charts"
   },
+  "reportsPeriodThisMonth": "This month",
+  "@reportsPeriodThisMonth": {
+    "description": "Period picker preset: the current month-start-day month"
+  },
+  "reportsPeriodLastMonth": "Last month",
+  "@reportsPeriodLastMonth": {
+    "description": "Period picker preset: the previous month-start-day month"
+  },
+  "reportsPeriodLast3Months": "Last 3 months",
+  "@reportsPeriodLast3Months": {
+    "description": "Period picker preset: the current plus two previous months"
+  },
+  "reportsPeriodLast6Months": "Last 6 months",
+  "@reportsPeriodLast6Months": {
+    "description": "Period picker preset: the current plus five previous months"
+  },
+  "reportsPeriodYearToDate": "Year to date",
+  "@reportsPeriodYearToDate": {
+    "description": "Period picker preset: January 1 through today"
+  },
+  "reportsPeriodLastYear": "Last year",
+  "@reportsPeriodLastYear": {
+    "description": "Period picker preset: the previous calendar year"
+  },
+  "reportsPeriodAllTime": "All time",
+  "@reportsPeriodAllTime": {
+    "description": "Period picker preset: no date restriction"
+  },
+  "reportsPeriodCustom": "Custom",
+  "@reportsPeriodCustom": {
+    "description": "Period picker preset: an explicit start/end date range"
+  },
+  "reportsPeriodStartValue": "Start: {date}",
+  "@reportsPeriodStartValue": {
+    "description": "Custom-range start date button with the chosen date",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Sep 5, 2026"
+      }
+    }
+  },
+  "reportsPeriodEndValue": "End: {date}",
+  "@reportsPeriodEndValue": {
+    "description": "Custom-range end date button with the chosen date",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Sep 10, 2026"
+      }
+    }
+  },
+  "reportsCompareTitle": "Period comparison",
+  "@reportsCompareTitle": {
+    "description": "Title of the period comparison card"
+  },
+  "reportsCompareMoM": "MoM",
+  "@reportsCompareMoM": {
+    "description": "Comparison mode: month-over-month (vs the previous equal-length window)"
+  },
+  "reportsCompareYoY": "YoY",
+  "@reportsCompareYoY": {
+    "description": "Comparison mode: year-over-year (vs the same window last year)"
+  },
+  "reportsCompareMetric": "Metric",
+  "@reportsCompareMetric": {
+    "description": "Header of the metric column in the comparison table"
+  },
+  "reportsCompareCurrent": "Current",
+  "@reportsCompareCurrent": {
+    "description": "Header of the current-period column in the comparison table"
+  },
+  "reportsComparePrevious": "Previous",
+  "@reportsComparePrevious": {
+    "description": "Header of the comparison-window column in the comparison table"
+  },
+  "reportsCompareChange": "Change",
+  "@reportsCompareChange": {
+    "description": "Header of the change column in the comparison table"
+  },
+  "reportsCompareVsPeriod": "vs {period}",
+  "@reportsCompareVsPeriod": {
+    "description": "Subtitle of the comparison card naming the comparison window",
+    "placeholders": {
+      "period": {
+        "type": "String",
+        "example": "Aug 1 – Aug 31, 2026"
+      }
+    }
+  },
+  "reportsCompareUndefined": "—",
+  "@reportsCompareUndefined": {
+    "description": "Placeholder when a percentage change cannot be computed (no previous-period value)"
+  },
   "screenLocked": "Locked",
   "dashRecentTitle": "Recent transactions",
   "@dashRecentTitle": {

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:budgetwise/core/money/currency.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
+import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -12,6 +13,20 @@ String formatMinor(int minorUnits, String currencyCode, String locale) =>
       Money(minorUnits: minorUnits, currencyCode: currencyCode),
       locale: locale,
     );
+
+/// Formats a percentage change in basis points (10000 = 100%) with one
+/// decimal: `+12.5%`, `-3.0%`, `0.0%`.
+///
+/// A null change (undefined — no previous-period value, see
+/// `percentChangeBasisPoints`) renders as the localized
+/// "not available" placeholder. Integer math only, never double.
+String formatChangePercent(int? basisPoints, AppLocalizations l10n) {
+  if (basisPoints == null) return l10n.reportsCompareUndefined;
+  final sign = basisPoints > 0 ? '+' : '';
+  final whole = basisPoints ~/ 100;
+  final frac = (basisPoints.abs() % 100) ~/ 10;
+  return '$sign$whole.$frac%';
+}
 
 /// Compact axis-label formatting (e.g. `1.2K`): major units via
 /// [NumberFormat.compact].

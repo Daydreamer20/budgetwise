@@ -7,13 +7,12 @@ import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/budgets/data/budget_spend.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/reports/domain/net_worth_series.dart';
+import 'package:budgetwise/features/reports/domain/period_comparison.dart';
+import 'package:budgetwise/features/reports/domain/report_periods.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
-
-/// How many monthly periods the reports screen covers.
-const int reportsMonthCount = 6;
 
 /// [ReportsDao] from the app database.
 ///
@@ -30,26 +29,75 @@ final Provider<int> reportsMonthStartDayProvider = Provider(
   (ref) => ref.watch(monthStartDayProvider).value ?? 1,
 );
 
-/// The monthly periods the reports screen covers, oldest → newest.
+/// The user's period selection, driven by the shared period picker widget.
 ///
-/// Six months ending with the current month-start-day period; all charts
-/// share these periods so figures stay comparable across the screen.
-final Provider<List<DatePeriod>> reportsMonthsProvider = Provider((ref) {
+/// The default keeps the six-month window the reports screen showed
+/// before the picker existed. Every chart view-model provider below
+/// watches the resolved window, so picking a period re-runs them all.
+final StateProvider<ReportPeriodSelection> reportPeriodSelectionProvider =
+    StateProvider<ReportPeriodSelection>((ref) => defaultReportPeriodSelection);
+
+/// The resolved report window; null means "all time" (no date
+/// restriction — [ReportFilter.period] accepts null).
+final Provider<DatePeriod?> reportWindowProvider = Provider<DatePeriod?>((ref) {
+  final selection = ref.watch(reportPeriodSelectionProvider);
   final monthStartDay = ref.watch(reportsMonthStartDayProvider);
-  final today = dateOnly(DateTime.now());
-  var current = monthlyPeriod(today, monthStartDay: monthStartDay);
-  final months = <DatePeriod>[current];
-  for (var i = 1; i < reportsMonthCount; i++) {
-    current = previousMonthlyPeriod(current, monthStartDay: monthStartDay);
-    months.insert(0, current);
-  }
-  return months;
+  return resolveReportPeriod(
+    selection,
+    today: DateTime.now(),
+    monthStartDay: monthStartDay,
+  );
 });
 
-/// The full window covered by [reportsMonthsProvider], inclusive.
-final Provider<DatePeriod> reportsWindowProvider = Provider((ref) {
-  final months = ref.watch(reportsMonthsProvider);
-  return DatePeriod(start: months.first.start, end: months.last.end);
+/// The window with "all time" bounded to the last 12 month-start-day
+/// months — the finite domain for the bar buckets, the daily line, and
+/// the net-worth trend. The donut and the currency list aggregate the
+/// unbounded [reportWindowProvider] instead.
+final Provider<DatePeriod> reportBoundedWindowProvider = Provider<DatePeriod>((
+  ref,
+) {
+  final window = ref.watch(reportWindowProvider);
+  if (window != null) return window;
+  return trailingMonthsPeriod(
+    DateTime.now(),
+    12,
+    monthStartDay: ref.watch(reportsMonthStartDayProvider),
+  );
+});
+
+/// Monthly buckets for the income-vs-expense bars: the month-start-day
+/// months covering the (bounded) window, oldest → newest, so figures
+/// stay comparable across the screen.
+final Provider<List<DatePeriod>> reportBarBucketsProvider = Provider((ref) {
+  final window = ref.watch(reportBoundedWindowProvider);
+  final monthStartDay = ref.watch(reportsMonthStartDayProvider);
+  return monthlyPeriodsCovering(window, monthStartDay: monthStartDay);
+});
+
+/// MoM vs YoY toggle for the comparison card.
+final StateProvider<ReportComparisonMode> reportComparisonModeProvider =
+    StateProvider<ReportComparisonMode>(
+      (ref) => ReportComparisonMode.monthOverMonth,
+    );
+
+/// The window the selected window is compared against; null when the
+/// selection is "all time" (there is nothing to compare against).
+final Provider<DatePeriod?> comparisonWindowProvider = Provider<DatePeriod?>((
+  ref,
+) {
+  final window = ref.watch(reportWindowProvider);
+  if (window == null) return null;
+  final monthStartDay = ref.watch(reportsMonthStartDayProvider);
+  return switch (ref.watch(reportComparisonModeProvider)) {
+    ReportComparisonMode.monthOverMonth => previousEqualPeriod(
+      window,
+      monthStartDay: monthStartDay,
+    ),
+    ReportComparisonMode.yearOverYear => samePeriodLastYear(
+      window,
+      monthStartDay: monthStartDay,
+    ),
+  };
 });
 
 /// Currencies present in the window, ordered by total volume descending.
@@ -59,7 +107,7 @@ final Provider<DatePeriod> reportsWindowProvider = Provider((ref) {
 final FutureProvider<List<String>> reportCurrenciesProvider =
     FutureProvider<List<String>>((ref) async {
       final dao = ref.watch(reportsDaoProvider);
-      final window = ref.watch(reportsWindowProvider);
+      final window = ref.watch(reportWindowProvider);
       final totals = await dao.sumByType(ReportFilter(period: window));
       final volumes = <String, int>{};
       for (final t in totals) {
@@ -100,7 +148,7 @@ final Provider<String?> effectiveReportCurrencyProvider = Provider<String?>((
 final FutureProvider<List<CategoryTotal>> reportsCategoryExpenseProvider =
     FutureProvider<List<CategoryTotal>>((ref) {
       final dao = ref.watch(reportsDaoProvider);
-      final window = ref.watch(reportsWindowProvider);
+      final window = ref.watch(reportWindowProvider);
       return dao.sumByCategory(
         ReportFilter(period: window, types: const {TransactionType.expense}),
       );
@@ -121,7 +169,7 @@ final FutureProvider<DonutView?> donutViewProvider = FutureProvider<DonutView?>(
 final FutureProvider<List<DayTotal>> reportsDailyExpenseProvider =
     FutureProvider<List<DayTotal>>((ref) {
       final dao = ref.watch(reportsDaoProvider);
-      final window = ref.watch(reportsWindowProvider);
+      final window = ref.watch(reportWindowProvider);
       return dao.sumByDay(
         ReportFilter(period: window, types: const {TransactionType.expense}),
       );
@@ -131,7 +179,7 @@ final FutureProvider<List<DayTotal>> reportsDailyExpenseProvider =
 final FutureProvider<List<DayTotal>> reportsDailyIncomeProvider =
     FutureProvider<List<DayTotal>>((ref) {
       final dao = ref.watch(reportsDaoProvider);
-      final window = ref.watch(reportsWindowProvider);
+      final window = ref.watch(reportWindowProvider);
       return dao.sumByDay(
         ReportFilter(period: window, types: const {TransactionType.income}),
       );
@@ -142,7 +190,7 @@ final FutureProvider<IncomeExpenseBarsView?> incomeExpenseBarsViewProvider =
     FutureProvider<IncomeExpenseBarsView?>((ref) async {
       final income = await ref.watch(reportsDailyIncomeProvider.future);
       final expense = await ref.watch(reportsDailyExpenseProvider.future);
-      final months = ref.watch(reportsMonthsProvider);
+      final months = ref.watch(reportBarBucketsProvider);
       final currency = ref.watch(effectiveReportCurrencyProvider);
       if (currency == null) return null;
       return buildIncomeExpenseBars(
@@ -153,18 +201,55 @@ final FutureProvider<IncomeExpenseBarsView?> incomeExpenseBarsViewProvider =
       );
     });
 
-/// The daily-spend line view model for the current month; null without a
-/// currency.
+/// The daily-spend line view model for the selected window (bounded to
+/// the last 12 months for "all time"); null without a currency.
 final FutureProvider<DailySpendView?> dailySpendViewProvider =
     FutureProvider<DailySpendView?>((ref) async {
       final expense = await ref.watch(reportsDailyExpenseProvider.future);
-      final months = ref.watch(reportsMonthsProvider);
+      final period = ref.watch(reportBoundedWindowProvider);
       final currency = ref.watch(effectiveReportCurrencyProvider);
       if (currency == null) return null;
       return buildDailySpendView(
         expenseByDay: expense,
-        period: months.last,
+        period: period,
         currencyCode: currency,
+      );
+    });
+
+/// The period-comparison view model (income/expense/net + per-category
+/// deltas); null when there is no currency or the selection is
+/// "all time".
+final FutureProvider<PeriodComparisonView?> periodComparisonViewProvider =
+    FutureProvider<PeriodComparisonView?>((ref) async {
+      final window = ref.watch(reportWindowProvider);
+      final comparison = ref.watch(comparisonWindowProvider);
+      if (window == null || comparison == null) return null;
+      final currency = ref.watch(effectiveReportCurrencyProvider);
+      if (currency == null) return null;
+      final dao = ref.watch(reportsDaoProvider);
+      final mode = ref.watch(reportComparisonModeProvider);
+      final currentByType = await dao.sumByType(ReportFilter(period: window));
+      final previousByType = await dao.sumByType(
+        ReportFilter(period: comparison),
+      );
+      final currentByCategory = await dao.sumByCategory(
+        ReportFilter(period: window, types: const {TransactionType.expense}),
+      );
+      final previousByCategory = await dao.sumByCategory(
+        ReportFilter(
+          period: comparison,
+          types: const {TransactionType.expense},
+        ),
+      );
+      return buildPeriodComparison(
+        currencyCode: currency,
+        currentPeriod: window,
+        comparisonPeriod: comparison,
+        mode: mode,
+        currentByType: currentByType,
+        previousByType: previousByType,
+        currentByCategory: currentByCategory,
+        previousByCategory: previousByCategory,
       );
     });
 
@@ -178,7 +263,8 @@ final StateProvider<String?> selectedOverlayBudgetProvider =
 ///
 /// The budget line is the budget's effective amount (nominal + rollover
 /// carry-in) from its progress math; daily spend comes from the reports
-/// aggregates in the budget's canonical period and currency.
+/// aggregates in the budget's canonical period and currency. This card is
+/// anchored to the budget's own period, not the report window.
 final FutureProvider<BudgetOverlayView?>
 budgetOverlayViewProvider = FutureProvider<BudgetOverlayView?>((ref) async {
   final budgets = await ref.watch(activeBudgetsProvider.future);
@@ -229,12 +315,12 @@ final StreamProvider<List<Transaction>> reportsLedgerProvider =
     });
 
 /// The net-worth trend view model for the selected currency; null without
-/// a currency.
+/// a currency. "All time" is bounded to the last 12 months.
 final FutureProvider<List<CurrencyNetWorthSeries>?> netWorthTrendViewProvider =
     FutureProvider<List<CurrencyNetWorthSeries>?>((ref) async {
       final accounts = await ref.watch(reportsAccountsProvider.future);
       final transactions = await ref.watch(reportsLedgerProvider.future);
-      final window = ref.watch(reportsWindowProvider);
+      final window = ref.watch(reportBoundedWindowProvider);
       final currency = ref.watch(effectiveReportCurrencyProvider);
       if (currency == null) return null;
       final series = NetWorthSeries.reconstruct(

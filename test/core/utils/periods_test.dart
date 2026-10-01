@@ -324,4 +324,155 @@ void main() {
       expect(november.start, _nextDay(october.end));
     });
   });
+
+  group('monthlyPeriodsCovering', () {
+    test('window inside one month covers one period', () {
+      final window = DatePeriod(
+        start: DateTime(2026, 9, 10),
+        end: DateTime(2026, 9, 20),
+      );
+      final months = monthlyPeriodsCovering(window);
+      expect(months, [
+        DatePeriod(start: DateTime(2026, 9), end: DateTime(2026, 9, 30)),
+      ]);
+    });
+
+    test('window spanning three months covers three periods', () {
+      final window = DatePeriod(
+        start: DateTime(2026, 8, 15),
+        end: DateTime(2026, 10, 5),
+      );
+      final months = monthlyPeriodsCovering(window);
+      expect(months, [
+        DatePeriod(start: DateTime(2026, 8), end: DateTime(2026, 8, 31)),
+        DatePeriod(start: DateTime(2026, 9), end: DateTime(2026, 9, 30)),
+        DatePeriod(start: DateTime(2026, 10), end: DateTime(2026, 10, 31)),
+      ]);
+    });
+
+    test('honors the month-start day', () {
+      final window = DatePeriod(
+        start: DateTime(2026, 8, 20),
+        end: DateTime(2026, 9, 10),
+      );
+      final months = monthlyPeriodsCovering(window, monthStartDay: 15);
+      expect(months, [
+        DatePeriod(start: DateTime(2026, 8, 15), end: DateTime(2026, 9, 14)),
+      ]);
+    });
+  });
+
+  group('previousEqualPeriod', () {
+    test('single whole month shifts back one month', () {
+      final september = DatePeriod(
+        start: DateTime(2026, 9),
+        end: DateTime(2026, 9, 30),
+      );
+      expect(
+        previousEqualPeriod(september),
+        DatePeriod(start: DateTime(2026, 8), end: DateTime(2026, 8, 31)),
+      );
+    });
+
+    test('three whole months shift back three months', () {
+      final window = DatePeriod(
+        start: DateTime(2026, 7),
+        end: DateTime(2026, 9, 30),
+      );
+      expect(
+        previousEqualPeriod(window),
+        DatePeriod(start: DateTime(2026, 4), end: DateTime(2026, 6, 30)),
+      );
+    });
+
+    test('month-start-day windows stay aligned', () {
+      final window = DatePeriod(
+        start: DateTime(2026, 8, 15),
+        end: DateTime(2026, 9, 14),
+      );
+      expect(
+        previousEqualPeriod(window, monthStartDay: 15),
+        DatePeriod(start: DateTime(2026, 7, 15), end: DateTime(2026, 8, 14)),
+      );
+    });
+
+    test('custom range shifts back by its own day count', () {
+      final window = DatePeriod(
+        start: DateTime(2026, 9, 10),
+        end: DateTime(2026, 9, 20),
+      );
+      final previous = previousEqualPeriod(window);
+      expect(previous.dayCount, window.dayCount);
+      expect(previous.end, DateTime(2026, 9, 9));
+      expect(previous.start, DateTime(2026, 8, 30));
+    });
+
+    test('single custom day maps to the day before', () {
+      final window = DatePeriod(
+        start: DateTime(2026, 9, 15),
+        end: DateTime(2026, 9, 15),
+      );
+      expect(
+        previousEqualPeriod(window),
+        DatePeriod(start: DateTime(2026, 9, 14), end: DateTime(2026, 9, 14)),
+      );
+    });
+  });
+
+  group('samePeriodLastYear', () {
+    test('whole month shifts back one year', () {
+      final september = DatePeriod(
+        start: DateTime(2026, 9),
+        end: DateTime(2026, 9, 30),
+      );
+      expect(
+        samePeriodLastYear(september),
+        DatePeriod(start: DateTime(2025, 9), end: DateTime(2025, 9, 30)),
+      );
+    });
+
+    test('month-start-day windows stay aligned across the year', () {
+      final window = DatePeriod(
+        start: DateTime(2026, 2, 15),
+        end: DateTime(2026, 3, 14),
+      );
+      expect(
+        samePeriodLastYear(window, monthStartDay: 15),
+        DatePeriod(start: DateTime(2025, 2, 15), end: DateTime(2025, 3, 14)),
+      );
+    });
+
+    test('clamped month-start days re-derive correctly', () {
+      // Month-start day 31 in leap-year February: the Jan 31 – Feb 28
+      // 2024 window shifts to Jan 31 – Feb 27 2023 (2023 is not a leap
+      // year), not to a two-month span.
+      expect(
+        samePeriodLastYear(
+          DatePeriod(start: DateTime(2024, 1, 31), end: DateTime(2024, 2, 28)),
+          monthStartDay: 31,
+        ),
+        DatePeriod(start: DateTime(2023, 1, 31), end: DateTime(2023, 2, 27)),
+      );
+    });
+
+    test('custom range shifts calendar dates with day clamping', () {
+      final window = DatePeriod(
+        start: DateTime(2026, 9, 10),
+        end: DateTime(2026, 9, 20),
+      );
+      expect(
+        samePeriodLastYear(window),
+        DatePeriod(start: DateTime(2025, 9, 10), end: DateTime(2025, 9, 20)),
+      );
+      // Feb 29 has no counterpart in a non-leap year.
+      final leap = DatePeriod(
+        start: DateTime(2024, 2, 28),
+        end: DateTime(2024, 2, 29),
+      );
+      expect(
+        samePeriodLastYear(leap),
+        DatePeriod(start: DateTime(2023, 2, 28), end: DateTime(2023, 2, 28)),
+      );
+    });
+  });
 }

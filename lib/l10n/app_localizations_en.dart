@@ -443,6 +443,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsCurrency => 'Currency';
 
   @override
+  String get reportsPeriodThisMonth => 'This month';
+
+  @override
+  String get reportsPeriodLastMonth => 'Last month';
+
+  @override
+  String get reportsPeriodLast3Months => 'Last 3 months';
+
+  @override
+  String get reportsPeriodLast6Months => 'Last 6 months';
+
+  @override
+  String get reportsPeriodYearToDate => 'Year to date';
+
+  @override
+  String get reportsPeriodLastYear => 'Last year';
+
+  @override
+  String get reportsPeriodAllTime => 'All time';
+
+  @override
+  String get reportsPeriodCustom => 'Custom';
+
+  @override
+  String reportsPeriodStartValue(String date) {
+    return 'Start: $date';
+  }
+
+  @override
+  String reportsPeriodEndValue(String date) {
+    return 'End: $date';
+  }
+
+  @override
+  String get reportsCompareTitle => 'Period comparison';
+
+  @override
+  String get reportsCompareMoM => 'MoM';
+
+  @override
+  String get reportsCompareYoY => 'YoY';
+
+  @override
+  String get reportsCompareMetric => 'Metric';
+
+  @override
+  String get reportsCompareCurrent => 'Current';
+
+  @override
+  String get reportsComparePrevious => 'Previous';
+
+  @override
+  String get reportsCompareChange => 'Change';
+
+  @override
+  String reportsCompareVsPeriod(String period) {
+    return 'vs $period';
+  }
+
+  @override
+  String get reportsCompareUndefined => '—';
+
+  @override
   String get screenLocked => 'Locked';
 
   @override

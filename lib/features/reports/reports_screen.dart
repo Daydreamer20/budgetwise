@@ -5,6 +5,8 @@ import 'package:budgetwise/features/reports/presentation/daily_spend_chart_card.
 import 'package:budgetwise/features/reports/presentation/donut_chart_card.dart';
 import 'package:budgetwise/features/reports/presentation/income_expense_bar_card.dart';
 import 'package:budgetwise/features/reports/presentation/net_worth_chart_card.dart';
+import 'package:budgetwise/features/reports/presentation/period_comparison_card.dart';
+import 'package:budgetwise/features/reports/presentation/report_period_picker.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,8 +15,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 ///
 /// Five charts, each fed a pre-aggregated view model from [ReportsDao]
 /// via Riverpod providers — no chart computes its own math. A currency
-/// selector switches every chart at once; charts show localized empty
-/// states when there is no data.
+/// selector switches every chart at once; the shared [ReportPeriodPicker]
+/// drives the report window (all chart providers re-run on change) and
+/// the [PeriodComparisonCard] compares the window against the previous
+/// window (MoM) or the same window last year (YoY). Charts show localized
+/// empty states when there is no data.
 class ReportsScreen extends ConsumerWidget {
   /// Creates the reports screen.
   const new({super.key});
@@ -27,6 +32,8 @@ class ReportsScreen extends ConsumerWidget {
       body: ListView(
         children: const [
           _CurrencySelector(),
+          ReportPeriodPicker(),
+          PeriodComparisonCard(),
           DonutChartCard(),
           IncomeExpenseBarCard(),
           DailySpendChartCard(),

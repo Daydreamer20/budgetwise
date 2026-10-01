@@ -886,6 +886,120 @@ abstract class AppLocalizations {
   /// **'Currency'**
   String get reportsCurrency;
 
+  /// Period picker preset: the current month-start-day month
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get reportsPeriodThisMonth;
+
+  /// Period picker preset: the previous month-start-day month
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get reportsPeriodLastMonth;
+
+  /// Period picker preset: the current plus two previous months
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 months'**
+  String get reportsPeriodLast3Months;
+
+  /// Period picker preset: the current plus five previous months
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 months'**
+  String get reportsPeriodLast6Months;
+
+  /// Period picker preset: January 1 through today
+  ///
+  /// In en, this message translates to:
+  /// **'Year to date'**
+  String get reportsPeriodYearToDate;
+
+  /// Period picker preset: the previous calendar year
+  ///
+  /// In en, this message translates to:
+  /// **'Last year'**
+  String get reportsPeriodLastYear;
+
+  /// Period picker preset: no date restriction
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get reportsPeriodAllTime;
+
+  /// Period picker preset: an explicit start/end date range
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get reportsPeriodCustom;
+
+  /// Custom-range start date button with the chosen date
+  ///
+  /// In en, this message translates to:
+  /// **'Start: {date}'**
+  String reportsPeriodStartValue(String date);
+
+  /// Custom-range end date button with the chosen date
+  ///
+  /// In en, this message translates to:
+  /// **'End: {date}'**
+  String reportsPeriodEndValue(String date);
+
+  /// Title of the period comparison card
+  ///
+  /// In en, this message translates to:
+  /// **'Period comparison'**
+  String get reportsCompareTitle;
+
+  /// Comparison mode: month-over-month (vs the previous equal-length window)
+  ///
+  /// In en, this message translates to:
+  /// **'MoM'**
+  String get reportsCompareMoM;
+
+  /// Comparison mode: year-over-year (vs the same window last year)
+  ///
+  /// In en, this message translates to:
+  /// **'YoY'**
+  String get reportsCompareYoY;
+
+  /// Header of the metric column in the comparison table
+  ///
+  /// In en, this message translates to:
+  /// **'Metric'**
+  String get reportsCompareMetric;
+
+  /// Header of the current-period column in the comparison table
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get reportsCompareCurrent;
+
+  /// Header of the comparison-window column in the comparison table
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get reportsComparePrevious;
+
+  /// Header of the change column in the comparison table
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get reportsCompareChange;
+
+  /// Subtitle of the comparison card naming the comparison window
+  ///
+  /// In en, this message translates to:
+  /// **'vs {period}'**
+  String reportsCompareVsPeriod(String period);
+
+  /// Placeholder when a percentage change cannot be computed (no previous-period value)
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get reportsCompareUndefined;
+
   /// Title of the lock-screen placeholder
   ///
   /// In en, this message translates to:
