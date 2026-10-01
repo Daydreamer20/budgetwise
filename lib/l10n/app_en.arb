@@ -2816,5 +2816,65 @@
   "importDuplicateSubtitle": "{date} · {type} · {reason}",
   "@importDuplicateSubtitle": {
     "description": "Duplicate row subtitle: date, transaction type, duplicate reason separated by middots"
+  },
+  "exportCsv": "Export as CSV",
+  "@exportCsv": {
+    "description": "Tooltip of the export button on the transactions screen; also the share sheet subject"
+  },
+  "exportStatement": "Export statement",
+  "@exportStatement": {
+    "description": "Tooltip of the statement export button in the account editor"
+  },
+  "exporting": "Exporting…",
+  "@exporting": {
+    "description": "Progress dialog message shown while an export generates"
+  },
+  "exportFailed": "Export failed. Please try again.",
+  "@exportFailed": {
+    "description": "SnackBar message when an export fails"
+  },
+  "stmtTitle": "Account statement",
+  "@stmtTitle": {
+    "description": "Title of the account statement PDF"
+  },
+  "stmtAccount": "Account",
+  "@stmtAccount": {
+    "description": "Account label in the statement PDF header"
+  },
+  "stmtCurrency": "Currency",
+  "@stmtCurrency": {
+    "description": "Currency label in the statement PDF header"
+  },
+  "stmtDate": "Date",
+  "@stmtDate": {
+    "description": "Date column header in the statement PDF table"
+  },
+  "stmtDescription": "Description",
+  "@stmtDescription": {
+    "description": "Description column header in the statement PDF table"
+  },
+  "stmtType": "Type",
+  "@stmtType": {
+    "description": "Type column header in the statement PDF table"
+  },
+  "stmtAmount": "Amount",
+  "@stmtAmount": {
+    "description": "Amount column header in the statement PDF table"
+  },
+  "stmtBalance": "Balance",
+  "@stmtBalance": {
+    "description": "Running-balance column header in the statement PDF table"
+  },
+  "stmtOpeningBalance": "Opening balance",
+  "@stmtOpeningBalance": {
+    "description": "Opening balance row label in the statement PDF"
+  },
+  "stmtClosingBalance": "Closing balance",
+  "@stmtClosingBalance": {
+    "description": "Closing balance row label in the statement PDF"
+  },
+  "stmtNoTransactions": "No transactions in this period.",
+  "@stmtNoTransactions": {
+    "description": "Message in the statement PDF when the period has no transactions"
   }
 }

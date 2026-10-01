@@ -87,22 +87,21 @@ class CategoriesDao extends DatabaseAccessor<AppDatabase>
     CategoryKind? kind,
     bool includeArchived = false,
   }) {
-    final query =
-        select(categories)
-          ..orderBy([
-            (c) => OrderingTerm.asc(c.sortOrder),
-            (c) => OrderingTerm.asc(c.name),
-          ])
-          ..where((c) {
-            Expression<bool> filter = const Constant(true);
-            if (kind != null) {
-              filter = filter & c.kind.equalsValue(kind);
-            }
-            if (!includeArchived) {
-              filter = filter & c.isArchived.equals(false);
-            }
-            return filter;
-          });
+    final query = select(categories)
+      ..orderBy([
+        (c) => OrderingTerm.asc(c.sortOrder),
+        (c) => OrderingTerm.asc(c.name),
+      ])
+      ..where((c) {
+        Expression<bool> filter = const Constant(true);
+        if (kind != null) {
+          filter = filter & c.kind.equalsValue(kind);
+        }
+        if (!includeArchived) {
+          filter = filter & c.isArchived.equals(false);
+        }
+        return filter;
+      });
     return query.get();
   }
 

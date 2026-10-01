@@ -61,7 +61,8 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -69,7 +70,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -81,17 +83,16 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en')
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   /// Title of the add-account sheet and FAB tooltip
   ///
@@ -3890,9 +3891,100 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date} · {type} · {reason}'**
   String importDuplicateSubtitle(Object date, Object reason, Object type);
+
+  /// Tooltip of the export button on the transactions screen; also the share sheet subject
+  ///
+  /// In en, this message translates to:
+  /// **'Export as CSV'**
+  String get exportCsv;
+
+  /// Tooltip of the statement export button in the account editor
+  ///
+  /// In en, this message translates to:
+  /// **'Export statement'**
+  String get exportStatement;
+
+  /// Progress dialog message shown while an export generates
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting…'**
+  String get exporting;
+
+  /// SnackBar message when an export fails
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed. Please try again.'**
+  String get exportFailed;
+
+  /// Title of the account statement PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Account statement'**
+  String get stmtTitle;
+
+  /// Account label in the statement PDF header
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get stmtAccount;
+
+  /// Currency label in the statement PDF header
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get stmtCurrency;
+
+  /// Date column header in the statement PDF table
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get stmtDate;
+
+  /// Description column header in the statement PDF table
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get stmtDescription;
+
+  /// Type column header in the statement PDF table
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get stmtType;
+
+  /// Amount column header in the statement PDF table
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get stmtAmount;
+
+  /// Running-balance column header in the statement PDF table
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get stmtBalance;
+
+  /// Opening balance row label in the statement PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get stmtOpeningBalance;
+
+  /// Closing balance row label in the statement PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Closing balance'**
+  String get stmtClosingBalance;
+
+  /// Message in the statement PDF when the period has no transactions
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions in this period.'**
+  String get stmtNoTransactions;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -3901,24 +3993,24 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
+    case 'en':
+      return AppLocalizationsEn();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

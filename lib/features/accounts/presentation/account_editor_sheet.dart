@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/accounts.dart';
 import 'package:budgetwise/core/money/currency.dart';
@@ -5,6 +7,7 @@ import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/accounts/presentation/account_format.dart';
+import 'package:budgetwise/features/import_export/presentation/statement_export.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
@@ -175,9 +178,28 @@ class _AccountEditorSheetState extends ConsumerState<AccountEditorSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                isEdit ? l10n.accountsEdit : l10n.accountsAdd,
-                style: Theme.of(context).textTheme.titleLarge,
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      isEdit ? l10n.accountsEdit : l10n.accountsAdd,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                  if (isEdit)
+                    IconButton(
+                      key: const Key('accountStatementExport'),
+                      icon: const Icon(Icons.receipt_long_outlined),
+                      tooltip: l10n.exportStatement,
+                      onPressed: () => unawaited(
+                        exportAccountStatement(
+                          context: context,
+                          ref: ref,
+                          accountId: widget.account!.id,
+                        ),
+                      ),
+                    ),
+                ],
               ),
               const SizedBox(height: AppSpacing.md),
               TextFormField(

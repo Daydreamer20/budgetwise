@@ -8,6 +8,7 @@ import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
+import 'package:budgetwise/features/import_export/presentation/transaction_export_button.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/features/transactions/data/transaction_list_providers.dart';
@@ -34,7 +35,10 @@ class TransactionsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final paged = ref.watch(pagedTransactionsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navTransactions)),
+      appBar: AppBar(
+        title: Text(l10n.navTransactions),
+        actions: const [TransactionExportButton()],
+      ),
       body: paged.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(l10n.txLoadFailed)),

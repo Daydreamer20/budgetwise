@@ -85,19 +85,18 @@ class AccountsDao extends DatabaseAccessor<AppDatabase>
   ///
   /// Archived accounts are excluded unless [includeArchived] is true.
   Future<List<Account>> getAccounts({bool includeArchived = false}) {
-    final query =
-        select(accounts)
-          ..orderBy([
-            (a) => OrderingTerm.asc(a.sortOrder),
-            (a) => OrderingTerm.asc(a.name),
-          ])
-          ..where((a) {
-            Expression<bool> filter = const Constant(true);
-            if (!includeArchived) {
-              filter = filter & a.isArchived.equals(false);
-            }
-            return filter;
-          });
+    final query = select(accounts)
+      ..orderBy([
+        (a) => OrderingTerm.asc(a.sortOrder),
+        (a) => OrderingTerm.asc(a.name),
+      ])
+      ..where((a) {
+        Expression<bool> filter = const Constant(true);
+        if (!includeArchived) {
+          filter = filter & a.isArchived.equals(false);
+        }
+        return filter;
+      });
     return query.get();
   }
 
