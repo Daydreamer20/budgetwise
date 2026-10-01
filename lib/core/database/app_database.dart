@@ -1,9 +1,11 @@
 import 'package:budgetwise/core/database/daos/accounts_dao.dart';
+import 'package:budgetwise/core/database/daos/budgets_dao.dart';
 import 'package:budgetwise/core/database/daos/categories_dao.dart';
 import 'package:budgetwise/core/database/daos/settings_dao.dart';
 import 'package:budgetwise/core/database/daos/transactions_dao.dart';
 import 'package:budgetwise/core/database/tables/accounts.dart';
 import 'package:budgetwise/core/database/tables/app_meta.dart';
+import 'package:budgetwise/core/database/tables/budgets.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/core/database/tables/settings.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
@@ -16,11 +18,20 @@ part 'app_database.g.dart';
 ///
 /// v1 schema: [AppMeta] + [Settings].
 /// v2 schema: + [Accounts], [Categories], [Transactions].
+/// v3 schema: + [Budgets], [BudgetCategories].
 /// Every schema change bumps [schemaVersion] and gets a tested [migration]
 /// step.
 @DriftDatabase(
-  tables: [AppMeta, Settings, Accounts, Categories, Transactions],
-  daos: [AccountsDao, CategoriesDao, TransactionsDao, SettingsDao],
+  tables: [
+    AppMeta,
+    Settings,
+    Accounts,
+    Categories,
+    Transactions,
+    Budgets,
+    BudgetCategories,
+  ],
+  daos: [AccountsDao, CategoriesDao, TransactionsDao, SettingsDao, BudgetsDao],
 )
 class AppDatabase extends _$AppDatabase {
   /// Creates the database on the given query executor.
@@ -36,7 +47,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration {
@@ -47,6 +58,10 @@ class AppDatabase extends _$AppDatabase {
           await m.createTable(accounts);
           await m.createTable(categories);
           await m.createTable(transactions);
+        }
+        if (from < 3) {
+          await m.createTable(budgets);
+          await m.createTable(budgetCategories);
         }
       },
     );
