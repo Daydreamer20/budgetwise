@@ -7,6 +7,7 @@ import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
+import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/features/transactions/data/transaction_list_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
 import 'package:budgetwise/features/transactions/domain/transaction_groups.dart';
@@ -133,6 +134,7 @@ class _MonthHeader extends ConsumerWidget {
     final localeTag = Localizations.localeOf(context).toLanguageTag();
     final periods = ref.watch(loadedMonthsProvider);
     final period = periods.first;
+    final monthStartDay = ref.watch(monthStartDayProvider).value ?? 1;
     final totals = ref.watch(currentMonthTotalsProvider);
     final notifier = ref.read(loadedMonthsProvider.notifier);
     final canGoNext = !period.contains(DateTime.now());
@@ -151,8 +153,9 @@ class _MonthHeader extends ConsumerWidget {
                   key: const Key('monthPrevious'),
                   tooltip: l10n.txPreviousMonth,
                   icon: const Icon(Icons.chevron_left),
-                  onPressed: () =>
-                      notifier.showMonth(previousMonthlyPeriod(period)),
+                  onPressed: () => notifier.showMonth(
+                    previousMonthlyPeriod(period, monthStartDay: monthStartDay),
+                  ),
                 ),
                 Text(
                   key: const Key('monthLabel'),
@@ -164,7 +167,12 @@ class _MonthHeader extends ConsumerWidget {
                   tooltip: l10n.txNextMonth,
                   icon: const Icon(Icons.chevron_right),
                   onPressed: canGoNext
-                      ? () => notifier.showMonth(nextMonthlyPeriod(period))
+                      ? () => notifier.showMonth(
+                          nextMonthlyPeriod(
+                            period,
+                            monthStartDay: monthStartDay,
+                          ),
+                        )
                       : null,
                 ),
               ],

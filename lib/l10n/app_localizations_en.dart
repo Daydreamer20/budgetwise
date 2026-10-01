@@ -135,9 +135,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get screenLocked => 'Locked';
 
   @override
-  String get screenOnboarding => 'Onboarding';
-
-  @override
   String get dashRecentTitle => 'Recent transactions';
 
   @override
@@ -351,4 +348,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String txTransferAccounts(String from, String to) {
     return '$from → $to';
   }
+
+  @override
+  String get setupTitle => 'Set up BudgetWise';
+
+  @override
+  String setupStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get setupBack => 'Back';
+
+  @override
+  String get setupContinue => 'Continue';
+
+  @override
+  String get setupGetStarted => 'Get started';
+
+  @override
+  String get setupCurrencyTitle => 'Choose your currency';
+
+  @override
+  String get setupCurrencyBody =>
+      'This becomes the default currency for new accounts.';
+
+  @override
+  String get setupCurrencySearch => 'Search currencies';
+
+  @override
+  String get setupMonthDayTitle => 'When does your month start?';
+
+  @override
+  String get setupMonthDayBody =>
+      'Reports and the dashboard group your transactions by this month definition.';
+
+  @override
+  String setupMonthDaySummary(int day) {
+    return 'Months start on day $day.';
+  }
+
+  @override
+  String get setupAccountTitle => 'Create your first account';
+
+  @override
+  String get setupAccountBody => 'You can add more accounts any time.';
+
+  @override
+  String get setupAccountCurrency => 'Currency';
+
+  @override
+  String get setupPackTitle => 'Choose your categories';
+
+  @override
+  String get setupPackBody =>
+      'Categories organize your transactions. Start with the standard set or a blank slate.';
+
+  @override
+  String get setupPackStandard => 'Standard pack';
+
+  @override
+  String get setupPackStandardBody =>
+      '16 expense groups with subcategories and 7 income categories, ready to use.';
+
+  @override
+  String get setupPackEmpty => 'Start empty';
+
+  @override
+  String get setupPackEmptyBody => 'Add your own categories later.';
 }

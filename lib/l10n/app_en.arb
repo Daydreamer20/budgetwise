@@ -123,9 +123,6 @@
   "@screenLocked": {
     "description": "Title of the lock-screen placeholder"
   },
-  "@screenOnboarding": {
-    "description": "Title of the onboarding placeholder screen"
-  },
   "accountsAdd": "Add account",
   "accountsArchive": "Archive",
   "accountsArchived": "Archived",
@@ -167,7 +164,6 @@
   "navTransactions": "Transactions",
   "placeholderComingSoon": "Coming in a later phase.",
   "screenLocked": "Locked",
-  "screenOnboarding": "Onboarding",
   "dashRecentTitle": "Recent transactions",
   "@dashRecentTitle": {
     "description": "Dashboard section title for the latest transactions"
@@ -467,5 +463,101 @@
         "example": "Savings"
       }
     }
+  },
+  "setupTitle": "Set up BudgetWise",
+  "@setupTitle": {
+    "description": "Title of the first-launch setup wizard"
+  },
+  "setupStepOf": "Step {current} of {total}",
+  "@setupStepOf": {
+    "description": "Wizard progress label",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "setupBack": "Back",
+  "@setupBack": {
+    "description": "Button returning to the previous wizard step"
+  },
+  "setupContinue": "Continue",
+  "@setupContinue": {
+    "description": "Button advancing to the next wizard step"
+  },
+  "setupGetStarted": "Get started",
+  "@setupGetStarted": {
+    "description": "Button completing the setup wizard"
+  },
+  "setupCurrencyTitle": "Choose your currency",
+  "@setupCurrencyTitle": {
+    "description": "First wizard step title"
+  },
+  "setupCurrencyBody": "This becomes the default currency for new accounts.",
+  "@setupCurrencyBody": {
+    "description": "First wizard step explanation"
+  },
+  "setupCurrencySearch": "Search currencies",
+  "@setupCurrencySearch": {
+    "description": "Hint text for the currency search field"
+  },
+  "setupMonthDayTitle": "When does your month start?",
+  "@setupMonthDayTitle": {
+    "description": "Second wizard step title"
+  },
+  "setupMonthDayBody": "Reports and the dashboard group your transactions by this month definition.",
+  "@setupMonthDayBody": {
+    "description": "Second wizard step explanation"
+  },
+  "setupMonthDaySummary": "Months start on day {day}.",
+  "@setupMonthDaySummary": {
+    "description": "Summary of the chosen month-start day",
+    "placeholders": {
+      "day": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "setupAccountTitle": "Create your first account",
+  "@setupAccountTitle": {
+    "description": "Third wizard step title"
+  },
+  "setupAccountBody": "You can add more accounts any time.",
+  "@setupAccountBody": {
+    "description": "Third wizard step explanation"
+  },
+  "setupAccountCurrency": "Currency",
+  "@setupAccountCurrency": {
+    "description": "Label for the read-only account currency in the wizard"
+  },
+  "setupPackTitle": "Choose your categories",
+  "@setupPackTitle": {
+    "description": "Fourth wizard step title"
+  },
+  "setupPackBody": "Categories organize your transactions. Start with the standard set or a blank slate.",
+  "@setupPackBody": {
+    "description": "Fourth wizard step explanation"
+  },
+  "setupPackStandard": "Standard pack",
+  "@setupPackStandard": {
+    "description": "Option to seed the default category pack"
+  },
+  "setupPackStandardBody": "16 expense groups with subcategories and 7 income categories, ready to use.",
+  "@setupPackStandardBody": {
+    "description": "Description of the standard category pack option"
+  },
+  "setupPackEmpty": "Start empty",
+  "@setupPackEmpty": {
+    "description": "Option to skip category seeding"
+  },
+  "setupPackEmptyBody": "Add your own categories later.",
+  "@setupPackEmptyBody": {
+    "description": "Description of the start-empty option"
   }
 }

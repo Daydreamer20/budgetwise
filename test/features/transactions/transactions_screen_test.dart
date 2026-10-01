@@ -3,6 +3,8 @@ import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/core/database/tables/accounts.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
+import 'package:budgetwise/core/money/money.dart';
+import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/features/transactions/presentation/quick_add_sheet.dart';
 import 'package:budgetwise/features/transactions/presentation/transaction_detail_sheet.dart';
@@ -116,22 +118,38 @@ String _totalText(WidgetTester tester, String kind) {
   return tester.widget<Text>(texts.at(1)).data!;
 }
 
+/// Formats [minor] USD for display assertions (test locale is en_US).
+String _fmt(int minor) => formatMoney(
+  Money(minorUnits: minor, currencyCode: 'USD'),
+  locale: 'en_US',
+);
+
 void main() {
   group('TransactionsScreen', () {
     testWidgets('shows day groups and month totals', (tester) async {
       final (db, _) = await _pumpScreen(tester);
       try {
+        // On the 1st of the month, "yesterday" falls in the previous
+        // period and is not on the current page.
+        final page = monthlyPeriod(dateOnly(DateTime.now()));
+        final hasYesterday = page.contains(dayBefore(dateOnly(DateTime.now())));
+
         // Day grouping headers.
         expect(find.text('Today'), findsOneWidget);
-        expect(find.text('Yesterday'), findsOneWidget);
+        expect(
+          find.text('Yesterday'),
+          hasYesterday ? findsOneWidget : findsNothing,
+        );
         // Current-month label.
         expect(find.text(_monthLabel(DateTime.now())), findsOneWidget);
 
-        // Month totals: income $50.00, expenses $30.00, net $20.00.
+        // Month totals: income $50.00, expenses $10.00 (+$20.00 yesterday
+        // when it is on this page), net the difference.
         // (The previous month's $70.00 expense is not in this month.)
+        final expensesMinor = 1000 + (hasYesterday ? 2000 : 0);
         expect(_totalText(tester, 'income'), r'$50.00');
-        expect(_totalText(tester, 'expenses'), r'$30.00');
-        expect(_totalText(tester, 'net'), r'$20.00');
+        expect(_totalText(tester, 'expenses'), _fmt(expensesMinor));
+        expect(_totalText(tester, 'net'), _fmt(5000 - expensesMinor));
 
         // The older transaction is not loaded yet.
         expect(find.byKey(const Key('loadOlderButton')), findsOneWidget);
@@ -221,10 +239,15 @@ void main() {
         expect(find.text(_monthLabel(prevStart)), findsOneWidget);
         // Only the previous month's transaction is visible now.
         expect(find.text('Today'), findsNothing);
-        expect(find.text(r'$70.00'), findsOneWidget);
+        // On the 1st of the month the seeded "yesterday" transaction also
+        // lands in the previous period.
+        final prevPeriod = previousMonthlyPeriod(monthlyPeriod(today));
+        final prevExpensesMinor =
+            7000 + (prevPeriod.contains(dayBefore(today)) ? 2000 : 0);
+        expect(find.text(_fmt(prevExpensesMinor)), findsOneWidget);
         expect(_totalText(tester, 'income'), r'$0.00');
-        expect(_totalText(tester, 'expenses'), r'$70.00');
-        expect(_totalText(tester, 'net'), r'-$70.00');
+        expect(_totalText(tester, 'expenses'), _fmt(prevExpensesMinor));
+        expect(_totalText(tester, 'net'), _fmt(-prevExpensesMinor));
       } finally {
         await _closeDatabase(tester, db);
       }

@@ -340,12 +340,6 @@ abstract class AppLocalizations {
   /// **'Locked'**
   String get screenLocked;
 
-  /// Title of the onboarding placeholder screen
-  ///
-  /// In en, this message translates to:
-  /// **'Onboarding'**
-  String get screenOnboarding;
-
   /// Dashboard section title for the latest transactions
   ///
   /// In en, this message translates to:
@@ -747,6 +741,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{from} → {to}'**
   String txTransferAccounts(String from, String to);
+
+  /// Title of the first-launch setup wizard
+  ///
+  /// In en, this message translates to:
+  /// **'Set up BudgetWise'**
+  String get setupTitle;
+
+  /// Wizard progress label
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String setupStepOf(int current, int total);
+
+  /// Button returning to the previous wizard step
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get setupBack;
+
+  /// Button advancing to the next wizard step
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get setupContinue;
+
+  /// Button completing the setup wizard
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get setupGetStarted;
+
+  /// First wizard step title
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your currency'**
+  String get setupCurrencyTitle;
+
+  /// First wizard step explanation
+  ///
+  /// In en, this message translates to:
+  /// **'This becomes the default currency for new accounts.'**
+  String get setupCurrencyBody;
+
+  /// Hint text for the currency search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search currencies'**
+  String get setupCurrencySearch;
+
+  /// Second wizard step title
+  ///
+  /// In en, this message translates to:
+  /// **'When does your month start?'**
+  String get setupMonthDayTitle;
+
+  /// Second wizard step explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Reports and the dashboard group your transactions by this month definition.'**
+  String get setupMonthDayBody;
+
+  /// Summary of the chosen month-start day
+  ///
+  /// In en, this message translates to:
+  /// **'Months start on day {day}.'**
+  String setupMonthDaySummary(int day);
+
+  /// Third wizard step title
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first account'**
+  String get setupAccountTitle;
+
+  /// Third wizard step explanation
+  ///
+  /// In en, this message translates to:
+  /// **'You can add more accounts any time.'**
+  String get setupAccountBody;
+
+  /// Label for the read-only account currency in the wizard
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get setupAccountCurrency;
+
+  /// Fourth wizard step title
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your categories'**
+  String get setupPackTitle;
+
+  /// Fourth wizard step explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Categories organize your transactions. Start with the standard set or a blank slate.'**
+  String get setupPackBody;
+
+  /// Option to seed the default category pack
+  ///
+  /// In en, this message translates to:
+  /// **'Standard pack'**
+  String get setupPackStandard;
+
+  /// Description of the standard category pack option
+  ///
+  /// In en, this message translates to:
+  /// **'16 expense groups with subcategories and 7 income categories, ready to use.'**
+  String get setupPackStandardBody;
+
+  /// Option to skip category seeding
+  ///
+  /// In en, this message translates to:
+  /// **'Start empty'**
+  String get setupPackEmpty;
+
+  /// Description of the start-empty option
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own categories later.'**
+  String get setupPackEmptyBody;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 import 'package:budgetwise/core/database/daos/accounts_dao.dart';
 import 'package:budgetwise/core/database/daos/categories_dao.dart';
+import 'package:budgetwise/core/database/daos/settings_dao.dart';
 import 'package:budgetwise/core/database/daos/transactions_dao.dart';
 import 'package:budgetwise/core/database/tables/accounts.dart';
 import 'package:budgetwise/core/database/tables/app_meta.dart';
@@ -19,7 +20,7 @@ part 'app_database.g.dart';
 /// step.
 @DriftDatabase(
   tables: [AppMeta, Settings, Accounts, Categories, Transactions],
-  daos: [AccountsDao, CategoriesDao, TransactionsDao],
+  daos: [AccountsDao, CategoriesDao, TransactionsDao, SettingsDao],
 )
 class AppDatabase extends _$AppDatabase {
   /// Creates the database on the given query executor.

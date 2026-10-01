@@ -1,16 +1,20 @@
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
+import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/features/transactions/domain/transaction_groups.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Number of transactions shown in the dashboard "recent" section.
 const int recentTransactionLimit = 5;
 
-/// The current calendar month period (month-start-day setting from the
-/// Task 8 setup wizard is not wired yet; defaults to the 1st).
+/// The current reporting period, honoring the month-start-day setting from
+/// the setup wizard (defaults to calendar months).
 final Provider<DatePeriod> currentPeriodProvider = Provider<DatePeriod>(
-  (ref) => monthlyPeriod(DateTime.now()),
+  (ref) => monthlyPeriod(
+    DateTime.now(),
+    monthStartDay: ref.watch(monthStartDayProvider).value ?? 1,
+  ),
 );
 
 /// Live transactions in the current period, newest first.

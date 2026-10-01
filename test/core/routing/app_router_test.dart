@@ -1,6 +1,9 @@
 import 'package:budgetwise/app.dart';
 import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/core/routing/app_router.dart';
+import 'package:budgetwise/features/setup/data/setup_providers.dart';
+import 'package:budgetwise/features/setup/data/setup_settings.dart';
+import 'package:budgetwise/features/setup/presentation/setup_wizard_screen.dart';
 import 'package:budgetwise/features/transactions/presentation/quick_add_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,12 +13,13 @@ import '../database/test_database.dart';
 
 /// Pumps the full app inside a [ProviderScope] with an in-memory database.
 ///
-/// Every tab is DB-backed now, so the real database (path_provider) must be
-/// overridden — without it the streams never resolve and pumpAndSettle
-/// times out.
+/// The setup wizard is marked complete on the fixture database so the
+/// router lands on the dashboard; the wizard flow itself is covered in
+/// `test/features/setup/`.
 Future<void> pumpApp(WidgetTester tester) async {
   final db = openTestDatabase();
   try {
+    await SetupSettings(db.settingsDao).setSetupComplete();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [appDatabaseProvider.overrideWithValue(db)],
@@ -43,6 +47,7 @@ void main() {
       // one like the quick-add test does.
       final db = openTestDatabase();
       try {
+        await SetupSettings(db.settingsDao).setSetupComplete();
         await tester.pumpWidget(
           ProviderScope(
             overrides: [appDatabaseProvider.overrideWithValue(db)],
@@ -76,6 +81,7 @@ void main() {
     testWidgets('center + opens the quick-add sheet modally', (tester) async {
       // The real sheet needs a database; use an in-memory one.
       final db = openTestDatabase();
+      await SetupSettings(db.settingsDao).setSetupComplete();
       await tester.pumpWidget(
         ProviderScope(
           overrides: [appDatabaseProvider.overrideWithValue(db)],
@@ -101,32 +107,73 @@ void main() {
       await db.close();
     });
 
-    testWidgets('redirects to onboarding when it is incomplete', (
+    testWidgets('redirects to the setup wizard when it is incomplete', (
       tester,
     ) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [onboardingCompleteProvider.overrideWithValue(false)],
-          child: const BudgetWiseApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
+      final db = openTestDatabase();
+      try {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              appDatabaseProvider.overrideWithValue(db),
+              setupCompleteProvider.overrideWith((ref) => Stream.value(false)),
+            ],
+            child: const BudgetWiseApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('Onboarding'), findsWidgets);
-      expect(find.text('Dashboard'), findsNothing);
+        expect(find.byType(SetupWizardScreen), findsOneWidget);
+        expect(find.text('Dashboard'), findsNothing);
+      } finally {
+        await tester.pumpWidget(Container());
+        await tester.pump(const Duration(milliseconds: 10));
+        await db.close();
+      }
+    });
+
+    testWidgets('shows the setup wizard on a fresh database', (tester) async {
+      // No fixture writes: setupCompleted is unset, so the router must
+      // land on the wizard.
+      final db = openTestDatabase();
+      try {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [appDatabaseProvider.overrideWithValue(db)],
+            child: const BudgetWiseApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SetupWizardScreen), findsOneWidget);
+      } finally {
+        await tester.pumpWidget(Container());
+        await tester.pump(const Duration(milliseconds: 10));
+        await db.close();
+      }
     });
 
     testWidgets('redirects to the lock screen when locked', (tester) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [appLockedProvider.overrideWithValue(true)],
-          child: const BudgetWiseApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
+      final db = openTestDatabase();
+      try {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              appDatabaseProvider.overrideWithValue(db),
+              appLockedProvider.overrideWithValue(true),
+            ],
+            child: const BudgetWiseApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('Locked'), findsWidgets);
-      expect(find.text('Dashboard'), findsNothing);
+        expect(find.text('Locked'), findsWidgets);
+        expect(find.text('Dashboard'), findsNothing);
+      } finally {
+        await tester.pumpWidget(Container());
+        await tester.pump(const Duration(milliseconds: 10));
+        await db.close();
+      }
     });
 
     test('branch/destination index mapping is consistent', () {

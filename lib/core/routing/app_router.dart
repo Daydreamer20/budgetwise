@@ -4,9 +4,10 @@ import 'package:budgetwise/features/accounts/presentation/accounts_screen.dart';
 import 'package:budgetwise/features/accounts/presentation/archived_accounts_screen.dart';
 import 'package:budgetwise/features/budgets/budgets_screen.dart';
 import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
-import 'package:budgetwise/features/onboarding/onboarding_screen.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/security/lock_screen.dart';
+import 'package:budgetwise/features/setup/data/setup_providers.dart';
+import 'package:budgetwise/features/setup/presentation/setup_wizard_screen.dart';
 import 'package:budgetwise/features/transactions/presentation/quick_add_sheet.dart';
 import 'package:budgetwise/features/transactions/transactions_screen.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
@@ -14,37 +15,61 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// Whether the onboarding flow is complete.
-///
-/// Stubbed to `true` so the placeholder tabs stay reachable in Phase 0.
-/// The real implementation lands in Phase 7.
-final onboardingCompleteProvider = Provider<bool>((ref) => true);
-
 /// Whether the app is currently locked.
 ///
 /// Stubbed to `false` in Phase 0. The real PIN/biometric lock lands in
 /// Phase 8.
 final appLockedProvider = Provider<bool>((ref) => false);
 
+/// Notifies the router when the setup-complete status changes so the
+/// redirect re-evaluates — e.g. right after the wizard finishes and the
+/// user must land on the dashboard.
+class _SetupStatusRefresh extends ChangeNotifier {
+  new(Ref ref) {
+    _subscription = ref.listen<AsyncValue<bool>>(
+      setupCompleteProvider,
+      (_, _) => notifyListeners(),
+    );
+  }
+
+  late final ProviderSubscription<AsyncValue<bool>> _subscription;
+
+  @override
+  void dispose() {
+    _subscription.close();
+    super.dispose();
+  }
+}
+
 /// The app's [GoRouter], exposed via Riverpod.
 ///
 /// Shell: 4 bottom-nav branches (Dashboard, Transactions, Budgets, Reports)
 /// plus a center ＋ destination that opens the quick-add sheet modally.
-/// The redirect hook stubs the lock/onboarding gating.
+/// The redirect hook gates on the persisted setup flag (first-launch
+/// wizard) and the app lock.
 final appRouterProvider = Provider<GoRouter>((ref) {
+  final refresh = _SetupStatusRefresh(ref);
+  ref.onDispose(refresh.dispose);
   return GoRouter(
     initialLocation: '/',
+    refreshListenable: refresh,
     redirect: (context, state) {
       final container = ProviderScope.containerOf(context);
-      final onboardingComplete = container.read(onboardingCompleteProvider);
+      final setupStatus = container.read(setupCompleteProvider);
       final locked = container.read(appLockedProvider);
       final location = state.matchedLocation;
 
-      if (!onboardingComplete && location != '/onboarding') {
-        return '/onboarding';
-      }
-      if (onboardingComplete && location == '/onboarding') {
-        return '/';
+      // While the setup flag is still loading there is nothing to
+      // redirect on yet; the refresh listenable re-runs this once the
+      // database answers.
+      final onboardingComplete = setupStatus.value;
+      if (onboardingComplete != null) {
+        if (!onboardingComplete && location != '/onboarding') {
+          return '/onboarding';
+        }
+        if (onboardingComplete && location == '/onboarding') {
+          return '/';
+        }
       }
       if (locked && location != '/lock') {
         return '/lock';
@@ -57,7 +82,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: '/onboarding',
-        builder: (context, state) => const OnboardingScreen(),
+        builder: (context, state) => const SetupWizardScreen(),
       ),
       GoRoute(path: '/lock', builder: (context, state) => const LockScreen()),
       StatefulShellRoute.indexedStack(
