@@ -68,6 +68,14 @@ Add a key to the ARB, use it via `AppLocalizations.of(context)!`, and the
 `no hardcoded user-facing strings` test in `test/l10n/` will fail CI if a
 literal `Text('...')` or `label: '...'` slips into `lib/`.
 
+## Golden tests
+
+`test/goldens/` holds pixel-comparison tests for the dashboard, budgets,
+and reports screens (phone/tablet × light/dark). Fonts and the clock are
+pinned so they pass identically on CI Linux and developer machines; see
+`test/goldens/README.md` for the stability design and how to regenerate
+with `flutter test --update-goldens` after intentional UI changes.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on every push to `main` and every pull request:
