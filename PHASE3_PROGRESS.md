@@ -11,4 +11,6 @@ Coordinated sequentially, one worker per task. Remote HEAD at start: `b581b95` (
 | 5. Calendar screen with heatmap | done | `3f7eddd` | 543/543 |
 | 6. PDF + CSV export | done | `8eda01d` | 568/568 |
 | 7. Privacy-mode (MoneyText everywhere) | done | `6cea801` | 580/580 |
-| 8. Golden tests | in progress | — | — |
+| 8. Golden tests | done | `c978e77` | 596/596 |
+
+**Phase 3 complete** (2026-10-01): all 8 tasks committed locally, 596/596 tests green, analyzer clean, format clean. Not pushed — remote HEAD still `b581b95`; push is Hekki's call. Human review gate per PLAN.md: install on a device, use for real expenses including reports/calendar/exports.
