@@ -307,7 +307,7 @@ abstract class AppLocalizations {
   /// Subtitle shown when there are no budgets
   ///
   /// In en, this message translates to:
-  /// **'Create a budget to track your spending against a monthly, weekly, or custom period.'**
+  /// **'Create a budget to track your spending against a monthly, weekly, or one-time period.'**
   String get budgetEmptyBody;
 
   /// FAB tooltip and title of the add-budget sheet
@@ -454,11 +454,11 @@ abstract class AppLocalizations {
   /// **'Weekly'**
   String get budgetPeriodWeekly;
 
-  /// Period type label: custom
+  /// Period type label: one-time (custom date range)
   ///
   /// In en, this message translates to:
-  /// **'Custom'**
-  String get budgetPeriodCustom;
+  /// **'One-time'**
+  String get budgetPeriodOneTime;
 
   /// Label of the budget start-date row
   ///
@@ -484,11 +484,35 @@ abstract class AppLocalizations {
   /// **'End date'**
   String get budgetEndDate;
 
-  /// Validation error when the end date precedes the start date
+  /// Validation error when the end date is not after the start date
   ///
   /// In en, this message translates to:
-  /// **'The end date must not be before the start date.'**
+  /// **'The end date must be after the start date.'**
   String get budgetEndBeforeStart;
+
+  /// List/detail label for a one-time budget with its date range
+  ///
+  /// In en, this message translates to:
+  /// **'One-time · {range}'**
+  String budgetOneTimeRange(Object range);
+
+  /// Helper explaining the one-time budget start date
+  ///
+  /// In en, this message translates to:
+  /// **'Covers this explicit date range only.'**
+  String get budgetOneTimeAnchorHint;
+
+  /// Menu action opening the editor prefilled from a one-time budget
+  ///
+  /// In en, this message translates to:
+  /// **'Use as template'**
+  String get budgetUseAsTemplate;
+
+  /// Message when copying is blocked by an existing next-period budget
+  ///
+  /// In en, this message translates to:
+  /// **'A budget for the next period already exists'**
+  String get budgetCopyAlreadyExists;
 
   /// Label of the month-start-day stepper
   ///

@@ -5,6 +5,7 @@ import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/utils/periods.dart';
+import 'package:budgetwise/features/budgets/data/budget_service.dart';
 import 'package:budgetwise/features/budgets/data/budget_spend.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/budgets/domain/budget_progress.dart';
@@ -66,19 +67,45 @@ class BudgetDetailScreen extends ConsumerWidget {
     if (context.mounted) Navigator.of(context).pop();
   }
 
+  /// Copies the budget to the next period, unless that copy already
+  /// exists — then a localized message explains the block (duplicate
+  /// recurring budgets for one period are almost always accidental).
   Future<void> _copyNextPeriod(
     BuildContext context,
     WidgetRef ref,
     BudgetView view,
   ) async {
     final l10n = AppLocalizations.of(context)!;
-    final newId = await ref
-        .read(budgetServiceProvider)
-        .copyLastPeriod(view.budget.id);
+    final service = ref.read(budgetServiceProvider);
+    if (await service.nextPeriodCopyExists(view.budget.id)) {
+      if (!context.mounted) return;
+      // Dismiss any current snackbar so the message shows immediately
+      // (showSnackBar would otherwise queue behind it).
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.budgetCopyAlreadyExists)));
+      return;
+    }
+    final newId = await service.copyLastPeriod(view.budget.id);
     if (!context.mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(l10n.budgetCopied)));
     context.pushReplacement('/budgets/$newId');
+  }
+
+  /// Opens the editor prefilled from this one-time budget so the user can
+  /// adjust dates/amount and save a new budget (the template flow).
+  void _useAsTemplate(BuildContext context, BudgetView view) {
+    final template = BudgetDraft.fromBudget(view.budget, [
+      for (final entry in view.allocations) entry.allocation,
+    ]);
+    unawaited(
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: (_) => BudgetEditorSheet(template: template),
+      ),
+    );
   }
 
   Future<void> _toggleArchived(
@@ -130,6 +157,8 @@ class BudgetDetailScreen extends ConsumerWidget {
               switch (action) {
                 case 'copy':
                   unawaited(_copyNextPeriod(context, ref, view));
+                case 'template':
+                  _useAsTemplate(context, view);
                 case 'archive':
                   unawaited(_toggleArchived(context, ref, view));
                 case 'delete':
@@ -137,9 +166,22 @@ class BudgetDetailScreen extends ConsumerWidget {
               }
             },
             itemBuilder: (context) {
-              final archived = viewAsync.value?.budget.isArchived ?? false;
+              final budget = viewAsync.value?.budget;
+              final archived = budget?.isArchived ?? false;
+              // One-time budgets don't recur: they offer "Use as template"
+              // instead of "copy to next period".
+              final isOneTime = budget?.periodType == BudgetPeriodType.custom;
               return [
-                PopupMenuItem(value: 'copy', child: Text(l10n.budgetCopyNext)),
+                if (isOneTime)
+                  PopupMenuItem(
+                    value: 'template',
+                    child: Text(l10n.budgetUseAsTemplate),
+                  )
+                else
+                  PopupMenuItem(
+                    value: 'copy',
+                    child: Text(l10n.budgetCopyNext),
+                  ),
                 PopupMenuItem(
                   value: 'archive',
                   child: Text(
@@ -265,7 +307,7 @@ class _ProgressHeader extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              budgetPeriodLabel(
+              budgetPeriodHeaderLabel(
                 DatePeriod(
                   start: progress.periodStart,
                   end: progress.periodEnd,

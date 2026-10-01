@@ -197,8 +197,8 @@
   "@budgetPeriodWeekly": {
     "description": "Period type label: weekly"
   },
-  "@budgetPeriodCustom": {
-    "description": "Period type label: custom"
+  "@budgetPeriodOneTime": {
+    "description": "Period type label: one-time (custom date range)"
   },
   "@budgetStartDate": {
     "description": "Label of the budget start-date row"
@@ -213,7 +213,19 @@
     "description": "Label of the custom budget end-date row"
   },
   "@budgetEndBeforeStart": {
-    "description": "Validation error when the end date precedes the start date"
+    "description": "Validation error when the end date is not after the start date"
+  },
+  "@budgetOneTimeRange": {
+    "description": "List/detail label for a one-time budget with its date range"
+  },
+  "@budgetOneTimeAnchorHint": {
+    "description": "Helper explaining the one-time budget start date"
+  },
+  "@budgetUseAsTemplate": {
+    "description": "Menu action opening the editor prefilled from a one-time budget"
+  },
+  "@budgetCopyAlreadyExists": {
+    "description": "Message when copying is blocked by an existing next-period budget"
   },
   "@budgetMonthStartDay": {
     "description": "Label of the month-start-day stepper"
@@ -382,7 +394,7 @@
   "accountsUnarchive": "Unarchive",
   "budgetTitle": "Budgets",
   "budgetEmptyTitle": "No budgets yet",
-  "budgetEmptyBody": "Create a budget to track your spending against a monthly, weekly, or custom period.",
+  "budgetEmptyBody": "Create a budget to track your spending against a monthly, weekly, or one-time period.",
   "budgetAdd": "New budget",
   "budgetEdit": "Edit budget",
   "budgetLoadError": "Couldn't load budgets",
@@ -432,12 +444,16 @@
   "budgetPeriod": "Period",
   "budgetPeriodMonthly": "Monthly",
   "budgetPeriodWeekly": "Weekly",
-  "budgetPeriodCustom": "Custom",
+  "budgetPeriodOneTime": "One-time",
   "budgetStartDate": "Start date",
   "budgetMonthlyAnchorHint": "Covers the whole month containing this date.",
   "budgetWeeklyAnchorHint": "Covers 7 days starting on this date.",
   "budgetEndDate": "End date",
-  "budgetEndBeforeStart": "The end date must not be before the start date.",
+  "budgetEndBeforeStart": "The end date must be after the start date.",
+  "budgetOneTimeRange": "One-time · {range}",
+  "budgetOneTimeAnchorHint": "Covers this explicit date range only.",
+  "budgetUseAsTemplate": "Use as template",
+  "budgetCopyAlreadyExists": "A budget for the next period already exists",
   "budgetMonthStartDay": "Month starts on day",
   "budgetUseGlobalMonthDay": "Use the global month-start day",
   "budgetScope": "Covers",

@@ -32,17 +32,28 @@ class _AllocationRow {
 
 /// Add/edit sheet for one budget.
 ///
-/// Add mode ([view] null): blank form with sane defaults (monthly period
-/// anchored today, overall scope, default currency). Edit mode: prefilled
-/// from [view]. All writes go through [BudgetService] (validated, one DB
-/// transaction); service rejections surface as [AppLocalizations]
-/// `budgetSaveFailed`.
+/// Add mode ([view] and [template] null): blank form with sane defaults
+/// (monthly period anchored today, overall scope, default currency).
+/// Edit mode ([view] set): prefilled from [view]. Template mode
+/// ([template] set): add mode prefilled from a [BudgetDraft] — the
+/// "Use as template" flow for one-time budgets. All writes go through
+/// [BudgetService] (validated, one DB transaction); service rejections
+/// surface as [AppLocalizations] `budgetSaveFailed`.
 class BudgetEditorSheet extends ConsumerStatefulWidget {
   /// Creates the sheet; null [view] means add mode.
-  const new({this.view, super.key});
+  ///
+  /// [view] and [template] are mutually exclusive.
+  const new({this.view, this.template, super.key})
+    : assert(
+        view == null || template == null,
+        'view and template are exclusive',
+      );
 
   /// The budget being edited with its allocations, or null when adding.
   final BudgetView? view;
+
+  /// A draft to prefill the add form with, or null for a blank form.
+  final BudgetDraft? template;
 
   @override
   ConsumerState<BudgetEditorSheet> createState() => _BudgetEditorSheetState();
@@ -68,44 +79,66 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
   @override
   void initState() {
     super.initState();
+    // Template mode prefills from the draft; edit mode from the view;
+    // add mode starts blank.
+    final template = widget.template;
     final budget = widget.view?.budget;
-    _nameController = TextEditingController(text: budget?.name ?? '');
+    _currencyCode = template?.currencyCode ?? budget?.currencyCode ?? 'USD';
+    final digits = Currencies.of(_currencyCode)?.fractionDigits ?? 2;
+    _nameController = TextEditingController(
+      text: template?.name ?? budget?.name ?? '',
+    );
+    final amountMinor = template?.amountMinor ?? budget?.amountMinor;
     _amountController = TextEditingController(
-      text: budget == null
-          ? ''
-          : formatMinorUnits(
-              budget.amountMinor,
-              Currencies.of(budget.currencyCode)?.fractionDigits ?? 2,
-            ),
+      text: amountMinor == null ? '' : formatMinorUnits(amountMinor, digits),
     );
     _thresholdController = TextEditingController(
-      text: _firstThreshold(budget?.alertThresholdsJson),
+      text: _firstThreshold(
+        template?.alertThresholds,
+        budget?.alertThresholdsJson,
+      ),
     );
-    _currencyCode = budget?.currencyCode ?? 'USD';
-    _periodType = budget?.periodType ?? BudgetPeriodType.monthly;
-    _anchorDate = budget == null
+    _periodType =
+        template?.periodType ?? budget?.periodType ?? BudgetPeriodType.monthly;
+    _anchorDate = template != null
+        ? dateOnly(template.anchorStartDate)
+        : budget == null
         ? dateOnly(DateTime.now())
         : dateOnly(budget.anchorStartDate);
-    _customEndDate = budget?.customEndDate == null
+    final templateEnd = template?.customEndDate;
+    _customEndDate = template != null
+        ? (templateEnd == null ? null : dateOnly(templateEnd))
+        : budget?.customEndDate == null
         ? null
         : dateOnly(budget!.customEndDate!);
-    _monthStartDay = budget?.monthStartDay ?? 1;
-    _useGlobalMonthDay = budget?.monthStartDay == null;
-    _scope = budget?.scope ?? BudgetScope.overall;
-    _rollover = budget?.rolloverEnabled ?? false;
-    final view = widget.view;
-    if (view != null && budget!.scope != BudgetScope.overall) {
-      final digits = Currencies.of(budget.currencyCode)?.fractionDigits ?? 2;
-      for (final entry in view.allocations) {
+    final monthStartDay = template?.monthStartDay ?? budget?.monthStartDay;
+    _monthStartDay = monthStartDay ?? 1;
+    _useGlobalMonthDay = monthStartDay == null;
+    _scope = template?.scope ?? budget?.scope ?? BudgetScope.overall;
+    _rollover = template?.rolloverEnabled ?? budget?.rolloverEnabled ?? false;
+    if (template != null) {
+      for (final allocation in template.allocations) {
         _allocationRows.add(
           _AllocationRow(
-            categoryId: entry.allocation.categoryId,
-            amountText: formatMinorUnits(
-              entry.allocation.allocatedMinor,
-              digits,
-            ),
+            categoryId: allocation.categoryId,
+            amountText: formatMinorUnits(allocation.allocatedMinor, digits),
           ),
         );
+      }
+    } else {
+      final view = widget.view;
+      if (view != null && budget!.scope != BudgetScope.overall) {
+        for (final entry in view.allocations) {
+          _allocationRows.add(
+            _AllocationRow(
+              categoryId: entry.allocation.categoryId,
+              amountText: formatMinorUnits(
+                entry.allocation.allocatedMinor,
+                digits,
+              ),
+            ),
+          );
+        }
       }
     }
   }
@@ -121,8 +154,12 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
     super.dispose();
   }
 
-  /// First alert threshold of the stored JSON array, or '' when none.
-  static String _firstThreshold(String? json) {
+  /// First alert threshold of the template draft or the stored JSON
+  /// array, or '' when none.
+  static String _firstThreshold(List<String>? thresholds, String? json) {
+    if (thresholds != null && thresholds.isNotEmpty) {
+      return thresholds.first;
+    }
     if (json == null) return '';
     try {
       final decoded = jsonDecode(json);
@@ -309,7 +346,8 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
     }
     if (_periodType == BudgetPeriodType.custom) {
       final end = _customEndDate;
-      if (end == null || dateOnly(end).isBefore(_anchorDate)) {
+      // One-time budgets need an explicit range: end strictly after start.
+      if (end == null || !dateOnly(end).isAfter(_anchorDate)) {
         return l10n.budgetEndBeforeStart;
       }
     }
@@ -490,7 +528,7 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
                     ? Text(l10n.budgetMonthlyAnchorHint)
                     : _periodType == BudgetPeriodType.weekly
                     ? Text(l10n.budgetWeeklyAnchorHint)
-                    : null,
+                    : Text(l10n.budgetOneTimeAnchorHint),
                 trailing: Text(
                   DateFormat.yMd(localeTag).format(_anchorDate),
                   style: theme.textTheme.bodyLarge,

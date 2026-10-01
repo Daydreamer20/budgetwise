@@ -63,6 +63,35 @@ class BudgetDraft {
     this.allocations = const <BudgetAllocationDraft>[],
   });
 
+  /// Creates a [BudgetDraft] prefilled from the stored [budget] and its
+  /// [allocations]: the "Use as template" flow for one-time budgets.
+  ///
+  /// The draft keeps the source's dates, amounts, scope, and allocations
+  /// so the user can adjust them before saving a new budget.
+  factory fromBudget(Budget budget, List<BudgetCategory> allocations) {
+    return BudgetDraft(
+      name: budget.name,
+      scope: budget.scope,
+      amountMinor: budget.amountMinor,
+      currencyCode: budget.currencyCode,
+      periodType: budget.periodType,
+      anchorStartDate: budget.anchorStartDate,
+      customEndDate: budget.customEndDate,
+      monthStartDay: budget.monthStartDay,
+      rolloverEnabled: budget.rolloverEnabled,
+      alertThresholds: budget.alertThresholdsJson == null
+          ? null
+          : BudgetService._decodeThresholds(budget.alertThresholdsJson),
+      allocations: [
+        for (final allocation in allocations)
+          BudgetAllocationDraft(
+            categoryId: allocation.categoryId,
+            allocatedMinor: allocation.allocatedMinor,
+          ),
+      ],
+    );
+  }
+
   /// Display name; null means "unnamed budget".
   final String? name;
 
@@ -150,6 +179,48 @@ class BudgetService {
   /// [budgetId] exists. The copy is written in one Drift transaction.
   Future<String> copyLastPeriod(String budgetId) =>
       _db.transaction(() => _copy(budgetId));
+
+  /// Whether a next-period copy of the budget with [budgetId] already
+  /// exists.
+  ///
+  /// A copy "already exists" when another budget matches every field the
+  /// copy would have: name, period type, anchor start date, custom end
+  /// date, and month-start day. Archived and inactive budgets count —
+  /// copying again would still produce a confusing duplicate. Returns
+  /// false when no budget with [budgetId] exists. The UI consults this
+  /// before [copyLastPeriod] and shows a localized message instead of
+  /// duplicating (see DECISIONS.md).
+  Future<bool> nextPeriodCopyExists(String budgetId) async {
+    final source = await _db.budgetsDao.getBudget(budgetId);
+    if (source == null) return false;
+    final next = nextBudgetPeriod(
+      BudgetPeriodInput(
+        periodType: source.periodType,
+        anchorStartDate: source.anchorStartDate,
+        customEndDate: source.customEndDate,
+        monthStartDay: source.monthStartDay ?? 1,
+      ),
+    );
+    final candidates = await _db.budgetsDao.getBudgets(
+      includeArchived: true,
+      includeInactive: true,
+    );
+    // A copy would carry customEndDate only for custom budgets.
+    final expectedEnd = source.periodType == BudgetPeriodType.custom
+        ? next.end
+        : null;
+    return candidates.any((b) {
+      final candidateEnd = b.customEndDate == null
+          ? null
+          : dateOnly(b.customEndDate!);
+      return b.id != budgetId &&
+          b.name == source.name &&
+          b.periodType == source.periodType &&
+          dateOnly(b.anchorStartDate) == next.start &&
+          candidateEnd == expectedEnd &&
+          b.monthStartDay == source.monthStartDay;
+    });
+  }
 
   Future<String> _insert(BudgetDraft draft) async {
     _validate(draft);
@@ -295,9 +366,12 @@ class BudgetService {
             'customEndDate is required for custom budgets',
           );
         }
-        if (dateOnly(customEnd).isBefore(dateOnly(draft.anchorStartDate))) {
+        // One-time budgets need an explicit range: the end must be
+        // strictly after the start (a single-day range is meaningless as
+        // a budget period).
+        if (!dateOnly(customEnd).isAfter(dateOnly(draft.anchorStartDate))) {
           throw const BudgetValidationException(
-            'customEndDate must not be before anchorStartDate',
+            'customEndDate must be after anchorStartDate',
           );
         }
     }

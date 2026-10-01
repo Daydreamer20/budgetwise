@@ -43,6 +43,32 @@ class BudgetsDao extends DatabaseAccessor<AppDatabase> with _$BudgetsDaoMixin {
     return query.watch();
   }
 
+  /// One-shot fetch of budgets ordered by name, then creation time.
+  ///
+  /// Same filters as [watchBudgets]; used by the service for the
+  /// next-period duplicate check.
+  Future<List<Budget>> getBudgets({
+    bool includeArchived = false,
+    bool includeInactive = false,
+  }) {
+    final query = select(budgets)
+      ..orderBy([
+        (b) => OrderingTerm.asc(b.name),
+        (b) => OrderingTerm.asc(b.createdAt),
+      ])
+      ..where((b) {
+        Expression<bool> filter = const Constant(true);
+        if (!includeArchived) {
+          filter = filter & b.isArchived.equals(false);
+        }
+        if (!includeInactive) {
+          filter = filter & b.isActive.equals(true);
+        }
+        return filter;
+      });
+    return query.get();
+  }
+
   /// Watches a single budget by [id]; emits null when it does not exist.
   Stream<Budget?> watchBudgetById(String id) {
     return (select(budgets)..where((b) => b.id.equals(id))).watchSingleOrNull();

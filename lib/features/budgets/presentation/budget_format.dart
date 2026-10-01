@@ -13,7 +13,7 @@ String budgetPeriodTypeLabel(BudgetPeriodType type, AppLocalizations l10n) {
     case BudgetPeriodType.weekly:
       return l10n.budgetPeriodWeekly;
     case BudgetPeriodType.custom:
-      return l10n.budgetPeriodCustom;
+      return l10n.budgetPeriodOneTime;
   }
 }
 
@@ -65,6 +65,24 @@ Color budgetHealthColor(BudgetHealth health, ThemeData theme) {
 String formatBasisPointsPercent(int basisPoints) {
   final whole = (basisPoints + 50) ~/ 100;
   return '$whole%';
+}
+
+/// Header label for a budget's current [period].
+///
+/// Monthly budgets show the month name; weekly and one-time budgets show
+/// the explicit range. One-time (custom) budgets get the "One-time"
+/// prefix so their explicit dates are unmistakable.
+String budgetPeriodHeaderLabel(
+  DatePeriod period,
+  BudgetPeriodType periodType,
+  AppLocalizations l10n,
+  String localeTag,
+) {
+  final range = budgetPeriodLabel(period, periodType, l10n, localeTag);
+  if (periodType == BudgetPeriodType.custom) {
+    return l10n.budgetOneTimeRange(range);
+  }
+  return range;
 }
 
 /// Short label for a budget [period]: the month name for monthly periods,

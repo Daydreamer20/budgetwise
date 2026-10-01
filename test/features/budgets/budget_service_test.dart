@@ -415,4 +415,153 @@ void main() {
       expect(await db.budgetsDao.watchBudgets().first, isEmpty);
     });
   });
+
+  group('explicit one-time ranges', () {
+    test('rejects a custom range whose end is not after the start', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      final service = BudgetService(db);
+
+      // Single-day range: end equals start.
+      await _expectRejected(
+        db,
+        () => service.createBudget(
+          _draft(
+            periodType: BudgetPeriodType.custom,
+            anchorStartDate: DateTime(2026, 10, 5),
+            customEndDate: DateTime(2026, 10, 5),
+          ),
+        ),
+      );
+      // End before start.
+      await _expectRejected(
+        db,
+        () => service.createBudget(
+          _draft(
+            periodType: BudgetPeriodType.custom,
+            anchorStartDate: DateTime(2026, 10, 10),
+            customEndDate: DateTime(2026, 10, 9),
+          ),
+        ),
+      );
+    });
+
+    test('accepts a custom range whose end is after the start', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      final service = BudgetService(db);
+
+      final id = await service.createBudget(
+        _draft(
+          periodType: BudgetPeriodType.custom,
+          anchorStartDate: DateTime(2026, 10),
+          customEndDate: DateTime(2026, 10, 2),
+        ),
+      );
+      final budget = await db.budgetsDao.getBudget(id);
+      expect(budget, isNotNull);
+      expect(budget!.anchorStartDate, DateTime(2026, 10));
+      expect(budget.customEndDate, DateTime(2026, 10, 2));
+    });
+  });
+
+  group('BudgetDraft.fromBudget', () {
+    test('prefills every field from the stored budget', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      final service = BudgetService(db);
+      final foodId = await _category(db, 'Food');
+
+      final sourceId = await service.createBudget(
+        _draft(
+          name: 'Japan trip',
+          scope: BudgetScope.category,
+          amountMinor: 120000,
+          currencyCode: 'USD',
+          periodType: BudgetPeriodType.custom,
+          anchorStartDate: DateTime(2026, 9),
+          customEndDate: DateTime(2026, 9, 10),
+          rolloverEnabled: true,
+          alertThresholds: const ['0.8'],
+          allocations: [
+            BudgetAllocationDraft(categoryId: foodId, allocatedMinor: 120000),
+          ],
+        ),
+      );
+      final budget = await db.budgetsDao.getBudget(sourceId);
+      final allocations = await db.budgetsDao.getAllocations(sourceId);
+
+      final draft = BudgetDraft.fromBudget(budget!, allocations);
+
+      expect(draft.name, 'Japan trip');
+      expect(draft.scope, BudgetScope.category);
+      expect(draft.amountMinor, 120000);
+      expect(draft.currencyCode, 'USD');
+      expect(draft.periodType, BudgetPeriodType.custom);
+      expect(draft.anchorStartDate, DateTime(2026, 9));
+      expect(draft.customEndDate, DateTime(2026, 9, 10));
+      expect(draft.monthStartDay, isNull);
+      expect(draft.rolloverEnabled, isTrue);
+      expect(draft.alertThresholds, ['0.8']);
+      expect(draft.allocations, hasLength(1));
+      expect(draft.allocations.single.categoryId, foodId);
+      expect(draft.allocations.single.allocatedMinor, 120000);
+    });
+  });
+
+  group('nextPeriodCopyExists', () {
+    test('false for unknown budgets and before any copy', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      final service = BudgetService(db);
+
+      expect(await service.nextPeriodCopyExists('nope'), isFalse);
+
+      final id = await service.createBudget(_draft());
+      expect(await service.nextPeriodCopyExists(id), isFalse);
+    });
+
+    test('true after copying, even when the copy is archived', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      final service = BudgetService(db);
+
+      final id = await service.createBudget(
+        _draft(anchorStartDate: DateTime(2026, 10, 15)),
+      );
+      final copyId = await service.copyLastPeriod(id);
+      expect(await service.nextPeriodCopyExists(id), isTrue);
+
+      await service.setBudgetArchived(copyId, archived: true);
+      expect(await service.nextPeriodCopyExists(id), isTrue);
+    });
+
+    test('false again after the copy is deleted', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      final service = BudgetService(db);
+
+      final id = await service.createBudget(
+        _draft(anchorStartDate: DateTime(2026, 10, 15)),
+      );
+      final copyId = await service.copyLastPeriod(id);
+      await service.deleteBudget(copyId);
+      expect(await service.nextPeriodCopyExists(id), isFalse);
+    });
+
+    test('ignores same-window budgets with a different name', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+      final service = BudgetService(db);
+
+      final id = await service.createBudget(
+        _draft(anchorStartDate: DateTime(2026, 10, 15)),
+      );
+      // Same next window (November) but a different budget, not a copy.
+      await service.createBudget(
+        _draft(name: 'Dining', anchorStartDate: DateTime(2026, 11)),
+      );
+      expect(await service.nextPeriodCopyExists(id), isFalse);
+    });
+  });
 }

@@ -118,7 +118,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetEmptyBody =>
-      'Create a budget to track your spending against a monthly, weekly, or custom period.';
+      'Create a budget to track your spending against a monthly, weekly, or one-time period.';
 
   @override
   String get budgetAdd => 'New budget';
@@ -216,7 +216,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetPeriodWeekly => 'Weekly';
 
   @override
-  String get budgetPeriodCustom => 'Custom';
+  String get budgetPeriodOneTime => 'One-time';
 
   @override
   String get budgetStartDate => 'Start date';
@@ -233,7 +233,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetEndBeforeStart =>
-      'The end date must not be before the start date.';
+      'The end date must be after the start date.';
+
+  @override
+  String budgetOneTimeRange(Object range) {
+    return 'One-time · $range';
+  }
+
+  @override
+  String get budgetOneTimeAnchorHint => 'Covers this explicit date range only.';
+
+  @override
+  String get budgetUseAsTemplate => 'Use as template';
+
+  @override
+  String get budgetCopyAlreadyExists =>
+      'A budget for the next period already exists';
 
   @override
   String get budgetMonthStartDay => 'Month starts on day';

@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:budgetwise/core/database/app_database.dart';
+import 'package:budgetwise/core/database/tables/budgets.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/budgets/data/threshold_alerts.dart';
 import 'package:budgetwise/features/budgets/domain/budget_progress.dart';
@@ -246,6 +248,25 @@ class _RowProgress extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (view.budget.periodType == BudgetPeriodType.custom)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+              child: Text(
+                budgetPeriodHeaderLabel(
+                  DatePeriod(
+                    start: progress.periodStart,
+                    end: progress.periodEnd,
+                  ),
+                  BudgetPeriodType.custom,
+                  l10n,
+                  localeTag,
+                ),
+                key: Key('budgetOneTimeRange-${view.budget.id}'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
           BudgetProgressBar(
             percentBasisPoints: progress.percentUsedBasisPoints,
             health: health,
