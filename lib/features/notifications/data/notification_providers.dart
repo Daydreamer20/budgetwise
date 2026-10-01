@@ -75,3 +75,21 @@ final StreamProvider<int> quietHoursEndProvider = StreamProvider<int>((ref) {
 final StreamProvider<int> digestTimeProvider = StreamProvider<int>((ref) {
   return ref.watch(notificationSettingsProvider).watchDigestTime();
 });
+
+/// Digest cadence (default [DigestFrequency.daily]).
+final StreamProvider<DigestFrequency> digestFrequencyProvider =
+    StreamProvider<DigestFrequency>((ref) {
+      return ref.watch(notificationSettingsProvider).watchDigestFrequency();
+    });
+
+/// Days before a bill's due date its reminder fires (default 1).
+final StreamProvider<int> billReminderDaysBeforeProvider = StreamProvider<int>((
+  ref,
+) {
+  return ref.watch(notificationSettingsProvider).watchBillReminderDaysBefore();
+});
+
+/// Bill reminder time, minutes since local midnight (default 09:00).
+final StreamProvider<int> billReminderTimeProvider = StreamProvider<int>((ref) {
+  return ref.watch(notificationSettingsProvider).watchBillReminderTime();
+});

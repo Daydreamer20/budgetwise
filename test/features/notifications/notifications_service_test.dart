@@ -3,91 +3,12 @@ import 'package:budgetwise/features/notifications/data/notification_channels.dar
 import 'package:budgetwise/features/notifications/data/notification_payload.dart';
 import 'package:budgetwise/features/notifications/data/notification_policy.dart';
 import 'package:budgetwise/features/notifications/data/notification_settings.dart';
-import 'package:budgetwise/features/notifications/data/notifications_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/data/latest_all.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../core/database/test_database.dart';
-
-/// In-memory fake of [NotificationsService]: records schedules so tests
-/// can prove the interface contract without a device.
-class FakeNotificationsService implements NotificationsService {
-  /// Every notification recorded by [scheduleNotification].
-  final List<RecordedSchedule> scheduled = <RecordedSchedule>[];
-  NotificationChannelTexts? lastChannelTexts;
-  int openAppNotificationSettingsCalls = 0;
-  bool permissionGrantResult = true;
-
-  @override
-  Future<void> init({NotificationChannelTexts? channelTexts}) async {
-    lastChannelTexts = channelTexts;
-  }
-
-  @override
-  Future<NotificationPermissionStatus> requestPermissions() async {
-    return NotificationPermissionStatus(
-      notificationsGranted: permissionGrantResult,
-      exactAlarmsGranted: true,
-    );
-  }
-
-  @override
-  Future<void> openAppNotificationSettings() async {
-    openAppNotificationSettingsCalls++;
-  }
-
-  @override
-  Future<void> scheduleNotification({
-    required int id,
-    required String title,
-    required String body,
-    required tz.TZDateTime scheduledAt,
-    required NotificationPayload payload,
-    required NotificationChannelId channel,
-  }) async {
-    scheduled.removeWhere((s) => s.id == id);
-    scheduled.add(
-      RecordedSchedule(
-        id: id,
-        title: title,
-        body: body,
-        scheduledAt: scheduledAt,
-        payload: payload,
-        channel: channel,
-      ),
-    );
-  }
-
-  @override
-  Future<void> cancelNotification(int id) async {
-    scheduled.removeWhere((s) => s.id == id);
-  }
-
-  @override
-  Future<void> cancelAll() async {
-    scheduled.clear();
-  }
-}
-
-/// A single notification recorded by [FakeNotificationsService].
-class RecordedSchedule {
-  const new({
-    required this.id,
-    required this.title,
-    required this.body,
-    required this.scheduledAt,
-    required this.payload,
-    required this.channel,
-  });
-
-  final int id;
-  final String title;
-  final String body;
-  final tz.TZDateTime scheduledAt;
-  final NotificationPayload payload;
-  final NotificationChannelId channel;
-}
+import 'fake_notifications_service.dart';
 
 void main() {
   late tz.Location manila;

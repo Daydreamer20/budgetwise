@@ -175,8 +175,8 @@
     "description": "Label shown when a budget is over its effective amount"
   },
   "@budgetDaysLeft": {
-    "description": "Days remaining in the budget period"
-    ,"placeholders": {
+    "description": "Days remaining in the budget period",
+    "placeholders": {
       "count": {
         "type": "int",
         "example": "3"
@@ -184,8 +184,8 @@
     }
   },
   "@budgetSpentOf": {
-    "description": "Spent vs budget summary with preformatted amounts"
-    ,"placeholders": {
+    "description": "Spent vs budget summary with preformatted amounts",
+    "placeholders": {
       "spent": {
         "type": "String",
         "example": "$25.00"
@@ -197,8 +197,8 @@
     }
   },
   "@budgetPeriodRange": {
-    "description": "Date range label with preformatted dates"
-    ,"placeholders": {
+    "description": "Date range label with preformatted dates",
+    "placeholders": {
       "start": {
         "type": "String",
         "example": "Oct 1"
@@ -1192,8 +1192,7 @@
   "budgetReportLoadError": "Couldn't load the report.",
   "@budgetReportLoadError": {
     "description": "Error state when the report fails to load"
-  }
-,
+  },
   "calendarTitle": "Calendar",
   "calendarPreviousMonth": "Previous month",
   "calendarNextMonth": "Next month",
@@ -1328,6 +1327,178 @@
   "notifDigestTime": "Digest time",
   "@notifDigestTime": {
     "description": "Label of the digest time picker"
+  },
+  "notifBillReminderSection": "Bill reminders",
+  "@notifBillReminderSection": {
+    "description": "Section header for the bill-reminder settings"
+  },
+  "notifBillReminderDaysTitle": "Remind me",
+  "@notifBillReminderDaysTitle": {
+    "description": "Label of the bill-reminder lead-time dropdown"
+  },
+  "notifBillReminderDays": "{days, plural, =0 {Same day} =1 {1 day before} other {{days} days before}}",
+  "@notifBillReminderDays": {
+    "description": "Bill-reminder lead-time options; 0 means the reminder fires on the due date itself",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "notifBillReminderTime": "Reminder time",
+  "@notifBillReminderTime": {
+    "description": "Label of the bill-reminder time-of-day picker"
+  },
+  "notifDigestFrequency": "Frequency",
+  "@notifDigestFrequency": {
+    "description": "Label of the digest cadence selector"
+  },
+  "notifDigestDaily": "Daily",
+  "@notifDigestDaily": {
+    "description": "Digest cadence option: every day"
+  },
+  "notifDigestWeekly": "Weekly",
+  "@notifDigestWeekly": {
+    "description": "Digest cadence option: once a week"
+  },
+  "notifBillReminderDefaultTitle": "Bill reminder",
+  "@notifBillReminderDefaultTitle": {
+    "description": "Bill-reminder notification title when the rule has no name"
+  },
+  "notifBillReminderBodyToday": "{amount} due today",
+  "@notifBillReminderBodyToday": {
+    "description": "Bill-reminder body when the bill is due today",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$25.00"
+      }
+    }
+  },
+  "notifBillReminderBodyTomorrow": "{amount} due tomorrow",
+  "@notifBillReminderBodyTomorrow": {
+    "description": "Bill-reminder body when the bill is due tomorrow",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$25.00"
+      }
+    }
+  },
+  "notifBillReminderBodyDays": "{amount} due in {days} days",
+  "@notifBillReminderBodyDays": {
+    "description": "Bill-reminder body when the bill is due in two or more days",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$25.00"
+      },
+      "days": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "notifBudgetAlertTitle": "Budget alert",
+  "@notifBudgetAlertTitle": {
+    "description": "Title of a budget threshold-crossing notification"
+  },
+  "notifBudgetAlertBody": "Budget '{name}' reached {percent}",
+  "@notifBudgetAlertBody": {
+    "description": "Body of a budget threshold-crossing notification",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "percent": {
+        "type": "String",
+        "example": "80%"
+      }
+    }
+  },
+  "notifUnnamedBudget": "Untitled budget",
+  "@notifUnnamedBudget": {
+    "description": "Display name for budgets without a name, in notification text"
+  },
+  "notifDigestTitleDaily": "Daily digest",
+  "@notifDigestTitleDaily": {
+    "description": "Title of the daily spending digest notification"
+  },
+  "notifDigestTitleWeekly": "Weekly digest",
+  "@notifDigestTitleWeekly": {
+    "description": "Title of the weekly spending digest notification"
+  },
+  "notifDigestSpend": "Yesterday you spent {spend}",
+  "@notifDigestSpend": {
+    "description": "Digest body part reporting yesterday's expense spend",
+    "placeholders": {
+      "spend": {
+        "type": "String",
+        "example": "$12.34"
+      }
+    }
+  },
+  "notifDigestNoSpend": "No spending yesterday",
+  "@notifDigestNoSpend": {
+    "description": "Digest body part when nothing was spent yesterday"
+  },
+  "notifDigestBudgetRemaining": "{name}: {amount} remaining",
+  "@notifDigestBudgetRemaining": {
+    "description": "Digest body clause naming the most at-risk budget and its remaining amount",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$40.00"
+      }
+    }
+  },
+  "notifDigestBudgetOver": "{name}: {amount} over budget",
+  "@notifDigestBudgetOver": {
+    "description": "Digest body clause naming the most at-risk budget when it is over budget",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$5.00"
+      }
+    }
+  },
+  "notifRecurringPostedTitle": "Recurring transactions posted",
+  "@notifRecurringPostedTitle": {
+    "description": "Title of the grouped recurring-posted notification"
+  },
+  "notifRecurringPostedBody": "{count, plural, =1 {1 recurring transaction was posted} other {{count} recurring transactions were posted}}",
+  "@notifRecurringPostedBody": {
+    "description": "Body of the grouped recurring-posted notification",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "notifAskFirstSummaryTitle": "Confirm recurring transactions",
+  "@notifAskFirstSummaryTitle": {
+    "description": "Title of the ask-first summary notification"
+  },
+  "notifAskFirstSummaryBody": "{count, plural, =1 {1 transaction needs your confirmation} other {{count} transactions need your confirmation}}",
+  "@notifAskFirstSummaryBody": {
+    "description": "Body of the ask-first summary notification",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
   "notifPermissionDenied": "Notification permission was denied",
   "@notifPermissionDenied": {

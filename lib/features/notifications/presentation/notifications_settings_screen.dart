@@ -1,12 +1,16 @@
+import 'dart:async';
+
 import 'package:budgetwise/features/notifications/data/notification_channels.dart';
 import 'package:budgetwise/features/notifications/data/notification_providers.dart';
+import 'package:budgetwise/features/notifications/data/notification_settings.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Notification preferences: master switch, per-type toggles, quiet
-/// hours, and the digest time. All state flows through Riverpod providers
-/// backed by the Settings table; no direct database access.
+/// hours, bill-reminder lead time, and the digest cadence. All state flows
+/// through Riverpod providers backed by the Settings table; no direct
+/// database access.
 class NotificationsSettingsScreen extends ConsumerWidget {
   /// Creates the notifications settings screen.
   const new({super.key});
@@ -29,7 +33,11 @@ class NotificationsSettingsScreen extends ConsumerWidget {
           _SectionHeader(title: l10n.notifQuietHoursSection),
           _QuietHoursSection(masterEnabled: masterEnabled),
           const Divider(),
+          _SectionHeader(title: l10n.notifBillReminderSection),
+          _BillReminderSection(masterEnabled: masterEnabled),
+          const Divider(),
           _SectionHeader(title: l10n.notifDigestSection),
+          _DigestFrequencyRow(masterEnabled: masterEnabled),
           _DigestTimeRow(masterEnabled: masterEnabled),
         ],
       ),
@@ -228,6 +236,114 @@ class _QuietHoursSection extends ConsumerWidget {
           startMinutes: isStart ? minutes : start,
           endMinutes: isStart ? end : minutes,
         );
+  }
+}
+
+/// Bill-reminder lead time: how many days before a bill's due date the
+/// reminder fires, plus the reminder time of day.
+class _BillReminderSection extends ConsumerWidget {
+  const new({required this.masterEnabled});
+
+  final bool masterEnabled;
+
+  /// Lead-time choices offered in the dropdown (0 = same day).
+  static const List<int> leadTimeOptions = <int>[0, 1, 2, 3, 5, 7];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final daysBefore = ref.watch(billReminderDaysBeforeProvider).value ?? 1;
+    final time = ref.watch(billReminderTimeProvider).value ?? 9 * 60;
+    return Column(
+      children: [
+        ListTile(
+          key: const Key('notifBillReminderDaysBefore'),
+          title: Text(l10n.notifBillReminderDaysTitle),
+          enabled: masterEnabled,
+          trailing: DropdownButton<int>(
+            value: leadTimeOptions.contains(daysBefore)
+                ? daysBefore
+                : leadTimeOptions[1],
+            onChanged: masterEnabled
+                ? (days) {
+                    if (days != null) {
+                      unawaited(
+                        ref
+                            .read(notificationSettingsProvider)
+                            .setBillReminderDaysBefore(days),
+                      );
+                    }
+                  }
+                : null,
+            items: [
+              for (final option in leadTimeOptions)
+                DropdownMenuItem(
+                  value: option,
+                  child: Text(l10n.notifBillReminderDays(option)),
+                ),
+            ],
+          ),
+        ),
+        ListTile(
+          key: const Key('notifBillReminderTime'),
+          title: Text(l10n.notifBillReminderTime),
+          trailing: Text(_formatTime(context, time)),
+          enabled: masterEnabled,
+          onTap: masterEnabled
+              ? () async {
+                  final picked = await showTimePicker(
+                    context: context,
+                    initialTime: _toTimeOfDay(time),
+                  );
+                  if (picked == null || !context.mounted) {
+                    return;
+                  }
+                  await ref
+                      .read(notificationSettingsProvider)
+                      .setBillReminderTime(picked.hour * 60 + picked.minute);
+                }
+              : null,
+        ),
+      ],
+    );
+  }
+}
+
+/// Digest cadence row: daily or weekly, segmented buttons.
+class _DigestFrequencyRow extends ConsumerWidget {
+  const new({required this.masterEnabled});
+
+  final bool masterEnabled;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final frequency =
+        ref.watch(digestFrequencyProvider).value ?? DigestFrequency.daily;
+    return ListTile(
+      title: Text(l10n.notifDigestFrequency),
+      enabled: masterEnabled,
+      trailing: SegmentedButton<DigestFrequency>(
+        segments: [
+          ButtonSegment(
+            value: DigestFrequency.daily,
+            label: Text(l10n.notifDigestDaily),
+          ),
+          ButtonSegment(
+            value: DigestFrequency.weekly,
+            label: Text(l10n.notifDigestWeekly),
+          ),
+        ],
+        selected: {frequency},
+        onSelectionChanged: masterEnabled
+            ? (selection) => unawaited(
+                ref
+                    .read(notificationSettingsProvider)
+                    .setDigestFrequency(selection.first),
+              )
+            : null,
+      ),
+    );
   }
 }
 

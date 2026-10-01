@@ -3,6 +3,16 @@ import 'dart:convert';
 import 'package:budgetwise/core/database/daos/settings_dao.dart';
 import 'package:budgetwise/features/notifications/data/notification_channels.dart';
 
+/// How often the spending digest fires.
+enum DigestFrequency {
+  /// Every day at the digest time.
+  daily,
+
+  /// Every 7 days at the digest time, rolling from the last scheduled
+  /// fire (see `NotificationScheduler.scheduleDigest`).
+  weekly,
+}
+
 /// Settings-table keys owned by the notifications feature.
 class NotificationSettingKeys {
   new _();
@@ -33,6 +43,27 @@ class NotificationSettingKeys {
 
   /// Daily digest time as minutes since local midnight (JSON int).
   static const String digestTime = 'notificationsDigestTime';
+
+  /// Digest cadence: `'daily'` or `'weekly'` (JSON string).
+  static const String digestFrequency = 'notificationsDigestFrequency';
+
+  /// Fire time of the most recently scheduled digest, as UTC epoch
+  /// milliseconds (JSON int, nullable). Internal bookkeeping for the
+  /// rolling digest schedule — not shown in the UI.
+  static const String digestAnchorEpochMs = 'notificationsDigestAnchorEpochMs';
+
+  /// Days before a bill's due date its reminder fires (JSON int).
+  static const String billReminderDaysBefore =
+      'notificationsBillReminderDaysBefore';
+
+  /// Bill reminder time as minutes since local midnight (JSON int).
+  static const String billReminderTime = 'notificationsBillReminderTime';
+
+  /// The ask-first pending set the summary notification was last shown
+  /// for, as `"ruleId|yyyy-MM-dd"` entries (JSON list of strings).
+  /// Internal bookkeeping — prevents re-notifying an unchanged set.
+  static const String askFirstSummaryShown =
+      'notificationsAskFirstSummaryShown';
 }
 
 /// Typed access to the notification settings.
@@ -185,6 +216,138 @@ class NotificationSettings {
     return _dao.setValue(
       NotificationSettingKeys.digestTime,
       jsonEncode(minutes),
+    );
+  }
+
+  /// Digest cadence (default [DigestFrequency.daily]).
+  Future<DigestFrequency> digestFrequency() async {
+    final raw = await _dao.getValue(NotificationSettingKeys.digestFrequency);
+    final value = _decodeJson(raw);
+    return DigestFrequency.values.asNameMap()[value] ?? DigestFrequency.daily;
+  }
+
+  /// Watches [digestFrequency].
+  Stream<DigestFrequency> watchDigestFrequency() {
+    return _dao.watchValue(NotificationSettingKeys.digestFrequency).map((raw) {
+      final value = _decodeJson(raw);
+      return DigestFrequency.values.asNameMap()[value] ?? DigestFrequency.daily;
+    });
+  }
+
+  /// Persists the digest cadence.
+  Future<void> setDigestFrequency(DigestFrequency frequency) {
+    return _dao.setValue(
+      NotificationSettingKeys.digestFrequency,
+      jsonEncode(frequency.name),
+    );
+  }
+
+  /// Fire time of the most recently scheduled digest, or null when no
+  /// digest was ever scheduled.
+  Future<DateTime?> digestAnchor() async {
+    final raw = await _dao.getValue(
+      NotificationSettingKeys.digestAnchorEpochMs,
+    );
+    final value = _decodeJson(raw);
+    if (value is int) {
+      return DateTime.fromMillisecondsSinceEpoch(value);
+    }
+    return null;
+  }
+
+  /// Persists the digest anchor (the fire time just scheduled).
+  Future<void> setDigestAnchor(DateTime fireAt) {
+    return _dao.setValue(
+      NotificationSettingKeys.digestAnchorEpochMs,
+      jsonEncode(fireAt.millisecondsSinceEpoch),
+    );
+  }
+
+  /// Days before a bill's due date its reminder fires (default 1).
+  ///
+  /// A global default: the `recurring_rules` table carries no per-rule
+  /// reminder offset (see DECISIONS.md), so one setting covers every bill.
+  Future<int> billReminderDaysBefore() async {
+    final raw = await _dao.getValue(
+      NotificationSettingKeys.billReminderDaysBefore,
+    );
+    final value = _decodeJson(raw);
+    if (value is int && value >= 0 && value <= 30) {
+      return value;
+    }
+    return 1;
+  }
+
+  /// Watches [billReminderDaysBefore].
+  Stream<int> watchBillReminderDaysBefore() {
+    return _dao.watchValue(NotificationSettingKeys.billReminderDaysBefore).map((
+      raw,
+    ) {
+      final value = _decodeJson(raw);
+      if (value is int && value >= 0 && value <= 30) {
+        return value;
+      }
+      return 1;
+    });
+  }
+
+  /// Persists the bill reminder offset.
+  ///
+  /// Throws [RangeError] when [days] is outside 0–30.
+  Future<void> setBillReminderDaysBefore(int days) {
+    RangeError.checkValueInInterval(days, 0, 30, 'days');
+    return _dao.setValue(
+      NotificationSettingKeys.billReminderDaysBefore,
+      jsonEncode(days),
+    );
+  }
+
+  /// Bill reminder time as minutes since local midnight (default 09:00).
+  Future<int> billReminderTime() async {
+    final raw = await _dao.getValue(NotificationSettingKeys.billReminderTime);
+    return _decodeMinutes(raw) ?? 9 * 60;
+  }
+
+  /// Watches [billReminderTime].
+  Stream<int> watchBillReminderTime() {
+    return _dao
+        .watchValue(NotificationSettingKeys.billReminderTime)
+        .map((raw) => _decodeMinutes(raw) ?? 9 * 60);
+  }
+
+  /// Persists the bill reminder time (minutes since local midnight).
+  ///
+  /// Throws [RangeError] when [minutes] is outside 0–1439.
+  Future<void> setBillReminderTime(int minutes) {
+    RangeError.checkValueInInterval(minutes, 0, 1439, 'minutes');
+    return _dao.setValue(
+      NotificationSettingKeys.billReminderTime,
+      jsonEncode(minutes),
+    );
+  }
+
+  /// The ask-first pending set the summary notification was last shown
+  /// for (`"ruleId|yyyy-MM-dd"` entries, sorted). Empty when the summary
+  /// was never shown or the pendings were last empty.
+  Future<List<String>> askFirstSummaryShownFor() async {
+    final raw = await _dao.getValue(
+      NotificationSettingKeys.askFirstSummaryShown,
+    );
+    final value = _decodeJson(raw);
+    if (value is List) {
+      return [
+        for (final entry in value)
+          if (entry is String) entry,
+      ];
+    }
+    return const <String>[];
+  }
+
+  /// Persists the ask-first summary's shown-set.
+  Future<void> setAskFirstSummaryShownFor(List<String> keys) {
+    return _dao.setValue(
+      NotificationSettingKeys.askFirstSummaryShown,
+      jsonEncode(keys),
     );
   }
 

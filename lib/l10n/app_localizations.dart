@@ -61,8 +61,7 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,8 +69,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,16 +81,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en')
+  ];
 
   /// Title of the add-account sheet and FAB tooltip
   ///
@@ -1924,6 +1923,150 @@ abstract class AppLocalizations {
   /// **'Digest time'**
   String get notifDigestTime;
 
+  /// Section header for the bill-reminder settings
+  ///
+  /// In en, this message translates to:
+  /// **'Bill reminders'**
+  String get notifBillReminderSection;
+
+  /// Label of the bill-reminder lead-time dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get notifBillReminderDaysTitle;
+
+  /// Bill-reminder lead-time options; 0 means the reminder fires on the due date itself
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0 {Same day} =1 {1 day before} other {{days} days before}}'**
+  String notifBillReminderDays(int days);
+
+  /// Label of the bill-reminder time-of-day picker
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get notifBillReminderTime;
+
+  /// Label of the digest cadence selector
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get notifDigestFrequency;
+
+  /// Digest cadence option: every day
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get notifDigestDaily;
+
+  /// Digest cadence option: once a week
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get notifDigestWeekly;
+
+  /// Bill-reminder notification title when the rule has no name
+  ///
+  /// In en, this message translates to:
+  /// **'Bill reminder'**
+  String get notifBillReminderDefaultTitle;
+
+  /// Bill-reminder body when the bill is due today
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} due today'**
+  String notifBillReminderBodyToday(String amount);
+
+  /// Bill-reminder body when the bill is due tomorrow
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} due tomorrow'**
+  String notifBillReminderBodyTomorrow(String amount);
+
+  /// Bill-reminder body when the bill is due in two or more days
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} due in {days} days'**
+  String notifBillReminderBodyDays(String amount, int days);
+
+  /// Title of a budget threshold-crossing notification
+  ///
+  /// In en, this message translates to:
+  /// **'Budget alert'**
+  String get notifBudgetAlertTitle;
+
+  /// Body of a budget threshold-crossing notification
+  ///
+  /// In en, this message translates to:
+  /// **'Budget \'{name}\' reached {percent}'**
+  String notifBudgetAlertBody(String name, String percent);
+
+  /// Display name for budgets without a name, in notification text
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled budget'**
+  String get notifUnnamedBudget;
+
+  /// Title of the daily spending digest notification
+  ///
+  /// In en, this message translates to:
+  /// **'Daily digest'**
+  String get notifDigestTitleDaily;
+
+  /// Title of the weekly spending digest notification
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly digest'**
+  String get notifDigestTitleWeekly;
+
+  /// Digest body part reporting yesterday's expense spend
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday you spent {spend}'**
+  String notifDigestSpend(String spend);
+
+  /// Digest body part when nothing was spent yesterday
+  ///
+  /// In en, this message translates to:
+  /// **'No spending yesterday'**
+  String get notifDigestNoSpend;
+
+  /// Digest body clause naming the most at-risk budget and its remaining amount
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {amount} remaining'**
+  String notifDigestBudgetRemaining(String name, String amount);
+
+  /// Digest body clause naming the most at-risk budget when it is over budget
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {amount} over budget'**
+  String notifDigestBudgetOver(String name, String amount);
+
+  /// Title of the grouped recurring-posted notification
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring transactions posted'**
+  String get notifRecurringPostedTitle;
+
+  /// Body of the grouped recurring-posted notification
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 recurring transaction was posted} other {{count} recurring transactions were posted}}'**
+  String notifRecurringPostedBody(int count);
+
+  /// Title of the ask-first summary notification
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm recurring transactions'**
+  String get notifAskFirstSummaryTitle;
+
+  /// Body of the ask-first summary notification
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 transaction needs your confirmation} other {{count} transactions need your confirmation}}'**
+  String notifAskFirstSummaryBody(int count);
+
   /// SnackBar message when the OS notification permission is denied
   ///
   /// In en, this message translates to:
@@ -2021,8 +2164,7 @@ abstract class AppLocalizations {
   String get privacyToggleDescription;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -2031,24 +2173,24 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
+    case 'en': return AppLocalizationsEn();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

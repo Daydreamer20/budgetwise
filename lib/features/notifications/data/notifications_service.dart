@@ -1,10 +1,9 @@
 import 'package:budgetwise/features/notifications/data/notification_channels.dart';
 import 'package:budgetwise/features/notifications/data/notification_payload.dart';
 import 'package:budgetwise/features/notifications/data/notification_policy.dart';
+import 'package:budgetwise/features/notifications/data/notification_timezone.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:timezone/data/latest_all.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 /// Result of [NotificationsService.requestPermissions].
@@ -102,16 +101,9 @@ class LocalNotificationsService implements NotificationsService {
   /// `request*Permission: false`) — the permission prompt belongs to the
   /// explicit [requestPermissions] flow, triggered from the settings UI.
   Future<void> _initPlugin() async {
-    initializeTimeZones();
-    try {
-      final info = await FlutterTimezone.getLocalTimezone();
-      tz.setLocalLocation(tz.getLocation(info.identifier));
-    } on Exception catch (e) {
-      // Without the device's IANA name the tz database falls back to UTC;
-      // schedules still fire, but wall-clock times may be off until the
-      // lookup succeeds. Logged, never fatal at startup.
-      debugPrint('NotificationsService: using UTC fallback for tz data: $e');
-    }
+    // Shared helper: pins tz.local to the device timezone once per
+    // process (no-op when the scheduler ran first).
+    await ensureLocalTimeZone();
     const androidSettings = AndroidInitializationSettings(
       '@mipmap/ic_launcher',
     );

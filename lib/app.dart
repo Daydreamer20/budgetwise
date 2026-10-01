@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:budgetwise/core/routing/app_router.dart';
 import 'package:budgetwise/core/theme/app_theme.dart';
 import 'package:budgetwise/features/notifications/data/notification_providers.dart';
+import 'package:budgetwise/features/notifications/data/notification_scheduler.dart';
 import 'package:budgetwise/features/recurring/data/recurring_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:dynamic_color/dynamic_color.dart';
@@ -13,10 +14,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 ///
 /// Wires Riverpod, dynamic color (Android 12+), the Material 3 theme,
 /// localization, and the go_router shell together. Also owns the
-/// startup triggers: the notifications service init and the recurring
-/// engine catch-up both run once at startup (and the engine again on
-/// every app resume), always off the critical path (fire-and-forget with
-/// error logging).
+/// startup triggers: the notifications service init and the
+/// catch-up-then-reschedule boot sequence both run once at startup (and
+/// the boot sequence again on every app resume), always off the critical
+/// path (fire-and-forget with error logging).
 class BudgetWiseApp extends ConsumerStatefulWidget {
   /// Creates the app widget.
   const new({super.key});
@@ -31,10 +32,15 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // Fire-and-forget: notifications init and recurring catch-up must
+    // Arms the reactive notification triggers: threshold events fire
+    // budget alerts, and rule/settings/pending changes re-derive the
+    // schedules. Scheduling never writes to watched state, so the
+    // listeners cannot loop.
+    ref.read(notificationTriggersProvider);
+    // Fire-and-forget: notifications init and the boot sequence must
     // never block app startup.
     unawaited(_initNotifications());
-    unawaited(_runRecurringCatchUp());
+    unawaited(_bootSequence());
   }
 
   @override
@@ -46,7 +52,7 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      unawaited(_runRecurringCatchUp());
+      unawaited(_bootSequence());
     }
   }
 
@@ -67,15 +73,27 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
     }
   }
 
-  /// Runs the recurring catch-up engine off the critical path.
+  /// The startup/resume sequence: recurring catch-up first, then
+  /// notification bookkeeping.
   ///
-  /// Errors are logged, never surfaced: a failing engine must not break
-  /// app startup or resume. Afterwards the pending-confirmations provider
-  /// is invalidated so any UI showing ask-first pendings picks up the new
-  /// run's results.
-  Future<void> _runRecurringCatchUp() async {
+  /// 1. `runCatchUp()` posts due auto-post occurrences and computes the
+  ///    ask-first pendings.
+  /// 2. `rescheduleAll()` re-derives bill reminders, the rolling digest,
+  ///    and the ask-first summary from the post-catch-up state (and clears
+  ///    the plugin's pending set when the master switch is off).
+  /// 3. `notifyRecurringPosted()` fires one grouped notice per catch-up
+  ///    run that posted at least one occurrence — deliberately after
+  ///    `rescheduleAll()` so its `cancelAll()` cannot eat the notice.
+  ///
+  /// Errors are logged, never surfaced: a failing engine or scheduler
+  /// must not break app startup or resume. Afterwards the
+  /// pending-confirmations provider is invalidated so any UI showing
+  /// ask-first pendings picks up the new run's results.
+  Future<void> _bootSequence() async {
+    var posted = 0;
     try {
       final run = await ref.read(recurringEngineProvider).runCatchUp();
+      posted = run.postedCount;
       debugPrint(
         'RecurringEngine: posted ${run.postedCount}, '
         '${run.pendingCount} pending confirmation(s)',
@@ -83,6 +101,22 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
       if (mounted) ref.invalidate(pendingRecurringConfirmationsProvider);
     } on Object catch (e) {
       debugPrint('RecurringEngine catch-up failed: $e');
+    }
+    final scheduler = ref.read(notificationSchedulerProvider);
+    try {
+      await scheduler.rescheduleAll();
+    } on Object catch (e) {
+      debugPrint('Notification reschedule failed: $e');
+    }
+    if (posted > 0) {
+      try {
+        await scheduler.notifyRecurringPosted(
+          count: posted,
+          date: DateTime.now(),
+        );
+      } on Object catch (e) {
+        debugPrint('Recurring-posted notice failed: $e');
+      }
     }
   }
 
