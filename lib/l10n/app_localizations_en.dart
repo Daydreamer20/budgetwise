@@ -386,6 +386,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeholderComingSoon => 'Coming in a later phase.';
 
   @override
+  String get reportsTitle => 'Reports';
+
+  @override
+  String get reportsDonutTitle => 'Spending by category';
+
+  @override
+  String get reportsIncomeExpenseTitle => 'Income vs expenses';
+
+  @override
+  String get reportsDailySpendTitle => 'Daily spending';
+
+  @override
+  String get reportsBudgetOverlayTitle => 'Budget vs actual';
+
+  @override
+  String get reportsNetWorthTitle => 'Net worth';
+
+  @override
+  String get reportsEmpty => 'No data for this period yet.';
+
+  @override
+  String get reportsLoadError => 'Couldn\'t load the report.';
+
+  @override
+  String get reportsNoBudgets => 'Create a budget to see spend against it.';
+
+  @override
+  String get reportsSelectBudget => 'Budget';
+
+  @override
+  String get reportsUnnamedBudget => 'Unnamed budget';
+
+  @override
+  String get reportsIncome => 'Income';
+
+  @override
+  String get reportsExpense => 'Expenses';
+
+  @override
+  String get reportsSpent => 'Spent';
+
+  @override
+  String get reportsBudget => 'Budget';
+
+  @override
+  String get reportsTotal => 'Total';
+
+  @override
+  String get reportsUncategorized => 'Uncategorized';
+
+  @override
+  String get reportsNetWorthNow => 'Current';
+
+  @override
+  String get reportsCurrency => 'Currency';
+
+  @override
   String get screenLocked => 'Locked';
 
   @override

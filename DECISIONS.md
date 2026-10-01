@@ -2,6 +2,30 @@
 
 Format: date, decision, alternatives considered, reason. New packages MUST be logged here (PLAN.md hard rule).
 
+## 2026-10-01 — `fl_chart` 1.2.0 for Phase 3 report charts
+
+- Decision: render all Phase 3 charts (spending-by-category donut, income-vs-expense grouped bars, daily-spend line, cumulative-vs-budget overlay, net-worth trend) with `fl_chart: ^1.2.0`.
+- Alternatives: hand-rolled `CustomPainter` charts; Syncfusion Flutter Charts (commercial license); `graphic` (grammar-of-graphics, heavier API for simple static charts).
+- Reason: `fl_chart` is the de-facto standard for static Flutter charts, MIT-licensed, actively maintained, and covers all five chart shapes (pie, bar, line) with one API — touch interactions disabled (`enabled: false`) since these are read-only reports. Money stays integer minor units through the domain view models; the `double` conversion happens only at the rendering boundary (`value: slice.totalMinor.toDouble()`, `FlSpot(x, y)`). API notes that bit us: in 1.2.0 `SideTitles.showTitles` defaults **false** (axes need explicit `showTitles: true`), `AxisTitles.sideTitles` defaults to `const SideTitles()` (so `const AxisTitles()` suffices for hidden axes), `LineChartBarData.isCurved` defaults false, `BarAreaData.show` defaults false.
+
+## 2026-10-01 — Report charts: pure view models + Riverpod providers, no chart-side math
+
+- Decision: every chart card receives a pre-aggregated, pure-Dart view model (`DonutView`, `IncomeExpenseBarsView`, `DailySpendView`, `BudgetOverlayView`, `CurrencyNetWorthSeries`) via a `FutureProvider`; the widget only maps integers to fl_chart coordinates. Same-day duplicate `DayTotal` rows are summed in the mapping (`_sumByDay`) so the mapping stays total even for hand-built inputs (the DAO's GROUP BY already guarantees unique days).
+- Alternatives: charts querying the DAO directly; chart widgets doing their own bucketing.
+- Reason: keeps the money/period rules (`core/utils/periods.dart`, integer minor units) in one testable place and makes widget tests possible with plain fixtures — no database, no clock.
+
+## 2026-10-01 — Net-worth trend: replay balance legs per day from opening balances
+
+- Decision: `NetWorthSeries.reconstruct` replays every non-deleted transaction leg day-by-day from each account's `openingBalanceMinor`, per currency. Each leg's delta is computed as `AccountBalance.of(account, [t]).minorUnits - openingBalanceMinor`, so the reconstruction matches the balance use case by construction (transfers, fees, cross-currency FX, and soft-deletes all share the same code path); days before an account's `openingDate` contribute zero.
+- Alternatives: store daily snapshots in a new table (schema + write-path complexity); approximate from month-end aggregates (loses the daily line).
+- Reason: zero schema change, exact parity with the balance math the rest of the app shows, and the last reconstructed point converges to `AccountBalance.of` over all rows (asserted in tests).
+
+## 2026-10-01 — Riverpod 3.4.3: `StateProvider` now lives in `package:flutter_riverpod/legacy.dart`
+
+- Decision: the reports screen's UI selection state (picked currency, picked overlay budget) uses `StateProvider` imported from `flutter_riverpod/legacy.dart`; also, `AsyncValue.valueOrNull` is gone in Riverpod 3 — `.value` is now nullable `T?` (use `.value ?? fallback`).
+- Alternatives: `NotifierProvider` with named setters (fights `use_setters_to_change_properties`/`avoid_setters_without_getters` unless the method does more than assign); local widget state (chart cards are separate widgets that must observe the selection).
+- Reason: matches the two existing selection-state idioms with the least lint friction; the legacy import is Riverpod's own migration path.
+
 ## 2026-10-01 — Report aggregates: transfer exclusion semantics
 
 - Decision: `ReportsDao` (Phase 3, Task 1) aggregates income/expense by default — `ReportFilter.types` defaults to `{expense, income}` and **transfers are excluded unless the caller explicitly passes `types: {transfer}`** (or the full set). When transfers are explicitly included: a transfer row counts once, under its source account (`accountId`) in `sumByAccount` (the destination leg is balance math, not a report aggregate) and lands in the uncategorized (`categoryId: null`) row in `sumByCategory` (transfers never carry a category).

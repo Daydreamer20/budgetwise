@@ -497,6 +497,82 @@
   "navReports": "Reports",
   "navTransactions": "Transactions",
   "placeholderComingSoon": "Coming in a later phase.",
+  "reportsTitle": "Reports",
+  "@reportsTitle": {
+    "description": "Title of the reports tab app bar"
+  },
+  "reportsDonutTitle": "Spending by category",
+  "@reportsDonutTitle": {
+    "description": "Title of the category donut chart card"
+  },
+  "reportsIncomeExpenseTitle": "Income vs expenses",
+  "@reportsIncomeExpenseTitle": {
+    "description": "Title of the grouped income-vs-expense bar chart card"
+  },
+  "reportsDailySpendTitle": "Daily spending",
+  "@reportsDailySpendTitle": {
+    "description": "Title of the daily spending line chart card"
+  },
+  "reportsBudgetOverlayTitle": "Budget vs actual",
+  "@reportsBudgetOverlayTitle": {
+    "description": "Title of the cumulative-spend-vs-budget overlay card"
+  },
+  "reportsNetWorthTitle": "Net worth",
+  "@reportsNetWorthTitle": {
+    "description": "Title of the net-worth trend line chart card"
+  },
+  "reportsEmpty": "No data for this period yet.",
+  "@reportsEmpty": {
+    "description": "Empty state when a chart has no data to draw"
+  },
+  "reportsLoadError": "Couldn't load the report.",
+  "@reportsLoadError": {
+    "description": "Error state when a chart fails to load"
+  },
+  "reportsNoBudgets": "Create a budget to see spend against it.",
+  "@reportsNoBudgets": {
+    "description": "Empty state of the budget overlay when no budgets exist"
+  },
+  "reportsSelectBudget": "Budget",
+  "@reportsSelectBudget": {
+    "description": "Label of the budget picker on the budget overlay card"
+  },
+  "reportsUnnamedBudget": "Unnamed budget",
+  "@reportsUnnamedBudget": {
+    "description": "Picker label for a budget without a name"
+  },
+  "reportsIncome": "Income",
+  "@reportsIncome": {
+    "description": "Legend label for the income series"
+  },
+  "reportsExpense": "Expenses",
+  "@reportsExpense": {
+    "description": "Legend label for the expense series"
+  },
+  "reportsSpent": "Spent",
+  "@reportsSpent": {
+    "description": "Legend label for cumulative spend on the budget overlay"
+  },
+  "reportsBudget": "Budget",
+  "@reportsBudget": {
+    "description": "Legend label for the budget reference line"
+  },
+  "reportsTotal": "Total",
+  "@reportsTotal": {
+    "description": "Legend label for a chart total"
+  },
+  "reportsUncategorized": "Uncategorized",
+  "@reportsUncategorized": {
+    "description": "Legend label for spend without a category"
+  },
+  "reportsNetWorthNow": "Current",
+  "@reportsNetWorthNow": {
+    "description": "Legend label for the current net-worth value"
+  },
+  "reportsCurrency": "Currency",
+  "@reportsCurrency": {
+    "description": "Label of the currency selector above the charts"
+  },
   "screenLocked": "Locked",
   "dashRecentTitle": "Recent transactions",
   "@dashRecentTitle": {

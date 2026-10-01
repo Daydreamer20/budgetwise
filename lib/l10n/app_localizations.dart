@@ -772,6 +772,120 @@ abstract class AppLocalizations {
   /// **'Coming in a later phase.'**
   String get placeholderComingSoon;
 
+  /// Title of the reports tab app bar
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reportsTitle;
+
+  /// Title of the category donut chart card
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category'**
+  String get reportsDonutTitle;
+
+  /// Title of the grouped income-vs-expense bar chart card
+  ///
+  /// In en, this message translates to:
+  /// **'Income vs expenses'**
+  String get reportsIncomeExpenseTitle;
+
+  /// Title of the daily spending line chart card
+  ///
+  /// In en, this message translates to:
+  /// **'Daily spending'**
+  String get reportsDailySpendTitle;
+
+  /// Title of the cumulative-spend-vs-budget overlay card
+  ///
+  /// In en, this message translates to:
+  /// **'Budget vs actual'**
+  String get reportsBudgetOverlayTitle;
+
+  /// Title of the net-worth trend line chart card
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth'**
+  String get reportsNetWorthTitle;
+
+  /// Empty state when a chart has no data to draw
+  ///
+  /// In en, this message translates to:
+  /// **'No data for this period yet.'**
+  String get reportsEmpty;
+
+  /// Error state when a chart fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the report.'**
+  String get reportsLoadError;
+
+  /// Empty state of the budget overlay when no budgets exist
+  ///
+  /// In en, this message translates to:
+  /// **'Create a budget to see spend against it.'**
+  String get reportsNoBudgets;
+
+  /// Label of the budget picker on the budget overlay card
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get reportsSelectBudget;
+
+  /// Picker label for a budget without a name
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed budget'**
+  String get reportsUnnamedBudget;
+
+  /// Legend label for the income series
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get reportsIncome;
+
+  /// Legend label for the expense series
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get reportsExpense;
+
+  /// Legend label for cumulative spend on the budget overlay
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get reportsSpent;
+
+  /// Legend label for the budget reference line
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get reportsBudget;
+
+  /// Legend label for a chart total
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get reportsTotal;
+
+  /// Legend label for spend without a category
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorized'**
+  String get reportsUncategorized;
+
+  /// Legend label for the current net-worth value
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get reportsNetWorthNow;
+
+  /// Label of the currency selector above the charts
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get reportsCurrency;
+
   /// Title of the lock-screen placeholder
   ///
   /// In en, this message translates to:
