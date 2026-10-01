@@ -111,6 +111,226 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountsUnarchive => 'Unarchive';
 
   @override
+  String get budgetTitle => 'Budgets';
+
+  @override
+  String get budgetEmptyTitle => 'No budgets yet';
+
+  @override
+  String get budgetEmptyBody =>
+      'Create a budget to track your spending against a monthly, weekly, or custom period.';
+
+  @override
+  String get budgetAdd => 'New budget';
+
+  @override
+  String get budgetEdit => 'Edit budget';
+
+  @override
+  String get budgetLoadError => 'Couldn\'t load budgets';
+
+  @override
+  String get budgetArchive => 'Archive';
+
+  @override
+  String get budgetArchived => 'Archived budgets';
+
+  @override
+  String get budgetArchivedEmpty => 'No archived budgets';
+
+  @override
+  String get budgetUnarchive => 'Unarchive';
+
+  @override
+  String get budgetUnnamed => 'Untitled budget';
+
+  @override
+  String get budgetOver => 'Over budget';
+
+  @override
+  String budgetDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Ends today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetSpentOf(String spent, String budget) {
+    return '$spent of $budget';
+  }
+
+  @override
+  String budgetPeriodRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get budgetName => 'Name';
+
+  @override
+  String get budgetNameHint => 'e.g. Groceries';
+
+  @override
+  String get budgetAmount => 'Amount';
+
+  @override
+  String get budgetAmountRequired => 'Enter an amount greater than zero';
+
+  @override
+  String get budgetAmountInvalid => 'Enter a valid amount';
+
+  @override
+  String get budgetCurrency => 'Currency';
+
+  @override
+  String get budgetPeriod => 'Period';
+
+  @override
+  String get budgetPeriodMonthly => 'Monthly';
+
+  @override
+  String get budgetPeriodWeekly => 'Weekly';
+
+  @override
+  String get budgetPeriodCustom => 'Custom';
+
+  @override
+  String get budgetStartDate => 'Start date';
+
+  @override
+  String get budgetMonthlyAnchorHint =>
+      'Covers the whole month containing this date.';
+
+  @override
+  String get budgetWeeklyAnchorHint => 'Covers 7 days starting on this date.';
+
+  @override
+  String get budgetEndDate => 'End date';
+
+  @override
+  String get budgetEndBeforeStart =>
+      'The end date must not be before the start date.';
+
+  @override
+  String get budgetMonthStartDay => 'Month starts on day';
+
+  @override
+  String get budgetUseGlobalMonthDay => 'Use the global month-start day';
+
+  @override
+  String get budgetScope => 'Covers';
+
+  @override
+  String get budgetScopeOverall => 'Everything';
+
+  @override
+  String get budgetScopeCategory => 'One category';
+
+  @override
+  String get budgetScopeGroup => 'Category group';
+
+  @override
+  String get budgetAllocations => 'Allocations';
+
+  @override
+  String get budgetAddAllocation => 'Add category';
+
+  @override
+  String get budgetSelectCategory => 'Choose a category';
+
+  @override
+  String get budgetAllocationsRequired => 'Add at least one category';
+
+  @override
+  String get budgetCategoryRequired => 'Choose a category for every allocation';
+
+  @override
+  String get budgetRollover => 'Rollover';
+
+  @override
+  String get budgetRolloverBody =>
+      'Leftover amounts carry into the next period; overspending reduces it.';
+
+  @override
+  String get budgetAlertThreshold => 'Alert at';
+
+  @override
+  String get budgetAlertThresholdHint => 'e.g. 0.8 alerts at 80%';
+
+  @override
+  String get budgetAlertThresholdInvalid =>
+      'Enter a decimal above 0 and at most 1';
+
+  @override
+  String get budgetSave => 'Save';
+
+  @override
+  String get budgetCancel => 'Cancel';
+
+  @override
+  String get budgetSaveFailed =>
+      'Couldn\'t save the budget. Check the fields and try again.';
+
+  @override
+  String get budgetHistoryTitle => 'Period history';
+
+  @override
+  String budgetHistoryRemaining(Object amount) {
+    return 'Remaining: $amount';
+  }
+
+  @override
+  String get budgetSpent => 'Spent';
+
+  @override
+  String get budgetRemaining => 'Remaining';
+
+  @override
+  String get budgetAvailable => 'Available';
+
+  @override
+  String get budgetProjected => 'Projected';
+
+  @override
+  String get budgetExpected => 'Expected by now';
+
+  @override
+  String get budgetCarryIn => 'Carried in';
+
+  @override
+  String get budgetPacingOnTrack => 'On track';
+
+  @override
+  String get budgetPacingAhead => 'Ahead of pace';
+
+  @override
+  String get budgetPacingBehind => 'Behind pace';
+
+  @override
+  String get budgetMenu => 'Budget actions';
+
+  @override
+  String get budgetCopyNext => 'Start next period';
+
+  @override
+  String get budgetCopied => 'Next period started';
+
+  @override
+  String get budgetDelete => 'Delete';
+
+  @override
+  String get budgetDeleteTitle => 'Delete this budget?';
+
+  @override
+  String get budgetDeleteBody =>
+      'Its history will be removed. This can\'t be undone.';
+
+  @override
   String get appTitle => 'BudgetWise';
 
   @override

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:budgetwise/features/accounts/presentation/accounts_screen.dart';
 import 'package:budgetwise/features/accounts/presentation/archived_accounts_screen.dart';
 import 'package:budgetwise/features/budgets/budgets_screen.dart';
+import 'package:budgetwise/features/budgets/presentation/archived_budgets_screen.dart';
+import 'package:budgetwise/features/budgets/presentation/budget_detail_screen.dart';
 import 'package:budgetwise/features/dashboard/dashboard_screen.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/security/lock_screen.dart';
@@ -123,6 +125,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/budgets',
                 builder: (context, state) => const BudgetsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'archived',
+                    builder: (context, state) => const ArchivedBudgetsScreen(),
+                  ),
+                  GoRoute(
+                    path: ':budgetId',
+                    builder: (context, state) => BudgetDetailScreen(
+                      budgetId: state.pathParameters['budgetId']!,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

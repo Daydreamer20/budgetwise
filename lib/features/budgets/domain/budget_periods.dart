@@ -69,6 +69,32 @@ DatePeriod budgetPeriod(BudgetPeriodInput input) {
   }
 }
 
+/// Returns the period immediately before a budget's current period.
+///
+/// Used by period history: walking backwards from the anchor with
+/// [budgetPeriod]/[previousBudgetPeriod]. Monthly steps back one
+/// month-start-day month, weekly steps back exactly 7 days (preserving the
+/// anchor rhythm), custom steps back by its own day count.
+DatePeriod previousBudgetPeriod(BudgetPeriodInput input) {
+  final current = budgetPeriod(input);
+  switch (input.periodType) {
+    case BudgetPeriodType.monthly:
+      return previousMonthlyPeriod(current, monthStartDay: input.monthStartDay);
+    case BudgetPeriodType.weekly:
+      final end = dayBefore(current.start);
+      return DatePeriod(
+        start: DateTime(end.year, end.month, end.day - 6),
+        end: end,
+      );
+    case BudgetPeriodType.custom:
+      final end = dayBefore(current.start);
+      return DatePeriod(
+        start: DateTime(end.year, end.month, end.day - current.dayCount + 1),
+        end: end,
+      );
+  }
+}
+
 /// Returns the period immediately following a budget's current period.
 ///
 /// Used by copy-last-period: the copy's anchor becomes the next period's

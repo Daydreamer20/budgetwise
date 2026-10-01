@@ -99,6 +99,230 @@
   "@accountsUnarchive": {
     "description": "Tooltip of the unarchive button on an archived account row"
   },
+  "@budgetTitle": {
+    "description": "Title of the budgets list screen"
+  },
+  "@budgetEmptyTitle": {
+    "description": "Title shown when there are no budgets"
+  },
+  "@budgetEmptyBody": {
+    "description": "Subtitle shown when there are no budgets"
+  },
+  "@budgetAdd": {
+    "description": "FAB tooltip and title of the add-budget sheet"
+  },
+  "@budgetEdit": {
+    "description": "Title of the edit-budget sheet and edit action tooltip"
+  },
+  "@budgetLoadError": {
+    "description": "Error text when the budgets stream fails"
+  },
+  "@budgetArchive": {
+    "description": "Tooltip of the archive button on a budget row"
+  },
+  "@budgetArchived": {
+    "description": "Title of the archived-budgets screen"
+  },
+  "@budgetArchivedEmpty": {
+    "description": "Subtitle shown when there are no archived budgets"
+  },
+  "@budgetUnarchive": {
+    "description": "Tooltip of the unarchive button on an archived budget row"
+  },
+  "@budgetUnnamed": {
+    "description": "Fallback name shown for budgets without a name"
+  },
+  "@budgetOver": {
+    "description": "Label shown when a budget is over its effective amount"
+  },
+  "@budgetDaysLeft": {
+    "description": "Days remaining in the budget period"
+    ,"placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "@budgetSpentOf": {
+    "description": "Spent vs budget summary with preformatted amounts"
+    ,"placeholders": {
+      "spent": {
+        "type": "String",
+        "example": "$25.00"
+      },
+      "budget": {
+        "type": "String",
+        "example": "$100.00"
+      }
+    }
+  },
+  "@budgetPeriodRange": {
+    "description": "Date range label with preformatted dates"
+    ,"placeholders": {
+      "start": {
+        "type": "String",
+        "example": "Oct 1"
+      },
+      "end": {
+        "type": "String",
+        "example": "Oct 31"
+      }
+    }
+  },
+  "@budgetName": {
+    "description": "Label of the budget name field"
+  },
+  "@budgetNameHint": {
+    "description": "Example placeholder in the budget name field"
+  },
+  "@budgetAmount": {
+    "description": "Label of the budget amount field"
+  },
+  "@budgetAmountRequired": {
+    "description": "Validation error when the budget amount is zero or empty"
+  },
+  "@budgetAmountInvalid": {
+    "description": "Validation error for a malformed amount"
+  },
+  "@budgetCurrency": {
+    "description": "Label of the currency picker"
+  },
+  "@budgetPeriod": {
+    "description": "Label of the period-type selector"
+  },
+  "@budgetPeriodMonthly": {
+    "description": "Period type label: monthly"
+  },
+  "@budgetPeriodWeekly": {
+    "description": "Period type label: weekly"
+  },
+  "@budgetPeriodCustom": {
+    "description": "Period type label: custom"
+  },
+  "@budgetStartDate": {
+    "description": "Label of the budget start-date row"
+  },
+  "@budgetMonthlyAnchorHint": {
+    "description": "Helper explaining the monthly anchor date"
+  },
+  "@budgetWeeklyAnchorHint": {
+    "description": "Helper explaining the weekly anchor date"
+  },
+  "@budgetEndDate": {
+    "description": "Label of the custom budget end-date row"
+  },
+  "@budgetEndBeforeStart": {
+    "description": "Validation error when the end date precedes the start date"
+  },
+  "@budgetMonthStartDay": {
+    "description": "Label of the month-start-day stepper"
+  },
+  "@budgetUseGlobalMonthDay": {
+    "description": "Label of the toggle following the global month-start day"
+  },
+  "@budgetScope": {
+    "description": "Label of the budget scope selector"
+  },
+  "@budgetScopeOverall": {
+    "description": "Scope label: whole budget"
+  },
+  "@budgetScopeCategory": {
+    "description": "Scope label: one category"
+  },
+  "@budgetScopeGroup": {
+    "description": "Scope label: category group"
+  },
+  "@budgetAllocations": {
+    "description": "Section title for per-category allocations"
+  },
+  "@budgetAddAllocation": {
+    "description": "Button adding another allocation row"
+  },
+  "@budgetSelectCategory": {
+    "description": "Title of the category picker dialog"
+  },
+  "@budgetAllocationsRequired": {
+    "description": "Validation error when a scoped budget has no allocations"
+  },
+  "@budgetCategoryRequired": {
+    "description": "Validation error when an allocation has no category"
+  },
+  "@budgetRollover": {
+    "description": "Label of the rollover toggle"
+  },
+  "@budgetRolloverBody": {
+    "description": "Explanation of the rollover toggle"
+  },
+  "@budgetAlertThreshold": {
+    "description": "Label of the alert-threshold field"
+  },
+  "@budgetAlertThresholdHint": {
+    "description": "Example placeholder in the alert-threshold field"
+  },
+  "@budgetAlertThresholdInvalid": {
+    "description": "Validation error for a malformed alert threshold"
+  },
+  "@budgetSave": {
+    "description": "Save button in the budget editor"
+  },
+  "@budgetCancel": {
+    "description": "Cancel button in the budget editor"
+  },
+  "@budgetSaveFailed": {
+    "description": "Error text when saving a budget fails"
+  },
+  "@budgetHistoryTitle": {
+    "description": "Section title for the budget period history"
+  },
+  "@budgetHistoryRemaining": {
+    "description": "Remaining amount shown on a period history row"
+  },
+  "@budgetSpent": {
+    "description": "Label for the spent amount"
+  },
+  "@budgetRemaining": {
+    "description": "Label for the remaining amount"
+  },
+  "@budgetAvailable": {
+    "description": "Label for the effective (available) budget amount"
+  },
+  "@budgetProjected": {
+    "description": "Label for the projected total spend"
+  },
+  "@budgetExpected": {
+    "description": "Label for the expected spend by now"
+  },
+  "@budgetCarryIn": {
+    "description": "Label for the rollover amount carried into the period"
+  },
+  "@budgetPacingOnTrack": {
+    "description": "Pacing label: on track"
+  },
+  "@budgetPacingAhead": {
+    "description": "Pacing label: ahead of pace"
+  },
+  "@budgetPacingBehind": {
+    "description": "Pacing label: behind pace"
+  },
+  "@budgetMenu": {
+    "description": "Tooltip of the budget actions menu"
+  },
+  "@budgetCopyNext": {
+    "description": "Menu action copying the budget into its next period"
+  },
+  "@budgetCopied": {
+    "description": "Confirmation after copying a budget to the next period"
+  },
+  "@budgetDelete": {
+    "description": "Delete action label"
+  },
+  "@budgetDeleteTitle": {
+    "description": "Title of the delete-budget confirmation dialog"
+  },
+  "@budgetDeleteBody": {
+    "description": "Body of the delete-budget confirmation dialog"
+  },
   "@appTitle": {
     "description": "App name, shown in the OS task switcher"
   },
@@ -156,6 +380,72 @@
   "accountsTypeInvestment": "Investment",
   "accountsTypeLoan": "Loan",
   "accountsUnarchive": "Unarchive",
+  "budgetTitle": "Budgets",
+  "budgetEmptyTitle": "No budgets yet",
+  "budgetEmptyBody": "Create a budget to track your spending against a monthly, weekly, or custom period.",
+  "budgetAdd": "New budget",
+  "budgetEdit": "Edit budget",
+  "budgetLoadError": "Couldn't load budgets",
+  "budgetArchive": "Archive",
+  "budgetArchived": "Archived budgets",
+  "budgetArchivedEmpty": "No archived budgets",
+  "budgetUnarchive": "Unarchive",
+  "budgetUnnamed": "Untitled budget",
+  "budgetOver": "Over budget",
+  "budgetDaysLeft": "{count, plural, =0{Ends today} =1{1 day left} other{{count} days left}}",
+  "budgetSpentOf": "{spent} of {budget}",
+  "budgetPeriodRange": "{start} – {end}",
+  "budgetName": "Name",
+  "budgetNameHint": "e.g. Groceries",
+  "budgetAmount": "Amount",
+  "budgetAmountRequired": "Enter an amount greater than zero",
+  "budgetAmountInvalid": "Enter a valid amount",
+  "budgetCurrency": "Currency",
+  "budgetPeriod": "Period",
+  "budgetPeriodMonthly": "Monthly",
+  "budgetPeriodWeekly": "Weekly",
+  "budgetPeriodCustom": "Custom",
+  "budgetStartDate": "Start date",
+  "budgetMonthlyAnchorHint": "Covers the whole month containing this date.",
+  "budgetWeeklyAnchorHint": "Covers 7 days starting on this date.",
+  "budgetEndDate": "End date",
+  "budgetEndBeforeStart": "The end date must not be before the start date.",
+  "budgetMonthStartDay": "Month starts on day",
+  "budgetUseGlobalMonthDay": "Use the global month-start day",
+  "budgetScope": "Covers",
+  "budgetScopeOverall": "Everything",
+  "budgetScopeCategory": "One category",
+  "budgetScopeGroup": "Category group",
+  "budgetAllocations": "Allocations",
+  "budgetAddAllocation": "Add category",
+  "budgetSelectCategory": "Choose a category",
+  "budgetAllocationsRequired": "Add at least one category",
+  "budgetCategoryRequired": "Choose a category for every allocation",
+  "budgetRollover": "Rollover",
+  "budgetRolloverBody": "Leftover amounts carry into the next period; overspending reduces it.",
+  "budgetAlertThreshold": "Alert at",
+  "budgetAlertThresholdHint": "e.g. 0.8 alerts at 80%",
+  "budgetAlertThresholdInvalid": "Enter a decimal above 0 and at most 1",
+  "budgetSave": "Save",
+  "budgetCancel": "Cancel",
+  "budgetSaveFailed": "Couldn't save the budget. Check the fields and try again.",
+  "budgetHistoryTitle": "Period history",
+  "budgetHistoryRemaining": "Remaining: {amount}",
+  "budgetSpent": "Spent",
+  "budgetRemaining": "Remaining",
+  "budgetAvailable": "Available",
+  "budgetProjected": "Projected",
+  "budgetExpected": "Expected by now",
+  "budgetCarryIn": "Carried in",
+  "budgetPacingOnTrack": "On track",
+  "budgetPacingAhead": "Ahead of pace",
+  "budgetPacingBehind": "Behind pace",
+  "budgetMenu": "Budget actions",
+  "budgetCopyNext": "Start next period",
+  "budgetCopied": "Next period started",
+  "budgetDelete": "Delete",
+  "budgetDeleteTitle": "Delete this budget?",
+  "budgetDeleteBody": "Its history will be removed. This can't be undone.",
   "appTitle": "BudgetWise",
   "navAdd": "Add",
   "navBudgets": "Budgets",

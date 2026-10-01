@@ -309,7 +309,7 @@ class BudgetService {
         );
       }
       for (final threshold in thresholds) {
-        if (!_isValidThreshold(threshold)) {
+        if (!isValidAlertThreshold(threshold)) {
           throw BudgetValidationException(
             'Invalid alert threshold (expected decimals in (0, 1]): '
             '$threshold',
@@ -364,8 +364,9 @@ class BudgetService {
 
   /// Whether [value] is a decimal in (0, 1], e.g. '0.5', '0.8', '1.0'.
   ///
-  /// Pure string comparison — no doubles.
-  static bool _isValidThreshold(String value) {
+  /// Pure string comparison — no doubles. The editor sheet pre-validates
+  /// with this exact rule before building the draft.
+  static bool isValidAlertThreshold(String value) {
     final match = RegExp(r'^(\d+)(?:\.(\d+))?$').firstMatch(value);
     if (match == null) return false;
     final whole = match.group(1)!.replaceFirst(RegExp('^0+'), '');

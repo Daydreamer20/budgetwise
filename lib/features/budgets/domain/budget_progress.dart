@@ -461,3 +461,35 @@ abstract final class BudgetProgressCalculator {
     return (doubled ~/ divisor).toInt();
   }
 }
+
+/// UI health state derived from [BudgetProgress]: the color state of the
+/// budgets list progress bars (Task 3).
+enum BudgetHealth {
+  /// Within budget and on pace — theme primary green.
+  onTrack,
+
+  /// Within budget but needs attention — amber/orange.
+  warning,
+
+  /// Over the effective budget — red.
+  over,
+}
+
+/// Maps [BudgetProgress] to a [BudgetHealth] color state.
+///
+/// - [BudgetHealth.over] when [BudgetProgress.overBudget] is true.
+/// - [BudgetHealth.warning] when at least 80% of the effective budget is
+///   used ([BudgetProgress.percentUsedBasisPoints] ≥ 8000 basis points)
+///   or pacing is [BudgetPacing.behind] (spending faster than the linear
+///   expectation while still within budget).
+/// - [BudgetHealth.onTrack] otherwise.
+///
+/// The 80%-used rule is a fixed product decision (see DECISIONS.md); the
+/// per-budget alert thresholds stored on the budget row feed the
+/// notification service (Phase 2, Task 5), not this indicator.
+BudgetHealth budgetHealth(BudgetProgress progress) {
+  if (progress.overBudget) return BudgetHealth.over;
+  if (progress.percentUsedBasisPoints >= 8000) return BudgetHealth.warning;
+  if (progress.pacing == BudgetPacing.behind) return BudgetHealth.warning;
+  return BudgetHealth.onTrack;
+}

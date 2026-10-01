@@ -292,6 +292,402 @@ abstract class AppLocalizations {
   /// **'Unarchive'**
   String get accountsUnarchive;
 
+  /// Title of the budgets list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get budgetTitle;
+
+  /// Title shown when there are no budgets
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets yet'**
+  String get budgetEmptyTitle;
+
+  /// Subtitle shown when there are no budgets
+  ///
+  /// In en, this message translates to:
+  /// **'Create a budget to track your spending against a monthly, weekly, or custom period.'**
+  String get budgetEmptyBody;
+
+  /// FAB tooltip and title of the add-budget sheet
+  ///
+  /// In en, this message translates to:
+  /// **'New budget'**
+  String get budgetAdd;
+
+  /// Title of the edit-budget sheet and edit action tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Edit budget'**
+  String get budgetEdit;
+
+  /// Error text when the budgets stream fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load budgets'**
+  String get budgetLoadError;
+
+  /// Tooltip of the archive button on a budget row
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get budgetArchive;
+
+  /// Title of the archived-budgets screen
+  ///
+  /// In en, this message translates to:
+  /// **'Archived budgets'**
+  String get budgetArchived;
+
+  /// Subtitle shown when there are no archived budgets
+  ///
+  /// In en, this message translates to:
+  /// **'No archived budgets'**
+  String get budgetArchivedEmpty;
+
+  /// Tooltip of the unarchive button on an archived budget row
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive'**
+  String get budgetUnarchive;
+
+  /// Fallback name shown for budgets without a name
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled budget'**
+  String get budgetUnnamed;
+
+  /// Label shown when a budget is over its effective amount
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get budgetOver;
+
+  /// Days remaining in the budget period
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Ends today} =1{1 day left} other{{count} days left}}'**
+  String budgetDaysLeft(int count);
+
+  /// Spent vs budget summary with preformatted amounts
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {budget}'**
+  String budgetSpentOf(String spent, String budget);
+
+  /// Date range label with preformatted dates
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String budgetPeriodRange(String start, String end);
+
+  /// Label of the budget name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get budgetName;
+
+  /// Example placeholder in the budget name field
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Groceries'**
+  String get budgetNameHint;
+
+  /// Label of the budget amount field
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get budgetAmount;
+
+  /// Validation error when the budget amount is zero or empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than zero'**
+  String get budgetAmountRequired;
+
+  /// Validation error for a malformed amount
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get budgetAmountInvalid;
+
+  /// Label of the currency picker
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get budgetCurrency;
+
+  /// Label of the period-type selector
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get budgetPeriod;
+
+  /// Period type label: monthly
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get budgetPeriodMonthly;
+
+  /// Period type label: weekly
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get budgetPeriodWeekly;
+
+  /// Period type label: custom
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get budgetPeriodCustom;
+
+  /// Label of the budget start-date row
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get budgetStartDate;
+
+  /// Helper explaining the monthly anchor date
+  ///
+  /// In en, this message translates to:
+  /// **'Covers the whole month containing this date.'**
+  String get budgetMonthlyAnchorHint;
+
+  /// Helper explaining the weekly anchor date
+  ///
+  /// In en, this message translates to:
+  /// **'Covers 7 days starting on this date.'**
+  String get budgetWeeklyAnchorHint;
+
+  /// Label of the custom budget end-date row
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get budgetEndDate;
+
+  /// Validation error when the end date precedes the start date
+  ///
+  /// In en, this message translates to:
+  /// **'The end date must not be before the start date.'**
+  String get budgetEndBeforeStart;
+
+  /// Label of the month-start-day stepper
+  ///
+  /// In en, this message translates to:
+  /// **'Month starts on day'**
+  String get budgetMonthStartDay;
+
+  /// Label of the toggle following the global month-start day
+  ///
+  /// In en, this message translates to:
+  /// **'Use the global month-start day'**
+  String get budgetUseGlobalMonthDay;
+
+  /// Label of the budget scope selector
+  ///
+  /// In en, this message translates to:
+  /// **'Covers'**
+  String get budgetScope;
+
+  /// Scope label: whole budget
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get budgetScopeOverall;
+
+  /// Scope label: one category
+  ///
+  /// In en, this message translates to:
+  /// **'One category'**
+  String get budgetScopeCategory;
+
+  /// Scope label: category group
+  ///
+  /// In en, this message translates to:
+  /// **'Category group'**
+  String get budgetScopeGroup;
+
+  /// Section title for per-category allocations
+  ///
+  /// In en, this message translates to:
+  /// **'Allocations'**
+  String get budgetAllocations;
+
+  /// Button adding another allocation row
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get budgetAddAllocation;
+
+  /// Title of the category picker dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get budgetSelectCategory;
+
+  /// Validation error when a scoped budget has no allocations
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one category'**
+  String get budgetAllocationsRequired;
+
+  /// Validation error when an allocation has no category
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category for every allocation'**
+  String get budgetCategoryRequired;
+
+  /// Label of the rollover toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Rollover'**
+  String get budgetRollover;
+
+  /// Explanation of the rollover toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Leftover amounts carry into the next period; overspending reduces it.'**
+  String get budgetRolloverBody;
+
+  /// Label of the alert-threshold field
+  ///
+  /// In en, this message translates to:
+  /// **'Alert at'**
+  String get budgetAlertThreshold;
+
+  /// Example placeholder in the alert-threshold field
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 0.8 alerts at 80%'**
+  String get budgetAlertThresholdHint;
+
+  /// Validation error for a malformed alert threshold
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a decimal above 0 and at most 1'**
+  String get budgetAlertThresholdInvalid;
+
+  /// Save button in the budget editor
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get budgetSave;
+
+  /// Cancel button in the budget editor
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get budgetCancel;
+
+  /// Error text when saving a budget fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the budget. Check the fields and try again.'**
+  String get budgetSaveFailed;
+
+  /// Section title for the budget period history
+  ///
+  /// In en, this message translates to:
+  /// **'Period history'**
+  String get budgetHistoryTitle;
+
+  /// Remaining amount shown on a period history row
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: {amount}'**
+  String budgetHistoryRemaining(Object amount);
+
+  /// Label for the spent amount
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get budgetSpent;
+
+  /// Label for the remaining amount
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get budgetRemaining;
+
+  /// Label for the effective (available) budget amount
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get budgetAvailable;
+
+  /// Label for the projected total spend
+  ///
+  /// In en, this message translates to:
+  /// **'Projected'**
+  String get budgetProjected;
+
+  /// Label for the expected spend by now
+  ///
+  /// In en, this message translates to:
+  /// **'Expected by now'**
+  String get budgetExpected;
+
+  /// Label for the rollover amount carried into the period
+  ///
+  /// In en, this message translates to:
+  /// **'Carried in'**
+  String get budgetCarryIn;
+
+  /// Pacing label: on track
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get budgetPacingOnTrack;
+
+  /// Pacing label: ahead of pace
+  ///
+  /// In en, this message translates to:
+  /// **'Ahead of pace'**
+  String get budgetPacingAhead;
+
+  /// Pacing label: behind pace
+  ///
+  /// In en, this message translates to:
+  /// **'Behind pace'**
+  String get budgetPacingBehind;
+
+  /// Tooltip of the budget actions menu
+  ///
+  /// In en, this message translates to:
+  /// **'Budget actions'**
+  String get budgetMenu;
+
+  /// Menu action copying the budget into its next period
+  ///
+  /// In en, this message translates to:
+  /// **'Start next period'**
+  String get budgetCopyNext;
+
+  /// Confirmation after copying a budget to the next period
+  ///
+  /// In en, this message translates to:
+  /// **'Next period started'**
+  String get budgetCopied;
+
+  /// Delete action label
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get budgetDelete;
+
+  /// Title of the delete-budget confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this budget?'**
+  String get budgetDeleteTitle;
+
+  /// Body of the delete-budget confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Its history will be removed. This can\'t be undone.'**
+  String get budgetDeleteBody;
+
   /// App name, shown in the OS task switcher
   ///
   /// In en, this message translates to:
