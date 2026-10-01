@@ -6,6 +6,7 @@ import 'package:budgetwise/core/money/currency.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/features/accounts/presentation/account_format.dart';
+import 'package:budgetwise/features/demo/presentation/demo_entry.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -153,25 +154,39 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
     final isLast = _step == totalSteps - 1;
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.md),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          if (_step > 0)
-            TextButton(
-              onPressed: _saving ? null : _back,
-              child: Text(l10n.setupBack),
-            ),
-          const Spacer(),
-          FilledButton(
-            key: Key(isLast ? 'setupGetStarted' : 'setupContinue'),
-            onPressed: _saving ? null : _next,
-            child: _saving
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(isLast ? l10n.setupGetStarted : l10n.setupContinue),
+          Row(
+            children: [
+              if (_step > 0)
+                TextButton(
+                  onPressed: _saving ? null : _back,
+                  child: Text(l10n.setupBack),
+                ),
+              const Spacer(),
+              FilledButton(
+                key: Key(isLast ? 'setupGetStarted' : 'setupContinue'),
+                onPressed: _saving ? null : _next,
+                child: _saving
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(isLast ? l10n.setupGetStarted : l10n.setupContinue),
+              ),
+            ],
           ),
+          // Kept out of the way: a quiet link for the curious, visible
+          // only on the first step. Entering demo mode never touches the
+          // real database.
+          if (_step == 0)
+            TextButton(
+              key: const Key('setupExploreDemo'),
+              onPressed: _saving ? null : () => enterDemoMode(context, ref),
+              child: Text(l10n.setupExploreDemo),
+            ),
         ],
       ),
     );

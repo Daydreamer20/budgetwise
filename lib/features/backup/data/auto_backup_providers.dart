@@ -4,6 +4,7 @@ import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/features/backup/data/auto_backup_engine.dart';
 import 'package:budgetwise/features/backup/data/backup_providers.dart';
 import 'package:budgetwise/features/backup/data/backup_settings.dart';
+import 'package:budgetwise/features/demo/data/demo_mode_state.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -48,6 +49,10 @@ final autoBackupFolderPickerProvider = Provider<AutoBackupFolderPicker>((ref) {
 /// Implementation note: subscribes to the raw drift stream, not a
 /// [StreamProvider] — see `notificationTriggersProvider` for why.
 final Provider<void> autoBackupTriggersProvider = Provider<void>((ref) {
+  // Demo mode is a sandbox: the demo database is never auto-backed up.
+  if (ref.watch(demoModeActiveProvider)) {
+    return;
+  }
   final engine = ref.watch(autoBackupEngineProvider);
   final db = ref.watch(appDatabaseProvider);
   String? lastValue;

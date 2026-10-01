@@ -13,6 +13,7 @@ import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/budgets/data/threshold_alerts.dart';
 import 'package:budgetwise/features/budgets/domain/thresholds.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_budgets_providers.dart';
+import 'package:budgetwise/features/demo/data/demo_mode_state.dart';
 import 'package:budgetwise/features/goals/data/goal_milestone_alerts.dart';
 import 'package:budgetwise/features/goals/domain/goal_progress.dart';
 import 'package:budgetwise/features/notifications/data/notification_channels.dart';
@@ -99,6 +100,11 @@ final Provider<NotificationScheduler> notificationSchedulerProvider =
 /// and [pendingRecurringConfirmationsProvider] listeners use `ref.listen`
 /// because those are state-based (not streams) and notify synchronously.
 final Provider<void> notificationTriggersProvider = Provider<void>((ref) {
+  // Demo mode is a sandbox: fake budgets and bills must never schedule
+  // real notifications.
+  if (ref.watch(demoModeActiveProvider)) {
+    return;
+  }
   final scheduler = ref.watch(notificationSchedulerProvider);
   final db = ref.watch(appDatabaseProvider);
 

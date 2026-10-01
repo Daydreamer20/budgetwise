@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:budgetwise/core/routing/app_router.dart';
 import 'package:budgetwise/core/theme/app_theme.dart';
 import 'package:budgetwise/features/backup/data/auto_backup_providers.dart';
+import 'package:budgetwise/features/demo/data/demo_mode_state.dart';
+import 'package:budgetwise/features/demo/presentation/demo_mode_banner.dart';
 import 'package:budgetwise/features/notifications/data/notification_providers.dart';
 import 'package:budgetwise/features/notifications/data/notification_scheduler.dart';
 import 'package:budgetwise/features/notifications/data/notification_tap_handler.dart';
@@ -92,6 +94,10 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
   /// The startup/resume sequence: recurring catch-up first, then
   /// notification bookkeeping, then the automatic-backup due-check.
   ///
+  /// Skipped entirely in demo mode: the sandbox never posts recurring
+  /// occurrences, never schedules notifications for fake bills, and never
+  /// backs up the demo database.
+  ///
   /// 1. `runCatchUp()` posts due auto-post occurrences and computes the
   ///    ask-first pendings.
   /// 2. `rescheduleAll()` re-derives bill reminders, the rolling digest,
@@ -110,6 +116,9 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
   /// pending-confirmations provider is invalidated so any UI showing
   /// ask-first pendings picks up the new run's results.
   Future<void> _bootSequence() async {
+    if (ref.read(demoModeActiveProvider)) {
+      return;
+    }
     var posted = 0;
     try {
       final run = await ref.read(recurringEngineProvider).runCatchUp();
@@ -156,6 +165,7 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
           darkTheme: AppTheme.dark(darkDynamic),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => DemoModeBanner(child: child),
           routerConfig: router,
         );
       },

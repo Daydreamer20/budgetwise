@@ -61,8 +61,7 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,8 +69,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,16 +81,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en')
+  ];
 
   /// Title of the add-account sheet and FAB tooltip
   ///
@@ -1623,6 +1622,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add your own categories later.'**
   String get setupPackEmptyBody;
+
+  /// Persistent banner text shown while the demo sandbox is active
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode — you\'re exploring sample data'**
+  String get demoBannerMessage;
+
+  /// Banner button leaving demo mode and returning to the real database
+  ///
+  /// In en, this message translates to:
+  /// **'Exit demo'**
+  String get demoExit;
+
+  /// Progress dialog message while the demo database is being seeded
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing demo data…'**
+  String get demoPreparing;
+
+  /// Error message when entering demo mode fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t prepare demo data. Please try again.'**
+  String get demoSeedFailed;
+
+  /// Settings row opening the demo-data sandbox
+  ///
+  /// In en, this message translates to:
+  /// **'Explore demo data'**
+  String get settingsDemoTitle;
+
+  /// Settings row subtitle for the demo-data sandbox
+  ///
+  /// In en, this message translates to:
+  /// **'Try the app with 6 months of sample data — your real data stays untouched'**
+  String get settingsDemoSubtitle;
+
+  /// Setup wizard link entering the demo-data sandbox instead of setting up
+  ///
+  /// In en, this message translates to:
+  /// **'Just looking around? Explore with demo data'**
+  String get setupExploreDemo;
 
   /// Detail-screen menu item opening the budget vs actual report
   ///
@@ -4397,8 +4438,7 @@ abstract class AppLocalizations {
   String get backupWorking;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -4407,24 +4447,24 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
+    case 'en': return AppLocalizationsEn();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

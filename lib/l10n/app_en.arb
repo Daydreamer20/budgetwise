@@ -1161,6 +1161,34 @@
   "@setupPackEmptyBody": {
     "description": "Description of the start-empty option"
   },
+  "demoBannerMessage": "Demo mode — you're exploring sample data",
+  "@demoBannerMessage": {
+    "description": "Persistent banner text shown while the demo sandbox is active"
+  },
+  "demoExit": "Exit demo",
+  "@demoExit": {
+    "description": "Banner button leaving demo mode and returning to the real database"
+  },
+  "demoPreparing": "Preparing demo data…",
+  "@demoPreparing": {
+    "description": "Progress dialog message while the demo database is being seeded"
+  },
+  "demoSeedFailed": "Couldn't prepare demo data. Please try again.",
+  "@demoSeedFailed": {
+    "description": "Error message when entering demo mode fails"
+  },
+  "settingsDemoTitle": "Explore demo data",
+  "@settingsDemoTitle": {
+    "description": "Settings row opening the demo-data sandbox"
+  },
+  "settingsDemoSubtitle": "Try the app with 6 months of sample data — your real data stays untouched",
+  "@settingsDemoSubtitle": {
+    "description": "Settings row subtitle for the demo-data sandbox"
+  },
+  "setupExploreDemo": "Just looking around? Explore with demo data",
+  "@setupExploreDemo": {
+    "description": "Setup wizard link entering the demo-data sandbox instead of setting up"
+  },
   "budgetReportMenu": "Budget vs actual",
   "@budgetReportMenu": {
     "description": "Detail-screen menu item opening the budget vs actual report"
