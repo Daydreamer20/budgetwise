@@ -26,11 +26,21 @@ enum TransactionType {
 /// Indexes (v4 schema): the reports aggregates filter on [occurredAt],
 /// [accountId], [categoryId], [type] and [payee], so each gets a dedicated
 /// index — see DECISIONS.md for the index choices and query-plan findings.
+/// Index (v6 schema): unique ([recurringRuleId], [dueDate]) for recurring
+/// engine idempotency.
 @TableIndex(name: 'idx_transactions_occurred_at', columns: {#occurredAt})
 @TableIndex(name: 'idx_transactions_account_id', columns: {#accountId})
 @TableIndex(name: 'idx_transactions_category_id', columns: {#categoryId})
 @TableIndex(name: 'idx_transactions_type', columns: {#type})
 @TableIndex(name: 'idx_transactions_payee', columns: {#payee})
+// Idempotency for the recurring engine (Phase 4, Task 2): one occurrence
+// per (rule, due date). SQLite treats NULLs as distinct in unique indexes,
+// so the NULL recurringRuleId on ordinary transactions never conflicts.
+@TableIndex(
+  name: 'idx_transactions_recurring_rule_due',
+  columns: {#recurringRuleId, #dueDate},
+  unique: true,
+)
 class Transactions extends Table {
   /// UUID v4 primary key.
   TextColumn get id => text()();
@@ -74,6 +84,13 @@ class Transactions extends Table {
 
   /// Recurring rule this entry was posted from; null for one-offs.
   TextColumn get recurringRuleId => text().nullable()();
+
+  /// The schedule date this entry was posted for (date-only, local
+  /// midnight). Set on auto-posted recurring entries and on confirmed
+  /// ask-first entries; null otherwise. Unlike [occurredAt] — which the
+  /// user may edit — [dueDate] is immutable and is half of the unique
+  /// (recurringRuleId, dueDate) pair the engine's idempotency rests on.
+  DateTimeColumn get dueDate => dateTime().nullable()();
 
   /// UUID of the parent entry for splits; null for standalone entries.
   TextColumn get splitParentId => text().nullable()();

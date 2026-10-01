@@ -1,5 +1,6 @@
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
+import 'package:budgetwise/core/utils/periods.dart';
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
@@ -134,7 +135,8 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
   /// Inserts a transaction and returns its generated UUID.
   ///
   /// [amountMinor] is in minor units of [currencyCode] and must be
-  /// non-negative; the sign comes from [type].
+  /// non-negative; the sign comes from [type]. [dueDate] marks the
+  /// schedule date for recurring occurrences (see [insertRecurringOccurrence]).
   Future<String> createTransaction({
     required TransactionType type,
     required int amountMinor,
@@ -148,6 +150,7 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
     String? exchangeRate,
     int? transferFeeMinor,
     String? recurringRuleId,
+    DateTime? dueDate,
     String? splitParentId,
     String? refundOfId,
   }) async {
@@ -167,11 +170,83 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
         exchangeRate: Value(exchangeRate),
         transferFeeMinor: Value(transferFeeMinor),
         recurringRuleId: Value(recurringRuleId),
+        dueDate: Value(dueDate),
         splitParentId: Value(splitParentId),
         refundOfId: Value(refundOfId),
       ),
     );
     return id;
+  }
+
+  /// The occurrence dates already posted for [ruleId], oldest first.
+  ///
+  /// Soft-deleted rows are included: a deleted posting still marks its
+  /// occurrence as processed, so the recurring engine never re-posts an
+  /// occurrence the user deliberately removed.
+  Future<List<DateTime>> getPostedDueDates(String ruleId) async {
+    final rows =
+        await (select(transactions)
+              ..where(
+                (t) => t.recurringRuleId.equals(ruleId) & t.dueDate.isNotNull(),
+              )
+              ..orderBy([(t) => OrderingTerm.asc(t.dueDate)]))
+            .get();
+    return [for (final row in rows) row.dueDate!];
+  }
+
+  /// Inserts one recurring occurrence, idempotently.
+  ///
+  /// The insert runs as `INSERT OR IGNORE` against the unique
+  /// ([Transactions.recurringRuleId], [Transactions.dueDate]) index, so two
+  /// concurrent engine runs racing on the same occurrence produce exactly
+  /// one row. Returns true when this call inserted the row, false when an
+  /// occurrence for ([recurringRuleId], [dueDate]) already existed.
+  ///
+  /// [dueDate] is the schedule date (date-only); [occurredAt] is the
+  /// user-facing date and defaults to [dueDate]. [recurringRuleId] is
+  /// required — one-off transactions go through [createTransaction].
+  Future<bool> insertRecurringOccurrence({
+    required TransactionType type,
+    required int amountMinor,
+    required String currencyCode,
+    required String accountId,
+    required DateTime dueDate,
+    required String recurringRuleId,
+    DateTime? occurredAt,
+    String? toAccountId,
+    String? categoryId,
+    String? payee,
+    String? note,
+  }) async {
+    final id = const Uuid().v4();
+    final day = dateOnly(dueDate);
+    await into(transactions).insert(
+      TransactionsCompanion.insert(
+        id: id,
+        type: type,
+        amountMinor: amountMinor,
+        currencyCode: currencyCode,
+        accountId: accountId,
+        occurredAt: occurredAt ?? day,
+        toAccountId: Value(toAccountId),
+        categoryId: Value(categoryId),
+        payee: Value(payee),
+        note: Value(note),
+        recurringRuleId: Value(recurringRuleId),
+        dueDate: Value(day),
+      ),
+      mode: InsertMode.insertOrIgnore,
+    );
+    // The unique index guarantees at most one row for (ruleId, dueDate);
+    // this call won the race exactly when that row carries our id.
+    final winner =
+        await (select(transactions)..where(
+              (t) =>
+                  t.recurringRuleId.equals(recurringRuleId) &
+                  t.dueDate.equals(day),
+            ))
+            .getSingleOrNull();
+    return winner?.id == id;
   }
 
   /// Updates the transaction with [id]; [companion] holds changed fields.

@@ -10,6 +10,7 @@ import 'package:budgetwise/core/database/tables/app_meta.dart';
 import 'package:budgetwise/core/database/tables/budgets.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/core/database/tables/recurring_rules.dart';
+import 'package:budgetwise/core/database/tables/recurring_skipped_occurrences.dart';
 import 'package:budgetwise/core/database/tables/settings.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:drift/drift.dart';
@@ -25,6 +26,9 @@ part 'app_database.g.dart';
 /// v4 schema: + report indexes on [Transactions]
 /// ([Transactions.occurredAt], `accountId`, `categoryId`, `type`, `payee`).
 /// v5 schema: + [RecurringRules].
+/// v6 schema: + [Transactions.dueDate] + the unique
+/// ([Transactions.recurringRuleId], [Transactions.dueDate]) index
+/// + [RecurringSkippedOccurrences].
 /// Every schema change bumps [schemaVersion] and gets a tested [migration]
 /// step.
 @DriftDatabase(
@@ -37,6 +41,7 @@ part 'app_database.g.dart';
     Budgets,
     BudgetCategories,
     RecurringRules,
+    RecurringSkippedOccurrences,
   ],
   daos: [
     AccountsDao,
@@ -62,7 +67,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration {
@@ -90,6 +95,24 @@ class AppDatabase extends _$AppDatabase {
         }
         if (from < 5) {
           await m.createTable(recurringRules);
+        }
+        if (from < 6) {
+          // v6 adds Transactions.dueDate plus the unique
+          // (recurringRuleId, dueDate) index the recurring engine's
+          // idempotency rests on, and the RecurringSkippedOccurrences
+          // table for dismissed ask-first occurrences. (Fresh installs
+          // get all of this via m.createAll().)
+          if (from >= 2) {
+            // The transactions table already exists on disk without
+            // dueDate. (When from < 2, the from<2 step above just created
+            // it with the current DDL, which already includes the
+            // column.) The new column is nullable, so existing rows
+            // migrate as NULL and can never violate the unique index
+            // (SQLite treats NULLs as distinct).
+            await m.addColumn(transactions, transactions.dueDate);
+          }
+          await m.createIndex(idxTransactionsRecurringRuleDue);
+          await m.createTable(recurringSkippedOccurrences);
         }
       },
     );

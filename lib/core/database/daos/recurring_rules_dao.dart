@@ -1,6 +1,8 @@
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/recurring_rules.dart';
+import 'package:budgetwise/core/database/tables/recurring_skipped_occurrences.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
+import 'package:budgetwise/core/utils/periods.dart';
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
@@ -11,8 +13,10 @@ part 'recurring_rules_dao.g.dart';
 /// Rows are written through the recurring service, which validates the
 /// draft (positive amount, supported currency, account/category existence,
 /// per-type field rules, schedule bounds) before calling here; the DAO
-/// itself does no domain validation.
-@DriftAccessor(tables: [RecurringRules])
+/// itself does no domain validation. It also owns the
+/// [RecurringSkippedOccurrences] table — dismissed ask-first occurrences —
+/// which the recurring engine reads and writes.
+@DriftAccessor(tables: [RecurringRules, RecurringSkippedOccurrences])
 class RecurringRulesDao extends DatabaseAccessor<AppDatabase>
     with _$RecurringRulesDaoMixin {
   /// Creates the DAO on the given database.
@@ -140,5 +144,32 @@ class RecurringRulesDao extends DatabaseAccessor<AppDatabase>
   /// link; it simply stops resolving to a rule.
   Future<void> deleteRule(String id) async {
     await (delete(recurringRules)..where((r) => r.id.equals(id))).go();
+  }
+
+  /// The occurrence dates dismissed ("skip") for [ruleId].
+  ///
+  /// Returned as date-only values; empty when nothing was skipped.
+  Future<Set<DateTime>> getSkippedDates(String ruleId) async {
+    final rows = await (select(
+      recurringSkippedOccurrences,
+    )..where((s) => s.ruleId.equals(ruleId))).get();
+    return {for (final row in rows) dateOnly(row.dueDate)};
+  }
+
+  /// Records a dismissed occurrence for [ruleId] on [dueDate].
+  ///
+  /// Idempotent: the composite primary key plus `INSERT OR IGNORE` makes a
+  /// repeated skip a no-op. The time component of [dueDate] is stripped.
+  Future<void> skipOccurrence({
+    required String ruleId,
+    required DateTime dueDate,
+  }) async {
+    await into(recurringSkippedOccurrences).insert(
+      RecurringSkippedOccurrencesCompanion.insert(
+        ruleId: ruleId,
+        dueDate: dateOnly(dueDate),
+      ),
+      mode: InsertMode.insertOrIgnore,
+    );
   }
 }

@@ -2209,6 +2209,17 @@ class $TransactionsTable extends Transactions
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _dueDateMeta = const VerificationMeta(
+    'dueDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> dueDate = GeneratedColumn<DateTime>(
+    'due_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _splitParentIdMeta = const VerificationMeta(
     'splitParentId',
   );
@@ -2281,6 +2292,7 @@ class $TransactionsTable extends Transactions
     exchangeRate,
     transferFeeMinor,
     recurringRuleId,
+    dueDate,
     splitParentId,
     refundOfId,
     deletedAt,
@@ -2396,6 +2408,12 @@ class $TransactionsTable extends Transactions
         ),
       );
     }
+    if (data.containsKey('due_date')) {
+      context.handle(
+        _dueDateMeta,
+        dueDate.isAcceptableOrUnknown(data['due_date']!, _dueDateMeta),
+      );
+    }
     if (data.containsKey('split_parent_id')) {
       context.handle(
         _splitParentIdMeta,
@@ -2495,6 +2513,10 @@ class $TransactionsTable extends Transactions
         DriftSqlType.string,
         data['${effectivePrefix}recurring_rule_id'],
       ),
+      dueDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}due_date'],
+      ),
       splitParentId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}split_parent_id'],
@@ -2569,6 +2591,13 @@ class Transaction extends DataClass implements Insertable<Transaction> {
   /// Recurring rule this entry was posted from; null for one-offs.
   final String? recurringRuleId;
 
+  /// The schedule date this entry was posted for (date-only, local
+  /// midnight). Set on auto-posted recurring entries and on confirmed
+  /// ask-first entries; null otherwise. Unlike [occurredAt] — which the
+  /// user may edit — [dueDate] is immutable and is half of the unique
+  /// (recurringRuleId, dueDate) pair the engine's idempotency rests on.
+  final DateTime? dueDate;
+
   /// UUID of the parent entry for splits; null for standalone entries.
   final String? splitParentId;
 
@@ -2597,6 +2626,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     this.exchangeRate,
     this.transferFeeMinor,
     this.recurringRuleId,
+    this.dueDate,
     this.splitParentId,
     this.refundOfId,
     this.deletedAt,
@@ -2636,6 +2666,9 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     }
     if (!nullToAbsent || recurringRuleId != null) {
       map['recurring_rule_id'] = Variable<String>(recurringRuleId);
+    }
+    if (!nullToAbsent || dueDate != null) {
+      map['due_date'] = Variable<DateTime>(dueDate);
     }
     if (!nullToAbsent || splitParentId != null) {
       map['split_parent_id'] = Variable<String>(splitParentId);
@@ -2678,6 +2711,9 @@ class Transaction extends DataClass implements Insertable<Transaction> {
       recurringRuleId: recurringRuleId == null && nullToAbsent
           ? const Value.absent()
           : Value(recurringRuleId),
+      dueDate: dueDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dueDate),
       splitParentId: splitParentId == null && nullToAbsent
           ? const Value.absent()
           : Value(splitParentId),
@@ -2713,6 +2749,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
       exchangeRate: serializer.fromJson<String?>(json['exchangeRate']),
       transferFeeMinor: serializer.fromJson<int?>(json['transferFeeMinor']),
       recurringRuleId: serializer.fromJson<String?>(json['recurringRuleId']),
+      dueDate: serializer.fromJson<DateTime?>(json['dueDate']),
       splitParentId: serializer.fromJson<String?>(json['splitParentId']),
       refundOfId: serializer.fromJson<String?>(json['refundOfId']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
@@ -2739,6 +2776,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
       'exchangeRate': serializer.toJson<String?>(exchangeRate),
       'transferFeeMinor': serializer.toJson<int?>(transferFeeMinor),
       'recurringRuleId': serializer.toJson<String?>(recurringRuleId),
+      'dueDate': serializer.toJson<DateTime?>(dueDate),
       'splitParentId': serializer.toJson<String?>(splitParentId),
       'refundOfId': serializer.toJson<String?>(refundOfId),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
@@ -2761,6 +2799,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     Value<String?> exchangeRate = const Value.absent(),
     Value<int?> transferFeeMinor = const Value.absent(),
     Value<String?> recurringRuleId = const Value.absent(),
+    Value<DateTime?> dueDate = const Value.absent(),
     Value<String?> splitParentId = const Value.absent(),
     Value<String?> refundOfId = const Value.absent(),
     Value<DateTime?> deletedAt = const Value.absent(),
@@ -2784,6 +2823,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     recurringRuleId: recurringRuleId.present
         ? recurringRuleId.value
         : this.recurringRuleId,
+    dueDate: dueDate.present ? dueDate.value : this.dueDate,
     splitParentId: splitParentId.present
         ? splitParentId.value
         : this.splitParentId,
@@ -2823,6 +2863,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
       recurringRuleId: data.recurringRuleId.present
           ? data.recurringRuleId.value
           : this.recurringRuleId,
+      dueDate: data.dueDate.present ? data.dueDate.value : this.dueDate,
       splitParentId: data.splitParentId.present
           ? data.splitParentId.value
           : this.splitParentId,
@@ -2851,6 +2892,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
           ..write('exchangeRate: $exchangeRate, ')
           ..write('transferFeeMinor: $transferFeeMinor, ')
           ..write('recurringRuleId: $recurringRuleId, ')
+          ..write('dueDate: $dueDate, ')
           ..write('splitParentId: $splitParentId, ')
           ..write('refundOfId: $refundOfId, ')
           ..write('deletedAt: $deletedAt, ')
@@ -2875,6 +2917,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
     exchangeRate,
     transferFeeMinor,
     recurringRuleId,
+    dueDate,
     splitParentId,
     refundOfId,
     deletedAt,
@@ -2898,6 +2941,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
           other.exchangeRate == this.exchangeRate &&
           other.transferFeeMinor == this.transferFeeMinor &&
           other.recurringRuleId == this.recurringRuleId &&
+          other.dueDate == this.dueDate &&
           other.splitParentId == this.splitParentId &&
           other.refundOfId == this.refundOfId &&
           other.deletedAt == this.deletedAt &&
@@ -2919,6 +2963,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
   final Value<String?> exchangeRate;
   final Value<int?> transferFeeMinor;
   final Value<String?> recurringRuleId;
+  final Value<DateTime?> dueDate;
   final Value<String?> splitParentId;
   final Value<String?> refundOfId;
   final Value<DateTime?> deletedAt;
@@ -2939,6 +2984,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     this.exchangeRate = const Value.absent(),
     this.transferFeeMinor = const Value.absent(),
     this.recurringRuleId = const Value.absent(),
+    this.dueDate = const Value.absent(),
     this.splitParentId = const Value.absent(),
     this.refundOfId = const Value.absent(),
     this.deletedAt = const Value.absent(),
@@ -2960,6 +3006,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     this.exchangeRate = const Value.absent(),
     this.transferFeeMinor = const Value.absent(),
     this.recurringRuleId = const Value.absent(),
+    this.dueDate = const Value.absent(),
     this.splitParentId = const Value.absent(),
     this.refundOfId = const Value.absent(),
     this.deletedAt = const Value.absent(),
@@ -2986,6 +3033,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     Expression<String>? exchangeRate,
     Expression<int>? transferFeeMinor,
     Expression<String>? recurringRuleId,
+    Expression<DateTime>? dueDate,
     Expression<String>? splitParentId,
     Expression<String>? refundOfId,
     Expression<DateTime>? deletedAt,
@@ -3007,6 +3055,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
       if (exchangeRate != null) 'exchange_rate': exchangeRate,
       if (transferFeeMinor != null) 'transfer_fee_minor': transferFeeMinor,
       if (recurringRuleId != null) 'recurring_rule_id': recurringRuleId,
+      if (dueDate != null) 'due_date': dueDate,
       if (splitParentId != null) 'split_parent_id': splitParentId,
       if (refundOfId != null) 'refund_of_id': refundOfId,
       if (deletedAt != null) 'deleted_at': deletedAt,
@@ -3030,6 +3079,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     Value<String?>? exchangeRate,
     Value<int?>? transferFeeMinor,
     Value<String?>? recurringRuleId,
+    Value<DateTime?>? dueDate,
     Value<String?>? splitParentId,
     Value<String?>? refundOfId,
     Value<DateTime?>? deletedAt,
@@ -3051,6 +3101,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
       exchangeRate: exchangeRate ?? this.exchangeRate,
       transferFeeMinor: transferFeeMinor ?? this.transferFeeMinor,
       recurringRuleId: recurringRuleId ?? this.recurringRuleId,
+      dueDate: dueDate ?? this.dueDate,
       splitParentId: splitParentId ?? this.splitParentId,
       refundOfId: refundOfId ?? this.refundOfId,
       deletedAt: deletedAt ?? this.deletedAt,
@@ -3104,6 +3155,9 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
     if (recurringRuleId.present) {
       map['recurring_rule_id'] = Variable<String>(recurringRuleId.value);
     }
+    if (dueDate.present) {
+      map['due_date'] = Variable<DateTime>(dueDate.value);
+    }
     if (splitParentId.present) {
       map['split_parent_id'] = Variable<String>(splitParentId.value);
     }
@@ -3141,6 +3195,7 @@ class TransactionsCompanion extends UpdateCompanion<Transaction> {
           ..write('exchangeRate: $exchangeRate, ')
           ..write('transferFeeMinor: $transferFeeMinor, ')
           ..write('recurringRuleId: $recurringRuleId, ')
+          ..write('dueDate: $dueDate, ')
           ..write('splitParentId: $splitParentId, ')
           ..write('refundOfId: $refundOfId, ')
           ..write('deletedAt: $deletedAt, ')
@@ -5657,6 +5712,290 @@ class RecurringRulesCompanion extends UpdateCompanion<RecurringRule> {
   }
 }
 
+class $RecurringSkippedOccurrencesTable extends RecurringSkippedOccurrences
+    with
+        TableInfo<
+          $RecurringSkippedOccurrencesTable,
+          RecurringSkippedOccurrence
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecurringSkippedOccurrencesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ruleIdMeta = const VerificationMeta('ruleId');
+  @override
+  late final GeneratedColumn<String> ruleId = GeneratedColumn<String>(
+    'rule_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES recurring_rules (id)',
+    ),
+  );
+  static const VerificationMeta _dueDateMeta = const VerificationMeta(
+    'dueDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> dueDate = GeneratedColumn<DateTime>(
+    'due_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [ruleId, dueDate, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recurring_skipped_occurrences';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RecurringSkippedOccurrence> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('rule_id')) {
+      context.handle(
+        _ruleIdMeta,
+        ruleId.isAcceptableOrUnknown(data['rule_id']!, _ruleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ruleIdMeta);
+    }
+    if (data.containsKey('due_date')) {
+      context.handle(
+        _dueDateMeta,
+        dueDate.isAcceptableOrUnknown(data['due_date']!, _dueDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dueDateMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ruleId, dueDate};
+  @override
+  RecurringSkippedOccurrence map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecurringSkippedOccurrence(
+      ruleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rule_id'],
+      )!,
+      dueDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}due_date'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $RecurringSkippedOccurrencesTable createAlias(String alias) {
+    return $RecurringSkippedOccurrencesTable(attachedDatabase, alias);
+  }
+}
+
+class RecurringSkippedOccurrence extends DataClass
+    implements Insertable<RecurringSkippedOccurrence> {
+  /// The recurring rule the skipped occurrence belongs to.
+  final String ruleId;
+
+  /// The skipped occurrence date (date-only, local midnight).
+  final DateTime dueDate;
+
+  /// When the skip was recorded.
+  final DateTime createdAt;
+  const RecurringSkippedOccurrence({
+    required this.ruleId,
+    required this.dueDate,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['rule_id'] = Variable<String>(ruleId);
+    map['due_date'] = Variable<DateTime>(dueDate);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  RecurringSkippedOccurrencesCompanion toCompanion(bool nullToAbsent) {
+    return RecurringSkippedOccurrencesCompanion(
+      ruleId: Value(ruleId),
+      dueDate: Value(dueDate),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory RecurringSkippedOccurrence.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecurringSkippedOccurrence(
+      ruleId: serializer.fromJson<String>(json['ruleId']),
+      dueDate: serializer.fromJson<DateTime>(json['dueDate']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ruleId': serializer.toJson<String>(ruleId),
+      'dueDate': serializer.toJson<DateTime>(dueDate),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  RecurringSkippedOccurrence copyWith({
+    String? ruleId,
+    DateTime? dueDate,
+    DateTime? createdAt,
+  }) => RecurringSkippedOccurrence(
+    ruleId: ruleId ?? this.ruleId,
+    dueDate: dueDate ?? this.dueDate,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  RecurringSkippedOccurrence copyWithCompanion(
+    RecurringSkippedOccurrencesCompanion data,
+  ) {
+    return RecurringSkippedOccurrence(
+      ruleId: data.ruleId.present ? data.ruleId.value : this.ruleId,
+      dueDate: data.dueDate.present ? data.dueDate.value : this.dueDate,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurringSkippedOccurrence(')
+          ..write('ruleId: $ruleId, ')
+          ..write('dueDate: $dueDate, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ruleId, dueDate, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecurringSkippedOccurrence &&
+          other.ruleId == this.ruleId &&
+          other.dueDate == this.dueDate &&
+          other.createdAt == this.createdAt);
+}
+
+class RecurringSkippedOccurrencesCompanion
+    extends UpdateCompanion<RecurringSkippedOccurrence> {
+  final Value<String> ruleId;
+  final Value<DateTime> dueDate;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const RecurringSkippedOccurrencesCompanion({
+    this.ruleId = const Value.absent(),
+    this.dueDate = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecurringSkippedOccurrencesCompanion.insert({
+    required String ruleId,
+    required DateTime dueDate,
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : ruleId = Value(ruleId),
+       dueDate = Value(dueDate);
+  static Insertable<RecurringSkippedOccurrence> custom({
+    Expression<String>? ruleId,
+    Expression<DateTime>? dueDate,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ruleId != null) 'rule_id': ruleId,
+      if (dueDate != null) 'due_date': dueDate,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecurringSkippedOccurrencesCompanion copyWith({
+    Value<String>? ruleId,
+    Value<DateTime>? dueDate,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return RecurringSkippedOccurrencesCompanion(
+      ruleId: ruleId ?? this.ruleId,
+      dueDate: dueDate ?? this.dueDate,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ruleId.present) {
+      map['rule_id'] = Variable<String>(ruleId.value);
+    }
+    if (dueDate.present) {
+      map['due_date'] = Variable<DateTime>(dueDate.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecurringSkippedOccurrencesCompanion(')
+          ..write('ruleId: $ruleId, ')
+          ..write('dueDate: $dueDate, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5670,6 +6009,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $RecurringRulesTable recurringRules = $RecurringRulesTable(this);
+  late final $RecurringSkippedOccurrencesTable recurringSkippedOccurrences =
+      $RecurringSkippedOccurrencesTable(this);
   late final Index idxTransactionsOccurredAt = Index(
     'idx_transactions_occurred_at',
     'CREATE INDEX idx_transactions_occurred_at ON transactions (occurred_at)',
@@ -5689,6 +6030,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final Index idxTransactionsPayee = Index(
     'idx_transactions_payee',
     'CREATE INDEX idx_transactions_payee ON transactions (payee)',
+  );
+  late final Index idxTransactionsRecurringRuleDue = Index(
+    'idx_transactions_recurring_rule_due',
+    'CREATE UNIQUE INDEX idx_transactions_recurring_rule_due ON transactions (recurring_rule_id, due_date)',
   );
   late final AccountsDao accountsDao = AccountsDao(this as AppDatabase);
   late final CategoriesDao categoriesDao = CategoriesDao(this as AppDatabase);
@@ -5714,11 +6059,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     budgets,
     budgetCategories,
     recurringRules,
+    recurringSkippedOccurrences,
     idxTransactionsOccurredAt,
     idxTransactionsAccountId,
     idxTransactionsCategoryId,
     idxTransactionsType,
     idxTransactionsPayee,
+    idxTransactionsRecurringRuleDue,
   ];
 }
 
@@ -7557,6 +7904,7 @@ typedef $$TransactionsTableCreateCompanionBuilder =
       Value<String?> exchangeRate,
       Value<int?> transferFeeMinor,
       Value<String?> recurringRuleId,
+      Value<DateTime?> dueDate,
       Value<String?> splitParentId,
       Value<String?> refundOfId,
       Value<DateTime?> deletedAt,
@@ -7579,6 +7927,7 @@ typedef $$TransactionsTableUpdateCompanionBuilder =
       Value<String?> exchangeRate,
       Value<int?> transferFeeMinor,
       Value<String?> recurringRuleId,
+      Value<DateTime?> dueDate,
       Value<String?> splitParentId,
       Value<String?> refundOfId,
       Value<DateTime?> deletedAt,
@@ -7700,6 +8049,11 @@ class $$TransactionsTableFilterComposer
 
   ColumnFilters<String> get recurringRuleId => $composableBuilder(
     column: $table.recurringRuleId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get dueDate => $composableBuilder(
+    column: $table.dueDate,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7857,6 +8211,11 @@ class $$TransactionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get dueDate => $composableBuilder(
+    column: $table.dueDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get splitParentId => $composableBuilder(
     column: $table.splitParentId,
     builder: (column) => ColumnOrderings(column),
@@ -8003,6 +8362,9 @@ class $$TransactionsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<DateTime> get dueDate =>
+      $composableBuilder(column: $table.dueDate, builder: (column) => column);
+
   GeneratedColumn<String> get splitParentId => $composableBuilder(
     column: $table.splitParentId,
     builder: (column) => column,
@@ -8137,6 +8499,7 @@ class $$TransactionsTableTableManager
                 Value<String?> exchangeRate = const Value.absent(),
                 Value<int?> transferFeeMinor = const Value.absent(),
                 Value<String?> recurringRuleId = const Value.absent(),
+                Value<DateTime?> dueDate = const Value.absent(),
                 Value<String?> splitParentId = const Value.absent(),
                 Value<String?> refundOfId = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
@@ -8157,6 +8520,7 @@ class $$TransactionsTableTableManager
                 exchangeRate: exchangeRate,
                 transferFeeMinor: transferFeeMinor,
                 recurringRuleId: recurringRuleId,
+                dueDate: dueDate,
                 splitParentId: splitParentId,
                 refundOfId: refundOfId,
                 deletedAt: deletedAt,
@@ -8179,6 +8543,7 @@ class $$TransactionsTableTableManager
                 Value<String?> exchangeRate = const Value.absent(),
                 Value<int?> transferFeeMinor = const Value.absent(),
                 Value<String?> recurringRuleId = const Value.absent(),
+                Value<DateTime?> dueDate = const Value.absent(),
                 Value<String?> splitParentId = const Value.absent(),
                 Value<String?> refundOfId = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
@@ -8199,6 +8564,7 @@ class $$TransactionsTableTableManager
                 exchangeRate: exchangeRate,
                 transferFeeMinor: transferFeeMinor,
                 recurringRuleId: recurringRuleId,
+                dueDate: dueDate,
                 splitParentId: splitParentId,
                 refundOfId: refundOfId,
                 deletedAt: deletedAt,
@@ -9343,6 +9709,32 @@ final class $$RecurringRulesTableReferences
       manager.$state.copyWith(prefetchedData: [item]),
     );
   }
+
+  static MultiTypedResultKey<
+    $RecurringSkippedOccurrencesTable,
+    List<RecurringSkippedOccurrence>
+  >
+  _recurringSkippedOccurrencesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.recurringSkippedOccurrences,
+        aliasName:
+            'recurring_rules__id__recurring_skipped_occurrences__rule_id',
+      );
+
+  $$RecurringSkippedOccurrencesTableProcessedTableManager
+  get recurringSkippedOccurrencesRefs {
+    final manager = $$RecurringSkippedOccurrencesTableTableManager(
+      $_db,
+      $_db.recurringSkippedOccurrences,
+    ).filter((f) => f.ruleId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _recurringSkippedOccurrencesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$RecurringRulesTableFilterComposer
@@ -9508,6 +9900,35 @@ class $$RecurringRulesTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> recurringSkippedOccurrencesRefs(
+    Expression<bool> Function(
+      $$RecurringSkippedOccurrencesTableFilterComposer f,
+    )
+    f,
+  ) {
+    final $$RecurringSkippedOccurrencesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.recurringSkippedOccurrences,
+          getReferencedColumn: (t) => t.ruleId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$RecurringSkippedOccurrencesTableFilterComposer(
+                $db: $db,
+                $table: $db.recurringSkippedOccurrences,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
   }
 }
 
@@ -9801,6 +10222,35 @@ class $$RecurringRulesTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> recurringSkippedOccurrencesRefs<T extends Object>(
+    Expression<T> Function(
+      $$RecurringSkippedOccurrencesTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$RecurringSkippedOccurrencesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.recurringSkippedOccurrences,
+          getReferencedColumn: (t) => t.ruleId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$RecurringSkippedOccurrencesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.recurringSkippedOccurrences,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$RecurringRulesTableTableManager
@@ -9820,6 +10270,7 @@ class $$RecurringRulesTableTableManager
             bool accountId,
             bool toAccountId,
             bool categoryId,
+            bool recurringSkippedOccurrencesRefs,
           })
         > {
   $$RecurringRulesTableTableManager(
@@ -9932,10 +10383,18 @@ class $$RecurringRulesTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({accountId = false, toAccountId = false, categoryId = false}) {
+              ({
+                accountId = false,
+                toAccountId = false,
+                categoryId = false,
+                recurringSkippedOccurrencesRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
-                  explicitlyWatchedTables: [],
+                  explicitlyWatchedTables: [
+                    if (recurringSkippedOccurrencesRefs)
+                      db.recurringSkippedOccurrences,
+                  ],
                   addJoins:
                       <
                         T extends TableManagerState<
@@ -9989,7 +10448,29 @@ class $$RecurringRulesTableTableManager
                         return state;
                       },
                   getPrefetchedDataCallback: (items) async {
-                    return [];
+                    return [
+                      if (recurringSkippedOccurrencesRefs)
+                        await $_getPrefetchedData<
+                          RecurringRule,
+                          $RecurringRulesTable,
+                          RecurringSkippedOccurrence
+                        >(
+                          currentTable: table,
+                          referencedTable: $$RecurringRulesTableReferences
+                              ._recurringSkippedOccurrencesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$RecurringRulesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).recurringSkippedOccurrencesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.ruleId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
                   },
                 );
               },
@@ -10013,7 +10494,318 @@ typedef $$RecurringRulesTableProcessedTableManager =
         bool accountId,
         bool toAccountId,
         bool categoryId,
+        bool recurringSkippedOccurrencesRefs,
       })
+    >;
+typedef $$RecurringSkippedOccurrencesTableCreateCompanionBuilder =
+    RecurringSkippedOccurrencesCompanion Function({
+      required String ruleId,
+      required DateTime dueDate,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+typedef $$RecurringSkippedOccurrencesTableUpdateCompanionBuilder =
+    RecurringSkippedOccurrencesCompanion Function({
+      Value<String> ruleId,
+      Value<DateTime> dueDate,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$RecurringSkippedOccurrencesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $RecurringSkippedOccurrencesTable,
+          RecurringSkippedOccurrence
+        > {
+  $$RecurringSkippedOccurrencesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $RecurringRulesTable _ruleIdTable(_$AppDatabase db) =>
+      db.recurringRules.createAlias(
+        'recurring_skipped_occurrences__rule_id__recurring_rules__id',
+      );
+
+  $$RecurringRulesTableProcessedTableManager get ruleId {
+    final $_column = $_itemColumn<String>('rule_id')!;
+
+    final manager = $$RecurringRulesTableTableManager(
+      $_db,
+      $_db.recurringRules,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_ruleIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$RecurringSkippedOccurrencesTableFilterComposer
+    extends Composer<_$AppDatabase, $RecurringSkippedOccurrencesTable> {
+  $$RecurringSkippedOccurrencesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get dueDate => $composableBuilder(
+    column: $table.dueDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$RecurringRulesTableFilterComposer get ruleId {
+    final $$RecurringRulesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.ruleId,
+      referencedTable: $db.recurringRules,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RecurringRulesTableFilterComposer(
+            $db: $db,
+            $table: $db.recurringRules,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RecurringSkippedOccurrencesTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecurringSkippedOccurrencesTable> {
+  $$RecurringSkippedOccurrencesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get dueDate => $composableBuilder(
+    column: $table.dueDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$RecurringRulesTableOrderingComposer get ruleId {
+    final $$RecurringRulesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.ruleId,
+      referencedTable: $db.recurringRules,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RecurringRulesTableOrderingComposer(
+            $db: $db,
+            $table: $db.recurringRules,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RecurringSkippedOccurrencesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecurringSkippedOccurrencesTable> {
+  $$RecurringSkippedOccurrencesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get dueDate =>
+      $composableBuilder(column: $table.dueDate, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$RecurringRulesTableAnnotationComposer get ruleId {
+    final $$RecurringRulesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.ruleId,
+      referencedTable: $db.recurringRules,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RecurringRulesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.recurringRules,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RecurringSkippedOccurrencesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RecurringSkippedOccurrencesTable,
+          RecurringSkippedOccurrence,
+          $$RecurringSkippedOccurrencesTableFilterComposer,
+          $$RecurringSkippedOccurrencesTableOrderingComposer,
+          $$RecurringSkippedOccurrencesTableAnnotationComposer,
+          $$RecurringSkippedOccurrencesTableCreateCompanionBuilder,
+          $$RecurringSkippedOccurrencesTableUpdateCompanionBuilder,
+          (
+            RecurringSkippedOccurrence,
+            $$RecurringSkippedOccurrencesTableReferences,
+          ),
+          RecurringSkippedOccurrence,
+          PrefetchHooks Function({bool ruleId})
+        > {
+  $$RecurringSkippedOccurrencesTableTableManager(
+    _$AppDatabase db,
+    $RecurringSkippedOccurrencesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RecurringSkippedOccurrencesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$RecurringSkippedOccurrencesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$RecurringSkippedOccurrencesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ruleId = const Value.absent(),
+                Value<DateTime> dueDate = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecurringSkippedOccurrencesCompanion(
+                ruleId: ruleId,
+                dueDate: dueDate,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ruleId,
+                required DateTime dueDate,
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecurringSkippedOccurrencesCompanion.insert(
+                ruleId: ruleId,
+                dueDate: dueDate,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $RecurringSkippedOccurrencesTable,
+                    RecurringSkippedOccurrence
+                  >(table),
+                  $$RecurringSkippedOccurrencesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({ruleId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (ruleId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.ruleId,
+                        referencedTable:
+                            $$RecurringSkippedOccurrencesTableReferences
+                                ._ruleIdTable(db),
+                        referencedColumn:
+                            $$RecurringSkippedOccurrencesTableReferences
+                                ._ruleIdTable(db)
+                                .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$RecurringSkippedOccurrencesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RecurringSkippedOccurrencesTable,
+      RecurringSkippedOccurrence,
+      $$RecurringSkippedOccurrencesTableFilterComposer,
+      $$RecurringSkippedOccurrencesTableOrderingComposer,
+      $$RecurringSkippedOccurrencesTableAnnotationComposer,
+      $$RecurringSkippedOccurrencesTableCreateCompanionBuilder,
+      $$RecurringSkippedOccurrencesTableUpdateCompanionBuilder,
+      (
+        RecurringSkippedOccurrence,
+        $$RecurringSkippedOccurrencesTableReferences,
+      ),
+      RecurringSkippedOccurrence,
+      PrefetchHooks Function({bool ruleId})
     >;
 
 class $AppDatabaseManager {
@@ -10035,4 +10827,10 @@ class $AppDatabaseManager {
       $$BudgetCategoriesTableTableManager(_db, _db.budgetCategories);
   $$RecurringRulesTableTableManager get recurringRules =>
       $$RecurringRulesTableTableManager(_db, _db.recurringRules);
+  $$RecurringSkippedOccurrencesTableTableManager
+  get recurringSkippedOccurrences =>
+      $$RecurringSkippedOccurrencesTableTableManager(
+        _db,
+        _db.recurringSkippedOccurrences,
+      );
 }

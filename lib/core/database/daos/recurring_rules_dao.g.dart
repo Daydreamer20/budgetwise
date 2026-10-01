@@ -7,6 +7,8 @@ mixin _$RecurringRulesDaoMixin on DatabaseAccessor<AppDatabase> {
   $AccountsTable get accounts => attachedDatabase.accounts;
   $CategoriesTable get categories => attachedDatabase.categories;
   $RecurringRulesTable get recurringRules => attachedDatabase.recurringRules;
+  $RecurringSkippedOccurrencesTable get recurringSkippedOccurrences =>
+      attachedDatabase.recurringSkippedOccurrences;
   RecurringRulesDaoManager get managers => RecurringRulesDaoManager(this);
 }
 
@@ -21,5 +23,11 @@ class RecurringRulesDaoManager {
       $$RecurringRulesTableTableManager(
         _db.attachedDatabase,
         _db.recurringRules,
+      );
+  $$RecurringSkippedOccurrencesTableTableManager
+  get recurringSkippedOccurrences =>
+      $$RecurringSkippedOccurrencesTableTableManager(
+        _db.attachedDatabase,
+        _db.recurringSkippedOccurrences,
       );
 }

@@ -8,8 +8,21 @@ import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:uuid/uuid.dart';
 
 import 'test_database.dart';
+
+/// Strips the v6 additions — the due_date column, the unique
+/// (recurringRuleId, dueDate) index, and the recurring_skipped_occurrences
+/// table — from a freshly created database, turning it into a genuine
+/// pre-v6 shape. Called after seeding (the DAOs need the current schema)
+/// and before stamping user_version.
+Future<void> stripV6Additions(AppDatabase setup) async {
+  await setup.customStatement('DROP TABLE recurring_skipped_occurrences');
+  await setup.customStatement('DROP INDEX idx_transactions_recurring_rule_due');
+  // The unique index must go before its column can be dropped.
+  await setup.customStatement('ALTER TABLE transactions DROP COLUMN due_date');
+}
 
 /// Opens [AppDatabase] on a temp file, downgrades it to a genuine v1 shape
 /// (app_meta + settings only, user_version 1, seeded data), closes it, and
@@ -19,7 +32,7 @@ Future<AppDatabase> openMigratedDatabase() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v5), then strip the v2+v3 tables to get a v1-shaped DB.
+  // Trigger onCreate (v6), then strip the v2+v3 tables to get a v1-shaped DB.
   await setup.select(setup.appMeta).get();
   await setup.customStatement('DROP TABLE recurring_rules');
   await setup.customStatement('DROP TABLE budget_categories');
@@ -62,9 +75,10 @@ Future<AppDatabase> openV2Database() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v5), then strip the v3+v4 additions to get a v2-shaped
-  // DB. (Dropping the transactions table would take its indexes with it,
-  // but the table itself is v2, so drop just the v4 indexes explicitly.)
+  // Trigger onCreate (v6), then strip the v3+v4+v6 additions to get a
+  // v2-shaped DB. (Dropping the transactions table would take its indexes
+  // with it, but the table itself is v2, so drop just the v4 indexes
+  // explicitly.)
   await setup.select(setup.appMeta).get();
   await setup.customStatement('DROP TABLE recurring_rules');
   await setup.customStatement('DROP TABLE budget_categories');
@@ -96,6 +110,7 @@ Future<AppDatabase> openV2Database() async {
     categoryId: categoryId,
     occurredAt: DateTime(2026, 9, 15),
   );
+  await stripV6Additions(setup);
   await setup.customStatement('PRAGMA user_version = 2');
   await setup.close();
 
@@ -106,15 +121,15 @@ Future<AppDatabase> openV2Database() async {
 }
 
 /// Opens [AppDatabase] on a temp file, downgrades it to a genuine v3 shape
-/// (full v3 schema minus the v4 report indexes, user_version 3, seeded
-/// data), closes it, and reopens it — the reopen triggers the real
-/// v3 -> v4 migration.
+/// (full v3 schema minus the v4 report indexes and the v6 additions,
+/// user_version 3, seeded data), closes it, and reopens it — the reopen
+/// triggers the real v3 -> v4 migration.
 Future<AppDatabase> openV3Database() async {
   final dir = await Directory.systemTemp.createTemp('budgetwise_migration_v4');
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v5), then strip the v4 indexes and the v5 table to
+  // Trigger onCreate (v6), then strip the v4 indexes and the v5 table to
   // get a v3-shaped DB.
   await setup.select(setup.appMeta).get();
   await setup.customStatement('DROP TABLE recurring_rules');
@@ -141,6 +156,7 @@ Future<AppDatabase> openV3Database() async {
     occurredAt: DateTime(2026, 9, 15),
     payee: 'Jollibee',
   );
+  await stripV6Additions(setup);
   await setup.customStatement('PRAGMA user_version = 3');
   await setup.close();
 
@@ -159,7 +175,8 @@ Future<AppDatabase> openV4Database() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v5), then strip the v5 table to get a v4-shaped DB.
+  // Trigger onCreate (v6), then strip the v5 table and the v6 additions to
+  // get a v4-shaped DB.
   await setup.select(setup.appMeta).get();
   await setup.customStatement('DROP TABLE recurring_rules');
 
@@ -181,11 +198,54 @@ Future<AppDatabase> openV4Database() async {
     occurredAt: DateTime(2026, 9, 15),
     payee: 'Landlord',
   );
+  await stripV6Additions(setup);
   await setup.customStatement('PRAGMA user_version = 4');
   await setup.close();
 
   final db = AppDatabase(DatabaseConnection(NativeDatabase(file)));
   // First query triggers the v4 -> v5 migration.
+  await db.select(db.transactions).get();
+  return db;
+}
+
+/// Opens [AppDatabase] on a temp file, downgrades it to a genuine v5 shape
+/// (full v5 schema minus the v6 additions: no `due_date` column, no unique
+/// (recurringRuleId, dueDate) index, no recurring_skipped_occurrences
+/// table; user_version 5, seeded data), closes it, and reopens it — the
+/// reopen triggers the real v5 -> v6 migration.
+///
+/// The seed rows are written through the DAOs *before* the downgrade (while
+/// `due_date` still exists); the downgrade then strips the column, so the
+/// rows on disk are genuine v5 rows.
+Future<AppDatabase> openV5Database() async {
+  final dir = await Directory.systemTemp.createTemp('budgetwise_migration_v6');
+  final file = File('${dir.path}/migration.db');
+
+  final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
+  // Trigger onCreate (v6), then seed, then strip the v6 additions to get a
+  // v5-shaped DB.
+  await setup.select(setup.appMeta).get();
+  final accountId = await setup.accountsDao.createAccount(
+    name: 'Cash',
+    type: AccountType.cash,
+    currencyCode: 'PHP',
+  );
+  await setup.transactionsDao.createTransaction(
+    type: TransactionType.expense,
+    amountMinor: 7500,
+    currencyCode: 'PHP',
+    accountId: accountId,
+    occurredAt: DateTime(2026, 9, 15),
+    payee: 'Bookstore',
+  );
+
+  await stripV6Additions(setup);
+
+  await setup.customStatement('PRAGMA user_version = 5');
+  await setup.close();
+
+  final db = AppDatabase(DatabaseConnection(NativeDatabase(file)));
+  // First query triggers the v5 -> v6 migration.
   await db.select(db.transactions).get();
   return db;
 }
@@ -212,10 +272,10 @@ void main() {
       expect(await db.select(db.categories).get(), isEmpty);
       expect(await db.select(db.transactions).get(), isEmpty);
 
-      // Schema version is stamped at 5 (the migration runs every step
+      // Schema version is stamped at 6 (the migration runs every step
       // from the old version up to the current one).
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 5);
+      expect(version.read<int>('user_version'), 6);
     });
 
     test('fresh installs create the current schema directly', () async {
@@ -225,7 +285,7 @@ void main() {
       await db.select(db.transactions).get();
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 5);
+      expect(version.read<int>('user_version'), 6);
     });
   });
 
@@ -248,19 +308,19 @@ void main() {
       expect(await db.select(db.budgets).get(), isEmpty);
       expect(await db.select(db.budgetCategories).get(), isEmpty);
 
-      // Schema version is stamped at 5.
+      // Schema version is stamped at 6.
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 5);
+      expect(version.read<int>('user_version'), 6);
     });
 
-    test('fresh installs create the v5 schema directly', () async {
+    test('fresh installs create the v6 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
       await db.select(db.budgetCategories).get();
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 5);
+      expect(version.read<int>('user_version'), 6);
     });
   });
 
@@ -293,12 +353,12 @@ void main() {
         ]),
       );
 
-      // Schema version is stamped at 5.
+      // Schema version is stamped at 6.
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 5);
+      expect(version.read<int>('user_version'), 6);
     });
 
-    test('fresh installs create the v5 schema directly', () async {
+    test('fresh installs create the v6 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
@@ -320,7 +380,7 @@ void main() {
       );
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 5);
+      expect(version.read<int>('user_version'), 6);
     });
   });
 
@@ -361,22 +421,127 @@ void main() {
         expect(rule, isNotNull);
         expect(rule!.frequency, RecurrenceFrequency.monthly);
 
-        // Schema version is stamped at 5.
+        // Schema version is stamped at 6.
         final version = await db
             .customSelect('PRAGMA user_version')
             .getSingle();
-        expect(version.read<int>('user_version'), 5);
+        expect(version.read<int>('user_version'), 6);
       },
     );
 
-    test('fresh installs create the v5 schema directly', () async {
+    test('fresh installs create the v6 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
       expect(await db.select(db.recurringRules).get(), isEmpty);
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 5);
+      expect(version.read<int>('user_version'), 6);
+    });
+  });
+
+  group('migration v5 -> v6', () {
+    test('preserves v5 data and adds dueDate, the unique index, and the '
+        'skipped table', () async {
+      final db = await openV5Database();
+      addTearDown(db.close);
+
+      // v5 data survived the migration; the new column reads as null.
+      final transaction = await db.select(db.transactions).getSingle();
+      expect(transaction.amountMinor, 7500);
+      expect(transaction.payee, 'Bookstore');
+      expect(transaction.dueDate, isNull);
+      expect(transaction.recurringRuleId, isNull);
+
+      // The unique (recurringRuleId, dueDate) index exists now.
+      final indexes = await db
+          .customSelect('PRAGMA index_list(transactions)')
+          .get();
+      final names = {for (final row in indexes) row.read<String>('name')};
+      expect(names, contains('idx_transactions_recurring_rule_due'));
+
+      // The skipped-occurrences table exists and starts empty.
+      expect(await db.select(db.recurringSkippedOccurrences).get(), isEmpty);
+
+      // Schema version is stamped at 6.
+      final version = await db.customSelect('PRAGMA user_version').getSingle();
+      expect(version.read<int>('user_version'), 6);
+    });
+
+    test('the unique index rejects a duplicate (rule, due date) row', () async {
+      final db = await openV5Database();
+      addTearDown(db.close);
+
+      final account = await db.select(db.accounts).getSingle();
+      final ruleId = await db.recurringRulesDao.createRule(
+        name: 'Rent',
+        type: TransactionType.expense,
+        amountMinor: 50000,
+        currencyCode: 'PHP',
+        accountId: account.id,
+        frequency: RecurrenceFrequency.monthly,
+        startDate: DateTime(2026, 10, 5),
+        mode: RecurringMode.autoPost,
+      );
+      final day = DateTime(2026, 10, 5);
+      expect(
+        await db.transactionsDao.insertRecurringOccurrence(
+          type: TransactionType.expense,
+          amountMinor: 50000,
+          currencyCode: 'PHP',
+          accountId: account.id,
+          dueDate: day,
+          recurringRuleId: ruleId,
+        ),
+        isTrue,
+      );
+
+      // A plain insert of the same (rule, due date) violates the unique
+      // index: the constraint is real at the database level, not just the
+      // DAO's INSERT OR IGNORE.
+      final duplicate = TransactionsCompanion.insert(
+        id: const Uuid().v4(),
+        type: TransactionType.expense,
+        amountMinor: 50000,
+        currencyCode: 'PHP',
+        accountId: account.id,
+        occurredAt: day,
+        recurringRuleId: Value(ruleId),
+        dueDate: Value(day),
+      );
+      await expectLater(
+        db.into(db.transactions).insert(duplicate),
+        throwsA(isA<Exception>()),
+      );
+
+      // ...while a different due date for the same rule still inserts fine.
+      expect(
+        await db.transactionsDao.insertRecurringOccurrence(
+          type: TransactionType.expense,
+          amountMinor: 50000,
+          currencyCode: 'PHP',
+          accountId: account.id,
+          dueDate: DateTime(2026, 11, 5),
+          recurringRuleId: ruleId,
+        ),
+        isTrue,
+      );
+    });
+
+    test('fresh installs create the v6 schema directly', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+
+      await db.select(db.recurringSkippedOccurrences).get();
+
+      final indexes = await db
+          .customSelect('PRAGMA index_list(transactions)')
+          .get();
+      final names = {for (final row in indexes) row.read<String>('name')};
+      expect(names, contains('idx_transactions_recurring_rule_due'));
+
+      final version = await db.customSelect('PRAGMA user_version').getSingle();
+      expect(version.read<int>('user_version'), 6);
     });
   });
 }
