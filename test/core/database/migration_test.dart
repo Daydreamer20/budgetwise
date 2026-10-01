@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/accounts.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
+import 'package:budgetwise/core/database/tables/debts.dart';
 import 'package:budgetwise/core/database/tables/recurring_rules.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
@@ -33,6 +34,16 @@ Future<void> stripV7Additions(AppDatabase setup) async {
   );
 }
 
+/// Strips the v8 additions — the goals, goal_contributions, debts, and
+/// debt_payments tables (their indexes drop with the tables) — from a
+/// freshly created database, turning it into a genuine pre-v8 (v7) shape.
+Future<void> stripV8Additions(AppDatabase setup) async {
+  await setup.customStatement('DROP TABLE goal_contributions');
+  await setup.customStatement('DROP TABLE goals');
+  await setup.customStatement('DROP TABLE debt_payments');
+  await setup.customStatement('DROP TABLE debts');
+}
+
 /// Opens [AppDatabase] on a temp file, downgrades it to a genuine v1 shape
 /// (app_meta + settings only, user_version 1, seeded data), closes it, and
 /// reopens it — the reopen triggers the real v1 -> v2 migration.
@@ -49,6 +60,10 @@ Future<AppDatabase> openMigratedDatabase() async {
   await setup.customStatement('DROP TABLE transactions');
   await setup.customStatement('DROP TABLE categories');
   await setup.customStatement('DROP TABLE accounts');
+  await setup.customStatement('DROP TABLE goal_contributions');
+  await setup.customStatement('DROP TABLE goals');
+  await setup.customStatement('DROP TABLE debt_payments');
+  await setup.customStatement('DROP TABLE debts');
   await setup
       .into(setup.appMeta)
       .insert(
@@ -120,6 +135,7 @@ Future<AppDatabase> openV2Database() async {
     occurredAt: DateTime(2026, 9, 15),
   );
   await stripV6Additions(setup);
+  await stripV8Additions(setup);
   await setup.customStatement('PRAGMA user_version = 2');
   await setup.close();
 
@@ -166,6 +182,7 @@ Future<AppDatabase> openV3Database() async {
     payee: 'Jollibee',
   );
   await stripV6Additions(setup);
+  await stripV8Additions(setup);
   await setup.customStatement('PRAGMA user_version = 3');
   await setup.close();
 
@@ -208,6 +225,7 @@ Future<AppDatabase> openV4Database() async {
     payee: 'Landlord',
   );
   await stripV6Additions(setup);
+  await stripV8Additions(setup);
   await setup.customStatement('PRAGMA user_version = 4');
   await setup.close();
 
@@ -250,6 +268,7 @@ Future<AppDatabase> openV5Database() async {
 
   await stripV6Additions(setup);
   await stripV7Additions(setup);
+  await stripV8Additions(setup);
 
   await setup.customStatement('PRAGMA user_version = 5');
   await setup.close();
@@ -293,6 +312,7 @@ Future<AppDatabase> openV6Database() async {
   );
 
   await stripV7Additions(setup);
+  await stripV8Additions(setup);
 
   await setup.customStatement('PRAGMA user_version = 6');
   await setup.close();
@@ -300,6 +320,47 @@ Future<AppDatabase> openV6Database() async {
   final db = AppDatabase(DatabaseConnection(NativeDatabase(file)));
   // First query triggers the v6 -> v7 migration.
   await db.select(db.recurringRules).get();
+  return db;
+}
+
+/// Opens [AppDatabase] on a temp file, downgrades it to a genuine v7 shape
+/// (full v7 schema minus the v8 goals/debts tables; user_version 7, seeded
+/// data), closes it, and reopens it — the reopen triggers the real
+/// v7 -> v8 migration.
+///
+/// The seed rows are written through the DAOs *before* the downgrade; the
+/// downgrade then drops the four v8 tables, so the rows on disk are
+/// genuine v7 rows.
+Future<AppDatabase> openV7Database() async {
+  final dir = await Directory.systemTemp.createTemp('budgetwise_migration_v8');
+  final file = File('${dir.path}/migration.db');
+
+  final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
+  // Trigger onCreate (v8), then seed, then strip the v8 additions to get a
+  // v7-shaped DB.
+  await setup.select(setup.appMeta).get();
+  final accountId = await setup.accountsDao.createAccount(
+    name: 'Cash',
+    type: AccountType.cash,
+    currencyCode: 'PHP',
+  );
+  await setup.transactionsDao.createTransaction(
+    type: TransactionType.expense,
+    amountMinor: 11000,
+    currencyCode: 'PHP',
+    accountId: accountId,
+    occurredAt: DateTime(2026, 9, 15),
+    payee: 'Bookstore',
+  );
+
+  await stripV8Additions(setup);
+
+  await setup.customStatement('PRAGMA user_version = 7');
+  await setup.close();
+
+  final db = AppDatabase(DatabaseConnection(NativeDatabase(file)));
+  // First query triggers the v7 -> v8 migration.
+  await db.select(db.goals).get();
   return db;
 }
 
@@ -325,10 +386,10 @@ void main() {
       expect(await db.select(db.categories).get(), isEmpty);
       expect(await db.select(db.transactions).get(), isEmpty);
 
-      // Schema version is stamped at 7 (the migration runs every step
+      // Schema version is stamped at 8 (the migration runs every step
       // from the old version up to the current one).
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 7);
+      expect(version.read<int>('user_version'), 8);
     });
 
     test('fresh installs create the current schema directly', () async {
@@ -338,7 +399,7 @@ void main() {
       await db.select(db.transactions).get();
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 7);
+      expect(version.read<int>('user_version'), 8);
     });
   });
 
@@ -361,19 +422,19 @@ void main() {
       expect(await db.select(db.budgets).get(), isEmpty);
       expect(await db.select(db.budgetCategories).get(), isEmpty);
 
-      // Schema version is stamped at 7.
+      // Schema version is stamped at 8.
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 7);
+      expect(version.read<int>('user_version'), 8);
     });
 
-    test('fresh installs create the v7 schema directly', () async {
+    test('fresh installs create the v8 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
       await db.select(db.budgetCategories).get();
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 7);
+      expect(version.read<int>('user_version'), 8);
     });
   });
 
@@ -406,12 +467,12 @@ void main() {
         ]),
       );
 
-      // Schema version is stamped at 7.
+      // Schema version is stamped at 8.
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 7);
+      expect(version.read<int>('user_version'), 8);
     });
 
-    test('fresh installs create the v7 schema directly', () async {
+    test('fresh installs create the v8 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
@@ -433,7 +494,7 @@ void main() {
       );
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 7);
+      expect(version.read<int>('user_version'), 8);
     });
   });
 
@@ -474,22 +535,22 @@ void main() {
         expect(rule, isNotNull);
         expect(rule!.frequency, RecurrenceFrequency.monthly);
 
-        // Schema version is stamped at 7.
+        // Schema version is stamped at 8.
         final version = await db
             .customSelect('PRAGMA user_version')
             .getSingle();
-        expect(version.read<int>('user_version'), 7);
+        expect(version.read<int>('user_version'), 8);
       },
     );
 
-    test('fresh installs create the v7 schema directly', () async {
+    test('fresh installs create the v8 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
       expect(await db.select(db.recurringRules).get(), isEmpty);
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 7);
+      expect(version.read<int>('user_version'), 8);
     });
   });
 
@@ -516,9 +577,9 @@ void main() {
       // The skipped-occurrences table exists and starts empty.
       expect(await db.select(db.recurringSkippedOccurrences).get(), isEmpty);
 
-      // Schema version is stamped at 7.
+      // Schema version is stamped at 8.
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 7);
+      expect(version.read<int>('user_version'), 8);
     });
 
     test('the unique index rejects a duplicate (rule, due date) row', () async {
@@ -581,7 +642,7 @@ void main() {
       );
     });
 
-    test('fresh installs create the v7 schema directly', () async {
+    test('fresh installs create the v8 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
@@ -594,7 +655,7 @@ void main() {
       expect(names, contains('idx_transactions_recurring_rule_due'));
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 7);
+      expect(version.read<int>('user_version'), 8);
     });
   });
 
@@ -619,15 +680,15 @@ void main() {
         final flagged = await db.recurringRulesDao.getRule(rule.id);
         expect(flagged!.isSubscription, isTrue);
 
-        // Schema version is stamped at 7.
+        // Schema version is stamped at 8.
         final version = await db
             .customSelect('PRAGMA user_version')
             .getSingle();
-        expect(version.read<int>('user_version'), 7);
+        expect(version.read<int>('user_version'), 8);
       },
     );
 
-    test('fresh installs create the v7 schema directly', () async {
+    test('fresh installs create the v8 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
@@ -650,7 +711,97 @@ void main() {
       expect(rule!.isSubscription, isFalse);
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 7);
+      expect(version.read<int>('user_version'), 8);
+    });
+  });
+
+  group('migration v7 -> v8', () {
+    test(
+      'preserves v7 data and creates the goals/debts tables with indexes',
+      () async {
+        final db = await openV7Database();
+        addTearDown(db.close);
+
+        // v7 data survived the migration.
+        final account = await db.select(db.accounts).getSingle();
+        expect(account.name, 'Cash');
+
+        final transaction = await db.select(db.transactions).getSingle();
+        expect(transaction.amountMinor, 11000);
+        expect(transaction.payee, 'Bookstore');
+
+        // The four new v8 tables exist and start empty.
+        expect(await db.select(db.goals).get(), isEmpty);
+        expect(await db.select(db.goalContributions).get(), isEmpty);
+        expect(await db.select(db.debts).get(), isEmpty);
+        expect(await db.select(db.debtPayments).get(), isEmpty);
+
+        // The v8 foreign-key indexes exist.
+        final goalIndexes = await db
+            .customSelect('PRAGMA index_list(goal_contributions)')
+            .get();
+        final goalNames = {
+          for (final row in goalIndexes) row.read<String>('name'),
+        };
+        expect(goalNames, contains('idx_goal_contributions_goal_id'));
+
+        final debtIndexes = await db
+            .customSelect('PRAGMA index_list(debt_payments)')
+            .get();
+        final debtNames = {
+          for (final row in debtIndexes) row.read<String>('name'),
+        };
+        expect(debtNames, contains('idx_debt_payments_debt_id'));
+
+        // The DAOs work against the migrated tables, including the
+        // saved-total and remaining-balance aggregates.
+        final goalId = await db.goalsDao.createGoal(
+          name: 'Trip',
+          targetAmountMinor: 200000,
+          currencyCode: 'PHP',
+        );
+        await db.goalsDao.addContribution(
+          goalId: goalId,
+          amountMinor: 50000,
+          date: DateTime(2026, 10, 5),
+        );
+        final goalViews = await db.goalsDao.watchGoalsWithSaved().first;
+        expect(goalViews.single.savedMinor, 50000);
+
+        final debtId = await db.debtsDao.createDebt(
+          direction: DebtDirection.lent,
+          counterparty: 'Marco',
+          amountMinor: 30000,
+          currencyCode: 'PHP',
+          date: DateTime(2026, 10, 5),
+        );
+        await db.debtsDao.addPayment(
+          debtId: debtId,
+          amountMinor: 10000,
+          date: DateTime(2026, 10, 6),
+        );
+        final debtViews = await db.debtsDao.watchDebtsWithRemaining().first;
+        expect(debtViews.single.remainingMinor, 20000);
+
+        // Schema version is stamped at 8.
+        final version = await db
+            .customSelect('PRAGMA user_version')
+            .getSingle();
+        expect(version.read<int>('user_version'), 8);
+      },
+    );
+
+    test('fresh installs create the v8 schema directly', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+
+      expect(await db.select(db.goals).get(), isEmpty);
+      expect(await db.select(db.goalContributions).get(), isEmpty);
+      expect(await db.select(db.debts).get(), isEmpty);
+      expect(await db.select(db.debtPayments).get(), isEmpty);
+
+      final version = await db.customSelect('PRAGMA user_version').getSingle();
+      expect(version.read<int>('user_version'), 8);
     });
   });
 }

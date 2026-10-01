@@ -1,6 +1,8 @@
 import 'package:budgetwise/core/database/daos/accounts_dao.dart';
 import 'package:budgetwise/core/database/daos/budgets_dao.dart';
 import 'package:budgetwise/core/database/daos/categories_dao.dart';
+import 'package:budgetwise/core/database/daos/debts_dao.dart';
+import 'package:budgetwise/core/database/daos/goals_dao.dart';
 import 'package:budgetwise/core/database/daos/recurring_rules_dao.dart';
 import 'package:budgetwise/core/database/daos/reports_dao.dart';
 import 'package:budgetwise/core/database/daos/settings_dao.dart';
@@ -9,6 +11,8 @@ import 'package:budgetwise/core/database/tables/accounts.dart';
 import 'package:budgetwise/core/database/tables/app_meta.dart';
 import 'package:budgetwise/core/database/tables/budgets.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
+import 'package:budgetwise/core/database/tables/debts.dart';
+import 'package:budgetwise/core/database/tables/goals.dart';
 import 'package:budgetwise/core/database/tables/recurring_rules.dart';
 import 'package:budgetwise/core/database/tables/recurring_skipped_occurrences.dart';
 import 'package:budgetwise/core/database/tables/settings.dart';
@@ -30,6 +34,9 @@ part 'app_database.g.dart';
 /// ([Transactions.recurringRuleId], [Transactions.dueDate]) index
 /// + [RecurringSkippedOccurrences].
 /// v7 schema: + [RecurringRules.isSubscription] (default false).
+/// v8 schema: + [Goals], [GoalContributions] (with the
+/// ([GoalContributions.goalId]) index), [Debts], [DebtPayments] (with the
+/// ([DebtPayments.debtId]) index).
 /// Every schema change bumps [schemaVersion] and gets a tested [migration]
 /// step.
 @DriftDatabase(
@@ -43,6 +50,10 @@ part 'app_database.g.dart';
     BudgetCategories,
     RecurringRules,
     RecurringSkippedOccurrences,
+    Goals,
+    GoalContributions,
+    Debts,
+    DebtPayments,
   ],
   daos: [
     AccountsDao,
@@ -52,6 +63,8 @@ part 'app_database.g.dart';
     BudgetsDao,
     ReportsDao,
     RecurringRulesDao,
+    GoalsDao,
+    DebtsDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -68,7 +81,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration {
@@ -124,6 +137,19 @@ class AppDatabase extends _$AppDatabase {
           if (from >= 5) {
             await m.addColumn(recurringRules, recurringRules.isSubscription);
           }
+        }
+        if (from < 8) {
+          // v8 adds the goals and debts tables (Phase 5, Task 1). All
+          // four tables are new, so no from-guard is needed: no older
+          // schema ever had them. Fresh installs get everything via
+          // m.createAll(). The @TableIndex indexes on the two child
+          // tables are created explicitly for existing databases.
+          await m.createTable(goals);
+          await m.createTable(goalContributions);
+          await m.createTable(debts);
+          await m.createTable(debtPayments);
+          await m.createIndex(idxGoalContributionsGoalId);
+          await m.createIndex(idxDebtPaymentsDebtId);
         }
       },
     );
