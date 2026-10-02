@@ -5,6 +5,8 @@ import 'package:budgetwise/core/database/tables/accounts.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:budgetwise/core/utils/periods.dart';
+import 'package:budgetwise/features/ai/data/ai_insights_providers.dart';
+import 'package:budgetwise/features/ai/data/ai_providers.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/insights.dart';
@@ -214,6 +216,12 @@ Future<ProviderContainer> _pumpReports(
     netWorthTrendViewProvider.overrideWithValue(AsyncValue.data(_netWorth())),
     insightsViewProvider.overrideWithValue(
       AsyncValue.data(insights ?? _insights()),
+    ),
+    // The AI insights card reads its flag + view model from providers;
+    // pin them so the tests never touch the real database.
+    insightsV2EnabledProvider.overrideWithValue(const AsyncValue.data(true)),
+    aiInsightsViewProvider.overrideWithValue(
+      const AsyncValue<AiInsightsView?>.data(null),
     ),
     activeBudgetsProvider.overrideWithValue(const AsyncValue.data([])),
   ];

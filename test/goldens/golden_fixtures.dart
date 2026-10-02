@@ -5,6 +5,9 @@ import 'package:budgetwise/core/database/tables/budgets.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:budgetwise/core/utils/periods.dart';
+import 'package:budgetwise/features/ai/data/ai_insights_providers.dart';
+import 'package:budgetwise/features/ai/domain/anomaly_detector.dart';
+import 'package:budgetwise/features/ai/domain/monthly_summary.dart';
 import 'package:budgetwise/features/budgets/data/budget_spend.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_budgets_providers.dart';
@@ -385,6 +388,35 @@ InsightsView goldenInsightsView() => buildInsightsView(
   ),
   period: customPeriod(DateTime(2026, 9), DateTime(2026, 9, 30)),
   currencyCode: 'PHP',
+);
+
+/// Fixture AI insights view: September 2026, one σ anomaly and a
+/// "more" monthly summary.
+AiInsightsView goldenAiInsightsView() => AiInsightsView(
+  period: monthlyPeriod(goldenToday),
+  currencyCode: 'PHP',
+  anomalies: const [
+    SpendingAnomaly(
+      categoryId: 'c1',
+      categoryName: 'Food',
+      currencyCode: 'PHP',
+      currentSpendMinor: 1200000,
+      baselineMeanMinor: 800000,
+      stdDevMinor: 100000,
+      sigmaBasisPoints: 40000,
+      hasZeroVariance: false,
+    ),
+  ],
+  summary: MonthlySummaryData(
+    month: monthlyPeriod(goldenToday),
+    currencyCode: 'PHP',
+    totalMinor: 2500000,
+    averageMinor: 2000000,
+    baselineMonthCount: 6,
+    direction: SummaryDirection.more,
+    changePercent: 25,
+  ),
+  baselineMonthCount: 6,
 );
 
 /// Fixture period comparison: September 2026 vs August 2026 (PHP),

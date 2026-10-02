@@ -41,6 +41,14 @@ final StreamProvider<bool> autoCategorizationEnabledProvider =
       return ref.watch(aiSettingsProvider).watchAutoCategorizationEnabled();
     });
 
+/// Whether smart insights (anomaly detection + monthly summary) are
+/// shown on the reports screen (default true).
+final StreamProvider<bool> insightsV2EnabledProvider = StreamProvider<bool>((
+  ref,
+) {
+  return ref.watch(aiSettingsProvider).watchInsightsV2Enabled();
+});
+
 /// CategoryLearningDao from the app database: the on-device frequency
 /// model behind auto-categorization.
 final Provider<CategoryLearningDao> categoryLearningDaoProvider =

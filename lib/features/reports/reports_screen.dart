@@ -2,6 +2,7 @@ import 'package:budgetwise/core/database/daos/reports_dao.dart';
 import 'package:budgetwise/core/tips/feature_tip_card.dart';
 import 'package:budgetwise/core/tips/feature_tips.dart';
 import 'package:budgetwise/core/widgets/responsive.dart';
+import 'package:budgetwise/features/ai/presentation/ai_insights_card.dart';
 import 'package:budgetwise/features/reports/presentation/budget_overlay_card.dart';
 import 'package:budgetwise/features/reports/presentation/daily_spend_chart_card.dart';
 import 'package:budgetwise/features/reports/presentation/donut_chart_card.dart';
@@ -55,6 +56,7 @@ class ReportsScreen extends ConsumerWidget {
                 ReportPeriodPicker(),
                 PeriodComparisonCard(),
                 InsightsStripCard(),
+                AiInsightsCard(),
                 SavingsRateCard(),
                 DonutChartCard(),
                 IncomeExpenseBarCard(),
@@ -101,6 +103,7 @@ class _WideReportsBody extends StatelessWidget {
           ReportPeriodPicker(),
           PeriodComparisonCard(),
           InsightsStripCard(),
+          AiInsightsCard(),
           SavingsRateCard(),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,

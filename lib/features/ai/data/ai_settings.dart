@@ -18,6 +18,10 @@ class AiSettingKeys {
   /// Whether natural-language quick-add is offered in the quick-add sheet
   /// (JSON bool, default true).
   static const String nlQuickAddEnabled = 'ai.nlQuickAddEnabled';
+
+  /// Whether smart insights (anomaly detection + monthly summary) are
+  /// shown on the reports screen (JSON bool, default true).
+  static const String insightsV2Enabled = 'ai.insightsV2Enabled';
 }
 
 /// Typed access to the AI feature flags.
@@ -89,6 +93,25 @@ class AiSettings {
   /// Persists the natural-language quick-add flag.
   Future<void> setNlQuickAddEnabled({required bool enabled}) {
     return _dao.setValue(AiSettingKeys.nlQuickAddEnabled, jsonEncode(enabled));
+  }
+
+  /// Whether smart insights are shown on the reports screen (default
+  /// true when unset/invalid).
+  Future<bool> isInsightsV2Enabled() async {
+    final raw = await _dao.getValue(AiSettingKeys.insightsV2Enabled);
+    return _decodeBool(raw) ?? true;
+  }
+
+  /// Watches [isInsightsV2Enabled]; emits true while the row is missing.
+  Stream<bool> watchInsightsV2Enabled() {
+    return _dao
+        .watchValue(AiSettingKeys.insightsV2Enabled)
+        .map((raw) => _decodeBool(raw) ?? true);
+  }
+
+  /// Persists the smart-insights flag.
+  Future<void> setInsightsV2Enabled({required bool enabled}) {
+    return _dao.setValue(AiSettingKeys.insightsV2Enabled, jsonEncode(enabled));
   }
 
   bool? _decodeBool(String? raw) {

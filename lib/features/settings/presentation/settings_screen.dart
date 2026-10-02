@@ -136,6 +136,7 @@ class SettingsScreen extends ConsumerWidget {
           const _ReceiptScanSwitch(),
           const _AutoCategorizeSwitch(),
           const _NlQuickAddSwitch(),
+          const _InsightsV2Switch(),
           _SectionHeader(title: l10n.settingsAppearanceSection),
           ListTile(
             key: const Key('settingsAppearanceRow'),
@@ -354,6 +355,31 @@ class _NlQuickAddSwitch extends ConsumerWidget {
       value: enabled,
       onChanged: (value) => unawaited(
         ref.read(aiSettingsProvider).setNlQuickAddEnabled(enabled: value),
+      ),
+    );
+  }
+}
+
+/// Smart-insights feature flag (PLAN.md Phase 8, Task 4).
+///
+/// Lives in the "AI features" section next to the other AI flags. The
+/// subtitle states the fully-offline guarantee, per the Phase 8
+/// acceptance criteria.
+class _InsightsV2Switch extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final enabled = ref.watch(insightsV2EnabledProvider).value ?? true;
+    return SwitchListTile(
+      key: const Key('settingsInsightsV2Switch'),
+      secondary: const Icon(Icons.insights_outlined),
+      title: Text(l10n.settingsInsightsV2Title),
+      subtitle: Text(l10n.settingsInsightsV2Subtitle),
+      value: enabled,
+      onChanged: (value) => unawaited(
+        ref.read(aiSettingsProvider).setInsightsV2Enabled(enabled: value),
       ),
     );
   }

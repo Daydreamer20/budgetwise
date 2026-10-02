@@ -1,6 +1,8 @@
 import 'package:budgetwise/core/database/daos/reports_dao.dart';
 import 'package:budgetwise/core/money/number_format_override.dart';
 import 'package:budgetwise/core/utils/periods.dart';
+import 'package:budgetwise/features/ai/data/ai_insights_providers.dart';
+import 'package:budgetwise/features/ai/data/ai_providers.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/net_worth_series.dart';
@@ -97,6 +99,12 @@ List<Override> _screenOverrides({List<String> currencies = const ['PHP']}) => [
   ),
   netWorthTrendViewProvider.overrideWithValue(AsyncValue.data(_netWorth())),
   insightsViewProvider.overrideWithValue(const AsyncValue.data(null)),
+  // The AI insights card reads its flag + view model from providers;
+  // pin them so the tests never touch the real database.
+  insightsV2EnabledProvider.overrideWithValue(const AsyncValue.data(true)),
+  aiInsightsViewProvider.overrideWithValue(
+    const AsyncValue<AiInsightsView?>.data(null),
+  ),
   savingsRateViewProvider.overrideWithValue(const AsyncValue.data(null)),
   periodComparisonViewProvider.overrideWithValue(const AsyncValue.data(null)),
   activeBudgetsProvider.overrideWithValue(const AsyncValue.data([])),

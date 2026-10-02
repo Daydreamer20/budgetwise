@@ -3104,4 +3104,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiSuggested => 'Suggested';
+
+  @override
+  String get settingsInsightsV2Title => 'Smart insights';
+
+  @override
+  String get settingsInsightsV2Subtitle =>
+      'Detect unusual spending and summarize each month with on-device statistics. Fully offline — nothing is ever uploaded.';
+
+  @override
+  String get aiInsightsTitle => 'Smart insights';
+
+  @override
+  String get aiInsightsOnDeviceNote =>
+      'On-device analysis — your data never leaves this phone.';
+
+  @override
+  String get aiInsightsUnusualSpending => 'Unusual spending';
+
+  @override
+  String get aiInsightsNoAnomalies => 'No unusual spending this month.';
+
+  @override
+  String get aiInsightsFlatBadge => 'above usual';
+
+  @override
+  String aiSummaryMore(
+    String total,
+    String month,
+    int pct,
+    int months,
+    String average,
+  ) {
+    return 'You spent $total in $month, $pct% more than your $months-month average of $average.';
+  }
+
+  @override
+  String aiSummaryLess(
+    String total,
+    String month,
+    int pct,
+    int months,
+    String average,
+  ) {
+    return 'You spent $total in $month, $pct% less than your $months-month average of $average.';
+  }
+
+  @override
+  String aiSummarySame(String total, String month, int months) {
+    return 'You spent $total in $month, about the same as your $months-month average.';
+  }
+
+  @override
+  String aiSummaryNoBaseline(String total, String month) {
+    return 'You spent $total in $month.';
+  }
+
+  @override
+  String aiSummaryNoData(int months) {
+    return 'Not enough spending history yet — insights will appear after $months months of spending.';
+  }
+
+  @override
+  String aiSummaryAnomaly(String category, String amount, String sigma) {
+    return 'Biggest anomaly: $category at $amount ($sigmaσ above usual).';
+  }
+
+  @override
+  String aiSummaryAnomalyFlat(String category, String amount, String usual) {
+    return 'Biggest anomaly: $category at $amount (usually $usual).';
+  }
 }

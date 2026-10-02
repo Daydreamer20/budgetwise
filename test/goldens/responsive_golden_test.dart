@@ -3,6 +3,8 @@ import 'package:budgetwise/core/money/number_format_override.dart';
 import 'package:budgetwise/core/tips/feature_tips.dart';
 import 'package:budgetwise/core/tips/feature_tips_providers.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
+import 'package:budgetwise/features/ai/data/ai_insights_providers.dart';
+import 'package:budgetwise/features/ai/data/ai_providers.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
@@ -89,6 +91,12 @@ List<Override> _reportsOverrides() => [
     AsyncValue.data(goldenNetWorth()),
   ),
   insightsViewProvider.overrideWithValue(AsyncValue.data(goldenInsightsView())),
+  // The AI insights card reads its flag from settings; pin it on so
+  // the goldens never touch the real database.
+  insightsV2EnabledProvider.overrideWithValue(const AsyncValue.data(true)),
+  aiInsightsViewProvider.overrideWithValue(
+    AsyncValue.data(goldenAiInsightsView()),
+  ),
   savingsRateViewProvider.overrideWithValue(
     AsyncValue.data(goldenSavingsRateView()),
   ),

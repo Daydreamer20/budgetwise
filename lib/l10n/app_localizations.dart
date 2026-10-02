@@ -5463,6 +5463,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggested'**
   String get aiSuggested;
+
+  /// Settings row title for the smart-insights feature flag
+  ///
+  /// In en, this message translates to:
+  /// **'Smart insights'**
+  String get settingsInsightsV2Title;
+
+  /// Settings row subtitle describing offline smart insights
+  ///
+  /// In en, this message translates to:
+  /// **'Detect unusual spending and summarize each month with on-device statistics. Fully offline — nothing is ever uploaded.'**
+  String get settingsInsightsV2Subtitle;
+
+  /// Title of the AI insights card on the reports screen
+  ///
+  /// In en, this message translates to:
+  /// **'Smart insights'**
+  String get aiInsightsTitle;
+
+  /// Caption under the smart-insights card title stating the analysis runs on-device
+  ///
+  /// In en, this message translates to:
+  /// **'On-device analysis — your data never leaves this phone.'**
+  String get aiInsightsOnDeviceNote;
+
+  /// Section label above the list of spending anomalies
+  ///
+  /// In en, this message translates to:
+  /// **'Unusual spending'**
+  String get aiInsightsUnusualSpending;
+
+  /// Line shown when no spending anomaly was detected this month
+  ///
+  /// In en, this message translates to:
+  /// **'No unusual spending this month.'**
+  String get aiInsightsNoAnomalies;
+
+  /// Badge on an anomaly row whose baseline had zero variance, so sigma is undefined
+  ///
+  /// In en, this message translates to:
+  /// **'above usual'**
+  String get aiInsightsFlatBadge;
+
+  /// Monthly summary sentence when spending is above the baseline average
+  ///
+  /// In en, this message translates to:
+  /// **'You spent {total} in {month}, {pct}% more than your {months}-month average of {average}.'**
+  String aiSummaryMore(
+    String total,
+    String month,
+    int pct,
+    int months,
+    String average,
+  );
+
+  /// Monthly summary sentence when spending is below the baseline average
+  ///
+  /// In en, this message translates to:
+  /// **'You spent {total} in {month}, {pct}% less than your {months}-month average of {average}.'**
+  String aiSummaryLess(
+    String total,
+    String month,
+    int pct,
+    int months,
+    String average,
+  );
+
+  /// Monthly summary sentence when spending is within the same-band of the baseline average
+  ///
+  /// In en, this message translates to:
+  /// **'You spent {total} in {month}, about the same as your {months}-month average.'**
+  String aiSummarySame(String total, String month, int months);
+
+  /// Monthly summary sentence when the baseline average is zero and there is nothing to compare against
+  ///
+  /// In en, this message translates to:
+  /// **'You spent {total} in {month}.'**
+  String aiSummaryNoBaseline(String total, String month);
+
+  /// Line shown when there are too few observed baseline months to form a baseline
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough spending history yet — insights will appear after {months} months of spending.'**
+  String aiSummaryNoData(int months);
+
+  /// Headline for the most notable spending anomaly, with its sigma distance
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest anomaly: {category} at {amount} ({sigma}σ above usual).'**
+  String aiSummaryAnomaly(String category, String amount, String sigma);
+
+  /// Headline for the most notable anomaly when its baseline had zero variance and sigma is undefined
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest anomaly: {category} at {amount} (usually {usual}).'**
+  String aiSummaryAnomalyFlat(String category, String amount, String usual);
 }
 
 class _AppLocalizationsDelegate

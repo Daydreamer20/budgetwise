@@ -3949,5 +3949,97 @@
   "aiSuggested": "Suggested",
   "@aiSuggested": {
     "description": "Badge shown next to an auto-suggested category in the quick-add sheet"
+  },
+  "settingsInsightsV2Title": "Smart insights",
+  "@settingsInsightsV2Title": {
+    "description": "Settings row title for the smart-insights feature flag"
+  },
+  "settingsInsightsV2Subtitle": "Detect unusual spending and summarize each month with on-device statistics. Fully offline — nothing is ever uploaded.",
+  "@settingsInsightsV2Subtitle": {
+    "description": "Settings row subtitle describing offline smart insights"
+  },
+  "aiInsightsTitle": "Smart insights",
+  "@aiInsightsTitle": {
+    "description": "Title of the AI insights card on the reports screen"
+  },
+  "aiInsightsOnDeviceNote": "On-device analysis — your data never leaves this phone.",
+  "@aiInsightsOnDeviceNote": {
+    "description": "Caption under the smart-insights card title stating the analysis runs on-device"
+  },
+  "aiInsightsUnusualSpending": "Unusual spending",
+  "@aiInsightsUnusualSpending": {
+    "description": "Section label above the list of spending anomalies"
+  },
+  "aiInsightsNoAnomalies": "No unusual spending this month.",
+  "@aiInsightsNoAnomalies": {
+    "description": "Line shown when no spending anomaly was detected this month"
+  },
+  "aiInsightsFlatBadge": "above usual",
+  "@aiInsightsFlatBadge": {
+    "description": "Badge on an anomaly row whose baseline had zero variance, so sigma is undefined"
+  },
+  "aiSummaryMore": "You spent {total} in {month}, {pct}% more than your {months}-month average of {average}.",
+  "@aiSummaryMore": {
+    "description": "Monthly summary sentence when spending is above the baseline average",
+    "placeholders": {
+      "total": {"type": "String", "example": "₱12,340.00"},
+      "month": {"type": "String", "example": "October 2026"},
+      "pct": {"type": "int", "example": "30"},
+      "months": {"type": "int", "example": "6"},
+      "average": {"type": "String", "example": "₱9,492.00"}
+    }
+  },
+  "aiSummaryLess": "You spent {total} in {month}, {pct}% less than your {months}-month average of {average}.",
+  "@aiSummaryLess": {
+    "description": "Monthly summary sentence when spending is below the baseline average",
+    "placeholders": {
+      "total": {"type": "String", "example": "₱6,640.00"},
+      "month": {"type": "String", "example": "October 2026"},
+      "pct": {"type": "int", "example": "30"},
+      "months": {"type": "int", "example": "6"},
+      "average": {"type": "String", "example": "₱9,492.00"}
+    }
+  },
+  "aiSummarySame": "You spent {total} in {month}, about the same as your {months}-month average.",
+  "@aiSummarySame": {
+    "description": "Monthly summary sentence when spending is within the same-band of the baseline average",
+    "placeholders": {
+      "total": {"type": "String", "example": "₱9,500.00"},
+      "month": {"type": "String", "example": "October 2026"},
+      "months": {"type": "int", "example": "6"}
+    }
+  },
+  "aiSummaryNoBaseline": "You spent {total} in {month}.",
+  "@aiSummaryNoBaseline": {
+    "description": "Monthly summary sentence when the baseline average is zero and there is nothing to compare against",
+    "placeholders": {
+      "total": {"type": "String", "example": "₱1,200.00"},
+      "month": {"type": "String", "example": "October 2026"}
+    }
+  },
+  "aiSummaryNoData": "Not enough spending history yet — insights will appear after {months} months of spending.",
+  "@aiSummaryNoData": {
+    "description": "Line shown when there are too few observed baseline months to form a baseline",
+    "placeholders": {
+      "months": {"type": "int", "example": "3"}
+    }
+  },
+  "aiSummaryAnomaly": "Biggest anomaly: {category} at {amount} ({sigma}σ above usual).",
+  "@aiSummaryAnomaly": {
+    "description": "Headline for the most notable spending anomaly, with its sigma distance",
+    "placeholders": {
+      "category": {"type": "String", "example": "Dining out"},
+      "amount": {"type": "String", "example": "₱8,200.00"},
+      "sigma": {"type": "String", "example": "2.3"}
+    }
+  },
+  "aiSummaryAnomalyFlat": "Biggest anomaly: {category} at {amount} (usually {usual}).",
+  "@aiSummaryAnomalyFlat": {
+    "description": "Headline for the most notable anomaly when its baseline had zero variance and sigma is undefined",
+    "placeholders": {
+      "category": {"type": "String", "example": "Rent"},
+      "amount": {"type": "String", "example": "₱15,500.00"},
+      "usual": {"type": "String", "example": "₱15,000.00"}
+    }
   }
 }

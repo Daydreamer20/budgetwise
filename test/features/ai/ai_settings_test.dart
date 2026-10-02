@@ -112,5 +112,35 @@ void main() {
       expect(emissions, contains(true));
       expect(emissions.last, isFalse);
     });
+
+    test('smart insights are enabled by default', () async {
+      expect(await settings.isInsightsV2Enabled(), isTrue);
+    });
+
+    test('smart insights round-trip the flag', () async {
+      await settings.setInsightsV2Enabled(enabled: false);
+      expect(await settings.isInsightsV2Enabled(), isFalse);
+      await settings.setInsightsV2Enabled(enabled: true);
+      expect(await settings.isInsightsV2Enabled(), isTrue);
+    });
+
+    test('smart insights corrupt value falls back to enabled', () async {
+      await db.settingsDao.setValue(
+        AiSettingKeys.insightsV2Enabled,
+        'not-json',
+      );
+      expect(await settings.isInsightsV2Enabled(), isTrue);
+    });
+
+    test('smart insights watch emits the current value and updates', () async {
+      final emissions = <bool>[];
+      final sub = settings.watchInsightsV2Enabled().listen(emissions.add);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await settings.setInsightsV2Enabled(enabled: false);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await sub.cancel();
+      expect(emissions, contains(true));
+      expect(emissions.last, isFalse);
+    });
   });
 }

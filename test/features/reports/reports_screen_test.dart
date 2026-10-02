@@ -1,5 +1,7 @@
 import 'package:budgetwise/core/database/daos/reports_dao.dart';
 import 'package:budgetwise/core/utils/periods.dart';
+import 'package:budgetwise/features/ai/data/ai_insights_providers.dart';
+import 'package:budgetwise/features/ai/data/ai_providers.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/insights.dart';
@@ -150,6 +152,16 @@ InsightsView _emptyInsights() => buildInsightsView(
   currencyCode: 'USD',
 );
 
+/// Empty AI insights view: no observed baseline months, so the card shows
+/// the not-enough-history line instead of the generic empty state.
+AiInsightsView _emptyAiInsights() => AiInsightsView(
+  period: monthlyPeriod(DateTime(2026, 9, 15)),
+  currencyCode: 'PHP',
+  anomalies: const [],
+  summary: null,
+  baselineMonthCount: 0,
+);
+
 /// Pumps [ReportsScreen] with the chart providers overridden by fixtures.
 ///
 /// [currencies] controls the currency selector segments; the remaining
@@ -194,6 +206,14 @@ Future<void> _pumpReports(
         ),
         insightsViewProvider.overrideWithValue(
           AsyncValue.data(insights ?? _insights()),
+        ),
+        // Pin the AI insights flag + view model so the card never touches
+        // the real database.
+        insightsV2EnabledProvider.overrideWithValue(
+          const AsyncValue.data(true),
+        ),
+        aiInsightsViewProvider.overrideWithValue(
+          AsyncValue.data(_emptyAiInsights()),
         ),
         savingsRateViewProvider.overrideWithValue(
           AsyncValue.data(
