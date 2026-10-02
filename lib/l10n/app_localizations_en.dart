@@ -3174,4 +3174,128 @@ class AppLocalizationsEn extends AppLocalizations {
   String aiSummaryAnomalyFlat(String category, String amount, String usual) {
     return 'Biggest anomaly: $category at $amount (usually $usual).';
   }
+
+  @override
+  String get settingsRemoteChatTitle => 'Chat assistant';
+
+  @override
+  String get settingsRemoteChatOffSubtitle =>
+      'Ask questions — answers stay on this device until you opt in to remote chat.';
+
+  @override
+  String get settingsRemoteChatOnSubtitle =>
+      'Remote chat is on — messages are sent to your endpoint.';
+
+  @override
+  String get settingsOpenChatTitle => 'Open chat';
+
+  @override
+  String get chatTitle => 'Chat assistant';
+
+  @override
+  String get chatSetupTitle => 'Remote chat setup';
+
+  @override
+  String get chatSetupWarning =>
+      'Remote chat sends your messages to a server you choose. Anything you type — including amounts, payees, and account names — leaves this device and is processed remotely. BudgetWise never sees your data; your endpoint provider\'s privacy policy applies. Only enable this if you trust the endpoint.';
+
+  @override
+  String get chatSetupOptInLabel =>
+      'I understand my messages will leave this device and be processed by my configured endpoint.';
+
+  @override
+  String get chatSetupEndpointLabel => 'Endpoint URL';
+
+  @override
+  String get chatSetupEndpointHint => 'https://example.com/chat';
+
+  @override
+  String get chatSetupEndpointError => 'Enter a valid https:// URL.';
+
+  @override
+  String get chatSetupApiKeyLabel => 'API key';
+
+  @override
+  String get chatSetupApiKeyHint => 'Stored securely on this device';
+
+  @override
+  String get chatSetupTest => 'Test connection';
+
+  @override
+  String get chatSetupTestOk => 'Connected — the endpoint replied.';
+
+  @override
+  String chatSetupTestFailed(String reason) {
+    return 'Connection failed: $reason';
+  }
+
+  @override
+  String get chatSetupSave => 'Save and enable';
+
+  @override
+  String get chatSetupDisable => 'Disable remote chat';
+
+  @override
+  String get chatRemoteBanner =>
+      'Remote mode — messages are sent to your endpoint and processed off-device.';
+
+  @override
+  String get chatLocalBanner =>
+      'Local mode — answers are generated on this device. Nothing is sent anywhere.';
+
+  @override
+  String get chatInputHint => 'Ask a question…';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatThinking => 'Thinking…';
+
+  @override
+  String get chatRemoteError =>
+      'The remote chat failed. Check your connection and endpoint, or keep chatting locally.';
+
+  @override
+  String get chatEmptyTitle => 'Ask me about BudgetWise';
+
+  @override
+  String get chatEmptyBody =>
+      'I can explain features like budgets, recurring bills, or backups.';
+
+  @override
+  String get chatFaqUnknown =>
+      'I\'m not sure about that yet. Try asking about budgets, bills, backups, or adding a transaction.';
+
+  @override
+  String get chatFaqAddTransaction =>
+      'To add a transaction, tap the + button, pick expense, income, or transfer, enter the amount with the keypad, choose an account and a category, and save. You can also scan a receipt or type it in plain words from the same sheet.';
+
+  @override
+  String get chatFaqBudgets =>
+      'Budgets live on the Budgets tab. Create one with an amount, a period (monthly, weekly, or one-time), and optional per-category allocations. The progress bar tracks spending, and you can copy a budget into its next period from its detail screen.';
+
+  @override
+  String get chatFaqBills =>
+      'Recurring rules post your repeating transactions automatically or ask you to confirm first. Bills due soon appear on the Upcoming bills screen, and anything you flag as a subscription shows up under Subscriptions with its monthly and yearly cost.';
+
+  @override
+  String get chatFaqBackup =>
+      'Backups live under Settings > Data > Back up & restore. A backup saves your whole database to a .bwbackup file, optionally encrypted with a password. Keep the file somewhere safe — restoring replaces everything currently in the app.';
+
+  @override
+  String get chatFaqImport =>
+      'You can import transactions from a CSV file under Settings > Data > Import, and export the current transaction list or an account statement as CSV from the Transactions screen. CSV amounts are stored in minor units with a currency column.';
+
+  @override
+  String get chatFaqPrivacy =>
+      'Privacy mode hides every amount in the app behind •••. Toggle it from the eye icon on the dashboard. Exports and the local chat never reveal amounts while it is on — except CSV exports, which are raw data for re-importing.';
+
+  @override
+  String get chatFaqLock =>
+      'App lock protects BudgetWise with a PIN and optionally your biometrics. Set it up under Settings > Privacy & security. After a few wrong PIN attempts you can wipe the app data as a last resort.';
+
+  @override
+  String get chatFaqReports =>
+      'The Reports tab shows where your money goes: a category donut, income-vs-expenses bars, daily spending, budget overlays, and net worth over time. Pick any period at the top, compare month-over-month, or open the calendar heatmap.';
 }

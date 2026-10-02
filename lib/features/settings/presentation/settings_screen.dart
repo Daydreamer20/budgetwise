@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:budgetwise/core/money/currency.dart';
 import 'package:budgetwise/core/money/number_format_override.dart';
 import 'package:budgetwise/features/ai/data/ai_providers.dart';
+import 'package:budgetwise/features/ai/presentation/remote_chat_setup_sheet.dart';
 import 'package:budgetwise/features/demo/presentation/demo_entry.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/settings/data/app_settings_providers.dart';
@@ -137,6 +138,8 @@ class SettingsScreen extends ConsumerWidget {
           const _AutoCategorizeSwitch(),
           const _NlQuickAddSwitch(),
           const _InsightsV2Switch(),
+          const _RemoteChatSetupRow(),
+          const _OpenChatRow(),
           _SectionHeader(title: l10n.settingsAppearanceSection),
           ListTile(
             key: const Key('settingsAppearanceRow'),
@@ -381,6 +384,63 @@ class _InsightsV2Switch extends ConsumerWidget {
       onChanged: (value) => unawaited(
         ref.read(aiSettingsProvider).setInsightsV2Enabled(enabled: value),
       ),
+    );
+  }
+}
+
+/// Remote-chat opt-in row (PLAN.md Phase 8, Task 5).
+///
+/// Lives in the "AI features" section. Opens the opt-in sheet with the
+/// privacy warning; the subtitle reports whether remote chat is active.
+/// The actual chat entry point ([_OpenChatRow]) stays hidden until the
+/// chat is fully configured.
+class _RemoteChatSetupRow extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final configured = ref.watch(remoteChatConfigProvider).value != null;
+    return ListTile(
+      key: const Key('settingsRemoteChatRow'),
+      leading: const Icon(Icons.chat_outlined),
+      title: Text(l10n.settingsRemoteChatTitle),
+      subtitle: Text(
+        configured
+            ? l10n.settingsRemoteChatOnSubtitle
+            : l10n.settingsRemoteChatOffSubtitle,
+      ),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => unawaited(
+        showModalBottomSheet<void>(
+          context: context,
+          isScrollControlled: true,
+          builder: (sheetContext) => const RemoteChatSetupSheet(),
+        ),
+      ),
+    );
+  }
+}
+
+/// Chat entry point (PLAN.md Phase 8, Task 5).
+///
+/// Rendered only when remote chat is fully configured (flag on +
+/// valid endpoint + API key present) — the chat stays hidden until the
+/// user opts in.
+class _OpenChatRow extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final configured = ref.watch(remoteChatConfigProvider).value != null;
+    if (!configured) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context)!;
+    return ListTile(
+      key: const Key('settingsOpenChatRow'),
+      leading: const Icon(Icons.forum_outlined),
+      title: Text(l10n.settingsOpenChatTitle),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.push('/settings/chat'),
     );
   }
 }

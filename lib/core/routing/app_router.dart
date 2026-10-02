@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:budgetwise/core/haptics/haptics_providers.dart';
 import 'package:budgetwise/features/accounts/presentation/accounts_screen.dart';
 import 'package:budgetwise/features/accounts/presentation/archived_accounts_screen.dart';
+import 'package:budgetwise/features/ai/presentation/remote_chat_screen.dart';
 import 'package:budgetwise/features/backup/presentation/backup_screen.dart';
 import 'package:budgetwise/features/budgets/budgets_screen.dart';
 import 'package:budgetwise/features/budgets/presentation/archived_budgets_screen.dart';
@@ -162,6 +163,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'backup',
             builder: (context, state) => const BackupScreen(),
+          ),
+          GoRoute(
+            path: 'chat',
+            builder: (context, state) => const RemoteChatScreen(),
           ),
         ],
       ),

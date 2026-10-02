@@ -36,4 +36,9 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
       SettingsCompanion.insert(key: key, valueText: value),
     );
   }
+
+  /// Removes the row stored under [key]; a no-op when unset.
+  Future<void> deleteValue(String key) {
+    return (delete(settings)..where((s) => s.key.equals(key))).go();
+  }
 }

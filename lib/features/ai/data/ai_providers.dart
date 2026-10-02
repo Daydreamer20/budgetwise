@@ -3,7 +3,9 @@ import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/features/ai/data/ai_settings.dart';
 import 'package:budgetwise/features/ai/data/fake_receipt_scanner.dart';
 import 'package:budgetwise/features/ai/data/mlkit_receipt_scanner.dart';
+import 'package:budgetwise/features/ai/data/remote_chat_settings.dart';
 import 'package:budgetwise/features/ai/domain/receipt_scanner.dart';
+import 'package:budgetwise/features/ai/domain/remote_chat.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -48,6 +50,45 @@ final StreamProvider<bool> insightsV2EnabledProvider = StreamProvider<bool>((
 ) {
   return ref.watch(aiSettingsProvider).watchInsightsV2Enabled();
 });
+
+/// Typed access to the remote-chat settings.
+final Provider<RemoteChatSettings> remoteChatSettingsProvider =
+    Provider<RemoteChatSettings>(
+      (ref) => RemoteChatSettings(ref.watch(settingsDaoProvider)),
+    );
+
+/// Whether remote chat is enabled (default false — explicit opt-in).
+final StreamProvider<bool> remoteChatEnabledProvider = StreamProvider<bool>((
+  ref,
+) {
+  return ref.watch(remoteChatSettingsProvider).watchRemoteChatEnabled();
+});
+
+/// The validated HTTPS endpoint, or null when unset/invalid.
+final StreamProvider<Uri?> remoteChatEndpointProvider = StreamProvider<Uri?>((
+  ref,
+) {
+  return ref.watch(remoteChatSettingsProvider).watchEndpoint();
+});
+
+/// The effective remote-chat configuration, or null when remote chat
+/// is not fully configured (flag off, no endpoint, or no API key).
+///
+/// The key-store read is not reactive, so the setup sheet invalidates
+/// this provider after saving or disabling.
+final FutureProvider<RemoteChatConfig?> remoteChatConfigProvider =
+    FutureProvider<RemoteChatConfig?>((ref) async {
+      // `.future` async-waits for each stream's latest emission, so this
+      // converges whether the streams already emitted (widgets) or not
+      // yet (raw containers); every new emission rebuilds this provider.
+      final enabled = await ref.watch(remoteChatEnabledProvider.future);
+      if (!enabled) return null;
+      final endpoint = await ref.watch(remoteChatEndpointProvider.future);
+      if (endpoint == null) return null;
+      final apiKey = await ref.watch(remoteChatKeyStoreProvider).readApiKey();
+      if (apiKey == null || apiKey.isEmpty) return null;
+      return RemoteChatConfig(endpoint: endpoint, apiKey: apiKey);
+    });
 
 /// CategoryLearningDao from the app database: the on-device frequency
 /// model behind auto-categorization.

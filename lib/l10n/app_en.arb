@@ -4041,5 +4041,148 @@
       "amount": {"type": "String", "example": "₱15,500.00"},
       "usual": {"type": "String", "example": "₱15,000.00"}
     }
+  },
+  "settingsRemoteChatTitle": "Chat assistant",
+  "@settingsRemoteChatTitle": {
+    "description": "Settings row title for the optional remote LLM chat"
+  },
+  "settingsRemoteChatOffSubtitle": "Ask questions — answers stay on this device until you opt in to remote chat.",
+  "@settingsRemoteChatOffSubtitle": {
+    "description": "Settings subtitle when remote chat is not enabled"
+  },
+  "settingsRemoteChatOnSubtitle": "Remote chat is on — messages are sent to your endpoint.",
+  "@settingsRemoteChatOnSubtitle": {
+    "description": "Settings subtitle when remote chat is enabled and configured"
+  },
+  "settingsOpenChatTitle": "Open chat",
+  "@settingsOpenChatTitle": {
+    "description": "Settings row title that opens the chat screen (only shown when remote chat is configured)"
+  },
+  "chatTitle": "Chat assistant",
+  "@chatTitle": {
+    "description": "Title of the chat screen"
+  },
+  "chatSetupTitle": "Remote chat setup",
+  "@chatSetupTitle": {
+    "description": "Title of the remote chat opt-in sheet"
+  },
+  "chatSetupWarning": "Remote chat sends your messages to a server you choose. Anything you type — including amounts, payees, and account names — leaves this device and is processed remotely. BudgetWise never sees your data; your endpoint provider's privacy policy applies. Only enable this if you trust the endpoint.",
+  "@chatSetupWarning": {
+    "description": "Privacy warning shown before the user can opt in to remote chat"
+  },
+  "chatSetupOptInLabel": "I understand my messages will leave this device and be processed by my configured endpoint.",
+  "@chatSetupOptInLabel": {
+    "description": "Explicit opt-in checkbox label for remote chat"
+  },
+  "chatSetupEndpointLabel": "Endpoint URL",
+  "@chatSetupEndpointLabel": {
+    "description": "Label for the remote chat endpoint URL field"
+  },
+  "chatSetupEndpointHint": "https://example.com/chat",
+  "@chatSetupEndpointHint": {
+    "description": "Hint for the remote chat endpoint URL field"
+  },
+  "chatSetupEndpointError": "Enter a valid https:// URL.",
+  "@chatSetupEndpointError": {
+    "description": "Error shown when the endpoint URL is not a valid HTTPS URL"
+  },
+  "chatSetupApiKeyLabel": "API key",
+  "@chatSetupApiKeyLabel": {
+    "description": "Label for the remote chat API key field"
+  },
+  "chatSetupApiKeyHint": "Stored securely on this device",
+  "@chatSetupApiKeyHint": {
+    "description": "Hint for the remote chat API key field"
+  },
+  "chatSetupTest": "Test connection",
+  "@chatSetupTest": {
+    "description": "Button that tests the configured remote chat endpoint"
+  },
+  "chatSetupTestOk": "Connected — the endpoint replied.",
+  "@chatSetupTestOk": {
+    "description": "Message shown when the test connection succeeds"
+  },
+  "chatSetupTestFailed": "Connection failed: {reason}",
+  "@chatSetupTestFailed": {
+    "description": "Message shown when the test connection fails",
+    "placeholders": {
+      "reason": {"type": "String", "example": "serverError"}
+    }
+  },
+  "chatSetupSave": "Save and enable",
+  "@chatSetupSave": {
+    "description": "Button that saves the remote chat configuration and enables it"
+  },
+  "chatSetupDisable": "Disable remote chat",
+  "@chatSetupDisable": {
+    "description": "Button that disables remote chat and deletes the endpoint and API key"
+  },
+  "chatRemoteBanner": "Remote mode — messages are sent to your endpoint and processed off-device.",
+  "@chatRemoteBanner": {
+    "description": "Persistent banner on the chat screen when remote chat is active"
+  },
+  "chatLocalBanner": "Local mode — answers are generated on this device. Nothing is sent anywhere.",
+  "@chatLocalBanner": {
+    "description": "Persistent banner on the chat screen when the local FAQ assistant answers"
+  },
+  "chatInputHint": "Ask a question…",
+  "@chatInputHint": {
+    "description": "Hint for the chat message input field"
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "Accessibility label for the chat send button"
+  },
+  "chatThinking": "Thinking…",
+  "@chatThinking": {
+    "description": "Indicator shown while waiting for the remote endpoint's reply"
+  },
+  "chatRemoteError": "The remote chat failed. Check your connection and endpoint, or keep chatting locally.",
+  "@chatRemoteError": {
+    "description": "Message shown in the chat when the remote call fails"
+  },
+  "chatEmptyTitle": "Ask me about BudgetWise",
+  "@chatEmptyTitle": {
+    "description": "Empty-state title of the chat screen"
+  },
+  "chatEmptyBody": "I can explain features like budgets, recurring bills, or backups.",
+  "@chatEmptyBody": {
+    "description": "Empty-state body of the chat screen"
+  },
+  "chatFaqUnknown": "I'm not sure about that yet. Try asking about budgets, bills, backups, or adding a transaction.",
+  "@chatFaqUnknown": {
+    "description": "Local assistant answer when no FAQ topic matches"
+  },
+  "chatFaqAddTransaction": "To add a transaction, tap the + button, pick expense, income, or transfer, enter the amount with the keypad, choose an account and a category, and save. You can also scan a receipt or type it in plain words from the same sheet.",
+  "@chatFaqAddTransaction": {
+    "description": "Local assistant answer about adding transactions"
+  },
+  "chatFaqBudgets": "Budgets live on the Budgets tab. Create one with an amount, a period (monthly, weekly, or one-time), and optional per-category allocations. The progress bar tracks spending, and you can copy a budget into its next period from its detail screen.",
+  "@chatFaqBudgets": {
+    "description": "Local assistant answer about budgets"
+  },
+  "chatFaqBills": "Recurring rules post your repeating transactions automatically or ask you to confirm first. Bills due soon appear on the Upcoming bills screen, and anything you flag as a subscription shows up under Subscriptions with its monthly and yearly cost.",
+  "@chatFaqBills": {
+    "description": "Local assistant answer about bills, recurring rules, and subscriptions"
+  },
+  "chatFaqBackup": "Backups live under Settings > Data > Back up & restore. A backup saves your whole database to a .bwbackup file, optionally encrypted with a password. Keep the file somewhere safe — restoring replaces everything currently in the app.",
+  "@chatFaqBackup": {
+    "description": "Local assistant answer about backup and restore"
+  },
+  "chatFaqImport": "You can import transactions from a CSV file under Settings > Data > Import, and export the current transaction list or an account statement as CSV from the Transactions screen. CSV amounts are stored in minor units with a currency column.",
+  "@chatFaqImport": {
+    "description": "Local assistant answer about CSV import and export"
+  },
+  "chatFaqPrivacy": "Privacy mode hides every amount in the app behind •••. Toggle it from the eye icon on the dashboard. Exports and the local chat never reveal amounts while it is on — except CSV exports, which are raw data for re-importing.",
+  "@chatFaqPrivacy": {
+    "description": "Local assistant answer about privacy mode"
+  },
+  "chatFaqLock": "App lock protects BudgetWise with a PIN and optionally your biometrics. Set it up under Settings > Privacy & security. After a few wrong PIN attempts you can wipe the app data as a last resort.",
+  "@chatFaqLock": {
+    "description": "Local assistant answer about the app lock"
+  },
+  "chatFaqReports": "The Reports tab shows where your money goes: a category donut, income-vs-expenses bars, daily spending, budget overlays, and net worth over time. Pick any period at the top, compare month-over-month, or open the calendar heatmap.",
+  "@chatFaqReports": {
+    "description": "Local assistant answer about reports and analytics"
   }
 }

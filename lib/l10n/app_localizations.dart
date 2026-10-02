@@ -5559,6 +5559,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Biggest anomaly: {category} at {amount} (usually {usual}).'**
   String aiSummaryAnomalyFlat(String category, String amount, String usual);
+
+  /// Settings row title for the optional remote LLM chat
+  ///
+  /// In en, this message translates to:
+  /// **'Chat assistant'**
+  String get settingsRemoteChatTitle;
+
+  /// Settings subtitle when remote chat is not enabled
+  ///
+  /// In en, this message translates to:
+  /// **'Ask questions — answers stay on this device until you opt in to remote chat.'**
+  String get settingsRemoteChatOffSubtitle;
+
+  /// Settings subtitle when remote chat is enabled and configured
+  ///
+  /// In en, this message translates to:
+  /// **'Remote chat is on — messages are sent to your endpoint.'**
+  String get settingsRemoteChatOnSubtitle;
+
+  /// Settings row title that opens the chat screen (only shown when remote chat is configured)
+  ///
+  /// In en, this message translates to:
+  /// **'Open chat'**
+  String get settingsOpenChatTitle;
+
+  /// Title of the chat screen
+  ///
+  /// In en, this message translates to:
+  /// **'Chat assistant'**
+  String get chatTitle;
+
+  /// Title of the remote chat opt-in sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Remote chat setup'**
+  String get chatSetupTitle;
+
+  /// Privacy warning shown before the user can opt in to remote chat
+  ///
+  /// In en, this message translates to:
+  /// **'Remote chat sends your messages to a server you choose. Anything you type — including amounts, payees, and account names — leaves this device and is processed remotely. BudgetWise never sees your data; your endpoint provider\'s privacy policy applies. Only enable this if you trust the endpoint.'**
+  String get chatSetupWarning;
+
+  /// Explicit opt-in checkbox label for remote chat
+  ///
+  /// In en, this message translates to:
+  /// **'I understand my messages will leave this device and be processed by my configured endpoint.'**
+  String get chatSetupOptInLabel;
+
+  /// Label for the remote chat endpoint URL field
+  ///
+  /// In en, this message translates to:
+  /// **'Endpoint URL'**
+  String get chatSetupEndpointLabel;
+
+  /// Hint for the remote chat endpoint URL field
+  ///
+  /// In en, this message translates to:
+  /// **'https://example.com/chat'**
+  String get chatSetupEndpointHint;
+
+  /// Error shown when the endpoint URL is not a valid HTTPS URL
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid https:// URL.'**
+  String get chatSetupEndpointError;
+
+  /// Label for the remote chat API key field
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get chatSetupApiKeyLabel;
+
+  /// Hint for the remote chat API key field
+  ///
+  /// In en, this message translates to:
+  /// **'Stored securely on this device'**
+  String get chatSetupApiKeyHint;
+
+  /// Button that tests the configured remote chat endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get chatSetupTest;
+
+  /// Message shown when the test connection succeeds
+  ///
+  /// In en, this message translates to:
+  /// **'Connected — the endpoint replied.'**
+  String get chatSetupTestOk;
+
+  /// Message shown when the test connection fails
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed: {reason}'**
+  String chatSetupTestFailed(String reason);
+
+  /// Button that saves the remote chat configuration and enables it
+  ///
+  /// In en, this message translates to:
+  /// **'Save and enable'**
+  String get chatSetupSave;
+
+  /// Button that disables remote chat and deletes the endpoint and API key
+  ///
+  /// In en, this message translates to:
+  /// **'Disable remote chat'**
+  String get chatSetupDisable;
+
+  /// Persistent banner on the chat screen when remote chat is active
+  ///
+  /// In en, this message translates to:
+  /// **'Remote mode — messages are sent to your endpoint and processed off-device.'**
+  String get chatRemoteBanner;
+
+  /// Persistent banner on the chat screen when the local FAQ assistant answers
+  ///
+  /// In en, this message translates to:
+  /// **'Local mode — answers are generated on this device. Nothing is sent anywhere.'**
+  String get chatLocalBanner;
+
+  /// Hint for the chat message input field
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question…'**
+  String get chatInputHint;
+
+  /// Accessibility label for the chat send button
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// Indicator shown while waiting for the remote endpoint's reply
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get chatThinking;
+
+  /// Message shown in the chat when the remote call fails
+  ///
+  /// In en, this message translates to:
+  /// **'The remote chat failed. Check your connection and endpoint, or keep chatting locally.'**
+  String get chatRemoteError;
+
+  /// Empty-state title of the chat screen
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me about BudgetWise'**
+  String get chatEmptyTitle;
+
+  /// Empty-state body of the chat screen
+  ///
+  /// In en, this message translates to:
+  /// **'I can explain features like budgets, recurring bills, or backups.'**
+  String get chatEmptyBody;
+
+  /// Local assistant answer when no FAQ topic matches
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not sure about that yet. Try asking about budgets, bills, backups, or adding a transaction.'**
+  String get chatFaqUnknown;
+
+  /// Local assistant answer about adding transactions
+  ///
+  /// In en, this message translates to:
+  /// **'To add a transaction, tap the + button, pick expense, income, or transfer, enter the amount with the keypad, choose an account and a category, and save. You can also scan a receipt or type it in plain words from the same sheet.'**
+  String get chatFaqAddTransaction;
+
+  /// Local assistant answer about budgets
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets live on the Budgets tab. Create one with an amount, a period (monthly, weekly, or one-time), and optional per-category allocations. The progress bar tracks spending, and you can copy a budget into its next period from its detail screen.'**
+  String get chatFaqBudgets;
+
+  /// Local assistant answer about bills, recurring rules, and subscriptions
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring rules post your repeating transactions automatically or ask you to confirm first. Bills due soon appear on the Upcoming bills screen, and anything you flag as a subscription shows up under Subscriptions with its monthly and yearly cost.'**
+  String get chatFaqBills;
+
+  /// Local assistant answer about backup and restore
+  ///
+  /// In en, this message translates to:
+  /// **'Backups live under Settings > Data > Back up & restore. A backup saves your whole database to a .bwbackup file, optionally encrypted with a password. Keep the file somewhere safe — restoring replaces everything currently in the app.'**
+  String get chatFaqBackup;
+
+  /// Local assistant answer about CSV import and export
+  ///
+  /// In en, this message translates to:
+  /// **'You can import transactions from a CSV file under Settings > Data > Import, and export the current transaction list or an account statement as CSV from the Transactions screen. CSV amounts are stored in minor units with a currency column.'**
+  String get chatFaqImport;
+
+  /// Local assistant answer about privacy mode
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy mode hides every amount in the app behind •••. Toggle it from the eye icon on the dashboard. Exports and the local chat never reveal amounts while it is on — except CSV exports, which are raw data for re-importing.'**
+  String get chatFaqPrivacy;
+
+  /// Local assistant answer about the app lock
+  ///
+  /// In en, this message translates to:
+  /// **'App lock protects BudgetWise with a PIN and optionally your biometrics. Set it up under Settings > Privacy & security. After a few wrong PIN attempts you can wipe the app data as a last resort.'**
+  String get chatFaqLock;
+
+  /// Local assistant answer about reports and analytics
+  ///
+  /// In en, this message translates to:
+  /// **'The Reports tab shows where your money goes: a category donut, income-vs-expenses bars, daily spending, budget overlays, and net worth over time. Pick any period at the top, compare month-over-month, or open the calendar heatmap.'**
+  String get chatFaqReports;
 }
 
 class _AppLocalizationsDelegate
