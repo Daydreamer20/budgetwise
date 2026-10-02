@@ -9,7 +9,7 @@ Note: PHASE7_PROGRESS.md was recreated on 2026-10-02 after the original was lost
 | 1. App lock (PIN + biometrics, auto-lock, switcher blur, router gate, forgot-PIN wipe) | done — PBKDF2-HMAC-SHA-256 210k, flutter_secure_storage, local_auth, FLAG_SECURE + iOS blur, notification masking when locked | `1f721c3` | 1270/1270 |
 | 2. SQLCipher migration toggle | done — IMPLEMENTED (sqlite3 sqlcipher hooks, DatabaseKeyStore, transactional migrate w/ rollback, backup/restore encryption-aware) | `e6a6a72` | 1301/1301 |
 | 3. Settings completeness (theme, locale, number format, month-start, notification prefs, about/licenses) | done — consolidated /settings home, appearance screen (theme/dynamic/seed), locale + number-format overrides, about w/ package_info_plus, danger zone erase-all | `cb9d7da` | 1359/1359 |
-| 4. Accessibility pass (semantics, 200% text scale, color-blind chart palette, 48dp targets) | done — Okabe-Ito palette + appearance toggle, semantics labels on all 5 charts + icon-only keys, 200% text-scale tests on 5 screens, bills mark-paid 32dp→48dp fix | `TODO` | 1399/1399 |
+| 4. Accessibility pass (semantics, 200% text scale, color-blind chart palette, 48dp targets) | done — Okabe-Ito palette + appearance toggle, semantics labels on all 5 charts + icon-only keys, 200% text-scale tests on 5 screens, bills mark-paid 32dp→48dp fix | `efbeee0` | 1399/1399 |
 | 5. Tablet/foldable two-pane layouts; landscape charts | _pending_ | — | — |
 | 6. Haptics, skeleton loaders, polished empty states, once-only discovery tips | _pending_ | — | — |
 | 7. Performance pass (pagination audit, attachment thumbnails, cold-start measurement) | _pending_ | — | — |
