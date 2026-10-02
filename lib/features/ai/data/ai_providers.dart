@@ -21,6 +21,14 @@ final StreamProvider<bool> receiptScanEnabledProvider = StreamProvider<bool>((
   return ref.watch(aiSettingsProvider).watchReceiptScanEnabled();
 });
 
+/// Whether natural-language quick-add is offered in the quick-add sheet
+/// (default true).
+final StreamProvider<bool> nlQuickAddEnabledProvider = StreamProvider<bool>((
+  ref,
+) {
+  return ref.watch(aiSettingsProvider).watchNlQuickAddEnabled();
+});
+
 /// The receipt scanner: ML Kit on-device OCR on real devices, overridden
 /// with a [FakeReceiptScanner] in tests (ML Kit needs the native plugin).
 final Provider<ReceiptScanner> receiptScannerProvider =

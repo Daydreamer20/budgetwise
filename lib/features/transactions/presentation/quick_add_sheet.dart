@@ -16,6 +16,7 @@ import 'package:budgetwise/features/accounts/domain/account_balance.dart';
 import 'package:budgetwise/features/accounts/presentation/account_format.dart';
 import 'package:budgetwise/features/ai/data/ai_providers.dart';
 import 'package:budgetwise/features/ai/domain/auto_categorizer.dart';
+import 'package:budgetwise/features/ai/domain/nl_parser.dart';
 import 'package:budgetwise/features/ai/domain/receipt_extraction.dart';
 import 'package:budgetwise/features/ai/domain/receipt_scanner.dart';
 import 'package:budgetwise/features/ai/presentation/receipt_source_dialog.dart';
@@ -90,6 +91,18 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
   /// and dismissed by the user.
   bool _scanNotice = false;
 
+  /// Whether the natural-language input panel replaces the form (PLAN.md
+  /// Phase 8, Task 3). Add mode only.
+  bool _nlMode = false;
+  late final TextEditingController _nlController;
+
+  /// Error shown under the natural-language field when parsing fails.
+  String? _nlError;
+
+  /// The last successfully parsed draft, shown as a review notice after
+  /// the form is prefilled. Never auto-saves: the user still taps Save.
+  NlDraft? _nlDraft;
+
   @override
   void initState() {
     super.initState();
@@ -105,6 +118,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
         : _dateOnly(occurredAt);
     _noteController = TextEditingController(text: source?.note ?? '');
     _payeeController = TextEditingController(text: source?.payee ?? '');
+    _nlController = TextEditingController();
     _rateController = TextEditingController(text: source?.exchangeRate ?? '');
     final feeMinor = source?.transferFeeMinor;
     final feeFractionDigits =
@@ -120,6 +134,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
   void dispose() {
     _noteController.dispose();
     _payeeController.dispose();
+    _nlController.dispose();
     _rateController.dispose();
     _feeController.dispose();
     super.dispose();
@@ -290,6 +305,159 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
         };
       });
     }
+  }
+
+  /// Parses the natural-language field and prefills the form from the
+  /// draft (PLAN.md N3).
+  ///
+  /// Never saves: the sheet returns to the form with the fields filled
+  /// and a review notice, and the user must still tap Save. When parsing
+  /// fails, an error is shown and the raw text is kept so it can be used
+  /// as the note instead.
+  void _parseNl() {
+    final l10n = AppLocalizations.of(context)!;
+    final result = parseNlTransaction(_nlController.text, now: DateTime.now());
+    final draft = result.draft;
+    if (draft == null) {
+      setState(() => _nlError = l10n.nlQuickAddCouldNotUnderstand);
+      return;
+    }
+    setState(() {
+      _digits = draft.amountMinor.toString();
+      _date = draft.date;
+      _type = draft.type == NlTransactionType.income
+          ? TransactionType.income
+          : TransactionType.expense;
+      _payeeController.text = draft.merchant ?? '';
+      _noteController.text = draft.note ?? '';
+      _nlMode = false;
+      _nlError = null;
+      _nlDraft = draft;
+      _formError = null;
+    });
+  }
+
+  /// Falls back to manual entry with the unparseable raw text preserved
+  /// in the note field.
+  void _useNlAsNote() {
+    setState(() {
+      _noteController.text = _nlController.text.trim();
+      _nlMode = false;
+      _nlError = null;
+    });
+  }
+
+  /// The natural-language input panel replacing the form while [_nlMode].
+  Widget _buildNlPanel(AppLocalizations l10n) {
+    final theme = Theme.of(context);
+    return Card(
+      key: const Key('quickAddNlPanel'),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              key: const Key('quickAddNlField'),
+              controller: _nlController,
+              decoration: InputDecoration(hintText: l10n.nlQuickAddHint),
+              textCapitalization: TextCapitalization.sentences,
+              onSubmitted: (_) => _parseNl(),
+            ),
+            if (_nlError != null) ...[
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                _nlError!,
+                key: const Key('quickAddNlError'),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.error,
+                ),
+              ),
+            ],
+            const SizedBox(height: AppSpacing.sm),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    key: const Key('quickAddNlCancel'),
+                    onPressed: () => setState(() {
+                      _nlMode = false;
+                      _nlError = null;
+                    }),
+                    child: Text(l10n.nlQuickAddBackToForm),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: FilledButton(
+                    key: const Key('quickAddNlParse'),
+                    onPressed: _parseNl,
+                    child: Text(l10n.nlQuickAddParse),
+                  ),
+                ),
+              ],
+            ),
+            if (_nlError != null)
+              TextButton(
+                key: const Key('quickAddNlUseAsNote'),
+                onPressed: _useNlAsNote,
+                child: Text(l10n.nlQuickAddUseAsNote),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Review notice shown after a successful parse: what was understood,
+  /// as chips, with a dismiss action. The form below holds the prefilled
+  /// values; nothing is saved until the user taps Save.
+  Widget _buildNlNotice(
+    AppLocalizations l10n,
+    NlDraft draft,
+    String currencyCode,
+    String localeTag,
+  ) {
+    return Card(
+      key: const Key('nlParsedNotice'),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text(l10n.nlQuickAddReviewTitle)),
+                IconButton(
+                  key: const Key('nlParsedNoticeDismiss'),
+                  icon: const Icon(Icons.close),
+                  onPressed: () => setState(() => _nlDraft = null),
+                ),
+              ],
+            ),
+            Wrap(
+              spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.xs,
+              children: [
+                Chip(label: Text(transactionTypeLabel(_type, l10n))),
+                Chip(
+                  label: MoneyText(
+                    minorUnits: draft.amountMinor,
+                    currencyCode: currencyCode,
+                  ),
+                ),
+                Chip(label: Text(DateFormat.yMd(localeTag).format(draft.date))),
+                if (draft.merchant != null) Chip(label: Text(draft.merchant!)),
+                if (draft.categoryName != null)
+                  Chip(label: Text(draft.categoryName!)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// Validates the form; returns a localized error or null when valid.
@@ -649,228 +817,250 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.sm),
-          // Receipt scan: add mode only, behind the AI feature flag. The
-          // scan never saves — the user always reviews and taps Save.
-          if (widget.transaction == null &&
-              widget.duplicateOf == null &&
-              (ref.watch(receiptScanEnabledProvider).value ?? true))
-            Center(
-              child: TextButton.icon(
-                key: const Key('quickAddScanReceipt'),
-                icon: const Icon(Icons.document_scanner_outlined),
-                label: Text(l10n.receiptScan),
-                onPressed: _scanReceipt,
+          if (_nlMode) _buildNlPanel(l10n),
+          if (!_nlMode) ...[
+            // Receipt scan: add mode only, behind the AI feature flag. The
+            // scan never saves — the user always reviews and taps Save.
+            if (widget.transaction == null &&
+                widget.duplicateOf == null &&
+                (ref.watch(receiptScanEnabledProvider).value ?? true))
+              Center(
+                child: TextButton.icon(
+                  key: const Key('quickAddScanReceipt'),
+                  icon: const Icon(Icons.document_scanner_outlined),
+                  label: Text(l10n.receiptScan),
+                  onPressed: _scanReceipt,
+                ),
               ),
-            ),
-          if (_scanNotice)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-              child: Card(
-                key: const Key('receiptScanNotice'),
-                child: ListTile(
-                  dense: true,
-                  leading: const Icon(Icons.receipt_long_outlined),
-                  title: Text(l10n.receiptScanPrefilled),
-                  trailing: IconButton(
-                    key: const Key('receiptScanNoticeDismiss'),
-                    icon: const Icon(Icons.close),
-                    onPressed: () => setState(() => _scanNotice = false),
+            // Natural-language quick-add: add mode only, behind the AI
+            // feature flag. Parsing prefills the form below; it never
+            // saves — the user reviews and taps Save.
+            if (widget.transaction == null &&
+                widget.duplicateOf == null &&
+                (ref.watch(nlQuickAddEnabledProvider).value ?? true))
+              Center(
+                child: TextButton.icon(
+                  key: const Key('quickAddNlToggle'),
+                  icon: const Icon(Icons.keyboard_outlined),
+                  label: Text(l10n.nlQuickAddTypeIt),
+                  onPressed: () => setState(() => _nlMode = true),
+                ),
+              ),
+            if (_scanNotice)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: Card(
+                  key: const Key('receiptScanNotice'),
+                  child: ListTile(
+                    dense: true,
+                    leading: const Icon(Icons.receipt_long_outlined),
+                    title: Text(l10n.receiptScanPrefilled),
+                    trailing: IconButton(
+                      key: const Key('receiptScanNoticeDismiss'),
+                      icon: const Icon(Icons.close),
+                      onPressed: () => setState(() => _scanNotice = false),
+                    ),
                   ),
                 ),
               ),
+            if (_nlDraft != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: _buildNlNotice(l10n, _nlDraft!, currencyCode, localeTag),
+              ),
+            MoneyText(
+              minorUnits: keypad.minorUnits,
+              currencyCode: currencyCode,
+              key: const Key('quickAddAmount'),
+              style: theme.textTheme.displaySmall,
+              textAlign: TextAlign.center,
             ),
-          MoneyText(
-            minorUnits: keypad.minorUnits,
-            currencyCode: currencyCode,
-            key: const Key('quickAddAmount'),
-            style: theme.textTheme.displaySmall,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          AmountKeypadWidget(
-            onDigit: (digit) => setState(() {
-              _digits = keypad.addDigit(digit).digits;
-              _formError = null;
-            }),
-            onBackspace: () => setState(() {
-              _digits = keypad.backspace().digits;
-              _formError = null;
-            }),
-            onClear: () => setState(() {
-              _digits = keypad.clear().digits;
-              _formError = null;
-            }),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          SegmentedButton<TransactionType>(
-            segments: [
-              for (final type in TransactionType.values)
-                ButtonSegment(
-                  value: type,
-                  label: Text(transactionTypeLabel(type, l10n)),
-                  icon: Icon(transactionTypeIcon(type)),
-                ),
-            ],
-            selected: {_type},
-            onSelectionChanged: (selection) => setState(() {
-              _type = selection.first;
-              _formError = null;
-              if (_type == TransactionType.transfer) {
-                _categoryId = null;
-              } else {
-                _toAccountId = null;
-              }
-            }),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          ListTile(
-            key: const Key('quickAddAccountRow'),
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(accountIconData(account)),
-            title: Text(isTransfer ? l10n.txFromAccount : l10n.txAccount),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [Text(account.name), const Icon(Icons.chevron_right)],
+            const SizedBox(height: AppSpacing.md),
+            AmountKeypadWidget(
+              onDigit: (digit) => setState(() {
+                _digits = keypad.addDigit(digit).digits;
+                _formError = null;
+              }),
+              onBackspace: () => setState(() {
+                _digits = keypad.backspace().digits;
+                _formError = null;
+              }),
+              onClear: () => setState(() {
+                _digits = keypad.clear().digits;
+                _formError = null;
+              }),
             ),
-            onTap: () => _pickAccount(
-              accounts: accounts,
-              isDestination: false,
-              excludeId: null,
+            const SizedBox(height: AppSpacing.md),
+            SegmentedButton<TransactionType>(
+              segments: [
+                for (final type in TransactionType.values)
+                  ButtonSegment(
+                    value: type,
+                    label: Text(transactionTypeLabel(type, l10n)),
+                    icon: Icon(transactionTypeIcon(type)),
+                  ),
+              ],
+              selected: {_type},
+              onSelectionChanged: (selection) => setState(() {
+                _type = selection.first;
+                _formError = null;
+                if (_type == TransactionType.transfer) {
+                  _categoryId = null;
+                } else {
+                  _toAccountId = null;
+                }
+              }),
             ),
-          ),
-          if (isTransfer)
+            const SizedBox(height: AppSpacing.sm),
             ListTile(
-              key: const Key('quickAddToAccountRow'),
+              key: const Key('quickAddAccountRow'),
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.swap_horiz),
-              title: Text(l10n.txToAccount),
+              leading: Icon(accountIconData(account)),
+              title: Text(isTransfer ? l10n.txFromAccount : l10n.txAccount),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    destination?.name ?? l10n.txSelectAccount,
-                    style: destination == null
-                        ? TextStyle(color: theme.colorScheme.onSurfaceVariant)
-                        : null,
-                  ),
-                  const Icon(Icons.chevron_right),
-                ],
+                children: [Text(account.name), const Icon(Icons.chevron_right)],
               ),
               onTap: () => _pickAccount(
                 accounts: accounts,
-                isDestination: true,
-                excludeId: account.id,
+                isDestination: false,
+                excludeId: null,
               ),
             ),
-          if (isTransfer) ...[
-            TextFormField(
-              key: const Key('quickAddFeeField'),
-              controller: _feeController,
-              decoration: InputDecoration(
-                labelText: l10n.txFee,
-                helperText: l10n.txFeeHelper(currencyCode),
+            if (isTransfer)
+              ListTile(
+                key: const Key('quickAddToAccountRow'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.swap_horiz),
+                title: Text(l10n.txToAccount),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      destination?.name ?? l10n.txSelectAccount,
+                      style: destination == null
+                          ? TextStyle(color: theme.colorScheme.onSurfaceVariant)
+                          : null,
+                    ),
+                    const Icon(Icons.chevron_right),
+                  ],
+                ),
+                onTap: () => _pickAccount(
+                  accounts: accounts,
+                  isDestination: true,
+                  excludeId: account.id,
+                ),
               ),
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              onChanged: (_) => setState(() => _formError = null),
-            ),
-            if (crossCurrency) ...[
-              const SizedBox(height: AppSpacing.sm),
+            if (isTransfer) ...[
               TextFormField(
-                key: const Key('quickAddRateField'),
-                controller: _rateController,
+                key: const Key('quickAddFeeField'),
+                controller: _feeController,
                 decoration: InputDecoration(
-                  labelText: l10n.txExchangeRate,
-                  helperText: l10n.txExchangeRateHint(
-                    account.currencyCode,
-                    destination.currencyCode,
-                  ),
+                  labelText: l10n.txFee,
+                  helperText: l10n.txFeeHelper(currencyCode),
                 ),
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
                 onChanged: (_) => setState(() => _formError = null),
               ),
-              if (receivedPreview != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.xs),
-                  child: Text(
-                    receivedPreview,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.primary,
+              if (crossCurrency) ...[
+                const SizedBox(height: AppSpacing.sm),
+                TextFormField(
+                  key: const Key('quickAddRateField'),
+                  controller: _rateController,
+                  decoration: InputDecoration(
+                    labelText: l10n.txExchangeRate,
+                    helperText: l10n.txExchangeRateHint(
+                      account.currencyCode,
+                      destination.currencyCode,
                     ),
-                    textAlign: TextAlign.center,
                   ),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  onChanged: (_) => setState(() => _formError = null),
                 ),
+                if (receivedPreview != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.xs),
+                    child: Text(
+                      receivedPreview,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.primary,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+              ],
+              const SizedBox(height: AppSpacing.sm),
             ],
+            if (!isTransfer)
+              _CategoryRow(
+                kind: categoryKind,
+                selectedId: effectiveCategoryId,
+                suggested:
+                    aiEnabled &&
+                    _categoryId == null &&
+                    suggestedCategoryId != null,
+                onChanged: (id) => setState(() {
+                  _categoryId = id;
+                  _categoryTouched = true;
+                  _formError = null;
+                }),
+              ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.txDate),
+              trailing: Text(
+                DateFormat.yMd(localeTag).format(_date),
+                style: theme.textTheme.bodyLarge,
+              ),
+              onTap: _pickDate,
+            ),
+            TextFormField(
+              key: const Key('quickAddPayeeField'),
+              controller: _payeeController,
+              decoration: InputDecoration(
+                labelText: l10n.txPayee,
+                hintText: l10n.txPayeeHint,
+              ),
+              textCapitalization: TextCapitalization.words,
+              // Rebuild so the auto-categorization suggestion tracks typing.
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            TextFormField(
+              key: const Key('quickAddNoteField'),
+              controller: _noteController,
+              decoration: InputDecoration(
+                labelText: l10n.txNote,
+                hintText: l10n.txNoteHint,
+              ),
+              textCapitalization: TextCapitalization.sentences,
+              // Rebuild so the auto-categorization suggestion tracks typing.
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            if (_formError != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: Text(
+                  _formError!,
+                  key: const Key('quickAddError'),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.error,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            FilledButton(
+              key: const Key('quickAddSave'),
+              onPressed: () => _save(accounts),
+              child: Text(l10n.txSave),
+            ),
             const SizedBox(height: AppSpacing.sm),
           ],
-          if (!isTransfer)
-            _CategoryRow(
-              kind: categoryKind,
-              selectedId: effectiveCategoryId,
-              suggested:
-                  aiEnabled &&
-                  _categoryId == null &&
-                  suggestedCategoryId != null,
-              onChanged: (id) => setState(() {
-                _categoryId = id;
-                _categoryTouched = true;
-                _formError = null;
-              }),
-            ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.txDate),
-            trailing: Text(
-              DateFormat.yMd(localeTag).format(_date),
-              style: theme.textTheme.bodyLarge,
-            ),
-            onTap: _pickDate,
-          ),
-          TextFormField(
-            key: const Key('quickAddPayeeField'),
-            controller: _payeeController,
-            decoration: InputDecoration(
-              labelText: l10n.txPayee,
-              hintText: l10n.txPayeeHint,
-            ),
-            textCapitalization: TextCapitalization.words,
-            // Rebuild so the auto-categorization suggestion tracks typing.
-            onChanged: (_) => setState(() {}),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          TextFormField(
-            key: const Key('quickAddNoteField'),
-            controller: _noteController,
-            decoration: InputDecoration(
-              labelText: l10n.txNote,
-              hintText: l10n.txNoteHint,
-            ),
-            textCapitalization: TextCapitalization.sentences,
-            // Rebuild so the auto-categorization suggestion tracks typing.
-            onChanged: (_) => setState(() {}),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          if (_formError != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-              child: Text(
-                _formError!,
-                key: const Key('quickAddError'),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.error,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ),
-          FilledButton(
-            key: const Key('quickAddSave'),
-            onPressed: () => _save(accounts),
-            child: Text(l10n.txSave),
-          ),
-          const SizedBox(height: AppSpacing.sm),
         ],
       ),
     );

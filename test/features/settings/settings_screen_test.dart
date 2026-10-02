@@ -102,11 +102,17 @@ void main() {
           'Data',
           'Danger zone',
         ]) {
+          await tester.scrollUntilVisible(find.text(section), 200);
           expect(find.text(section), findsOneWidget);
         }
         // 'Appearance' and 'About' are both a section header and a row.
         expect(find.text('Appearance'), findsNWidgets(2));
         expect(find.text('About'), findsNWidgets(2));
+        // Back to the top: the section loop above scrolled the lazy list
+        // to the bottom, unbuilding the rows the loop below asserts
+        // top-down.
+        await tester.drag(find.byType(ListView), const Offset(0, 5000));
+        await tester.pumpAndSettle();
         for (final row in [
           'Profile name',
           'Language',

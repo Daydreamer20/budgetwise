@@ -135,6 +135,7 @@ class SettingsScreen extends ConsumerWidget {
           _SectionHeader(title: l10n.settingsAiSection),
           const _ReceiptScanSwitch(),
           const _AutoCategorizeSwitch(),
+          const _NlQuickAddSwitch(),
           _SectionHeader(title: l10n.settingsAppearanceSection),
           ListTile(
             key: const Key('settingsAppearanceRow'),
@@ -328,6 +329,31 @@ class _AutoCategorizeSwitch extends ConsumerWidget {
         ref
             .read(aiSettingsProvider)
             .setAutoCategorizationEnabled(enabled: value),
+      ),
+    );
+  }
+}
+
+/// Natural-language quick-add feature flag (PLAN.md Phase 8, Task 3).
+///
+/// Lives in the "AI features" section next to the other AI flags. The
+/// subtitle states the fully-offline guarantee, per the Phase 8
+/// acceptance criteria.
+class _NlQuickAddSwitch extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final enabled = ref.watch(nlQuickAddEnabledProvider).value ?? true;
+    return SwitchListTile(
+      key: const Key('settingsNlQuickAddSwitch'),
+      secondary: const Icon(Icons.keyboard_outlined),
+      title: Text(l10n.settingsNlQuickAddTitle),
+      subtitle: Text(l10n.settingsNlQuickAddSubtitle),
+      value: enabled,
+      onChanged: (value) => unawaited(
+        ref.read(aiSettingsProvider).setNlQuickAddEnabled(enabled: value),
       ),
     );
   }

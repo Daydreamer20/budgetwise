@@ -3131,6 +3131,42 @@
   "reportsExportAmount": "Amount",
   "reportsExportShare": "Share",
   "reportsExportCharts": "Charts",
+  "nlQuickAddTypeIt": "Type it instead",
+  "@nlQuickAddTypeIt": {
+    "description": "Button in the quick-add sheet switching to natural-language input mode"
+  },
+  "nlQuickAddHint": "Describe it, e.g. “coffee 4.50 at Starbucks yesterday”",
+  "@nlQuickAddHint": {
+    "description": "Hint text for the natural-language quick-add input field"
+  },
+  "nlQuickAddParse": "Parse",
+  "@nlQuickAddParse": {
+    "description": "Button parsing the natural-language quick-add input"
+  },
+  "nlQuickAddBackToForm": "Back to form",
+  "@nlQuickAddBackToForm": {
+    "description": "Button leaving natural-language input mode without parsing"
+  },
+  "nlQuickAddCouldNotUnderstand": "Couldn't understand that. Try including an amount, like “coffee 4.50”.",
+  "@nlQuickAddCouldNotUnderstand": {
+    "description": "Error shown when the natural-language parser finds no amount"
+  },
+  "nlQuickAddUseAsNote": "Use text as note",
+  "@nlQuickAddUseAsNote": {
+    "description": "Button keeping unparseable natural-language text as the transaction note"
+  },
+  "nlQuickAddReviewTitle": "Got it — review the details, then tap Save.",
+  "@nlQuickAddReviewTitle": {
+    "description": "Title of the notice shown after natural-language parsing prefills the form"
+  },
+  "settingsNlQuickAddTitle": "Natural-language quick add",
+  "@settingsNlQuickAddTitle": {
+    "description": "Settings row title for the natural-language quick-add feature flag"
+  },
+  "settingsNlQuickAddSubtitle": "Type “coffee 4.50 at Starbucks yesterday” to prefill a transaction. Parsing is grammar-based and fully offline — nothing is ever uploaded.",
+  "@settingsNlQuickAddSubtitle": {
+    "description": "Settings row subtitle describing offline natural-language quick-add"
+  },
   "notifTitle": "Notifications",
   "notifMaster": "Notifications",
   "notifMasterSubtitle": "Allow BudgetWise to send reminders and alerts",

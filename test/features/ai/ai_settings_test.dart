@@ -82,5 +82,35 @@ void main() {
         expect(emissions.last, isFalse);
       },
     );
+
+    test('NL quick-add is enabled by default', () async {
+      expect(await settings.isNlQuickAddEnabled(), isTrue);
+    });
+
+    test('NL quick-add round-trips the flag', () async {
+      await settings.setNlQuickAddEnabled(enabled: false);
+      expect(await settings.isNlQuickAddEnabled(), isFalse);
+      await settings.setNlQuickAddEnabled(enabled: true);
+      expect(await settings.isNlQuickAddEnabled(), isTrue);
+    });
+
+    test('NL quick-add corrupt value falls back to enabled', () async {
+      await db.settingsDao.setValue(
+        AiSettingKeys.nlQuickAddEnabled,
+        'not-json',
+      );
+      expect(await settings.isNlQuickAddEnabled(), isTrue);
+    });
+
+    test('NL quick-add watch emits the current value and updates', () async {
+      final emissions = <bool>[];
+      final sub = settings.watchNlQuickAddEnabled().listen(emissions.add);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await settings.setNlQuickAddEnabled(enabled: false);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await sub.cancel();
+      expect(emissions, contains(true));
+      expect(emissions.last, isFalse);
+    });
   });
 }

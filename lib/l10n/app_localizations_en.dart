@@ -971,6 +971,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsExportCharts => 'Charts';
 
   @override
+  String get nlQuickAddTypeIt => 'Type it instead';
+
+  @override
+  String get nlQuickAddHint =>
+      'Describe it, e.g. “coffee 4.50 at Starbucks yesterday”';
+
+  @override
+  String get nlQuickAddParse => 'Parse';
+
+  @override
+  String get nlQuickAddBackToForm => 'Back to form';
+
+  @override
+  String get nlQuickAddCouldNotUnderstand =>
+      'Couldn\'t understand that. Try including an amount, like “coffee 4.50”.';
+
+  @override
+  String get nlQuickAddUseAsNote => 'Use text as note';
+
+  @override
+  String get nlQuickAddReviewTitle =>
+      'Got it — review the details, then tap Save.';
+
+  @override
+  String get settingsNlQuickAddTitle => 'Natural-language quick add';
+
+  @override
+  String get settingsNlQuickAddSubtitle =>
+      'Type “coffee 4.50 at Starbucks yesterday” to prefill a transaction. Parsing is grammar-based and fully offline — nothing is ever uploaded.';
+
+  @override
   String get notifTitle => 'Notifications';
 
   @override

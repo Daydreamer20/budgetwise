@@ -14,6 +14,10 @@ class AiSettingKeys {
   /// sheet and learns from corrections (JSON bool, default true).
   static const String autoCategorizationEnabled =
       'ai.autoCategorizationEnabled';
+
+  /// Whether natural-language quick-add is offered in the quick-add sheet
+  /// (JSON bool, default true).
+  static const String nlQuickAddEnabled = 'ai.nlQuickAddEnabled';
 }
 
 /// Typed access to the AI feature flags.
@@ -66,6 +70,25 @@ class AiSettings {
       AiSettingKeys.autoCategorizationEnabled,
       jsonEncode(enabled),
     );
+  }
+
+  /// Whether natural-language quick-add is enabled (default true when
+  /// unset/invalid).
+  Future<bool> isNlQuickAddEnabled() async {
+    final raw = await _dao.getValue(AiSettingKeys.nlQuickAddEnabled);
+    return _decodeBool(raw) ?? true;
+  }
+
+  /// Watches [isNlQuickAddEnabled]; emits true while the row is missing.
+  Stream<bool> watchNlQuickAddEnabled() {
+    return _dao
+        .watchValue(AiSettingKeys.nlQuickAddEnabled)
+        .map((raw) => _decodeBool(raw) ?? true);
+  }
+
+  /// Persists the natural-language quick-add flag.
+  Future<void> setNlQuickAddEnabled({required bool enabled}) {
+    return _dao.setValue(AiSettingKeys.nlQuickAddEnabled, jsonEncode(enabled));
   }
 
   bool? _decodeBool(String? raw) {

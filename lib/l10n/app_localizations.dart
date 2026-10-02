@@ -1876,6 +1876,60 @@ abstract class AppLocalizations {
   /// **'Charts'**
   String get reportsExportCharts;
 
+  /// Button in the quick-add sheet switching to natural-language input mode
+  ///
+  /// In en, this message translates to:
+  /// **'Type it instead'**
+  String get nlQuickAddTypeIt;
+
+  /// Hint text for the natural-language quick-add input field
+  ///
+  /// In en, this message translates to:
+  /// **'Describe it, e.g. “coffee 4.50 at Starbucks yesterday”'**
+  String get nlQuickAddHint;
+
+  /// Button parsing the natural-language quick-add input
+  ///
+  /// In en, this message translates to:
+  /// **'Parse'**
+  String get nlQuickAddParse;
+
+  /// Button leaving natural-language input mode without parsing
+  ///
+  /// In en, this message translates to:
+  /// **'Back to form'**
+  String get nlQuickAddBackToForm;
+
+  /// Error shown when the natural-language parser finds no amount
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t understand that. Try including an amount, like “coffee 4.50”.'**
+  String get nlQuickAddCouldNotUnderstand;
+
+  /// Button keeping unparseable natural-language text as the transaction note
+  ///
+  /// In en, this message translates to:
+  /// **'Use text as note'**
+  String get nlQuickAddUseAsNote;
+
+  /// Title of the notice shown after natural-language parsing prefills the form
+  ///
+  /// In en, this message translates to:
+  /// **'Got it — review the details, then tap Save.'**
+  String get nlQuickAddReviewTitle;
+
+  /// Settings row title for the natural-language quick-add feature flag
+  ///
+  /// In en, this message translates to:
+  /// **'Natural-language quick add'**
+  String get settingsNlQuickAddTitle;
+
+  /// Settings row subtitle describing offline natural-language quick-add
+  ///
+  /// In en, this message translates to:
+  /// **'Type “coffee 4.50 at Starbucks yesterday” to prefill a transaction. Parsing is grammar-based and fully offline — nothing is ever uploaded.'**
+  String get settingsNlQuickAddSubtitle;
+
   /// Title of the notification settings screen
   ///
   /// In en, this message translates to:
