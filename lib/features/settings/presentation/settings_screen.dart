@@ -423,6 +423,7 @@ class _MonthStartDayDialogState extends ConsumerState<_MonthStartDayDialog> {
           IconButton(
             key: const Key('settingsMonthDayMinus'),
             icon: const Icon(Icons.remove_circle_outline),
+            tooltip: l10n.stepperDecrease,
             onPressed: _day > 1 ? () => setState(() => _day--) : null,
           ),
           SizedBox(
@@ -437,6 +438,7 @@ class _MonthStartDayDialogState extends ConsumerState<_MonthStartDayDialog> {
           IconButton(
             key: const Key('settingsMonthDayPlus'),
             icon: const Icon(Icons.add_circle_outline),
+            tooltip: l10n.stepperIncrease,
             onPressed: _day < 31 ? () => setState(() => _day++) : null,
           ),
         ],

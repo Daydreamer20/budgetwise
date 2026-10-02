@@ -275,6 +275,9 @@ class _GoalEditorSheetState extends ConsumerState<GoalEditorSheet> {
                   return IconButton(
                     key: Key('goalIcon-$index'),
                     icon: Icon(icon),
+                    // The button has no text child, so the tooltip doubles
+                    // as the screen-reader label for the tap target.
+                    tooltip: l10n.goalIconOption(index + 1),
                     color: selected ? theme.colorScheme.primary : null,
                     style: selected
                         ? IconButton.styleFrom(
@@ -294,23 +297,29 @@ class _GoalEditorSheetState extends ConsumerState<GoalEditorSheet> {
               spacing: AppSpacing.sm,
               children: [
                 for (final hex in goalPresetColors)
-                  GestureDetector(
-                    key: Key('goalColor-$hex'),
-                    onTap: () => setState(() => _colorHex = hex),
-                    child: Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: Color(
-                          0xFF000000 | int.parse(hex.substring(1), radix: 16),
+                  // The swatch has no text child, so the tooltip doubles
+                  // as the screen-reader label; 48dp meets the minimum
+                  // touch-target size.
+                  Tooltip(
+                    message: l10n.goalColorOption(hex),
+                    child: GestureDetector(
+                      key: Key('goalColor-$hex'),
+                      onTap: () => setState(() => _colorHex = hex),
+                      child: Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: Color(
+                            0xFF000000 | int.parse(hex.substring(1), radix: 16),
+                          ),
+                          shape: BoxShape.circle,
+                          border: _colorHex == hex
+                              ? Border.all(
+                                  color: theme.colorScheme.primary,
+                                  width: 3,
+                                )
+                              : null,
                         ),
-                        shape: BoxShape.circle,
-                        border: _colorHex == hex
-                            ? Border.all(
-                                color: theme.colorScheme.primary,
-                                width: 3,
-                              )
-                            : null,
                       ),
                     ),
                   ),

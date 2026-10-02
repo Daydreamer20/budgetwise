@@ -75,6 +75,9 @@ class _BackupSheetState extends ConsumerState<BackupSheet> {
                     icon: Icon(
                       _obscure ? Icons.visibility : Icons.visibility_off,
                     ),
+                    tooltip: _obscure
+                        ? l10n.backupShowPassword
+                        : l10n.backupHidePassword,
                     onPressed: () => setState(() => _obscure = !_obscure),
                   ),
                 ),

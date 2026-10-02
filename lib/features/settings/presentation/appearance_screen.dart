@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:budgetwise/core/theme/app_theme.dart';
+import 'package:budgetwise/features/settings/data/app_settings.dart';
 import 'package:budgetwise/features/settings/data/app_settings_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -96,6 +97,8 @@ class AppearanceScreen extends ConsumerWidget {
             ),
           ),
           const Divider(),
+          const _ColorBlindChartsSwitch(),
+          const Divider(),
           Text(
             l10n.settingsSeedColorTitle,
             style: Theme.of(context).textTheme.titleMedium,
@@ -110,8 +113,9 @@ class AppearanceScreen extends ConsumerWidget {
             spacing: 12,
             runSpacing: 12,
             children: [
-              for (final preset in seedColorPresets)
+              for (final (index, preset) in seedColorPresets.indexed)
                 _SeedSwatch(
+                  index: index,
                   color: preset,
                   selected: preset.toARGB32() == seedColor.toARGB32(),
                   onTap: () => unawaited(
@@ -126,10 +130,46 @@ class AppearanceScreen extends ConsumerWidget {
   }
 }
 
+/// Toggle for the color-blind-safe chart palette (PLAN.md P3).
+///
+/// When on, the fl_chart palettes (donut slices, income/expense bars,
+/// line colors) switch from the theme-derived colors to the Okabe-Ito
+/// palette, which is designed for color vision deficiency. The setting
+/// lives in the Settings table via [AppSettings]; charts read it through
+/// [colorBlindSafeChartsProvider].
+class _ColorBlindChartsSwitch extends ConsumerWidget {
+  /// Creates the toggle row.
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final colorBlindSafe =
+        ref.watch(colorBlindSafeChartsProvider).value ?? false;
+    return SwitchListTile(
+      key: const Key('colorBlindChartsSwitch'),
+      contentPadding: EdgeInsets.zero,
+      title: Text(l10n.settingsColorBlindChartsTitle),
+      subtitle: Text(l10n.settingsColorBlindChartsSubtitle),
+      value: colorBlindSafe,
+      onChanged: (value) => unawaited(
+        ref.read(appSettingsProvider).setColorBlindSafeCharts(enabled: value),
+      ),
+    );
+  }
+}
+
 /// A 48dp seed-color swatch with a check mark when selected.
 class _SeedSwatch extends StatelessWidget {
-  const new({required this.color, required this.selected, required this.onTap});
+  const new({
+    required this.index,
+    required this.color,
+    required this.selected,
+    required this.onTap,
+  });
 
+  /// 0-based position in [seedColorPresets] (the label is 1-based).
+  final int index;
   final Color color;
   final bool selected;
   final VoidCallback onTap;
@@ -140,26 +180,33 @@ class _SeedSwatch extends StatelessWidget {
         ThemeData.estimateBrightnessForColor(color) == Brightness.dark
         ? Colors.white
         : Colors.black;
-    return InkWell(
-      key: Key(
-        'seedColor-${color.toARGB32().toRadixString(16).padLeft(8, '0')}',
-      ),
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(24),
-      child: Container(
-        width: 48,
-        height: 48,
-        decoration: BoxDecoration(
-          color: color,
-          shape: BoxShape.circle,
-          border: selected
-              ? Border.all(
-                  color: Theme.of(context).colorScheme.primary,
-                  width: 3,
-                )
-              : null,
+    // The swatch has no text child, so the tooltip doubles as the
+    // screen-reader label for this tap target.
+    final label = AppLocalizations.of(context)!
+        .settingsSeedColorOption(index + 1);
+    return Tooltip(
+      message: label,
+      child: InkWell(
+        key: Key(
+          'seedColor-${color.toARGB32().toRadixString(16).padLeft(8, '0')}',
         ),
-        child: selected ? Icon(Icons.check, color: checkColor) : null,
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(24),
+        child: Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+            border: selected
+                ? Border.all(
+                    color: Theme.of(context).colorScheme.primary,
+                    width: 3,
+                  )
+                : null,
+          ),
+          child: selected ? Icon(Icons.check, color: checkColor) : null,
+        ),
       ),
     );
   }

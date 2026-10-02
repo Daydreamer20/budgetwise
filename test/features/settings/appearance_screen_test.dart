@@ -97,6 +97,38 @@ void main() {
       }
     });
 
+    testWidgets('color-blind-safe charts switch toggles the setting', (
+      tester,
+    ) async {
+      final db = await _pumpAppearance(tester);
+      try {
+        final container = ProviderScope.containerOf(
+          tester.element(find.byType(AppearanceScreen)),
+        );
+        final tile = tester.widget<SwitchListTile>(
+          find.byKey(const Key('colorBlindChartsSwitch')),
+        );
+        expect(tile.value, isFalse);
+
+        await tester.tap(find.byKey(const Key('colorBlindChartsSwitch')));
+        await tester.pumpAndSettle();
+        expect(
+          await container.read(appSettingsProvider).isColorBlindSafeCharts(),
+          isTrue,
+        );
+        expect(
+          tester
+              .widget<SwitchListTile>(
+                find.byKey(const Key('colorBlindChartsSwitch')),
+              )
+              .value,
+          isTrue,
+        );
+      } finally {
+        await _closeDatabase(tester, db);
+      }
+    });
+
     testWidgets('seed color swatch persists the pick', (tester) async {
       tester.view.physicalSize = const Size(800, 1600);
       tester.view.devicePixelRatio = 1.0;

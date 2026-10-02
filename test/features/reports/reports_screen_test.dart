@@ -8,6 +8,7 @@ import 'package:budgetwise/features/reports/domain/report_view_models.dart';
 import 'package:budgetwise/features/reports/domain/savings_rate.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
+import 'package:budgetwise/features/settings/data/app_settings_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -205,6 +206,10 @@ Future<void> _pumpReports(
         ),
         activeBudgetsProvider.overrideWithValue(const AsyncValue.data([])),
         privacyModeProvider.overrideWithValue(AsyncValue.data(privacyMode)),
+        // Pin the color-blind toggle so chart cards never touch the real DB.
+        colorBlindSafeChartsProvider.overrideWithValue(
+          const AsyncValue.data(false),
+        ),
       ],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

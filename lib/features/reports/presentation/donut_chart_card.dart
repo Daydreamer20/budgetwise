@@ -3,6 +3,7 @@ import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
 import 'package:budgetwise/features/reports/presentation/chart_format.dart';
 import 'package:budgetwise/features/reports/presentation/report_card.dart';
+import 'package:budgetwise/features/settings/data/app_settings_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -37,29 +38,46 @@ class DonutChartCard extends ConsumerWidget {
   }
 }
 
-class _DonutBody extends StatelessWidget {
+class _DonutBody extends ConsumerWidget {
   const new({required this.view});
 
   final DonutView view;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toLanguageTag();
     final scheme = Theme.of(context).colorScheme;
-    final palette = chartPalette(scheme, view.slices.length);
+    final colorBlindSafe =
+        ref.watch(colorBlindSafeChartsProvider).value ?? false;
+    final palette = chartPalette(
+      scheme,
+      view.slices.length,
+      colorBlindSafe: colorBlindSafe,
+    );
     return Column(
       children: [
-        SizedBox(
-          height: 220,
-          child: PieChart(
-            PieChartData(
-              sectionsSpace: 2,
-              centerSpaceRadius: 52,
-              pieTouchData: PieTouchData(enabled: false),
-              sections: [
-                for (var i = 0; i < view.slices.length; i++)
-                  _section(view.slices[i], palette[i], context),
-              ],
+        Semantics(
+          // The pie slices render their percent labels as painted text
+          // (invisible to screen readers); announce the chart as one
+          // labeled region and let the legend rows below carry the
+          // per-category detail.
+          label: l10n.reportsDonutSemantics(
+            formatMinor(view.totalMinor, view.currencyCode, locale),
+          ),
+          excludeSemantics: true,
+          child: SizedBox(
+            height: 220,
+            child: PieChart(
+              PieChartData(
+                sectionsSpace: 2,
+                centerSpaceRadius: 52,
+                pieTouchData: PieTouchData(enabled: false),
+                sections: [
+                  for (var i = 0; i < view.slices.length; i++)
+                    _section(view.slices[i], palette[i], context),
+                ],
+              ),
             ),
           ),
         ),

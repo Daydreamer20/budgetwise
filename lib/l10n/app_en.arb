@@ -3648,5 +3648,126 @@
   "settingsEraseConfirm": "Erase everything",
   "settingsEraseWorking": "Erasing data…",
   "settingsDefaultCurrencyValue": "{code} — {name}",
-  "settingsAboutSubtitle": "Version, licenses, privacy policy"
+  "settingsAboutSubtitle": "Version, licenses, privacy policy",
+  "keypadBackspace": "Backspace",
+  "keypadClear": "Clear",
+  "backupShowPassword": "Show password",
+  "backupHidePassword": "Hide password",
+  "stepperDecrease": "Decrease",
+  "stepperIncrease": "Increase",
+  "budgetRemoveAllocation": "Remove category",
+  "goalIconOption": "Icon {index}",
+  "@goalIconOption": {
+    "description": "Tooltip for one icon in the goal icon picker; index is 1-based",
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "goalColorOption": "Color {hex}",
+  "@goalColorOption": {
+    "description": "Tooltip for one swatch in the goal color picker",
+    "placeholders": {
+      "hex": {
+        "type": "String",
+        "example": "#FF5722"
+      }
+    }
+  },
+  "reportsDonutSemantics": "Spending by category chart. Total {total}.",
+  "@reportsDonutSemantics": {
+    "description": "Screen-reader summary of the spending-by-category donut chart",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "$1,234.56"
+      }
+    }
+  },
+  "reportsBarsSemantics": "Income versus expenses chart. Total income {income}, total expenses {expense}.",
+  "@reportsBarsSemantics": {
+    "description": "Screen-reader summary of the income-vs-expenses bar chart",
+    "placeholders": {
+      "income": {
+        "type": "String",
+        "example": "$2,000.00"
+      },
+      "expense": {
+        "type": "String",
+        "example": "$1,234.56"
+      }
+    }
+  },
+  "reportsDailySpendSemantics": "Daily spending chart. Total {total}.",
+  "@reportsDailySpendSemantics": {
+    "description": "Screen-reader summary of the daily-spend line chart",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "$1,234.56"
+      }
+    }
+  },
+  "reportsOverlaySemantics": "Budget progress chart. Spent {spent} of {budget}.",
+  "@reportsOverlaySemantics": {
+    "description": "Screen-reader summary of the cumulative-spend-vs-budget chart",
+    "placeholders": {
+      "spent": {
+        "type": "String",
+        "example": "$800.00"
+      },
+      "budget": {
+        "type": "String",
+        "example": "$1,000.00"
+      }
+    }
+  },
+  "reportsNetWorthSemantics": "Net worth trend chart. Latest {latest}.",
+  "@reportsNetWorthSemantics": {
+    "description": "Screen-reader summary of the net-worth trend line chart",
+    "placeholders": {
+      "latest": {
+        "type": "String",
+        "example": "$5,000.00"
+      }
+    }
+  },
+  "settingsColorBlindChartsTitle": "Color-blind-safe charts",
+  "settingsColorBlindChartsSubtitle": "Use a palette readable with color vision deficiency",
+  "settingsSeedColorOption": "App color {index}",
+  "@settingsSeedColorOption": {
+    "description": "Label for one swatch in the appearance seed-color picker; index is 1-based",
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "accountsColorOption": "Color {hex}",
+  "@accountsColorOption": {
+    "description": "Label for one swatch in the account color picker",
+    "placeholders": {
+      "hex": {
+        "type": "String",
+        "example": "#FF5722"
+      }
+    }
+  },
+  "accountsIconOption": "Icon {index}",
+  "@accountsIconOption": {
+    "description": "Label for one icon in the account icon picker; index is 1-based",
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "lockPinBackspace": "Delete last digit",
+  "@lockPinBackspace": {
+    "description": "Label for the backspace key on the PIN pad"
+  }
 }

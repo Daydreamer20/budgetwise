@@ -70,3 +70,10 @@ final StreamProvider<NumberFormatOption> numberFormatOptionProvider =
     StreamProvider<NumberFormatOption>((ref) {
       return ref.watch(appSettingsProvider).watchNumberFormatOption();
     });
+
+/// Whether charts use the color-blind-safe palette (default false).
+final StreamProvider<bool> colorBlindSafeChartsProvider = StreamProvider<bool>((
+  ref,
+) {
+  return ref.watch(appSettingsProvider).watchColorBlindSafeCharts();
+});

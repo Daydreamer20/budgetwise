@@ -42,6 +42,9 @@ List<Override> _reportsOverrides() => [
   ),
   activeBudgetsProvider.overrideWithValue(const AsyncValue.data([])),
   privacyModeProvider.overrideWithValue(const AsyncValue.data(false)),
+  // The chart cards read the color-blind-safe toggle from settings; pin it
+  // to the default (off) so the goldens never touch the real database.
+  colorBlindSafeChartsProvider.overrideWithValue(const AsyncValue.data(false)),
   numberFormatOptionProvider.overrideWithValue(
     const AsyncValue.data(NumberFormatOption.followLocale),
   ),

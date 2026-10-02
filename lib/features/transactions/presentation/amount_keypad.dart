@@ -1,4 +1,5 @@
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Custom numeric keypad for amount entry.
@@ -27,6 +28,7 @@ class AmountKeypadWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final keys = <Widget>[
       for (var digit = 1; digit <= 9; digit++)
         _Key(
@@ -38,6 +40,7 @@ class AmountKeypadWidget extends StatelessWidget {
       _Key(
         key: const Key('keypad-clear'),
         icon: Icons.backspace_outlined,
+        semanticLabel: l10n.keypadClear,
         onTap: onClear,
       ),
       _Key(
@@ -48,6 +51,7 @@ class AmountKeypadWidget extends StatelessWidget {
       _Key(
         key: const Key('keypad-backspace'),
         icon: Icons.keyboard_backspace,
+        semanticLabel: l10n.keypadBackspace,
         onTap: onBackspace,
       ),
     ];
@@ -65,20 +69,29 @@ class AmountKeypadWidget extends StatelessWidget {
 
 /// One keypad key: a large tappable label or icon.
 class _Key extends StatelessWidget {
-  const new({required this.onTap, this.label, this.icon, super.key})
-    : assert(
-        label != null || icon != null,
-        'a keypad key needs a label or an icon',
-      );
+  const new({
+    required this.onTap,
+    this.label,
+    this.icon,
+    this.semanticLabel,
+    super.key,
+  }) : assert(
+         label != null || icon != null,
+         'a keypad key needs a label or an icon',
+       );
 
   final String? label;
   final IconData? icon;
+
+  /// Screen-reader label for icon keys (digit keys announce their own
+  /// text). Also shown as the long-press tooltip.
+  final String? semanticLabel;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return InkWell(
+    final key = InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppSpacing.sm),
       child: Container(
@@ -89,8 +102,13 @@ class _Key extends StatelessWidget {
         alignment: Alignment.center,
         child: label != null
             ? Text(label!, style: theme.textTheme.headlineSmall)
-            : Icon(icon, size: 26),
+            : Icon(icon, size: 26, semanticLabel: semanticLabel),
       ),
     );
+    final tooltip = semanticLabel;
+    if (tooltip == null) return key;
+    // The icon keys have no text child, so the tooltip doubles as the
+    // screen-reader label for the tap target.
+    return Tooltip(message: tooltip, child: key);
   }
 }

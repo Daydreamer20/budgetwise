@@ -241,9 +241,10 @@ class _BillRow extends ConsumerWidget {
                 : theme.colorScheme.onSurfaceVariant,
           ),
         ),
-        trailing: Column(
+        // Amount and action sit side-by-side (not stacked) so the
+        // default 48dp button tap target fits the two-line tile height.
+        trailing: Row(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             MoneyText(
               minorUnits: rule.amountMinor,
@@ -262,11 +263,6 @@ class _BillRow extends ConsumerWidget {
               TextButton(
                 key: Key('markPaid-${rule.id}-$dateKey'),
                 onPressed: () => _markPaid(context, ref),
-                style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  minimumSize: const Size(0, 32),
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
                 child: Text(l10n.billsMarkPaid),
               ),
           ],

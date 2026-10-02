@@ -18,6 +18,7 @@ class PinPad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return GridView.count(
       crossAxisCount: 3,
       shrinkWrap: true,
@@ -42,10 +43,15 @@ class PinPad extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineMedium,
           ),
         ),
-        _PinKey(
-          key: const Key('pinpad-backspace'),
-          onTap: onBackspace,
-          child: const Icon(Icons.backspace_outlined),
+        // The icon key has no text child, so the tooltip doubles as the
+        // screen-reader label for the tap target.
+        Tooltip(
+          message: l10n.lockPinBackspace,
+          child: _PinKey(
+            key: const Key('pinpad-backspace'),
+            onTap: onBackspace,
+            child: const Icon(Icons.backspace_outlined),
+          ),
         ),
       ],
     );

@@ -570,6 +570,7 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
                     IconButton(
                       key: const Key('budgetMonthDayMinus'),
                       icon: const Icon(Icons.remove_circle_outline),
+                      tooltip: l10n.stepperDecrease,
                       onPressed: _useGlobalMonthDay || _monthStartDay <= 1
                           ? null
                           : () => setState(() => _monthStartDay--),
@@ -584,6 +585,7 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
                     IconButton(
                       key: const Key('budgetMonthDayPlus'),
                       icon: const Icon(Icons.add_circle_outline),
+                      tooltip: l10n.stepperIncrease,
                       onPressed: _useGlobalMonthDay || _monthStartDay >= 31
                           ? null
                           : () => setState(() => _monthStartDay++),
@@ -759,6 +761,7 @@ class _AllocationEditorRow extends StatelessWidget {
             IconButton(
               key: Key('budgetAllocationRemove-$index'),
               icon: const Icon(Icons.remove_circle_outline),
+              tooltip: l10n.budgetRemoveAllocation,
               onPressed: onRemove,
             ),
         ],

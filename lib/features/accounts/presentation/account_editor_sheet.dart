@@ -297,20 +297,28 @@ class _AccountEditorSheetState extends ConsumerState<AccountEditorSheet> {
                 spacing: AppSpacing.sm,
                 children: [
                   for (final hex in _presetColors)
-                    GestureDetector(
-                      onTap: () => setState(() => _colorHex = hex),
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: _parseHex(hex),
-                          shape: BoxShape.circle,
-                          border: _colorHex == hex
-                              ? Border.all(
-                                  color: Theme.of(context).colorScheme.primary,
-                                  width: 3,
-                                )
-                              : null,
+                    // The swatch has no text child, so the tooltip doubles
+                    // as the screen-reader label; 48dp meets the minimum
+                    // touch-target size.
+                    Tooltip(
+                      message: l10n.accountsColorOption(hex),
+                      child: GestureDetector(
+                        onTap: () => setState(() => _colorHex = hex),
+                        child: Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: _parseHex(hex),
+                            shape: BoxShape.circle,
+                            border: _colorHex == hex
+                                ? Border.all(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .primary,
+                                    width: 3,
+                                  )
+                                : null,
+                          ),
                         ),
                       ),
                     ),
@@ -330,20 +338,26 @@ class _AccountEditorSheetState extends ConsumerState<AccountEditorSheet> {
                     index < accountPresetIcons.length;
                     index++
                   )
-                    GestureDetector(
-                      onTap: () => setState(() => _iconIndex = index),
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: _iconIndex == index
-                              ? Theme.of(context).colorScheme.primaryContainer
-                              : Theme.of(context)
-                                    .colorScheme
-                                    .surfaceContainerHighest,
+                    // The icon alone does not describe the target, so the
+                    // tooltip doubles as the screen-reader label; 48dp
+                    // meets the minimum touch-target size.
+                    Tooltip(
+                      message: l10n.accountsIconOption(index + 1),
+                      child: GestureDetector(
+                        onTap: () => setState(() => _iconIndex = index),
+                        child: Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: _iconIndex == index
+                                ? Theme.of(context).colorScheme.primaryContainer
+                                : Theme.of(context)
+                                      .colorScheme
+                                      .surfaceContainerHighest,
+                          ),
+                          child: Icon(accountPresetIcons[index], size: 22),
                         ),
-                        child: Icon(accountPresetIcons[index], size: 22),
                       ),
                     ),
                 ],

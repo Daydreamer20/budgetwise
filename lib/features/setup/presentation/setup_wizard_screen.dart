@@ -278,6 +278,7 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
               IconButton(
                 key: const Key('setupMonthDayMinus'),
                 icon: const Icon(Icons.remove_circle_outline),
+                tooltip: l10n.stepperDecrease,
                 onPressed: _monthStartDay > 1
                     ? () => setState(() => _monthStartDay--)
                     : null,
@@ -294,6 +295,7 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
               IconButton(
                 key: const Key('setupMonthDayPlus'),
                 icon: const Icon(Icons.add_circle_outline),
+                tooltip: l10n.stepperIncrease,
                 onPressed: _monthStartDay < 31
                     ? () => setState(() => _monthStartDay++)
                     : null,

@@ -1,5 +1,6 @@
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
+import 'package:budgetwise/features/reports/domain/chart_palettes.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -49,20 +50,42 @@ String formatSavingsRatePercent(int? basisPoints, AppLocalizations l10n) {
 }
 
 /// Income color for charts, from the theme (theme-aware, light/dark safe).
-Color incomeChartColor(ColorScheme scheme) => scheme.primary;
+///
+/// With [colorBlindSafe] the fixed Okabe-Ito blue replaces the theme
+/// primary so the income/expense pair stays distinguishable under every
+/// common color vision deficiency.
+Color incomeChartColor(ColorScheme scheme, {bool colorBlindSafe = false}) =>
+    colorBlindSafe ? colorBlindSafeIncomeColor : scheme.primary;
 
 /// Expense color for charts, from the theme.
-Color expenseChartColor(ColorScheme scheme) => scheme.error;
+///
+/// With [colorBlindSafe] the fixed Okabe-Ito vermilion replaces the
+/// theme error color (the palette's safe stand-in for red).
+Color expenseChartColor(ColorScheme scheme, {bool colorBlindSafe = false}) =>
+    colorBlindSafe ? colorBlindSafeExpenseColor : scheme.error;
 
 /// Budget reference-line color for charts, from the theme.
-Color budgetLineChartColor(ColorScheme scheme) => scheme.tertiary;
+///
+/// With [colorBlindSafe] the fixed Okabe-Ito bluish green replaces the
+/// theme tertiary, contrasting with both the income blue and the expense
+/// vermilion in the overlay chart.
+Color budgetLineChartColor(ColorScheme scheme, {bool colorBlindSafe = false}) =>
+    colorBlindSafe ? colorBlindSafeBudgetLineColor : scheme.tertiary;
 
 /// Returns [count] visually distinct chart colors derived from [scheme].
 ///
 /// Hues rotate evenly around the primary color, so the palette adapts to
 /// light/dark mode and dynamic color instead of hardcoding brand colors.
-List<Color> chartPalette(ColorScheme scheme, int count) {
+/// With [colorBlindSafe] the theme-derived rotation is replaced by the
+/// Okabe-Ito palette (see `domain/chart_palettes.dart`), which is
+/// designed for color vision deficiency.
+List<Color> chartPalette(
+  ColorScheme scheme,
+  int count, {
+  bool colorBlindSafe = false,
+}) {
   if (count <= 0) return const [];
+  if (colorBlindSafe) return colorBlindSafePalette(count);
   final base = HSLColor.fromColor(scheme.primary);
   return [
     for (var i = 0; i < count; i++)

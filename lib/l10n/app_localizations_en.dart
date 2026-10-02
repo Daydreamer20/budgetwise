@@ -2870,4 +2870,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAboutSubtitle => 'Version, licenses, privacy policy';
+
+  @override
+  String get keypadBackspace => 'Backspace';
+
+  @override
+  String get keypadClear => 'Clear';
+
+  @override
+  String get backupShowPassword => 'Show password';
+
+  @override
+  String get backupHidePassword => 'Hide password';
+
+  @override
+  String get stepperDecrease => 'Decrease';
+
+  @override
+  String get stepperIncrease => 'Increase';
+
+  @override
+  String get budgetRemoveAllocation => 'Remove category';
+
+  @override
+  String goalIconOption(int index) {
+    return 'Icon $index';
+  }
+
+  @override
+  String goalColorOption(String hex) {
+    return 'Color $hex';
+  }
+
+  @override
+  String reportsDonutSemantics(String total) {
+    return 'Spending by category chart. Total $total.';
+  }
+
+  @override
+  String reportsBarsSemantics(String income, String expense) {
+    return 'Income versus expenses chart. Total income $income, total expenses $expense.';
+  }
+
+  @override
+  String reportsDailySpendSemantics(String total) {
+    return 'Daily spending chart. Total $total.';
+  }
+
+  @override
+  String reportsOverlaySemantics(String spent, String budget) {
+    return 'Budget progress chart. Spent $spent of $budget.';
+  }
+
+  @override
+  String reportsNetWorthSemantics(String latest) {
+    return 'Net worth trend chart. Latest $latest.';
+  }
+
+  @override
+  String get settingsColorBlindChartsTitle => 'Color-blind-safe charts';
+
+  @override
+  String get settingsColorBlindChartsSubtitle =>
+      'Use a palette readable with color vision deficiency';
+
+  @override
+  String settingsSeedColorOption(int index) {
+    return 'App color $index';
+  }
+
+  @override
+  String accountsColorOption(String hex) {
+    return 'Color $hex';
+  }
+
+  @override
+  String accountsIconOption(int index) {
+    return 'Icon $index';
+  }
+
+  @override
+  String get lockPinBackspace => 'Delete last digit';
 }

@@ -27,6 +27,9 @@ class AppSettingKeys {
 
   /// Number-format override as a [NumberFormatOption] name (JSON string).
   static const String numberFormat = 'app.numberFormat';
+
+  /// Whether charts use the color-blind-safe palette (JSON bool).
+  static const String colorBlindSafeCharts = 'app.colorBlindSafeCharts';
 }
 
 /// Typed access to the general app preferences.
@@ -165,6 +168,29 @@ class AppSettings {
   /// Persists the number-format override.
   Future<void> setNumberFormatOption(NumberFormatOption option) {
     return _dao.setValue(AppSettingKeys.numberFormat, jsonEncode(option.name));
+  }
+
+  /// Whether charts use the color-blind-safe palette instead of the
+  /// theme-derived colors. Defaults to false.
+  Future<bool> isColorBlindSafeCharts() async {
+    final raw = await _dao.getValue(AppSettingKeys.colorBlindSafeCharts);
+    return _decodeBool(raw) ?? false;
+  }
+
+  /// Watches [isColorBlindSafeCharts]; emits false while the row is
+  /// missing.
+  Stream<bool> watchColorBlindSafeCharts() {
+    return _dao
+        .watchValue(AppSettingKeys.colorBlindSafeCharts)
+        .map((raw) => _decodeBool(raw) ?? false);
+  }
+
+  /// Persists the color-blind-safe charts toggle.
+  Future<void> setColorBlindSafeCharts({required bool enabled}) {
+    return _dao.setValue(
+      AppSettingKeys.colorBlindSafeCharts,
+      jsonEncode(enabled),
+    );
   }
 
   ThemeMode _decodeThemeMode(String? raw) {

@@ -50,6 +50,10 @@ void main() {
         NumberFormatOption.followLocale,
       );
     });
+
+    test('fresh database defaults color-blind-safe charts to off', () async {
+      expect(await settings.isColorBlindSafeCharts(), isFalse);
+    });
   });
 
   group('AppSettings round-trip', () {
@@ -92,6 +96,13 @@ void main() {
         NumberFormatOption.europeanStyle,
       );
     });
+
+    test('color-blind-safe charts toggle persists', () async {
+      await settings.setColorBlindSafeCharts(enabled: true);
+      expect(await settings.isColorBlindSafeCharts(), isTrue);
+      await settings.setColorBlindSafeCharts(enabled: false);
+      expect(await settings.isColorBlindSafeCharts(), isFalse);
+    });
   });
 
   group('AppSettings corrupt-value fallbacks', () {
@@ -109,6 +120,13 @@ void main() {
     test('non-bool dynamic color falls back to true', () async {
       await writeRaw(AppSettingKeys.dynamicColorEnabled, jsonEncode('yes'));
       expect(await settings.isDynamicColorEnabled(), isTrue);
+    });
+
+    test('non-bool color-blind-safe charts falls back to false', () async {
+      await writeRaw(AppSettingKeys.colorBlindSafeCharts, jsonEncode('yes'));
+      expect(await settings.isColorBlindSafeCharts(), isFalse);
+      await writeRaw(AppSettingKeys.colorBlindSafeCharts, 'not json');
+      expect(await settings.isColorBlindSafeCharts(), isFalse);
     });
 
     test('non-int seed color falls back to kSeedColor', () async {
@@ -184,6 +202,17 @@ void main() {
       await sub.cancel();
       expect(emissions, contains(''));
       expect(emissions.last, 'Hekki');
+    });
+
+    test('watchColorBlindSafeCharts emits the update', () async {
+      final emissions = <bool>[];
+      final sub = settings.watchColorBlindSafeCharts().listen(emissions.add);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await settings.setColorBlindSafeCharts(enabled: true);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await sub.cancel();
+      expect(emissions, contains(false));
+      expect(emissions.last, isTrue);
     });
   });
 }

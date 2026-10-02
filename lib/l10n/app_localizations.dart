@@ -5073,6 +5073,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version, licenses, privacy policy'**
   String get settingsAboutSubtitle;
+
+  /// No description provided for @keypadBackspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Backspace'**
+  String get keypadBackspace;
+
+  /// No description provided for @keypadClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get keypadClear;
+
+  /// No description provided for @backupShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get backupShowPassword;
+
+  /// No description provided for @backupHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get backupHidePassword;
+
+  /// No description provided for @stepperDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease'**
+  String get stepperDecrease;
+
+  /// No description provided for @stepperIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase'**
+  String get stepperIncrease;
+
+  /// No description provided for @budgetRemoveAllocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove category'**
+  String get budgetRemoveAllocation;
+
+  /// Tooltip for one icon in the goal icon picker; index is 1-based
+  ///
+  /// In en, this message translates to:
+  /// **'Icon {index}'**
+  String goalIconOption(int index);
+
+  /// Tooltip for one swatch in the goal color picker
+  ///
+  /// In en, this message translates to:
+  /// **'Color {hex}'**
+  String goalColorOption(String hex);
+
+  /// Screen-reader summary of the spending-by-category donut chart
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category chart. Total {total}.'**
+  String reportsDonutSemantics(String total);
+
+  /// Screen-reader summary of the income-vs-expenses bar chart
+  ///
+  /// In en, this message translates to:
+  /// **'Income versus expenses chart. Total income {income}, total expenses {expense}.'**
+  String reportsBarsSemantics(String income, String expense);
+
+  /// Screen-reader summary of the daily-spend line chart
+  ///
+  /// In en, this message translates to:
+  /// **'Daily spending chart. Total {total}.'**
+  String reportsDailySpendSemantics(String total);
+
+  /// Screen-reader summary of the cumulative-spend-vs-budget chart
+  ///
+  /// In en, this message translates to:
+  /// **'Budget progress chart. Spent {spent} of {budget}.'**
+  String reportsOverlaySemantics(String spent, String budget);
+
+  /// Screen-reader summary of the net-worth trend line chart
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth trend chart. Latest {latest}.'**
+  String reportsNetWorthSemantics(String latest);
+
+  /// No description provided for @settingsColorBlindChartsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Color-blind-safe charts'**
+  String get settingsColorBlindChartsTitle;
+
+  /// No description provided for @settingsColorBlindChartsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a palette readable with color vision deficiency'**
+  String get settingsColorBlindChartsSubtitle;
+
+  /// Label for one swatch in the appearance seed-color picker; index is 1-based
+  ///
+  /// In en, this message translates to:
+  /// **'App color {index}'**
+  String settingsSeedColorOption(int index);
+
+  /// Label for one swatch in the account color picker
+  ///
+  /// In en, this message translates to:
+  /// **'Color {hex}'**
+  String accountsColorOption(String hex);
+
+  /// Label for one icon in the account icon picker; index is 1-based
+  ///
+  /// In en, this message translates to:
+  /// **'Icon {index}'**
+  String accountsIconOption(int index);
+
+  /// Label for the backspace key on the PIN pad
+  ///
+  /// In en, this message translates to:
+  /// **'Delete last digit'**
+  String get lockPinBackspace;
 }
 
 class _AppLocalizationsDelegate
