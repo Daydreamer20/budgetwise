@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:budgetwise/core/database/daos/goals_dao.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/widgets/empty_state.dart';
 import 'package:budgetwise/features/goals/data/goals_providers.dart';
 import 'package:budgetwise/features/goals/domain/goal_progress.dart';
 import 'package:budgetwise/features/goals/presentation/goal_amount_text.dart';
@@ -60,22 +61,13 @@ class GoalsScreen extends ConsumerWidget {
       body: goalsAsync.when(
         data: (goals) {
           if (goals.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      l10n.goalEmptyTitle,
-                      style: Theme.of(context).textTheme.titleMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(l10n.goalEmptyBody, textAlign: TextAlign.center),
-                  ],
-                ),
-              ),
+            return EmptyState(
+              icon: Icons.savings_outlined,
+              title: l10n.goalEmptyTitle,
+              body: l10n.goalEmptyBody,
+              actionLabel: l10n.goalAdd,
+              actionKey: const Key('emptyGoalAddButton'),
+              onAction: () => _openEditor(context),
             );
           }
           return ListView.builder(

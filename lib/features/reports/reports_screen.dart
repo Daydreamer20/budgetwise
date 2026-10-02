@@ -1,4 +1,6 @@
 import 'package:budgetwise/core/database/daos/reports_dao.dart';
+import 'package:budgetwise/core/tips/feature_tip_card.dart';
+import 'package:budgetwise/core/tips/feature_tips.dart';
 import 'package:budgetwise/core/widgets/responsive.dart';
 import 'package:budgetwise/features/reports/presentation/budget_overlay_card.dart';
 import 'package:budgetwise/features/reports/presentation/daily_spend_chart_card.dart';
@@ -47,6 +49,7 @@ class ReportsScreen extends ConsumerWidget {
           ? const _WideReportsBody()
           : ListView(
               children: const [
+                _ReportsTip(),
                 ReportCurrencySelector(),
                 _CalendarEntry(),
                 ReportPeriodPicker(),
@@ -65,6 +68,23 @@ class ReportsScreen extends ConsumerWidget {
   }
 }
 
+/// One-time feature-discovery tip for the reports screen
+/// (PLAN.md Phase 7, Task 6).
+class _ReportsTip extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return FeatureTipCard(
+      tipId: FeatureTipId.reports,
+      icon: Icons.lightbulb_outlined,
+      title: l10n.tipReportsTitle,
+      body: l10n.tipReportsBody,
+    );
+  }
+}
+
 /// Wide-screen layout: controls and info cards full-width, the five
 /// chart cards in two side-by-side columns with their natural heights.
 class _WideReportsBody extends StatelessWidget {
@@ -75,6 +95,7 @@ class _WideReportsBody extends StatelessWidget {
     return const SingleChildScrollView(
       child: Column(
         children: [
+          _ReportsTip(),
           ReportCurrencySelector(),
           _CalendarEntry(),
           ReportPeriodPicker(),

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
+import 'package:budgetwise/core/haptics/haptics_providers.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
@@ -74,6 +77,7 @@ class _TransactionDetailState extends ConsumerState<TransactionDetail> {
     );
     if (confirmed != true) return;
     if (!mounted) return;
+    unawaited(ref.read(appHapticsProvider).destructive());
     final messenger = ScaffoldMessenger.of(context);
     // Read the DAO before the host dismisses this view: the undo closure
     // below runs after this widget is unmounted, when using ref would

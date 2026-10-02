@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:budgetwise/core/database/tables/budgets.dart';
+import 'package:budgetwise/core/haptics/haptics_providers.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
@@ -64,6 +65,7 @@ class BudgetDetailScreen extends ConsumerWidget {
       ),
     );
     if (confirmed != true || !context.mounted) return;
+    unawaited(ref.read(appHapticsProvider).destructive());
     await ref.read(budgetServiceProvider).deleteBudget(view.budget.id);
     if (context.mounted) Navigator.of(context).pop();
   }

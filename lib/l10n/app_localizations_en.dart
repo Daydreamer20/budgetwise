@@ -2958,4 +2958,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockPinBackspace => 'Delete last digit';
+
+  @override
+  String get accountsArchivedEmpty => 'No archived accounts';
+
+  @override
+  String get accountsArchivedEmptyBody =>
+      'Accounts you archive will appear here.';
+
+  @override
+  String get budgetArchivedEmptyBody => 'Budgets you archive will appear here.';
+
+  @override
+  String get goalArchivedEmptyBody => 'Goals you archive will appear here.';
+
+  @override
+  String get settingsHapticsTitle => 'Haptic feedback';
+
+  @override
+  String get settingsHapticsSubtitle =>
+      'Subtle vibrations on taps, saves, and confirmations';
+
+  @override
+  String get tipBudgetsTitle => 'Spend against a plan';
+
+  @override
+  String get tipBudgetsBody =>
+      'Budgets track your spending against a plan — tap + to create one.';
+
+  @override
+  String get tipReportsTitle => 'See where your money goes';
+
+  @override
+  String get tipReportsBody =>
+      'Reports turn your transactions into charts — try different periods to explore.';
+
+  @override
+  String get tipBillsTitle => 'Never miss a bill';
+
+  @override
+  String get tipBillsBody =>
+      'Create a recurring rule and BudgetWise will remind you before each payment is due.';
+
+  @override
+  String get tipThresholdTitle => 'Budget alerts are on';
+
+  @override
+  String get tipThresholdBody =>
+      'You will be notified when spending crosses the thresholds you set on a budget.';
+
+  @override
+  String get budgetReportEmptyTitle => 'No data for this period';
 }

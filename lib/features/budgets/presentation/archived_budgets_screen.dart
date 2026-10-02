@@ -1,3 +1,4 @@
+import 'package:budgetwise/core/widgets/empty_state.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +20,11 @@ class ArchivedBudgetsScreen extends ConsumerWidget {
       body: archivedAsync.when(
         data: (budgets) {
           if (budgets.isEmpty) {
-            return Center(child: Text(l10n.budgetArchivedEmpty));
+            return EmptyState(
+              icon: Icons.archive_outlined,
+              title: l10n.budgetArchivedEmpty,
+              body: l10n.budgetArchivedEmptyBody,
+            );
           }
           return ListView.builder(
             itemCount: budgets.length,

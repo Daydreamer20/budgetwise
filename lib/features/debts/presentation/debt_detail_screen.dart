@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/debts.dart';
+import 'package:budgetwise/core/haptics/haptics_providers.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
@@ -69,6 +70,7 @@ class DebtDetailScreen extends ConsumerWidget {
       ),
     );
     if (confirmed == true && context.mounted) {
+      unawaited(ref.read(appHapticsProvider).destructive());
       await ref.read(debtsServiceProvider).deleteDebt(debtId);
       if (context.mounted) {
         context.pop();
@@ -196,7 +198,30 @@ class DebtDetailScreen extends ConsumerWidget {
               if (detail.payments.isEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                  child: Text(l10n.debtHistoryEmpty),
+                  child: Center(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.history_outlined,
+                          size: 20,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Flexible(
+                          child: Text(
+                            l10n.debtHistoryEmpty,
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
+                                ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 )
               else
                 for (final payment in detail.payments)

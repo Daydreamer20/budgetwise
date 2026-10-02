@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:budgetwise/core/haptics/haptics_providers.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
@@ -73,6 +76,7 @@ class ReportPeriodPicker extends ConsumerWidget {
   /// current month-start-day month so far (start of month .. today).
   void _selectPreset(WidgetRef ref, ReportPeriodPreset preset) {
     final notifier = ref.read(reportPeriodSelectionProvider.notifier);
+    unawaited(ref.read(appHapticsProvider).selection());
     if (preset == ReportPeriodPreset.custom) {
       final monthStartDay = ref.read(reportsMonthStartDayProvider);
       final today = dateOnly(DateTime.now());

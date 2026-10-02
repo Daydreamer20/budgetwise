@@ -4,6 +4,7 @@ import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/widgets/money_text.dart';
+import 'package:budgetwise/core/widgets/skeleton_box.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/budgets/domain/budget_progress.dart';
@@ -55,7 +56,7 @@ class DashboardScreen extends ConsumerWidget {
       body: _whenReady(
         accounts: accounts,
         recent: recent,
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const DashboardSkeleton(),
         error: () => Center(child: Text(l10n.dashLoadFailed)),
         data: (accountList, recentList) {
           if (accountList.isEmpty) {

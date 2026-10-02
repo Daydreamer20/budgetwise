@@ -3777,5 +3777,65 @@
   "lockPinBackspace": "Delete last digit",
   "@lockPinBackspace": {
     "description": "Label for the backspace key on the PIN pad"
+  },
+  "accountsArchivedEmpty": "No archived accounts",
+  "@accountsArchivedEmpty": {
+    "description": "Empty state title on the archived-accounts screen"
+  },
+  "accountsArchivedEmptyBody": "Accounts you archive will appear here.",
+  "@accountsArchivedEmptyBody": {
+    "description": "Empty state body on the archived-accounts screen"
+  },
+  "budgetArchivedEmptyBody": "Budgets you archive will appear here.",
+  "@budgetArchivedEmptyBody": {
+    "description": "Empty state body on the archived-budgets screen"
+  },
+  "goalArchivedEmptyBody": "Goals you archive will appear here.",
+  "@goalArchivedEmptyBody": {
+    "description": "Empty state body on the archived-goals screen"
+  },
+  "settingsHapticsTitle": "Haptic feedback",
+  "@settingsHapticsTitle": {
+    "description": "Settings row title for the haptics toggle"
+  },
+  "settingsHapticsSubtitle": "Subtle vibrations on taps, saves, and confirmations",
+  "@settingsHapticsSubtitle": {
+    "description": "Settings row subtitle for the haptics toggle"
+  },
+  "tipBudgetsTitle": "Spend against a plan",
+  "@tipBudgetsTitle": {
+    "description": "Feature-discovery tip title on first visit to the budgets screen"
+  },
+  "tipBudgetsBody": "Budgets track your spending against a plan — tap + to create one.",
+  "@tipBudgetsBody": {
+    "description": "Feature-discovery tip body on first visit to the budgets screen"
+  },
+  "tipReportsTitle": "See where your money goes",
+  "@tipReportsTitle": {
+    "description": "Feature-discovery tip title on first visit to the reports screen"
+  },
+  "tipReportsBody": "Reports turn your transactions into charts — try different periods to explore.",
+  "@tipReportsBody": {
+    "description": "Feature-discovery tip body on first visit to the reports screen"
+  },
+  "tipBillsTitle": "Never miss a bill",
+  "@tipBillsTitle": {
+    "description": "Feature-discovery tip title on first visit to the bills screen"
+  },
+  "tipBillsBody": "Create a recurring rule and BudgetWise will remind you before each payment is due.",
+  "@tipBillsBody": {
+    "description": "Feature-discovery tip body on first visit to the bills screen"
+  },
+  "tipThresholdTitle": "Budget alerts are on",
+  "@tipThresholdTitle": {
+    "description": "Feature-discovery tip title shown the first time a budget threshold alert banner appears"
+  },
+  "tipThresholdBody": "You will be notified when spending crosses the thresholds you set on a budget.",
+  "@tipThresholdBody": {
+    "description": "Feature-discovery tip body shown the first time a budget threshold alert banner appears"
+  },
+  "budgetReportEmptyTitle": "No data for this period",
+  "@budgetReportEmptyTitle": {
+    "description": "Empty state title on the budget vs actual report when no rows exist"
   }
 }

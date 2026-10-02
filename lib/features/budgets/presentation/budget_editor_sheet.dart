@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/budgets.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
+import 'package:budgetwise/core/haptics/haptics_providers.dart';
 import 'package:budgetwise/core/money/currency.dart';
 import 'package:budgetwise/core/money/money_decimal.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
@@ -428,6 +430,7 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
       if (mounted) setState(() => _formError = l10n.budgetSaveFailed);
       return;
     }
+    unawaited(ref.read(appHapticsProvider).success());
     if (mounted) Navigator.of(context).pop();
   }
 

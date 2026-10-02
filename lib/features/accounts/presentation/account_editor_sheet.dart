@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/tables/accounts.dart';
+import 'package:budgetwise/core/haptics/haptics_providers.dart';
 import 'package:budgetwise/core/money/currency.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
@@ -147,6 +148,7 @@ class _AccountEditorSheetState extends ConsumerState<AccountEditorSheet> {
       ),
     );
     if (confirmed != true || !mounted) return;
+    unawaited(ref.read(appHapticsProvider).destructive());
     await ref.read(accountsDaoProvider).deleteAccount(widget.account!.id);
     if (mounted) Navigator.of(context).pop();
   }

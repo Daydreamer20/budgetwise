@@ -130,6 +130,7 @@ class SettingsScreen extends ConsumerWidget {
               }
             },
           ),
+          const _HapticsSwitch(),
           _SectionHeader(title: l10n.settingsAppearanceSection),
           ListTile(
             key: const Key('settingsAppearanceRow'),
@@ -248,6 +249,30 @@ class _SectionHeader extends StatelessWidget {
         title,
         style: Theme.of(context).textTheme.titleSmall
             ?.copyWith(color: Theme.of(context).colorScheme.primary),
+      ),
+    );
+  }
+}
+
+/// Haptics kill switch (PLAN.md Phase 7, Task 6).
+///
+/// Lives in the General section; every haptic call consults this
+/// setting, so flipping it takes effect immediately.
+class _HapticsSwitch extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final enabled = ref.watch(hapticsEnabledProvider).value ?? true;
+    return SwitchListTile(
+      key: const Key('settingsHapticsSwitch'),
+      secondary: const Icon(Icons.vibration_outlined),
+      title: Text(l10n.settingsHapticsTitle),
+      subtitle: Text(l10n.settingsHapticsSubtitle),
+      value: enabled,
+      onChanged: (value) => unawaited(
+        ref.read(appSettingsProvider).setHapticsEnabled(enabled: value),
       ),
     );
   }

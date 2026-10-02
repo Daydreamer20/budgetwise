@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:budgetwise/core/database/daos/debts_dao.dart';
 import 'package:budgetwise/core/database/tables/debts.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/widgets/empty_state.dart';
 import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/debts/data/debts_providers.dart';
 import 'package:budgetwise/features/debts/domain/debt_overdue.dart';
@@ -127,29 +128,19 @@ class _DebtsScreenState extends ConsumerState<DebtsScreen> {
                           .where((d) => d.debt.direction == _directionFilter)
                           .toList();
                 if (filtered.isEmpty) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.lg),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            _showClosed
-                                ? l10n.debtClosedEmptyTitle
-                                : l10n.debtEmptyTitle,
-                            style: Theme.of(context).textTheme.titleMedium,
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: AppSpacing.sm),
-                          Text(
-                            _showClosed
-                                ? l10n.debtClosedEmptyBody
-                                : l10n.debtEmptyBody,
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
+                  return EmptyState(
+                    icon: Icons.handshake_outlined,
+                    title: _showClosed
+                        ? l10n.debtClosedEmptyTitle
+                        : l10n.debtEmptyTitle,
+                    body: _showClosed
+                        ? l10n.debtClosedEmptyBody
+                        : l10n.debtEmptyBody,
+                    actionLabel: _showClosed ? null : l10n.debtAdd,
+                    actionKey: _showClosed
+                        ? null
+                        : const Key('emptyDebtAddButton'),
+                    onAction: _showClosed ? null : () => _openEditor(context),
                   );
                 }
                 if (_showClosed) {

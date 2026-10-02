@@ -1,4 +1,6 @@
 import 'package:budgetwise/core/money/number_format_override.dart';
+import 'package:budgetwise/core/tips/feature_tips.dart';
+import 'package:budgetwise/core/tips/feature_tips_providers.dart';
 import 'package:budgetwise/features/budgets/budgets_screen.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
@@ -28,6 +30,13 @@ List<Override> _budgetsOverrides() {
     numberFormatOptionProvider.overrideWithValue(
       const AsyncValue.data(NumberFormatOption.followLocale),
     ),
+    // The feature-discovery tips read seen-flags from settings; pin them
+    // to seen so the goldens never touch the real database and stay
+    // byte-identical.
+    tipVisibleProvider(FeatureTipId.budgets)
+        .overrideWith((ref) => Stream.value(false)),
+    tipVisibleProvider(FeatureTipId.thresholdAlert)
+        .overrideWith((ref) => Stream.value(false)),
   ];
 }
 

@@ -1,6 +1,11 @@
+import 'dart:async';
+
+import 'package:budgetwise/core/haptics/haptics_providers.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/tips/feature_tip_card.dart';
+import 'package:budgetwise/core/tips/feature_tips.dart';
 import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/recurring/data/bills_providers.dart';
 import 'package:budgetwise/features/recurring/data/recurring_providers.dart';
@@ -73,6 +78,12 @@ class UpcomingBillsScreen extends ConsumerWidget {
           return ListView(
             padding: const EdgeInsets.all(AppSpacing.sm),
             children: [
+              FeatureTipCard(
+                tipId: FeatureTipId.bills,
+                icon: Icons.lightbulb_outlined,
+                title: l10n.tipBillsTitle,
+                body: l10n.tipBillsBody,
+              ),
               if (overdue.isNotEmpty) ...[
                 _SectionHeader(
                   title: l10n.billsOverdue,
@@ -278,6 +289,7 @@ class _BillRow extends ConsumerWidget {
         .markPaid(bill);
     if (!context.mounted) return;
     if (posted) {
+      unawaited(ref.read(appHapticsProvider).success());
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l10n.billsMarkedPaid)));
     }

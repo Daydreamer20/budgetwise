@@ -1,6 +1,7 @@
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/core/widgets/responsive.dart';
+import 'package:budgetwise/core/widgets/skeleton_box.dart';
 import 'package:flutter/material.dart';
 
 /// Chart height for the report cards.
@@ -45,17 +46,15 @@ class ReportCard extends StatelessWidget {
   }
 }
 
-/// Fixed-height loading placeholder used by every chart card.
+/// Fixed-height shimmer placeholder used by every chart card while its
+/// data loads.
 class ChartLoading extends StatelessWidget {
   /// Creates the placeholder.
   const new({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
-      height: 220,
-      child: Center(child: CircularProgressIndicator()),
-    );
+    return const SizedBox(height: 220, child: ChartSkeleton());
   }
 }
 

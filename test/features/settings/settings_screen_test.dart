@@ -113,6 +113,7 @@ void main() {
           'Number format',
           'Month start day',
           'Default currency',
+          'Haptic feedback',
           'Privacy mode',
           'Notifications',
           'App lock & security',
@@ -280,6 +281,25 @@ void main() {
         await tester.tap(find.byKey(const Key('settingsPrivacySwitch')));
         await tester.pumpAndSettle();
         expect(container.read(privacyModeProvider).value, isFalse);
+      } finally {
+        await _closeDatabase(tester, env.db);
+      }
+    });
+
+    testWidgets('haptics switch toggles haptic feedback', (tester) async {
+      final env = await _pumpSettingsApp(tester);
+      try {
+        final container = ProviderScope.containerOf(
+          tester.element(find.byType(SettingsScreen)),
+        );
+        // Default on.
+        expect(container.read(hapticsEnabledProvider).value, isTrue);
+        await tester.tap(find.byKey(const Key('settingsHapticsSwitch')));
+        await tester.pumpAndSettle();
+        expect(container.read(hapticsEnabledProvider).value, isFalse);
+        await tester.tap(find.byKey(const Key('settingsHapticsSwitch')));
+        await tester.pumpAndSettle();
+        expect(container.read(hapticsEnabledProvider).value, isTrue);
       } finally {
         await _closeDatabase(tester, env.db);
       }

@@ -1,4 +1,5 @@
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/widgets/empty_state.dart';
 import 'package:budgetwise/features/goals/data/goals_providers.dart';
 import 'package:budgetwise/features/goals/presentation/goal_amount_text.dart';
 import 'package:budgetwise/features/goals/presentation/goal_format.dart';
@@ -22,7 +23,11 @@ class ArchivedGoalsScreen extends ConsumerWidget {
       body: archivedAsync.when(
         data: (goals) {
           if (goals.isEmpty) {
-            return Center(child: Text(l10n.goalArchivedEmpty));
+            return EmptyState(
+              icon: Icons.archive_outlined,
+              title: l10n.goalArchivedEmpty,
+              body: l10n.goalArchivedEmptyBody,
+            );
           }
           return ListView.builder(
             padding: const EdgeInsets.all(AppSpacing.sm),

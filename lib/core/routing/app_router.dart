@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:budgetwise/core/haptics/haptics_providers.dart';
 import 'package:budgetwise/features/accounts/presentation/accounts_screen.dart';
 import 'package:budgetwise/features/accounts/presentation/archived_accounts_screen.dart';
 import 'package:budgetwise/features/backup/presentation/backup_screen.dart';
@@ -287,7 +288,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 /// Five destinations: Dashboard · Transactions · ＋ · Budgets · Reports.
 /// The center ＋ has no branch — tapping it opens [QuickAddSheet] modally
 /// instead of navigating.
-class ScaffoldWithNavBar extends StatelessWidget {
+class ScaffoldWithNavBar extends ConsumerWidget {
   /// Creates the shell around [navigationShell].
   const new({required this.navigationShell, super.key});
 
@@ -305,7 +306,12 @@ class ScaffoldWithNavBar extends StatelessWidget {
   static int destinationForBranch(int branch) =>
       branch < 2 ? branch : branch + 1;
 
-  void _onDestinationSelected(BuildContext context, int destination) {
+  void _onDestinationSelected(
+    BuildContext context,
+    WidgetRef ref,
+    int destination,
+  ) {
+    unawaited(ref.read(appHapticsProvider).selection());
     if (destination == 2) {
       unawaited(
         showModalBottomSheet<void>(
@@ -320,14 +326,14 @@ class ScaffoldWithNavBar extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: NavigationBar(
         selectedIndex: destinationForBranch(navigationShell.currentIndex),
         onDestinationSelected: (destination) =>
-            _onDestinationSelected(context, destination),
+            _onDestinationSelected(context, ref, destination),
         destinations: [
           NavigationDestination(
             icon: const Icon(Icons.dashboard_outlined),

@@ -54,6 +54,10 @@ void main() {
     test('fresh database defaults color-blind-safe charts to off', () async {
       expect(await settings.isColorBlindSafeCharts(), isFalse);
     });
+
+    test('fresh database defaults haptics to on', () async {
+      expect(await settings.isHapticsEnabled(), isTrue);
+    });
   });
 
   group('AppSettings round-trip', () {
@@ -103,6 +107,13 @@ void main() {
       await settings.setColorBlindSafeCharts(enabled: false);
       expect(await settings.isColorBlindSafeCharts(), isFalse);
     });
+
+    test('haptics toggle persists', () async {
+      await settings.setHapticsEnabled(enabled: false);
+      expect(await settings.isHapticsEnabled(), isFalse);
+      await settings.setHapticsEnabled(enabled: true);
+      expect(await settings.isHapticsEnabled(), isTrue);
+    });
   });
 
   group('AppSettings corrupt-value fallbacks', () {
@@ -127,6 +138,13 @@ void main() {
       expect(await settings.isColorBlindSafeCharts(), isFalse);
       await writeRaw(AppSettingKeys.colorBlindSafeCharts, 'not json');
       expect(await settings.isColorBlindSafeCharts(), isFalse);
+    });
+
+    test('non-bool haptics falls back to true', () async {
+      await writeRaw(AppSettingKeys.hapticsEnabled, jsonEncode('yes'));
+      expect(await settings.isHapticsEnabled(), isTrue);
+      await writeRaw(AppSettingKeys.hapticsEnabled, 'not json');
+      expect(await settings.isHapticsEnabled(), isTrue);
     });
 
     test('non-int seed color falls back to kSeedColor', () async {
@@ -213,6 +231,17 @@ void main() {
       await sub.cancel();
       expect(emissions, contains(false));
       expect(emissions.last, isTrue);
+    });
+
+    test('watchHapticsEnabled emits the update', () async {
+      final emissions = <bool>[];
+      final sub = settings.watchHapticsEnabled().listen(emissions.add);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await settings.setHapticsEnabled(enabled: false);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await sub.cancel();
+      expect(emissions, contains(true));
+      expect(emissions.last, isFalse);
     });
   });
 }

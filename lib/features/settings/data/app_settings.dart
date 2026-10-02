@@ -30,6 +30,9 @@ class AppSettingKeys {
 
   /// Whether charts use the color-blind-safe palette (JSON bool).
   static const String colorBlindSafeCharts = 'app.colorBlindSafeCharts';
+
+  /// Whether haptic feedback is enabled (JSON bool, default true).
+  static const String hapticsEnabled = 'app.hapticsEnabled';
 }
 
 /// Typed access to the general app preferences.
@@ -191,6 +194,27 @@ class AppSettings {
       AppSettingKeys.colorBlindSafeCharts,
       jsonEncode(enabled),
     );
+  }
+
+  /// Whether haptic feedback is enabled.
+  ///
+  /// Defaults to true, so the feature works out of the box until the
+  /// user turns it off in settings.
+  Future<bool> isHapticsEnabled() async {
+    final raw = await _dao.getValue(AppSettingKeys.hapticsEnabled);
+    return _decodeBool(raw) ?? true;
+  }
+
+  /// Watches [isHapticsEnabled]; emits true while the row is missing.
+  Stream<bool> watchHapticsEnabled() {
+    return _dao
+        .watchValue(AppSettingKeys.hapticsEnabled)
+        .map((raw) => _decodeBool(raw) ?? true);
+  }
+
+  /// Persists the haptics toggle.
+  Future<void> setHapticsEnabled({required bool enabled}) {
+    return _dao.setValue(AppSettingKeys.hapticsEnabled, jsonEncode(enabled));
   }
 
   ThemeMode _decodeThemeMode(String? raw) {

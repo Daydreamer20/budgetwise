@@ -77,3 +77,8 @@ final StreamProvider<bool> colorBlindSafeChartsProvider = StreamProvider<bool>((
 ) {
   return ref.watch(appSettingsProvider).watchColorBlindSafeCharts();
 });
+
+/// Whether haptic feedback is enabled (default true).
+final StreamProvider<bool> hapticsEnabledProvider = StreamProvider<bool>((ref) {
+  return ref.watch(appSettingsProvider).watchHapticsEnabled();
+});

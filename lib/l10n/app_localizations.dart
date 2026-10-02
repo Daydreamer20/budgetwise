@@ -5205,6 +5205,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete last digit'**
   String get lockPinBackspace;
+
+  /// Empty state title on the archived-accounts screen
+  ///
+  /// In en, this message translates to:
+  /// **'No archived accounts'**
+  String get accountsArchivedEmpty;
+
+  /// Empty state body on the archived-accounts screen
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts you archive will appear here.'**
+  String get accountsArchivedEmptyBody;
+
+  /// Empty state body on the archived-budgets screen
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets you archive will appear here.'**
+  String get budgetArchivedEmptyBody;
+
+  /// Empty state body on the archived-goals screen
+  ///
+  /// In en, this message translates to:
+  /// **'Goals you archive will appear here.'**
+  String get goalArchivedEmptyBody;
+
+  /// Settings row title for the haptics toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic feedback'**
+  String get settingsHapticsTitle;
+
+  /// Settings row subtitle for the haptics toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Subtle vibrations on taps, saves, and confirmations'**
+  String get settingsHapticsSubtitle;
+
+  /// Feature-discovery tip title on first visit to the budgets screen
+  ///
+  /// In en, this message translates to:
+  /// **'Spend against a plan'**
+  String get tipBudgetsTitle;
+
+  /// Feature-discovery tip body on first visit to the budgets screen
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets track your spending against a plan — tap + to create one.'**
+  String get tipBudgetsBody;
+
+  /// Feature-discovery tip title on first visit to the reports screen
+  ///
+  /// In en, this message translates to:
+  /// **'See where your money goes'**
+  String get tipReportsTitle;
+
+  /// Feature-discovery tip body on first visit to the reports screen
+  ///
+  /// In en, this message translates to:
+  /// **'Reports turn your transactions into charts — try different periods to explore.'**
+  String get tipReportsBody;
+
+  /// Feature-discovery tip title on first visit to the bills screen
+  ///
+  /// In en, this message translates to:
+  /// **'Never miss a bill'**
+  String get tipBillsTitle;
+
+  /// Feature-discovery tip body on first visit to the bills screen
+  ///
+  /// In en, this message translates to:
+  /// **'Create a recurring rule and BudgetWise will remind you before each payment is due.'**
+  String get tipBillsBody;
+
+  /// Feature-discovery tip title shown the first time a budget threshold alert banner appears
+  ///
+  /// In en, this message translates to:
+  /// **'Budget alerts are on'**
+  String get tipThresholdTitle;
+
+  /// Feature-discovery tip body shown the first time a budget threshold alert banner appears
+  ///
+  /// In en, this message translates to:
+  /// **'You will be notified when spending crosses the thresholds you set on a budget.'**
+  String get tipThresholdBody;
+
+  /// Empty state title on the budget vs actual report when no rows exist
+  ///
+  /// In en, this message translates to:
+  /// **'No data for this period'**
+  String get budgetReportEmptyTitle;
 }
 
 class _AppLocalizationsDelegate

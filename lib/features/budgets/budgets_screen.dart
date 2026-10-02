@@ -5,7 +5,11 @@ import 'package:budgetwise/core/database/tables/budgets.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/tips/feature_tip_card.dart';
+import 'package:budgetwise/core/tips/feature_tips.dart';
 import 'package:budgetwise/core/utils/periods.dart';
+import 'package:budgetwise/core/widgets/empty_state.dart';
+import 'package:budgetwise/core/widgets/skeleton_box.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/budgets/data/threshold_alerts.dart';
 import 'package:budgetwise/features/budgets/domain/budget_progress.dart';
@@ -72,27 +76,25 @@ class BudgetsScreen extends ConsumerWidget {
       body: budgetsAsync.when(
         data: (budgets) {
           if (budgets.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      l10n.budgetEmptyTitle,
-                      style: Theme.of(context).textTheme.titleMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(l10n.budgetEmptyBody, textAlign: TextAlign.center),
-                  ],
-                ),
-              ),
+            return EmptyState(
+              icon: Icons.pie_chart_outline,
+              title: l10n.budgetEmptyTitle,
+              body: l10n.budgetEmptyBody,
+              actionLabel: l10n.budgetAdd,
+              actionKey: const Key('emptyBudgetAddButton'),
+              onAction: () => _openEditor(context),
             );
           }
           return Column(
             children: [
+              FeatureTipCard(
+                tipId: FeatureTipId.budgets,
+                icon: Icons.lightbulb_outlined,
+                title: l10n.tipBudgetsTitle,
+                body: l10n.tipBudgetsBody,
+              ),
               const _ThresholdBanner(),
+              const _ThresholdAlertTip(),
               Expanded(
                 child: ListView.builder(
                   padding: const EdgeInsets.all(AppSpacing.sm),
@@ -104,7 +106,7 @@ class BudgetsScreen extends ConsumerWidget {
             ],
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const BudgetsListSkeleton(),
         error: (_, _) => Center(child: Text(l10n.budgetLoadError)),
       ),
     );
@@ -168,6 +170,27 @@ class _ThresholdBanner extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// One-time tip shown below the threshold banner the first time any
+/// budget-threshold alert appears (PLAN.md Phase 7, Task 6).
+///
+/// Renders nothing once dismissed; the banner itself is untouched.
+class _ThresholdAlertTip extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final events = ref.watch(thresholdAlertsProvider);
+    if (events.isEmpty) return const SizedBox.shrink();
+    return FeatureTipCard(
+      tipId: FeatureTipId.thresholdAlert,
+      icon: Icons.notifications_active_outlined,
+      title: l10n.tipThresholdTitle,
+      body: l10n.tipThresholdBody,
     );
   }
 }

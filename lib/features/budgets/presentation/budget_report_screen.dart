@@ -1,4 +1,5 @@
 import 'package:budgetwise/core/theme/app_spacing.dart';
+import 'package:budgetwise/core/widgets/empty_state.dart';
 import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/budgets/data/budget_report_providers.dart';
 import 'package:budgetwise/features/budgets/data/budget_spend.dart';
@@ -64,7 +65,11 @@ class _ReportBody extends StatelessWidget {
         _PeriodSelector(budgetId: budgetId, view: view),
         Expanded(
           child: report.rows.isEmpty
-              ? Center(child: Text(l10n.budgetReportEmpty))
+              ? EmptyState(
+                  icon: Icons.table_chart_outlined,
+                  title: l10n.budgetReportEmptyTitle,
+                  body: l10n.budgetReportEmpty,
+                )
               : SingleChildScrollView(
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,

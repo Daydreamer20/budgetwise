@@ -1,5 +1,7 @@
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/core/money/number_format_override.dart';
+import 'package:budgetwise/core/tips/feature_tips.dart';
+import 'package:budgetwise/core/tips/feature_tips_providers.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
@@ -95,6 +97,11 @@ List<Override> _reportsOverrides() => [
   ),
   activeBudgetsProvider.overrideWithValue(const AsyncValue.data([])),
   privacyModeProvider.overrideWithValue(const AsyncValue.data(false)),
+  // The feature-discovery tips read seen-flags from settings; pin them to
+  // seen so the goldens never touch the real database and stay
+  // byte-identical.
+  tipVisibleProvider(FeatureTipId.reports)
+      .overrideWith((ref) => Stream.value(false)),
   // The chart cards read the color-blind-safe toggle from settings; pin it
   // to the default (off) so the goldens never touch the real database.
   colorBlindSafeChartsProvider.overrideWithValue(const AsyncValue.data(false)),

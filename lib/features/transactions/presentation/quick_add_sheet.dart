@@ -4,6 +4,7 @@ import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
+import 'package:budgetwise/core/haptics/haptics_providers.dart';
 import 'package:budgetwise/core/money/currency.dart';
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_decimal.dart';
@@ -301,6 +302,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
       if (mounted) setState(() => _formError = l10n.txSaveFailed);
       return;
     }
+    unawaited(ref.read(appHapticsProvider).success());
     if (mounted) Navigator.of(context).pop();
   }
 

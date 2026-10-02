@@ -1,3 +1,4 @@
+import 'package:budgetwise/core/widgets/empty_state.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/accounts/presentation/account_tile.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
@@ -20,7 +21,11 @@ class ArchivedAccountsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.accountsArchived)),
       body: archivedAsync.when(
         data: (accounts) => accounts.isEmpty
-            ? Center(child: Text(l10n.accountsEmpty))
+            ? EmptyState(
+                icon: Icons.archive_outlined,
+                title: l10n.accountsArchivedEmpty,
+                body: l10n.accountsArchivedEmptyBody,
+              )
             : ListView.builder(
                 itemCount: accounts.length,
                 itemBuilder: (context, index) {
