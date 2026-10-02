@@ -36,6 +36,35 @@ void main() {
       expect(theme.colorScheme, dynamicScheme);
     });
 
+    test('light() uses a custom seed color when provided', () {
+      final theme = AppTheme.light(null, const Color(0xFF1565C0));
+
+      expect(
+        theme.colorScheme,
+        ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
+      );
+    });
+
+    test('dark() uses a custom seed color when provided', () {
+      final theme = AppTheme.dark(null, const Color(0xFFC62828));
+
+      expect(
+        theme.colorScheme,
+        ColorScheme.fromSeed(
+          seedColor: const Color(0xFFC62828),
+          brightness: Brightness.dark,
+        ),
+      );
+    });
+
+    test('dynamic scheme wins over the seed color when both are given', () {
+      final dynamicScheme = ColorScheme.fromSeed(seedColor: Colors.purple);
+
+      final theme = AppTheme.light(dynamicScheme, const Color(0xFF1565C0));
+
+      expect(theme.colorScheme, dynamicScheme);
+    });
+
     testWidgets('pumps a themed app without errors', (tester) async {
       await tester.pumpWidget(
         MaterialApp(

@@ -398,6 +398,2427 @@
   "@screenLocked": {
     "description": "Title of the lock-screen placeholder"
   },
+  "@budgetThresholdReached": {
+    "description": "Banner text when a budget crosses an alert threshold",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "percent": {
+        "type": "String",
+        "example": "80%"
+      }
+    }
+  },
+  "@budgetThresholdMore": {
+    "description": "Banner subline counting additional pending threshold alerts",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@budgetThresholdDismiss": {
+    "description": "Accessibility label of the threshold banner's close button"
+  },
+  "@reportsTitle": {
+    "description": "Title of the reports tab app bar"
+  },
+  "@reportsDonutTitle": {
+    "description": "Title of the category donut chart card"
+  },
+  "@reportsIncomeExpenseTitle": {
+    "description": "Title of the grouped income-vs-expense bar chart card"
+  },
+  "@reportsDailySpendTitle": {
+    "description": "Title of the daily spending line chart card"
+  },
+  "@reportsBudgetOverlayTitle": {
+    "description": "Title of the cumulative-spend-vs-budget overlay card"
+  },
+  "@reportsNetWorthTitle": {
+    "description": "Title of the net-worth trend line chart card"
+  },
+  "@reportsInsightsTitle": {
+    "description": "Title of the reports insights strip card"
+  },
+  "@reportsInsightsAvgDaily": {
+    "description": "Insights tile label: average daily spend over the period"
+  },
+  "@reportsInsightsBiggestExpense": {
+    "description": "Insights tile label: the single largest expense in the period"
+  },
+  "@reportsInsightsTopCategory": {
+    "description": "Insights tile label: the highest-spending category"
+  },
+  "@reportsInsightsBusiestDay": {
+    "description": "Insights tile label: the day with the highest spend"
+  },
+  "@reportsSavingsRateTitle": {
+    "description": "Title of the net-savings-rate card on the reports screen"
+  },
+  "@reportsSavingsRateOverall": {
+    "description": "Label above the whole-period savings rate figure on the savings-rate card"
+  },
+  "@reportsEmpty": {
+    "description": "Empty state when a chart has no data to draw"
+  },
+  "@reportsLoadError": {
+    "description": "Error state when a chart fails to load"
+  },
+  "@reportsNoBudgets": {
+    "description": "Empty state of the budget overlay when no budgets exist"
+  },
+  "@reportsSelectBudget": {
+    "description": "Label of the budget picker on the budget overlay card"
+  },
+  "@reportsUnnamedBudget": {
+    "description": "Picker label for a budget without a name"
+  },
+  "@reportsIncome": {
+    "description": "Legend label for the income series"
+  },
+  "@reportsExpense": {
+    "description": "Legend label for the expense series"
+  },
+  "@reportsSpent": {
+    "description": "Legend label for cumulative spend on the budget overlay"
+  },
+  "@reportsBudget": {
+    "description": "Legend label for the budget reference line"
+  },
+  "@reportsTotal": {
+    "description": "Legend label for a chart total"
+  },
+  "@reportsUncategorized": {
+    "description": "Legend label for spend without a category"
+  },
+  "@reportsNetWorthNow": {
+    "description": "Legend label for the current net-worth value"
+  },
+  "@reportsCurrency": {
+    "description": "Label of the currency selector above the charts"
+  },
+  "@reportsPeriodThisMonth": {
+    "description": "Period picker preset: the current month-start-day month"
+  },
+  "@reportsPeriodLastMonth": {
+    "description": "Period picker preset: the previous month-start-day month"
+  },
+  "@reportsPeriodLast3Months": {
+    "description": "Period picker preset: the current plus two previous months"
+  },
+  "@reportsPeriodLast6Months": {
+    "description": "Period picker preset: the current plus five previous months"
+  },
+  "@reportsPeriodYearToDate": {
+    "description": "Period picker preset: January 1 through today"
+  },
+  "@reportsPeriodLastYear": {
+    "description": "Period picker preset: the previous calendar year"
+  },
+  "@reportsPeriodAllTime": {
+    "description": "Period picker preset: no date restriction"
+  },
+  "@reportsPeriodCustom": {
+    "description": "Period picker preset: an explicit start/end date range"
+  },
+  "@reportsPeriodStartValue": {
+    "description": "Custom-range start date button with the chosen date",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Sep 5, 2026"
+      }
+    }
+  },
+  "@reportsPeriodEndValue": {
+    "description": "Custom-range end date button with the chosen date",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Sep 10, 2026"
+      }
+    }
+  },
+  "@reportsCompareTitle": {
+    "description": "Title of the period comparison card"
+  },
+  "@reportsCompareMoM": {
+    "description": "Comparison mode: month-over-month (vs the previous equal-length window)"
+  },
+  "@reportsCompareYoY": {
+    "description": "Comparison mode: year-over-year (vs the same window last year)"
+  },
+  "@reportsCompareMetric": {
+    "description": "Header of the metric column in the comparison table"
+  },
+  "@reportsCompareCurrent": {
+    "description": "Header of the current-period column in the comparison table"
+  },
+  "@reportsComparePrevious": {
+    "description": "Header of the comparison-window column in the comparison table"
+  },
+  "@reportsCompareChange": {
+    "description": "Header of the change column in the comparison table"
+  },
+  "@reportsCompareVsPeriod": {
+    "description": "Subtitle of the comparison card naming the comparison window",
+    "placeholders": {
+      "period": {
+        "type": "String",
+        "example": "Aug 1 – Aug 31, 2026"
+      }
+    }
+  },
+  "@reportsCompareUndefined": {
+    "description": "Placeholder when a percentage change cannot be computed (no previous-period value)"
+  },
+  "@dashRecentTitle": {
+    "description": "Dashboard section title for the latest transactions"
+  },
+  "@dashSeeAll": {
+    "description": "Dashboard button opening the full transaction list"
+  },
+  "@dashNoAccountsTitle": {
+    "description": "Dashboard empty-state title when no accounts exist"
+  },
+  "@dashNoAccountsBody": {
+    "description": "Dashboard empty-state body when no accounts exist"
+  },
+  "@dashNoTransactionsTitle": {
+    "description": "Dashboard empty-state title when no transactions exist"
+  },
+  "@dashNoTransactionsBody": {
+    "description": "Dashboard empty-state body when no transactions exist"
+  },
+  "@dashLoadFailed": {
+    "description": "Dashboard error message when data fails to load"
+  },
+  "@dashBudgetsTitle": {
+    "description": "Title of the dashboard card listing the riskiest budgets"
+  },
+  "@dashSafeToSpendTitle": {
+    "description": "Label for the per-currency safe daily spend figure on the dashboard budget card"
+  },
+  "@dashRemaining": {
+    "description": "Label before the remaining budget amount on a dashboard budget row"
+  },
+  "@dashSeeAllBudgets": {
+    "description": "Link from the dashboard budget card to the full budgets screen"
+  },
+  "@dashNoBudgetsTitle": {
+    "description": "Title of the dashboard empty state when no budgets exist"
+  },
+  "@dashNoBudgetsBody": {
+    "description": "Body of the dashboard empty state when no budgets exist"
+  },
+  "@dashCreateBudget": {
+    "description": "CTA on the dashboard empty state opening the budget editor"
+  },
+  "@txQuickAdd": {
+    "description": "Title of the quick-add bottom sheet"
+  },
+  "@txEditTransaction": {
+    "description": "Title of the transaction editor sheet"
+  },
+  "@txDuplicateTransaction": {
+    "description": "Title of the duplicate-transaction sheet"
+  },
+  "@txTransactionDetails": {
+    "description": "Title of the transaction detail sheet"
+  },
+  "@txType": {
+    "description": "Label of the transaction type switcher"
+  },
+  "@txExpense": {
+    "description": "Transaction type: expense"
+  },
+  "@txIncome": {
+    "description": "Transaction type: income"
+  },
+  "@txTransfer": {
+    "description": "Transaction type: transfer"
+  },
+  "@txAmount": {
+    "description": "Label above the amount keypad"
+  },
+  "@txAccount": {
+    "description": "Label of the account picker row"
+  },
+  "@txFromAccount": {
+    "description": "Label of the source account picker for transfers"
+  },
+  "@txToAccount": {
+    "description": "Label of the destination account picker for transfers"
+  },
+  "@txSelectAccount": {
+    "description": "Title of the account picker dialog"
+  },
+  "@txNoAccounts": {
+    "description": "Empty state of the account picker dialog"
+  },
+  "@txCreateAccountFirst": {
+    "description": "Hint shown when there are no accounts to pick from"
+  },
+  "@txCategory": {
+    "description": "Label of the category picker row"
+  },
+  "@txSelectCategory": {
+    "description": "Title of the category picker dialog"
+  },
+  "@txNoCategory": {
+    "description": "Placeholder when no category is chosen"
+  },
+  "@txDate": {
+    "description": "Label of the transaction date row"
+  },
+  "@txNote": {
+    "description": "Label of the note field"
+  },
+  "@txNoteHint": {
+    "description": "Hint of the note field"
+  },
+  "@txPayee": {
+    "description": "Label of the payee field"
+  },
+  "@txPayeeHint": {
+    "description": "Hint of the payee field"
+  },
+  "@txSave": {
+    "description": "Save button in the quick-add sheet"
+  },
+  "@txSaveFailed": {
+    "description": "Generic error shown when saving a transaction fails unexpectedly"
+  },
+  "@txCancel": {
+    "description": "Cancel button in dialogs"
+  },
+  "@txClose": {
+    "description": "Close button on sheets and dialogs"
+  },
+  "@txEdit": {
+    "description": "Edit action on the transaction detail sheet"
+  },
+  "@txDelete": {
+    "description": "Delete action on the transaction detail sheet"
+  },
+  "@txDuplicate": {
+    "description": "Duplicate action on the transaction detail sheet"
+  },
+  "@txAmountRequired": {
+    "description": "Validation error for an empty or zero amount"
+  },
+  "@txAccountRequired": {
+    "description": "Validation error when no account is chosen"
+  },
+  "@txCategoryRequired": {
+    "description": "Validation error when no category is chosen"
+  },
+  "@txToAccountRequired": {
+    "description": "Validation error when no transfer destination is chosen"
+  },
+  "@txSameAccount": {
+    "description": "Validation error when transfer source and destination match"
+  },
+  "@txExchangeRate": {
+    "description": "Label for the exchange rate field on cross-currency transfers"
+  },
+  "@txExchangeRateHint": {
+    "description": "Shows the rate direction: one unit of the source currency equals the typed rate in the destination currency",
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "example": "USD"
+      },
+      "to": {
+        "type": "String",
+        "example": "PHP"
+      }
+    }
+  },
+  "@txRateRequired": {
+    "description": "Validation error when a cross-currency transfer has no rate"
+  },
+  "@txInvalidRate": {
+    "description": "Validation error when the exchange rate is not a positive decimal number"
+  },
+  "@txFee": {
+    "description": "Label for the transfer fee field"
+  },
+  "@txFeeHelper": {
+    "description": "Helper text under the fee field naming the currency the fee is charged in",
+    "placeholders": {
+      "currency": {
+        "type": "String",
+        "example": "USD"
+      }
+    }
+  },
+  "@txInvalidFee": {
+    "description": "Validation error when the transfer fee is not a valid amount"
+  },
+  "@txReceives": {
+    "description": "Preview of the converted amount the destination account receives",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₱5,850.00"
+      }
+    }
+  },
+  "@txDeleteTitle": {
+    "description": "Title of the delete-transaction confirmation dialog"
+  },
+  "@txDeleteBody": {
+    "description": "Body of the delete-transaction confirmation dialog"
+  },
+  "@txDeleted": {
+    "description": "Snackbar message after deleting a transaction"
+  },
+  "@txUndo": {
+    "description": "Undo action on the delete snackbar"
+  },
+  "@txMonthIncome": {
+    "description": "Month header row label for total income"
+  },
+  "@txMonthExpenses": {
+    "description": "Month header row label for total expenses"
+  },
+  "@txMonthNet": {
+    "description": "Month header row label for net (income minus expenses)"
+  },
+  "@txToday": {
+    "description": "Day group header label for the current day"
+  },
+  "@txYesterday": {
+    "description": "Day group header label for the previous day"
+  },
+  "@txLoadOlder": {
+    "description": "Button at the end of the transaction list to load the previous month"
+  },
+  "@txEmptyTitle": {
+    "description": "Empty state title on the transaction list"
+  },
+  "@txEmptyBody": {
+    "description": "Empty state body on the transaction list"
+  },
+  "@txAddTransaction": {
+    "description": "Button label opening the quick-add sheet"
+  },
+  "@txLoadFailed": {
+    "description": "Error message when the transaction list fails to load"
+  },
+  "@txPreviousMonth": {
+    "description": "Accessibility label for the previous-month chevron"
+  },
+  "@txNextMonth": {
+    "description": "Accessibility label for the next-month chevron"
+  },
+  "@txTransferAccounts": {
+    "description": "Transfer row title showing source and destination accounts",
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "example": "Cash"
+      },
+      "to": {
+        "type": "String",
+        "example": "Savings"
+      }
+    }
+  },
+  "@setupTitle": {
+    "description": "Title of the first-launch setup wizard"
+  },
+  "@setupStepOf": {
+    "description": "Wizard progress label",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "@setupBack": {
+    "description": "Button returning to the previous wizard step"
+  },
+  "@setupContinue": {
+    "description": "Button advancing to the next wizard step"
+  },
+  "@setupGetStarted": {
+    "description": "Button completing the setup wizard"
+  },
+  "@setupCurrencyTitle": {
+    "description": "First wizard step title"
+  },
+  "@setupCurrencyBody": {
+    "description": "First wizard step explanation"
+  },
+  "@setupCurrencySearch": {
+    "description": "Hint text for the currency search field"
+  },
+  "@setupMonthDayTitle": {
+    "description": "Second wizard step title"
+  },
+  "@setupMonthDayBody": {
+    "description": "Second wizard step explanation"
+  },
+  "@setupMonthDaySummary": {
+    "description": "Summary of the chosen month-start day",
+    "placeholders": {
+      "day": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "@setupAccountTitle": {
+    "description": "Third wizard step title"
+  },
+  "@setupAccountBody": {
+    "description": "Third wizard step explanation"
+  },
+  "@setupAccountCurrency": {
+    "description": "Label for the read-only account currency in the wizard"
+  },
+  "@setupPackTitle": {
+    "description": "Fourth wizard step title"
+  },
+  "@setupPackBody": {
+    "description": "Fourth wizard step explanation"
+  },
+  "@setupPackStandard": {
+    "description": "Option to seed the default category pack"
+  },
+  "@setupPackStandardBody": {
+    "description": "Description of the standard category pack option"
+  },
+  "@setupPackEmpty": {
+    "description": "Option to skip category seeding"
+  },
+  "@setupPackEmptyBody": {
+    "description": "Description of the start-empty option"
+  },
+  "@demoBannerMessage": {
+    "description": "Persistent banner text shown while the demo sandbox is active"
+  },
+  "@demoExit": {
+    "description": "Banner button leaving demo mode and returning to the real database"
+  },
+  "@demoPreparing": {
+    "description": "Progress dialog message while the demo database is being seeded"
+  },
+  "@demoSeedFailed": {
+    "description": "Error message when entering demo mode fails"
+  },
+  "@settingsDemoTitle": {
+    "description": "Settings row opening the demo-data sandbox"
+  },
+  "@settingsDemoSubtitle": {
+    "description": "Settings row subtitle for the demo-data sandbox"
+  },
+  "@setupExploreDemo": {
+    "description": "Setup wizard link entering the demo-data sandbox instead of setting up"
+  },
+  "@budgetReportMenu": {
+    "description": "Detail-screen menu item opening the budget vs actual report"
+  },
+  "@budgetReportTitle": {
+    "description": "Title of the budget vs actual report screen"
+  },
+  "@budgetReportCategory": {
+    "description": "Report table column header: category name"
+  },
+  "@budgetReportBudgeted": {
+    "description": "Report table column header: budgeted amount"
+  },
+  "@budgetReportActual": {
+    "description": "Report table column header: actual spend"
+  },
+  "@budgetReportVariance": {
+    "description": "Report table column header: budgeted minus actual"
+  },
+  "@budgetReportPercentUsed": {
+    "description": "Report table column header: percent of budget used"
+  },
+  "@budgetReportTotal": {
+    "description": "Report totals row label"
+  },
+  "@budgetReportEmpty": {
+    "description": "Report empty state: nothing spent in the selected period"
+  },
+  "@budgetReportLoadError": {
+    "description": "Error state when the report fails to load"
+  },
+  "@reportsExportMenu": {
+    "description": "Tooltip of the reports screen export menu button"
+  },
+  "@reportsExportPdf": {
+    "description": "Reports export menu item: generate a PDF of the current report"
+  },
+  "@reportsExportCsv": {
+    "description": "Reports export menu item: export the filtered transactions as CSV"
+  },
+  "@reportsExporting": {
+    "description": "Progress dialog text while a report export is being generated"
+  },
+  "@reportsExportFailed": {
+    "description": "Error message when a report export fails"
+  },
+  "@reportsExportPdfTitle": {
+    "description": "Title of the exported report PDF"
+  },
+  "@reportsExportSummary": {
+    "description": "Header of the income/expense/net summary section in the exported PDF"
+  },
+  "@reportsExportNet": {
+    "description": "Label of the net (income minus expenses) row in the exported PDF summary"
+  },
+  "@reportsExportCategory": {
+    "description": "Column header for the category name in the exported PDF breakdown table"
+  },
+  "@reportsExportAmount": {
+    "description": "Column header for the amount in the exported PDF tables"
+  },
+  "@reportsExportShare": {
+    "description": "Column header for the percent share in the exported PDF category table"
+  },
+  "@reportsExportCharts": {
+    "description": "Header of the chart-images section in the exported PDF"
+  },
+  "@notifTitle": {
+    "description": "Title of the notification settings screen"
+  },
+  "@notifMaster": {
+    "description": "Master switch label enabling all notifications"
+  },
+  "@notifMasterSubtitle": {
+    "description": "Subtitle of the master notification switch"
+  },
+  "@notifTypesSection": {
+    "description": "Section header for the per-type notification toggles"
+  },
+  "@notifBillReminders": {
+    "description": "Label of the bill-reminder notification toggle"
+  },
+  "@notifBillRemindersSubtitle": {
+    "description": "Subtitle of the bill-reminder notification toggle"
+  },
+  "@notifBudgetAlerts": {
+    "description": "Label of the budget-alert notification toggle"
+  },
+  "@notifBudgetAlertsSubtitle": {
+    "description": "Subtitle of the budget-alert notification toggle"
+  },
+  "@notifDigest": {
+    "description": "Label of the spending-digest notification toggle"
+  },
+  "@notifDigestSubtitle": {
+    "description": "Subtitle of the spending-digest notification toggle"
+  },
+  "@notifRecurringPosted": {
+    "description": "Label of the recurring-posted notification toggle"
+  },
+  "@notifRecurringPostedSubtitle": {
+    "description": "Subtitle of the recurring-posted notification toggle"
+  },
+  "@notifQuietHoursSection": {
+    "description": "Section header for the quiet-hours settings"
+  },
+  "@notifQuietHours": {
+    "description": "Label of the quiet-hours switch"
+  },
+  "@notifQuietHoursSubtitle": {
+    "description": "Subtitle of the quiet-hours switch"
+  },
+  "@notifQuietHoursStart": {
+    "description": "Label of the quiet-hours start time picker"
+  },
+  "@notifQuietHoursEnd": {
+    "description": "Label of the quiet-hours end time picker"
+  },
+  "@notifDigestSection": {
+    "description": "Section header for the digest settings"
+  },
+  "@notifDigestTime": {
+    "description": "Label of the digest time picker"
+  },
+  "@notifBillReminderSection": {
+    "description": "Section header for the bill-reminder settings"
+  },
+  "@notifBillReminderDaysTitle": {
+    "description": "Label of the bill-reminder lead-time dropdown"
+  },
+  "@notifBillReminderDays": {
+    "description": "Bill-reminder lead-time options; 0 means the reminder fires on the due date itself",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "@notifBillReminderTime": {
+    "description": "Label of the bill-reminder time-of-day picker"
+  },
+  "@notifDigestFrequency": {
+    "description": "Label of the digest cadence selector"
+  },
+  "@notifDigestDaily": {
+    "description": "Digest cadence option: every day"
+  },
+  "@notifDigestWeekly": {
+    "description": "Digest cadence option: once a week"
+  },
+  "@notifBillReminderDefaultTitle": {
+    "description": "Bill-reminder notification title when the rule has no name"
+  },
+  "@notifBillReminderBodyToday": {
+    "description": "Bill-reminder body when the bill is due today",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$25.00"
+      }
+    }
+  },
+  "@notifBillReminderBodyTomorrow": {
+    "description": "Bill-reminder body when the bill is due tomorrow",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$25.00"
+      }
+    }
+  },
+  "@notifBillReminderBodyDays": {
+    "description": "Bill-reminder body when the bill is due in two or more days",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$25.00"
+      },
+      "days": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "@notifBudgetAlertTitle": {
+    "description": "Title of a budget threshold-crossing notification"
+  },
+  "@notifBudgetAlertBody": {
+    "description": "Body of a budget threshold-crossing notification",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "percent": {
+        "type": "String",
+        "example": "80%"
+      }
+    }
+  },
+  "@notifUnnamedBudget": {
+    "description": "Display name for budgets without a name, in notification text"
+  },
+  "@notifDigestTitleDaily": {
+    "description": "Title of the daily spending digest notification"
+  },
+  "@notifDigestTitleWeekly": {
+    "description": "Title of the weekly spending digest notification"
+  },
+  "@notifDigestSpend": {
+    "description": "Digest body part reporting yesterday's expense spend",
+    "placeholders": {
+      "spend": {
+        "type": "String",
+        "example": "$12.34"
+      }
+    }
+  },
+  "@notifDigestNoSpend": {
+    "description": "Digest body part when nothing was spent yesterday"
+  },
+  "@notifDigestBudgetRemaining": {
+    "description": "Digest body clause naming the most at-risk budget and its remaining amount",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$40.00"
+      }
+    }
+  },
+  "@notifDigestBudgetOver": {
+    "description": "Digest body clause naming the most at-risk budget when it is over budget",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$5.00"
+      }
+    }
+  },
+  "@notifRecurringPostedTitle": {
+    "description": "Title of the grouped recurring-posted notification"
+  },
+  "@notifRecurringPostedBody": {
+    "description": "Body of the grouped recurring-posted notification",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "@notifAskFirstSummaryTitle": {
+    "description": "Title of the ask-first summary notification"
+  },
+  "@notifAskFirstSummaryBody": {
+    "description": "Body of the ask-first summary notification",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@notifPermissionDenied": {
+    "description": "SnackBar message when the OS notification permission is denied"
+  },
+  "@notifOpenSettings": {
+    "description": "Action opening the OS notification settings after a denied permission"
+  },
+  "@notifChannelBillReminders": {
+    "description": "Android notification channel name for bill reminders"
+  },
+  "@notifChannelBillRemindersDesc": {
+    "description": "Android notification channel description for bill reminders"
+  },
+  "@notifChannelBudgetAlerts": {
+    "description": "Android notification channel name for budget alerts"
+  },
+  "@notifChannelBudgetAlertsDesc": {
+    "description": "Android notification channel description for budget alerts"
+  },
+  "@notifChannelDigest": {
+    "description": "Android notification channel name for the digest"
+  },
+  "@notifChannelDigestDesc": {
+    "description": "Android notification channel description for the digest"
+  },
+  "@notifChannelRecurringPosted": {
+    "description": "Android notification channel name for recurring-posted notices"
+  },
+  "@notifChannelRecurringPostedDesc": {
+    "description": "Android notification channel description for recurring-posted notices"
+  },
+  "@notifChannelAutoBackup": {
+    "description": "Android notification channel name for automatic-backup reminders"
+  },
+  "@notifChannelAutoBackupDesc": {
+    "description": "Android notification channel description for automatic-backup reminders"
+  },
+  "@notifAutoBackup": {
+    "description": "Notification settings toggle title for automatic-backup reminders"
+  },
+  "@notifAutoBackupSubtitle": {
+    "description": "Notification settings toggle subtitle for automatic-backup reminders"
+  },
+  "@notifAutoBackupTitle": {
+    "description": "Title of the weekly automatic-backup reminder notification"
+  },
+  "@notifAutoBackupBody": {
+    "description": "Body of the weekly automatic-backup reminder notification"
+  },
+  "@settingsTitle": {
+    "description": "Title of the settings screen"
+  },
+  "@settingsNotificationsTitle": {
+    "description": "Settings row opening the notification settings"
+  },
+  "@settingsNotificationsSubtitle": {
+    "description": "Subtitle of the settings row opening the notification settings"
+  },
+  "@privacyToggleOn": {
+    "description": "Tooltip of the dashboard privacy-mode toggle when amounts are currently visible"
+  },
+  "@privacyToggleOff": {
+    "description": "Tooltip of the dashboard privacy-mode toggle when amounts are currently hidden"
+  },
+  "@privacyToggleDescription": {
+    "description": "Accessibility description of the dashboard privacy-mode toggle"
+  },
+  "@billsTitle": {
+    "description": "Title of the upcoming bills screen"
+  },
+  "@billsOverdue": {
+    "description": "Section header for past-due bill occurrences"
+  },
+  "@billsUpcoming": {
+    "description": "Section header for bill occurrences due in the next 30 days"
+  },
+  "@billsPaid": {
+    "description": "Section header for already-paid bill occurrences"
+  },
+  "@billsMarkPaid": {
+    "description": "Button that records a bill occurrence as paid"
+  },
+  "@billsMarkedPaid": {
+    "description": "Confirmation shown after a bill is marked paid"
+  },
+  "@billsDueToday": {
+    "description": "Due-date label for a bill due today"
+  },
+  "@billsDueTomorrow": {
+    "description": "Due-date label for a bill due tomorrow"
+  },
+  "@billsDueInDays": {
+    "description": "Due-date label for a bill due 2-7 days out",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "@billsOverdueByDays": {
+    "description": "Due-date label for a past-due bill",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@billsDueOn": {
+    "description": "Due-date label for a bill more than 7 days out",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Oct 15, 2026"
+      }
+    }
+  },
+  "@billsPaidOn": {
+    "description": "Label for a paid bill occurrence with its due date",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Oct 15, 2026"
+      }
+    }
+  },
+  "@billsUnnamedRule": {
+    "description": "Fallback name for a recurring rule without a name"
+  },
+  "@billsEmptyNoRulesTitle": {
+    "description": "Empty-state title when no recurring rules exist"
+  },
+  "@billsEmptyNoRulesBody": {
+    "description": "Empty-state body when no recurring rules exist"
+  },
+  "@billsEmptyCaughtUpTitle": {
+    "description": "Empty-state title when no bills are due"
+  },
+  "@billsEmptyCaughtUpBody": {
+    "description": "Empty-state body when no bills are due"
+  },
+  "@billsLoadError": {
+    "description": "Error shown when the bills list fails to load"
+  },
+  "@subTitle": {
+    "description": "Title of the subscriptions screen"
+  },
+  "@subMonthlyBurn": {
+    "description": "Label for the normalized combined monthly subscription burn"
+  },
+  "@subYearlyBurn": {
+    "description": "Label for the normalized combined yearly subscription burn"
+  },
+  "@subMonthlyGroup": {
+    "description": "Section header for monthly subscriptions"
+  },
+  "@subYearlyGroup": {
+    "description": "Section header for yearly subscriptions"
+  },
+  "@subOtherGroup": {
+    "description": "Section header for subscriptions with a daily or weekly cadence"
+  },
+  "@subOtherRules": {
+    "description": "Section header for active recurring rules not flagged as subscriptions"
+  },
+  "@subSubscriptionSwitch": {
+    "description": "Accessibility label of the switch that flags a recurring rule as a subscription"
+  },
+  "@subUnnamedRule": {
+    "description": "Fallback name for a subscription rule without a name"
+  },
+  "@subDaily": {
+    "description": "Cadence label for a daily subscription"
+  },
+  "@subWeekly": {
+    "description": "Cadence label for a weekly subscription"
+  },
+  "@subMonthly": {
+    "description": "Cadence label for a monthly subscription"
+  },
+  "@subYearly": {
+    "description": "Cadence label for a yearly subscription"
+  },
+  "@subEveryNDays": {
+    "description": "Cadence label for a subscription every N days",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "@subEveryNWeeks": {
+    "description": "Cadence label for a subscription every N weeks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@subEveryNMonths": {
+    "description": "Cadence label for a subscription every N months",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@subEveryNYears": {
+    "description": "Cadence label for a subscription every N years",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "@subEmptyNoRulesTitle": {
+    "description": "Empty-state title when no recurring rules exist at all"
+  },
+  "@subEmptyNoRulesBody": {
+    "description": "Empty-state body when no recurring rules exist at all"
+  },
+  "@subEmptyNoSubscriptionsTitle": {
+    "description": "Title shown when recurring rules exist but none are flagged as subscriptions"
+  },
+  "@subEmptyNoSubscriptionsBody": {
+    "description": "Body shown when recurring rules exist but none are flagged as subscriptions"
+  },
+  "@subLoadError": {
+    "description": "Error shown when the subscriptions view fails to load"
+  },
+  "@goalTitle": {
+    "description": "Goals screen title"
+  },
+  "@goalAdd": {
+    "description": "FAB tooltip for adding a goal"
+  },
+  "@goalArchived": {
+    "description": "Title of the archived goals screen"
+  },
+  "@goalEmptyTitle": {
+    "description": "Empty-state title on the goals screen"
+  },
+  "@goalEmptyBody": {
+    "description": "Empty-state body on the goals screen"
+  },
+  "@goalLoadFailed": {
+    "description": "Error shown when goals fail to load"
+  },
+  "@goalOf": {
+    "description": "Saved vs target summary with preformatted amounts",
+    "placeholders": {
+      "saved": {
+        "type": "String",
+        "example": "$25.00"
+      },
+      "target": {
+        "type": "String",
+        "example": "$100.00"
+      }
+    }
+  },
+  "@goalTargetDateLabel": {
+    "description": "Target date label with preformatted date",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Sep 1, 2027"
+      }
+    }
+  },
+  "@goalComplete": {
+    "description": "Label when a goal is fully funded"
+  },
+  "@goalRemainingToGo": {
+    "description": "Remaining amount with preformatted amount",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$75.00"
+      }
+    }
+  },
+  "@goalOverTarget": {
+    "description": "Overfunded amount with preformatted amount",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$10.00"
+      }
+    }
+  },
+  "@goalName": {
+    "description": "Label for the goal name field"
+  },
+  "@goalNameRequired": {
+    "description": "Validation error for a blank goal name"
+  },
+  "@goalTargetAmount": {
+    "description": "Label for the goal target amount field"
+  },
+  "@goalAmountInvalid": {
+    "description": "Validation error for the target amount"
+  },
+  "@goalCurrency": {
+    "description": "Label for the currency picker"
+  },
+  "@goalTargetDate": {
+    "description": "Label for the target date row"
+  },
+  "@goalNoTargetDate": {
+    "description": "Label when a goal has no target date"
+  },
+  "@goalClearDate": {
+    "description": "Button to clear the target date"
+  },
+  "@goalLinkedAccount": {
+    "description": "Label for the linked account row"
+  },
+  "@goalNoLinkedAccount": {
+    "description": "Label when no account is linked"
+  },
+  "@goalIcon": {
+    "description": "Label for the icon picker"
+  },
+  "@goalColor": {
+    "description": "Label for the color picker"
+  },
+  "@goalSave": {
+    "description": "Save button in the goal editor"
+  },
+  "@goalSaveFailed": {
+    "description": "Error when saving a goal fails"
+  },
+  "@goalEdit": {
+    "description": "Menu item to edit a goal"
+  },
+  "@goalNew": {
+    "description": "Title of the goal editor in add mode"
+  },
+  "@goalHistory": {
+    "description": "Contribution history section title"
+  },
+  "@goalHistoryEmpty": {
+    "description": "Empty contribution history"
+  },
+  "@goalContribute": {
+    "description": "Contribute button"
+  },
+  "@goalWithdraw": {
+    "description": "Withdraw button"
+  },
+  "@goalArchive": {
+    "description": "Menu item to archive a goal"
+  },
+  "@goalUnarchive": {
+    "description": "Menu item to unarchive a goal"
+  },
+  "@goalDelete": {
+    "description": "Menu item to delete a goal"
+  },
+  "@goalDeleteTitle": {
+    "description": "Delete confirmation title"
+  },
+  "@goalDeleteBody": {
+    "description": "Delete confirmation body"
+  },
+  "@goalDeleteContributionTitle": {
+    "description": "Delete confirmation title for a contribution"
+  },
+  "@goalDeleteContributionBody": {
+    "description": "Delete confirmation body for a contribution"
+  },
+  "@goalLinked": {
+    "description": "Badge shown on contributions linked to a transaction"
+  },
+  "@goalContributeTitle": {
+    "description": "Title of the contribution sheet"
+  },
+  "@goalWithdrawTitle": {
+    "description": "Title of the withdrawal sheet"
+  },
+  "@goalEditContributionTitle": {
+    "description": "Title of the contribution sheet in edit mode"
+  },
+  "@goalAmount": {
+    "description": "Label for the amount field"
+  },
+  "@goalDate": {
+    "description": "Label for the date field"
+  },
+  "@goalNote": {
+    "description": "Label for the note field"
+  },
+  "@goalLinkTransaction": {
+    "description": "Button to link a transaction"
+  },
+  "@goalChangeTransaction": {
+    "description": "Button to change the linked transaction"
+  },
+  "@goalUnlinkTransaction": {
+    "description": "Button to remove the transaction link"
+  },
+  "@goalPickTransactionTitle": {
+    "description": "Title of the transaction picker dialog"
+  },
+  "@goalLinkCurrencyMismatch": {
+    "description": "Error when the linked transaction currency mismatches"
+  },
+  "@goalWithdrawTooMuch": {
+    "description": "Error when a withdrawal exceeds the saved total"
+  },
+  "@goalProjectionTitle": {
+    "description": "Projection card title"
+  },
+  "@goalRequiredMonthly": {
+    "description": "Required monthly saving label"
+  },
+  "@goalActualPace": {
+    "description": "Actual saving pace label"
+  },
+  "@goalProjectedCompletion": {
+    "description": "Projected completion date label"
+  },
+  "@goalOnTrack": {
+    "description": "Verdict when the pace meets the required saving"
+  },
+  "@goalOffTrack": {
+    "description": "Verdict when the pace is below the required saving"
+  },
+  "@goalNoPace": {
+    "description": "Shown when no day has elapsed to measure a pace"
+  },
+  "@goalNoTargetDateHint": {
+    "description": "Hint when the goal has no target date"
+  },
+  "@goalPastDue": {
+    "description": "Verdict when the target date passed unfunded"
+  },
+  "@goalFunded": {
+    "description": "Verdict when the goal is fully funded"
+  },
+  "@notifGoalMilestones": {
+    "description": "Per-type toggle title for goal milestone alerts"
+  },
+  "@notifGoalMilestonesSubtitle": {
+    "description": "Per-type toggle subtitle for goal milestone alerts"
+  },
+  "@notifChannelGoalMilestones": {
+    "description": "Android channel name for goal milestones"
+  },
+  "@notifChannelGoalMilestonesDesc": {
+    "description": "Android channel description for goal milestones"
+  },
+  "@notifGoalMilestoneTitle": {
+    "description": "Notification title for a goal milestone"
+  },
+  "@notifGoalMilestoneBody": {
+    "description": "Notification body for a goal milestone",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Emergency fund"
+      },
+      "percent": {
+        "type": "String",
+        "example": "50%"
+      }
+    }
+  },
+  "@dashGoalsTitle": {
+    "description": "Dashboard goals card title"
+  },
+  "@dashGoalsViewAll": {
+    "description": "Link to the goals screen"
+  },
+  "@dashGoalsEmpty": {
+    "description": "Dashboard goals card empty state"
+  },
+  "@dashGoalsCreate": {
+    "description": "Dashboard goals card CTA"
+  },
+  "@debtTitle": {
+    "description": "Debts screen title"
+  },
+  "@debtAdd": {
+    "description": "Add-debt FAB tooltip"
+  },
+  "@debtEmptyTitle": {
+    "description": "Empty-state title when there are no open debts"
+  },
+  "@debtEmptyBody": {
+    "description": "Empty-state body on the debts screen"
+  },
+  "@debtClosedEmptyTitle": {
+    "description": "Empty-state title when there are no closed debts"
+  },
+  "@debtClosedEmptyBody": {
+    "description": "Empty-state body for the closed filter"
+  },
+  "@debtLoadFailed": {
+    "description": "Error message when debts fail to load"
+  },
+  "@debtFilterOpen": {
+    "description": "Open-debts filter label"
+  },
+  "@debtFilterClosed": {
+    "description": "Closed-debts filter label"
+  },
+  "@debtFilterAll": {
+    "description": "All-directions filter chip"
+  },
+  "@debtFilterLent": {
+    "description": "Lent-direction filter chip"
+  },
+  "@debtFilterBorrowed": {
+    "description": "Borrowed-direction filter chip"
+  },
+  "@debtLent": {
+    "description": "Direction label: the user lent money"
+  },
+  "@debtBorrowed": {
+    "description": "Direction label: the user borrowed money"
+  },
+  "@debtStatusOpen": {
+    "description": "Debt status label: open"
+  },
+  "@debtStatusClosed": {
+    "description": "Debt status label: closed"
+  },
+  "@debtOverdue": {
+    "description": "Overdue section header on the debts screen"
+  },
+  "@debtNew": {
+    "description": "Debt editor title in add mode"
+  },
+  "@debtEdit": {
+    "description": "Debt editor title in edit mode"
+  },
+  "@debtSave": {
+    "description": "Debt editor save button"
+  },
+  "@debtSaveFailed": {
+    "description": "Error when the debt fails validation or save"
+  },
+  "@debtCounterparty": {
+    "description": "Counterparty field label"
+  },
+  "@debtCounterpartyRequired": {
+    "description": "Validation error for a blank counterparty"
+  },
+  "@debtAmount": {
+    "description": "Amount field label"
+  },
+  "@debtAmountInvalid": {
+    "description": "Validation error for an invalid amount"
+  },
+  "@debtCurrency": {
+    "description": "Currency row label"
+  },
+  "@debtDate": {
+    "description": "Debt date row label"
+  },
+  "@debtDueDate": {
+    "description": "Due-date row label"
+  },
+  "@debtNoDueDate": {
+    "description": "Due-date placeholder when none is set"
+  },
+  "@debtNoDueDateLabel": {
+    "description": "Due-date label shown when none is set"
+  },
+  "@debtClearDueDate": {
+    "description": "Button clearing the due date"
+  },
+  "@debtNote": {
+    "description": "Note field label"
+  },
+  "@debtRemaining": {
+    "description": "Remaining-balance label"
+  },
+  "@debtOriginal": {
+    "description": "Original principal label"
+  },
+  "@debtPaid": {
+    "description": "Paid-total label"
+  },
+  "@debtDueOn": {
+    "description": "Due-date label for a future due date",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Oct 5, 2026"
+      }
+    }
+  },
+  "@debtDueToday": {
+    "description": "Due-date label when the due date is today"
+  },
+  "@debtOverdueByDays": {
+    "description": "Overdue label with day count",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "@debtClose": {
+    "description": "Close-debt action label"
+  },
+  "@debtReopen": {
+    "description": "Reopen-debt action label"
+  },
+  "@debtCloseTitle": {
+    "description": "Close-debt confirm dialog title"
+  },
+  "@debtCloseBody": {
+    "description": "Close-debt confirm body when fully paid"
+  },
+  "@debtCloseBodyWithRemainder": {
+    "description": "Close-debt confirm body when a balance remains",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$25.00"
+      }
+    }
+  },
+  "@debtDelete": {
+    "description": "Delete-debt action label"
+  },
+  "@debtDeleteTitle": {
+    "description": "Delete-debt confirm dialog title"
+  },
+  "@debtDeleteBody": {
+    "description": "Delete-debt confirm dialog body"
+  },
+  "@debtRecordPayment": {
+    "description": "Record-payment button label"
+  },
+  "@debtPaymentTitle": {
+    "description": "Record-payment sheet title"
+  },
+  "@debtEditPaymentTitle": {
+    "description": "Edit-payment sheet title"
+  },
+  "@debtPaymentAmount": {
+    "description": "Payment amount field label"
+  },
+  "@debtPaymentDate": {
+    "description": "Payment date row label"
+  },
+  "@debtPaymentNote": {
+    "description": "Payment note field label"
+  },
+  "@debtLinkTransaction": {
+    "description": "Link-transaction button label"
+  },
+  "@debtPickTransactionTitle": {
+    "description": "Transaction picker title"
+  },
+  "@debtLinked": {
+    "description": "Linked-transaction badge"
+  },
+  "@debtUnlinkTransaction": {
+    "description": "Unlink-transaction button"
+  },
+  "@debtLinkCurrencyMismatch": {
+    "description": "Error when the linked transaction currency differs"
+  },
+  "@debtDeletePaymentTitle": {
+    "description": "Delete-payment confirm dialog title"
+  },
+  "@debtDeletePaymentBody": {
+    "description": "Delete-payment confirm dialog body"
+  },
+  "@debtHistory": {
+    "description": "Payment history section title"
+  },
+  "@debtHistoryEmpty": {
+    "description": "Empty payment-history text"
+  },
+  "@dashDebtsTitle": {
+    "description": "Dashboard debts card title"
+  },
+  "@dashDebtsLent": {
+    "description": "Dashboard debts card lent-outstanding row"
+  },
+  "@dashDebtsBorrowed": {
+    "description": "Dashboard debts card borrowed-outstanding row"
+  },
+  "@dashDebtsViewAll": {
+    "description": "Link to the debts screen"
+  },
+  "@dashDebtsEmpty": {
+    "description": "Dashboard debts card empty state"
+  },
+  "@dashDebtsCreate": {
+    "description": "Dashboard debts card CTA"
+  },
+  "@settingsImportTitle": {
+    "description": "Settings row title for the CSV import"
+  },
+  "@settingsImportSubtitle": {
+    "description": "Settings row subtitle for the CSV import"
+  },
+  "@importTitle": {
+    "description": "Title of the CSV import wizard"
+  },
+  "@importStepFile": {
+    "description": "Import wizard step: pick the file"
+  },
+  "@importStepMapping": {
+    "description": "Import wizard step: map columns and formats"
+  },
+  "@importStepPreview": {
+    "description": "Import wizard step: row preview and errors"
+  },
+  "@importStepDuplicates": {
+    "description": "Import wizard step: review duplicates"
+  },
+  "@importStepReview": {
+    "description": "Import wizard step: review and import"
+  },
+  "@importPickFile": {
+    "description": "Button opening the file picker in the import wizard"
+  },
+  "@importNoFile": {
+    "description": "Import wizard file step empty state"
+  },
+  "@importFileRows": {
+    "description": "Number of data rows in the picked import file"
+  },
+  "@importFileColumns": {
+    "description": "Number of columns in the picked import file"
+  },
+  "@importDetectedDelimiter": {
+    "description": "Auto-detected CSV delimiter shown after picking a file"
+  },
+  "@importSuggestedMapping": {
+    "description": "Note shown after a file is picked"
+  },
+  "@importFileTooLarge": {
+    "description": "Error when the picked import file exceeds the size limit"
+  },
+  "@importFileUnreadable": {
+    "description": "Error when the picked file fails CSV parsing"
+  },
+  "@importDelimiter": {
+    "description": "Label for the CSV delimiter selector"
+  },
+  "@importDelimiterAuto": {
+    "description": "Delimiter option: detect from the file"
+  },
+  "@importDelimiterComma": {
+    "description": "Delimiter option"
+  },
+  "@importDelimiterSemicolon": {
+    "description": "Delimiter option"
+  },
+  "@importDelimiterTab": {
+    "description": "Delimiter option"
+  },
+  "@importHasHeader": {
+    "description": "Toggle for treating the first CSV row as a header"
+  },
+  "@importTargetAccount": {
+    "description": "Label for the import target account picker"
+  },
+  "@importTargetAccountHint": {
+    "description": "Hint for the import target account picker"
+  },
+  "@importSelectAccount": {
+    "description": "Placeholder of the import target account picker"
+  },
+  "@importDateFormat": {
+    "description": "Label for the date format preset selector"
+  },
+  "@importDateFormatCustom": {
+    "description": "Date format option opening the custom pattern field"
+  },
+  "@importCustomPattern": {
+    "description": "Label for the custom date pattern field"
+  },
+  "@importCustomPatternHint": {
+    "description": "Hint for the custom date pattern field"
+  },
+  "@importAmountMode": {
+    "description": "Label for the amount column mode selector"
+  },
+  "@importAmountModeDecimal": {
+    "description": "Amount mode option: human-formatted decimals"
+  },
+  "@importAmountModeMinor": {
+    "description": "Amount mode option: integer minor units"
+  },
+  "@importDecimalSeparator": {
+    "description": "Label for the decimal separator selector"
+  },
+  "@importThousandsSeparator": {
+    "description": "Label for the thousands separator selector"
+  },
+  "@importThousandsNone": {
+    "description": "Thousands separator option"
+  },
+  "@importThousandsSpace": {
+    "description": "Thousands separator option"
+  },
+  "@importThousandsApostrophe": {
+    "description": "Thousands separator option"
+  },
+  "@importSignConvention": {
+    "description": "Label for the sign convention selector"
+  },
+  "@importSignSigned": {
+    "description": "Sign convention option"
+  },
+  "@importSignDebitCredit": {
+    "description": "Sign convention option"
+  },
+  "@importSignPositive": {
+    "description": "Sign convention option"
+  },
+  "@importTypeSource": {
+    "description": "Label for the transaction type source selector"
+  },
+  "@importTypeFixed": {
+    "description": "Type source option"
+  },
+  "@importTypeColumn": {
+    "description": "Type source option"
+  },
+  "@importTypeExpense": {
+    "description": "Transaction type option in the import wizard"
+  },
+  "@importTypeIncome": {
+    "description": "Transaction type option in the import wizard"
+  },
+  "@importTypeValueUnmapped": {
+    "description": "Type column value with no expense/income mapping yet"
+  },
+  "@importColumnDate": {
+    "description": "Label for the date column picker"
+  },
+  "@importColumnAmount": {
+    "description": "Label for the amount column picker"
+  },
+  "@importColumnDebit": {
+    "description": "Label for the debit column picker"
+  },
+  "@importColumnCredit": {
+    "description": "Label for the credit column picker"
+  },
+  "@importColumnType": {
+    "description": "Label for the type column picker"
+  },
+  "@importColumnPayee": {
+    "description": "Label for the payee column picker"
+  },
+  "@importColumnNote": {
+    "description": "Label for the note column picker"
+  },
+  "@importColumnCategory": {
+    "description": "Label for the category column picker"
+  },
+  "@importColumnAccount": {
+    "description": "Label for the account column picker"
+  },
+  "@importNoColumn": {
+    "description": "Column picker option: no column mapped"
+  },
+  "@importColumnNumbered": {
+    "description": "Column picker label when the file has no header row"
+  },
+  "@importSampleRows": {
+    "description": "Title of the live row preview on the mapping step"
+  },
+  "@importPreviewValid": {
+    "description": "Count of import rows that parsed cleanly"
+  },
+  "@importPreviewErrors": {
+    "description": "Count of import rows with errors"
+  },
+  "@importPreviewDuplicates": {
+    "description": "Count of duplicate import rows"
+  },
+  "@importPreviewHint": {
+    "description": "Hint on the import preview step"
+  },
+  "@importNoErrors": {
+    "description": "Preview step message when no row has errors"
+  },
+  "@importRowNumber": {
+    "description": "Label prefix for one import data row"
+  },
+  "@importRowErrorEmptyDate": {
+    "description": "Import row error"
+  },
+  "@importRowErrorInvalidDate": {
+    "description": "Import row error"
+  },
+  "@importRowErrorEmptyAmount": {
+    "description": "Import row error"
+  },
+  "@importRowErrorInvalidAmount": {
+    "description": "Import row error"
+  },
+  "@importRowErrorZeroAmount": {
+    "description": "Import row error"
+  },
+  "@importRowErrorNegativeAmount": {
+    "description": "Import row error"
+  },
+  "@importRowErrorAmbiguousAmount": {
+    "description": "Import row error"
+  },
+  "@importRowErrorEmptyType": {
+    "description": "Import row error"
+  },
+  "@importRowErrorUnmappedType": {
+    "description": "Import row error"
+  },
+  "@importRowErrorTransferNotSupported": {
+    "description": "Import row error"
+  },
+  "@importRowErrorUnknownAccount": {
+    "description": "Import row error"
+  },
+  "@importRowWarningUnknownCategory": {
+    "description": "Import row warning"
+  },
+  "@importDuplicatesHint": {
+    "description": "Hint on the duplicates review step"
+  },
+  "@importDuplicatesEmpty": {
+    "description": "Duplicates step empty state"
+  },
+  "@importDuplicateExisting": {
+    "description": "Duplicate reason: matches an existing transaction"
+  },
+  "@importDuplicateWithinFile": {
+    "description": "Duplicate reason: matches another row in the file"
+  },
+  "@importIncludeDuplicate": {
+    "description": "Checkbox label for including a duplicate row"
+  },
+  "@importReviewSummary": {
+    "description": "Import review step summary"
+  },
+  "@importReviewSkipped": {
+    "description": "Import review step skipped-rows line"
+  },
+  "@importButton": {
+    "description": "Final import button"
+  },
+  "@importImporting": {
+    "description": "Progress label while the import writes"
+  },
+  "@importDone": {
+    "description": "Button closing the import wizard after success"
+  },
+  "@importStartOver": {
+    "description": "Button restarting the import wizard"
+  },
+  "@importResult": {
+    "description": "Import success message"
+  },
+  "@importResultSkipped": {
+    "description": "Import success message skipped part"
+  },
+  "@importFailed": {
+    "description": "Snackbar when the import write fails"
+  },
+  "@importContinue": {
+    "description": "Wizard continue button"
+  },
+  "@importBack": {
+    "description": "Wizard back button"
+  },
+  "@importConfigErrorDateColumnRequired": {
+    "description": "Import config error"
+  },
+  "@importConfigErrorAmountColumnRequired": {
+    "description": "Import config error"
+  },
+  "@importConfigErrorDebitCreditColumnsRequired": {
+    "description": "Import config error"
+  },
+  "@importConfigErrorTypeColumnRequired": {
+    "description": "Import config error"
+  },
+  "@importConfigErrorSeparatorConflict": {
+    "description": "Import config error"
+  },
+  "@importConfigErrorDateFormatRequired": {
+    "description": "Import config error"
+  },
+  "@importConfigErrorColumnOutOfRange": {
+    "description": "Import config error"
+  },
+  "@importConfigErrorTargetAccountRequired": {
+    "description": "Import config error"
+  },
+  "@importConfigErrorNoDataRows": {
+    "description": "Import config error"
+  },
+  "@importPreviewFailed": {
+    "description": "Error when the import preview fails for an unexpected reason"
+  },
+  "@importSectionFormat": {
+    "description": "Import mapping step section header"
+  },
+  "@importSectionColumns": {
+    "description": "Import mapping step section header"
+  },
+  "@importFileChosen": {
+    "description": "Picked import file name line"
+  },
+  "@importDuplicateSubtitle": {
+    "description": "Duplicate row subtitle: date, transaction type, duplicate reason separated by middots"
+  },
+  "@exportCsv": {
+    "description": "Tooltip of the export button on the transactions screen; also the share sheet subject"
+  },
+  "@exportStatement": {
+    "description": "Tooltip of the statement export button in the account editor"
+  },
+  "@exporting": {
+    "description": "Progress dialog message shown while an export generates"
+  },
+  "@exportFailed": {
+    "description": "SnackBar message when an export fails"
+  },
+  "@stmtTitle": {
+    "description": "Title of the account statement PDF"
+  },
+  "@stmtAccount": {
+    "description": "Account label in the statement PDF header"
+  },
+  "@stmtCurrency": {
+    "description": "Currency label in the statement PDF header"
+  },
+  "@stmtDate": {
+    "description": "Date column header in the statement PDF table"
+  },
+  "@stmtDescription": {
+    "description": "Description column header in the statement PDF table"
+  },
+  "@stmtType": {
+    "description": "Type column header in the statement PDF table"
+  },
+  "@stmtAmount": {
+    "description": "Amount column header in the statement PDF table"
+  },
+  "@stmtBalance": {
+    "description": "Running-balance column header in the statement PDF table"
+  },
+  "@stmtOpeningBalance": {
+    "description": "Opening balance row label in the statement PDF"
+  },
+  "@stmtClosingBalance": {
+    "description": "Closing balance row label in the statement PDF"
+  },
+  "@stmtNoTransactions": {
+    "description": "Message in the statement PDF when the period has no transactions"
+  },
+  "@settingsBackupTitle": {
+    "description": "Settings row title for backup and restore"
+  },
+  "@settingsBackupSubtitle": {
+    "description": "Settings row subtitle for backup and restore"
+  },
+  "@backupTitle": {
+    "description": "Title of the backup screen"
+  },
+  "@backupNow": {
+    "description": "Button starting a manual backup"
+  },
+  "@backupNowSubtitle": {
+    "description": "Subtitle for the manual backup row"
+  },
+  "@backupEncrypt": {
+    "description": "Toggle label for backup encryption"
+  },
+  "@backupEncryptSubtitle": {
+    "description": "Subtitle for the backup encryption toggle"
+  },
+  "@backupPassword": {
+    "description": "Backup password field label"
+  },
+  "@backupPasswordConfirm": {
+    "description": "Backup password confirmation field label"
+  },
+  "@backupPasswordsMismatch": {
+    "description": "Error when the two backup passwords differ"
+  },
+  "@backupPasswordRequired": {
+    "description": "Error when encryption is on but no password was entered"
+  },
+  "@backupSave": {
+    "description": "Button saving the backup via the system save dialog"
+  },
+  "@backupShare": {
+    "description": "Button sharing the backup via the share sheet"
+  },
+  "@backupSaved": {
+    "description": "Confirmation that the backup was saved"
+  },
+  "@backupShared": {
+    "description": "Confirmation that the backup was shared"
+  },
+  "@backupFailedDetail": {
+    "description": "Error message when backup creation fails, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "@backupCancel": {
+    "description": "Cancel button in backup dialogs"
+  },
+  "@restoreSectionTitle": {
+    "description": "Section header for the restore row"
+  },
+  "@restoreSubtitle": {
+    "description": "Subtitle for the restore row"
+  },
+  "@restorePick": {
+    "description": "Button opening the backup file picker"
+  },
+  "@restorePasswordTitle": {
+    "description": "Title of the encrypted-backup password prompt"
+  },
+  "@restorePasswordSubtitle": {
+    "description": "Subtitle of the encrypted-backup password prompt"
+  },
+  "@restoreUnlock": {
+    "description": "Button confirming the backup password"
+  },
+  "@restoreConfirmTitle": {
+    "description": "Title of the restore confirmation dialog"
+  },
+  "@restoreConfirmCreated": {
+    "description": "Backup creation date line in the restore confirmation",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Oct 2, 2026"
+      }
+    }
+  },
+  "@restoreConfirmSchema": {
+    "description": "Backup schema version line in the restore confirmation",
+    "placeholders": {
+      "version": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "@restoreConfirmEncrypted": {
+    "description": "Line in the restore confirmation for encrypted backups"
+  },
+  "@restoreConfirmUnencrypted": {
+    "description": "Line in the restore confirmation for unencrypted backups"
+  },
+  "@restoreSafetyNote": {
+    "description": "Warning in the restore confirmation dialog"
+  },
+  "@restoreConfirm": {
+    "description": "Confirm button starting the restore"
+  },
+  "@restoreSuccess": {
+    "description": "Confirmation that the restore finished"
+  },
+  "@restoreFailedDetail": {
+    "description": "Error message when restore fails, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "@backupErrorNotABackup": {
+    "description": "Error when the picked file is not a backup"
+  },
+  "@backupErrorNeedsPassword": {
+    "description": "Error when an encrypted backup is opened without a password"
+  },
+  "@backupErrorWrongPasswordOrCorrupt": {
+    "description": "Error when backup decryption fails"
+  },
+  "@backupErrorCorrupt": {
+    "description": "Error when the backup archive is corrupt"
+  },
+  "@backupErrorNewerSchema": {
+    "description": "Error when the backup schema is newer than the app"
+  },
+  "@backupErrorIo": {
+    "description": "Error when a filesystem operation fails during backup or restore"
+  },
+  "@backupAutoTitle": {
+    "description": "Settings row title for automatic backups"
+  },
+  "@backupAutoSubtitle": {
+    "description": "Settings row subtitle for automatic backups"
+  },
+  "@autoBackupStateOn": {
+    "description": "Automatic-backup settings row state when enabled"
+  },
+  "@autoBackupStateOff": {
+    "description": "Automatic-backup settings row state when disabled"
+  },
+  "@autoBackupEnabled": {
+    "description": "Toggle title enabling automatic backups"
+  },
+  "@autoBackupEnabledSubtitle": {
+    "description": "Subtitle of the automatic-backup toggle"
+  },
+  "@autoBackupUnencryptedNote": {
+    "description": "Note that automatic backups are not encrypted"
+  },
+  "@autoBackupDay": {
+    "description": "Label of the automatic-backup weekday picker"
+  },
+  "@autoBackupTime": {
+    "description": "Label of the automatic-backup time picker"
+  },
+  "@autoBackupFolder": {
+    "description": "Label of the automatic-backup folder row"
+  },
+  "@autoBackupFolderDefault": {
+    "description": "Shown when no custom backup folder is chosen"
+  },
+  "@autoBackupFolderChange": {
+    "description": "Button opening the backup folder picker"
+  },
+  "@autoBackupPickFolder": {
+    "description": "Title of the backup folder picker dialog"
+  },
+  "@autoBackupKeepCount": {
+    "description": "Label of the keep-last-N stepper"
+  },
+  "@autoBackupKeepCountHint": {
+    "description": "Hint under the keep-last-N stepper"
+  },
+  "@autoBackupLastBackup": {
+    "description": "Label of the last automatic-backup run row"
+  },
+  "@autoBackupNextBackup": {
+    "description": "Label of the next automatic-backup run row"
+  },
+  "@autoBackupNever": {
+    "description": "Shown when no automatic backup has run yet"
+  },
+  "@autoBackupRunNow": {
+    "description": "Button running an automatic backup immediately"
+  },
+  "@autoBackupRunning": {
+    "description": "Progress label while an automatic backup runs"
+  },
+  "@autoBackupDone": {
+    "description": "Confirmation that the automatic backup was saved"
+  },
+  "@autoBackupFailedDetail": {
+    "description": "Error when an automatic backup fails, with the reason"
+  },
+  "@autoBackupErrorFolderUnwritable": {
+    "description": "Explanation shown when the backup folder is not writable"
+  },
+  "@autoBackupReminderNeedsNotifications": {
+    "description": "Hint shown when auto-backup is on but notifications are off"
+  },
+  "@backupWorking": {
+    "description": "Progress label while a backup or restore runs"
+  },
+  "@lockSubtitle": {
+    "description": "Subtitle on the lock screen under the title"
+  },
+  "@lockWrongPin": {
+    "description": "Error shown on the lock screen after a wrong PIN"
+  },
+  "@lockForgotPin": {
+    "description": "Button opening the forgot-PIN wipe flow"
+  },
+  "@lockUseBiometrics": {
+    "description": "Button triggering a biometric unlock on the lock screen"
+  },
+  "@lockBiometricReason": {
+    "description": "Reason shown in the OS biometric dialog"
+  },
+  "@lockPinDotsLabel": {
+    "description": "Accessibility label for the PIN entry dots"
+  },
+  "@lockSetPinTitle": {
+    "description": "Title of the PIN setup sheet"
+  },
+  "@lockSetPinSubtitle": {
+    "description": "Subtitle of the PIN setup sheet"
+  },
+  "@lockConfirmPinTitle": {
+    "description": "Title of the PIN confirmation step"
+  },
+  "@lockConfirmPinSubtitle": {
+    "description": "Subtitle of the PIN confirmation step"
+  },
+  "@lockPinsMismatch": {
+    "description": "Error when the PIN confirmation does not match"
+  },
+  "@lockVerifyPinTitle": {
+    "description": "Title of the PIN verification sheet"
+  },
+  "@lockVerifyPinSubtitle": {
+    "description": "Subtitle of the PIN verification sheet"
+  },
+  "@lockChangePin": {
+    "description": "Row opening the change-PIN flow"
+  },
+  "@lockForgotTitle": {
+    "description": "Title of the first forgot-PIN confirmation dialog"
+  },
+  "@lockForgotBody1": {
+    "description": "Body of the first forgot-PIN confirmation dialog"
+  },
+  "@lockForgotContinue": {
+    "description": "Destructive button continuing to the second wipe confirmation"
+  },
+  "@lockForgotTitle2": {
+    "description": "Title of the second (final) forgot-PIN confirmation dialog"
+  },
+  "@lockForgotBody2": {
+    "description": "Body of the second forgot-PIN confirmation dialog"
+  },
+  "@lockForgotConfirm": {
+    "description": "Final confirmation button triggering the data wipe"
+  },
+  "@lockWiping": {
+    "description": "Progress label while the forgot-PIN wipe runs"
+  },
+  "@settingsSecurityTitle": {
+    "description": "Title of the security settings screen"
+  },
+  "@settingsSecuritySubtitle": {
+    "description": "Subtitle of the security settings row"
+  },
+  "@securityLockEnabled": {
+    "description": "Label of the master app-lock switch"
+  },
+  "@securityLockEnabledSubtitle": {
+    "description": "Subtitle of the master app-lock switch"
+  },
+  "@securityAutoLock": {
+    "description": "Section label for the auto-lock delay options"
+  },
+  "@securityAutoLockImmediate": {
+    "description": "Auto-lock option: lock as soon as the app is backgrounded"
+  },
+  "@securityAutoLockMinutes": {
+    "description": "Auto-lock delay option in minutes"
+  },
+  "@securityBiometrics": {
+    "description": "Label of the biometric-unlock switch"
+  },
+  "@securityBiometricsSubtitle": {
+    "description": "Subtitle of the biometric-unlock switch"
+  },
+  "@securityBiometricsUnavailable": {
+    "description": "Shown when the device has no enrolled biometrics"
+  },
+  "@securityChangePin": {
+    "description": "Row opening the change-PIN flow"
+  },
+  "@securityForgotPin": {
+    "description": "Danger row opening the forgot-PIN wipe flow"
+  },
+  "@securityForgotPinSubtitle": {
+    "description": "Subtitle of the forgot-PIN row"
+  },
+  "@notifLockedTitle": {
+    "description": "Generic notification title used when the app lock is enabled"
+  },
+  "@notifLockedBody": {
+    "description": "Generic notification body used when the app lock is enabled"
+  },
+  "@securityDatabaseEncryption": {
+    "description": "Title of the SQLCipher at-rest encryption toggle in security settings"
+  },
+  "@securityDatabaseEncryptionOn": {
+    "description": "Subtitle of the encryption toggle when encryption is enabled"
+  },
+  "@securityDatabaseEncryptionOff": {
+    "description": "Subtitle of the encryption toggle when encryption is disabled"
+  },
+  "@securityEncryptConfirmTitle": {
+    "description": "Title of the confirmation dialog when enabling database encryption"
+  },
+  "@securityEncryptConfirmBody": {
+    "description": "Body of the confirmation dialog when enabling database encryption"
+  },
+  "@securityEncryptConfirmButton": {
+    "description": "Confirm button of the enable-encryption dialog"
+  },
+  "@securityDecryptConfirmTitle": {
+    "description": "Title of the confirmation dialog when disabling database encryption"
+  },
+  "@securityDecryptConfirmBody": {
+    "description": "Body of the confirmation dialog when disabling database encryption"
+  },
+  "@securityDecryptConfirmButton": {
+    "description": "Confirm button of the disable-encryption dialog"
+  },
+  "@securityEncryptionWorking": {
+    "description": "Progress message shown while the database is being encrypted or decrypted"
+  },
+  "@securityEncryptionEnabled": {
+    "description": "Success message after the database was encrypted"
+  },
+  "@securityEncryptionDisabled": {
+    "description": "Success message after database encryption was removed"
+  },
+  "@securityEncryptionFailed": {
+    "description": "Error message when the encryption toggle migration fails",
+    "placeholders": {
+      "reason": {
+        "type": "String",
+        "example": "Database export failed"
+      }
+    }
+  },
+  "@settingsGeneralSection": {
+    "description": "Section header for the general settings rows"
+  },
+  "@settingsAppearanceSection": {
+    "description": "Section header for the appearance settings row"
+  },
+  "@settingsDataSection": {
+    "description": "Section header for the data management settings rows"
+  },
+  "@settingsAboutSection": {
+    "description": "Section header for the about settings row"
+  },
+  "@settingsDangerSection": {
+    "description": "Section header for the destructive settings rows"
+  },
+  "@settingsPrivacySecuritySection": {
+    "description": "Section header for the privacy and security settings rows"
+  },
+  "@settingsProfileNameTitle": {
+    "description": "Settings row title for the profile name"
+  },
+  "@settingsProfileNameNotSet": {
+    "description": "Subtitle of the profile name row when no name is set"
+  },
+  "@settingsProfileNameDialogTitle": {
+    "description": "Title of the profile name edit dialog"
+  },
+  "@settingsProfileNameFieldLabel": {
+    "description": "Label of the profile name text field"
+  },
+  "@settingsLanguageTitle": {
+    "description": "Settings row title for the app language"
+  },
+  "@settingsLanguageDialogTitle": {
+    "description": "Title of the language picker dialog"
+  },
+  "@settingsLanguageSystem": {
+    "description": "Language option that follows the device language"
+  },
+  "@settingsLocaleNameEn": {
+    "description": "Display name of the English locale"
+  },
+  "@settingsNumberFormatTitle": {
+    "description": "Settings row title for the number format"
+  },
+  "@settingsNumberFormatDialogTitle": {
+    "description": "Title of the number format picker dialog"
+  },
+  "@settingsNumberFormatFollow": {
+    "description": "Number format option that follows the app language"
+  },
+  "@settingsNumberFormatUs": {
+    "description": "Example of the US/UK number style"
+  },
+  "@settingsNumberFormatEuropean": {
+    "description": "Example of the continental-European number style"
+  },
+  "@settingsNumberFormatSpace": {
+    "description": "Example of the space-grouped number style"
+  },
+  "@settingsMonthStartDayTitle": {
+    "description": "Settings row title for the month start day"
+  },
+  "@settingsMonthStartDayDialogTitle": {
+    "description": "Title of the month start day picker dialog"
+  },
+  "@settingsMonthStartDayValue": {
+    "description": "Month start day summary, e.g. Day 15",
+    "placeholders": {
+      "day": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "@settingsDefaultCurrencyTitle": {
+    "description": "Settings row title for the default currency"
+  },
+  "@settingsDefaultCurrencyDialogTitle": {
+    "description": "Title of the default currency picker dialog"
+  },
+  "@settingsDefaultCurrencySearch": {
+    "description": "Hint of the currency search field"
+  },
+  "@settingsDefaultCurrencyValue": {
+    "description": "Default currency row subtitle, e.g. USD — US Dollar",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "USD"
+      },
+      "name": {
+        "type": "String",
+        "example": "US Dollar"
+      }
+    }
+  },
+  "@settingsAppearanceTitle": {
+    "description": "Title of the appearance settings screen"
+  },
+  "@settingsThemeModeTitle": {
+    "description": "Title of the theme mode selector"
+  },
+  "@settingsThemeModeSystem": {
+    "description": "Theme mode following the system setting"
+  },
+  "@settingsThemeModeLight": {
+    "description": "Light theme mode option"
+  },
+  "@settingsThemeModeDark": {
+    "description": "Dark theme mode option"
+  },
+  "@settingsDynamicColorTitle": {
+    "description": "Title of the dynamic colors toggle"
+  },
+  "@settingsDynamicColorSubtitle": {
+    "description": "Subtitle of the dynamic colors toggle"
+  },
+  "@settingsSeedColorTitle": {
+    "description": "Title of the theme seed color picker"
+  },
+  "@settingsSeedColorSubtitle": {
+    "description": "Subtitle of the theme seed color picker"
+  },
+  "@settingsPrivacyModeTitle": {
+    "description": "Settings row title for privacy mode"
+  },
+  "@settingsPrivacyModeSubtitle": {
+    "description": "Subtitle of the privacy mode settings row"
+  },
+  "@settingsAboutTitle": {
+    "description": "Title of the about screen"
+  },
+  "@settingsAboutSubtitle": {
+    "description": "Subtitle of the settings row opening the about screen"
+  },
+  "@settingsAboutVersion": {
+    "description": "Row title showing the app version"
+  },
+  "@settingsAboutLicenses": {
+    "description": "Row title opening the licenses page"
+  },
+  "@settingsAboutPrivacyPolicy": {
+    "description": "Row title opening the privacy policy"
+  },
+  "@settingsPrivacyPolicyTitle": {
+    "description": "Title of the privacy policy screen"
+  },
+  "@settingsPrivacyPolicyP1": {
+    "description": "First paragraph of the in-app privacy policy"
+  },
+  "@settingsPrivacyPolicyP2": {
+    "description": "Second paragraph of the in-app privacy policy"
+  },
+  "@settingsPrivacyPolicyP3": {
+    "description": "Third paragraph of the in-app privacy policy"
+  },
+  "@settingsPrivacyPolicyP4": {
+    "description": "Fourth paragraph of the in-app privacy policy"
+  },
+  "@settingsEraseDataTitle": {
+    "description": "Title of the danger-zone erase row"
+  },
+  "@settingsEraseDataSubtitle": {
+    "description": "Subtitle of the danger-zone erase row"
+  },
+  "@settingsEraseDialogTitle": {
+    "description": "Title of the first erase confirmation dialog"
+  },
+  "@settingsEraseDialogBody": {
+    "description": "Body of the first erase confirmation dialog"
+  },
+  "@settingsEraseContinue": {
+    "description": "Button continuing to the second erase confirmation"
+  },
+  "@settingsEraseDialogTitle2": {
+    "description": "Title of the final erase confirmation dialog"
+  },
+  "@settingsEraseDialogBody2": {
+    "description": "Body of the final erase confirmation dialog"
+  },
+  "@settingsEraseConfirm": {
+    "description": "Final confirmation button triggering the data wipe"
+  },
+  "@settingsEraseWorking": {
+    "description": "Progress label while the erase-all wipe runs"
+  },
   "accountsAdd": "Add account",
   "accountsArchive": "Archive",
   "accountsArchived": "Archived",
@@ -446,33 +2867,8 @@
   "budgetDaysLeft": "{count, plural, =0{Ends today} =1{1 day left} other{{count} days left}}",
   "budgetSpentOf": "{spent} of {budget}",
   "budgetThresholdReached": "Budget '{name}' reached {percent}",
-  "@budgetThresholdReached": {
-    "description": "Banner text when a budget crosses an alert threshold",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Groceries"
-      },
-      "percent": {
-        "type": "String",
-        "example": "80%"
-      }
-    }
-  },
   "budgetThresholdMore": "{count, plural, =1{1 more alert} other{{count} more alerts}}",
-  "@budgetThresholdMore": {
-    "description": "Banner subline counting additional pending threshold alerts",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "2"
-      }
-    }
-  },
   "budgetThresholdDismiss": "Dismiss",
-  "@budgetThresholdDismiss": {
-    "description": "Accessibility label of the threshold banner's close button"
-  },
   "budgetPeriodRange": "{start} – {end}",
   "budgetName": "Name",
   "budgetNameHint": "e.g. Groceries",
@@ -537,698 +2933,164 @@
   "navTransactions": "Transactions",
   "placeholderComingSoon": "Coming in a later phase.",
   "reportsTitle": "Reports",
-  "@reportsTitle": {
-    "description": "Title of the reports tab app bar"
-  },
   "reportsDonutTitle": "Spending by category",
-  "@reportsDonutTitle": {
-    "description": "Title of the category donut chart card"
-  },
   "reportsIncomeExpenseTitle": "Income vs expenses",
-  "@reportsIncomeExpenseTitle": {
-    "description": "Title of the grouped income-vs-expense bar chart card"
-  },
   "reportsDailySpendTitle": "Daily spending",
-  "@reportsDailySpendTitle": {
-    "description": "Title of the daily spending line chart card"
-  },
   "reportsBudgetOverlayTitle": "Budget vs actual",
-  "@reportsBudgetOverlayTitle": {
-    "description": "Title of the cumulative-spend-vs-budget overlay card"
-  },
   "reportsNetWorthTitle": "Net worth",
-  "@reportsNetWorthTitle": {
-    "description": "Title of the net-worth trend line chart card"
-  },
   "reportsInsightsTitle": "Insights",
-  "@reportsInsightsTitle": {
-    "description": "Title of the reports insights strip card"
-  },
   "reportsInsightsAvgDaily": "Avg daily spend",
-  "@reportsInsightsAvgDaily": {
-    "description": "Insights tile label: average daily spend over the period"
-  },
   "reportsInsightsBiggestExpense": "Biggest expense",
-  "@reportsInsightsBiggestExpense": {
-    "description": "Insights tile label: the single largest expense in the period"
-  },
   "reportsInsightsTopCategory": "Top category",
-  "@reportsInsightsTopCategory": {
-    "description": "Insights tile label: the highest-spending category"
-  },
   "reportsInsightsBusiestDay": "Busiest day",
-  "@reportsInsightsBusiestDay": {
-    "description": "Insights tile label: the day with the highest spend"
-  },
   "reportsSavingsRateTitle": "Net savings rate",
-  "@reportsSavingsRateTitle": {
-    "description": "Title of the net-savings-rate card on the reports screen"
-  },
   "reportsSavingsRateOverall": "Overall",
-  "@reportsSavingsRateOverall": {
-    "description": "Label above the whole-period savings rate figure on the savings-rate card"
-  },
   "reportsEmpty": "No data for this period yet.",
-  "@reportsEmpty": {
-    "description": "Empty state when a chart has no data to draw"
-  },
   "reportsCalendarTitle": "Spending calendar",
   "reportsCalendarSubtitle": "Daily heatmap of your spending",
   "reportsLoadError": "Couldn't load the report.",
-  "@reportsLoadError": {
-    "description": "Error state when a chart fails to load"
-  },
   "reportsNoBudgets": "Create a budget to see spend against it.",
-  "@reportsNoBudgets": {
-    "description": "Empty state of the budget overlay when no budgets exist"
-  },
   "reportsSelectBudget": "Budget",
-  "@reportsSelectBudget": {
-    "description": "Label of the budget picker on the budget overlay card"
-  },
   "reportsUnnamedBudget": "Unnamed budget",
-  "@reportsUnnamedBudget": {
-    "description": "Picker label for a budget without a name"
-  },
   "reportsIncome": "Income",
-  "@reportsIncome": {
-    "description": "Legend label for the income series"
-  },
   "reportsExpense": "Expenses",
-  "@reportsExpense": {
-    "description": "Legend label for the expense series"
-  },
   "reportsSpent": "Spent",
-  "@reportsSpent": {
-    "description": "Legend label for cumulative spend on the budget overlay"
-  },
   "reportsBudget": "Budget",
-  "@reportsBudget": {
-    "description": "Legend label for the budget reference line"
-  },
   "reportsTotal": "Total",
-  "@reportsTotal": {
-    "description": "Legend label for a chart total"
-  },
   "reportsUncategorized": "Uncategorized",
-  "@reportsUncategorized": {
-    "description": "Legend label for spend without a category"
-  },
   "reportsNetWorthNow": "Current",
-  "@reportsNetWorthNow": {
-    "description": "Legend label for the current net-worth value"
-  },
   "reportsCurrency": "Currency",
-  "@reportsCurrency": {
-    "description": "Label of the currency selector above the charts"
-  },
   "reportsPeriodThisMonth": "This month",
-  "@reportsPeriodThisMonth": {
-    "description": "Period picker preset: the current month-start-day month"
-  },
   "reportsPeriodLastMonth": "Last month",
-  "@reportsPeriodLastMonth": {
-    "description": "Period picker preset: the previous month-start-day month"
-  },
   "reportsPeriodLast3Months": "Last 3 months",
-  "@reportsPeriodLast3Months": {
-    "description": "Period picker preset: the current plus two previous months"
-  },
   "reportsPeriodLast6Months": "Last 6 months",
-  "@reportsPeriodLast6Months": {
-    "description": "Period picker preset: the current plus five previous months"
-  },
   "reportsPeriodYearToDate": "Year to date",
-  "@reportsPeriodYearToDate": {
-    "description": "Period picker preset: January 1 through today"
-  },
   "reportsPeriodLastYear": "Last year",
-  "@reportsPeriodLastYear": {
-    "description": "Period picker preset: the previous calendar year"
-  },
   "reportsPeriodAllTime": "All time",
-  "@reportsPeriodAllTime": {
-    "description": "Period picker preset: no date restriction"
-  },
   "reportsPeriodCustom": "Custom",
-  "@reportsPeriodCustom": {
-    "description": "Period picker preset: an explicit start/end date range"
-  },
   "reportsPeriodStartValue": "Start: {date}",
-  "@reportsPeriodStartValue": {
-    "description": "Custom-range start date button with the chosen date",
-    "placeholders": {
-      "date": {
-        "type": "String",
-        "example": "Sep 5, 2026"
-      }
-    }
-  },
   "reportsPeriodEndValue": "End: {date}",
-  "@reportsPeriodEndValue": {
-    "description": "Custom-range end date button with the chosen date",
-    "placeholders": {
-      "date": {
-        "type": "String",
-        "example": "Sep 10, 2026"
-      }
-    }
-  },
   "reportsCompareTitle": "Period comparison",
-  "@reportsCompareTitle": {
-    "description": "Title of the period comparison card"
-  },
   "reportsCompareMoM": "MoM",
-  "@reportsCompareMoM": {
-    "description": "Comparison mode: month-over-month (vs the previous equal-length window)"
-  },
   "reportsCompareYoY": "YoY",
-  "@reportsCompareYoY": {
-    "description": "Comparison mode: year-over-year (vs the same window last year)"
-  },
   "reportsCompareMetric": "Metric",
-  "@reportsCompareMetric": {
-    "description": "Header of the metric column in the comparison table"
-  },
   "reportsCompareCurrent": "Current",
-  "@reportsCompareCurrent": {
-    "description": "Header of the current-period column in the comparison table"
-  },
   "reportsComparePrevious": "Previous",
-  "@reportsComparePrevious": {
-    "description": "Header of the comparison-window column in the comparison table"
-  },
   "reportsCompareChange": "Change",
-  "@reportsCompareChange": {
-    "description": "Header of the change column in the comparison table"
-  },
   "reportsCompareVsPeriod": "vs {period}",
-  "@reportsCompareVsPeriod": {
-    "description": "Subtitle of the comparison card naming the comparison window",
-    "placeholders": {
-      "period": {
-        "type": "String",
-        "example": "Aug 1 – Aug 31, 2026"
-      }
-    }
-  },
   "reportsCompareUndefined": "—",
-  "@reportsCompareUndefined": {
-    "description": "Placeholder when a percentage change cannot be computed (no previous-period value)"
-  },
   "screenLocked": "Locked",
   "dashRecentTitle": "Recent transactions",
-  "@dashRecentTitle": {
-    "description": "Dashboard section title for the latest transactions"
-  },
   "dashSeeAll": "See all",
-  "@dashSeeAll": {
-    "description": "Dashboard button opening the full transaction list"
-  },
   "dashNoAccountsTitle": "Add your first account",
-  "@dashNoAccountsTitle": {
-    "description": "Dashboard empty-state title when no accounts exist"
-  },
   "dashNoAccountsBody": "Add a cash, bank, or card account to start tracking your money.",
-  "@dashNoAccountsBody": {
-    "description": "Dashboard empty-state body when no accounts exist"
-  },
   "dashNoTransactionsTitle": "No transactions yet",
-  "@dashNoTransactionsTitle": {
-    "description": "Dashboard empty-state title when no transactions exist"
-  },
   "dashNoTransactionsBody": "Record your first expense or income to see it here.",
-  "@dashNoTransactionsBody": {
-    "description": "Dashboard empty-state body when no transactions exist"
-  },
   "dashLoadFailed": "Couldn't load the dashboard — please try again",
-  "@dashLoadFailed": {
-    "description": "Dashboard error message when data fails to load"
-  },
   "dashBudgetsTitle": "Budgets",
-  "@dashBudgetsTitle": {
-    "description": "Title of the dashboard card listing the riskiest budgets"
-  },
   "dashSafeToSpendTitle": "Safe to spend today",
-  "@dashSafeToSpendTitle": {
-    "description": "Label for the per-currency safe daily spend figure on the dashboard budget card"
-  },
   "dashRemaining": "Remaining",
-  "@dashRemaining": {
-    "description": "Label before the remaining budget amount on a dashboard budget row"
-  },
   "dashSeeAllBudgets": "See all budgets",
-  "@dashSeeAllBudgets": {
-    "description": "Link from the dashboard budget card to the full budgets screen"
-  },
   "dashNoBudgetsTitle": "No budgets yet",
-  "@dashNoBudgetsTitle": {
-    "description": "Title of the dashboard empty state when no budgets exist"
-  },
   "dashNoBudgetsBody": "Create a budget to track your spending against a plan.",
-  "@dashNoBudgetsBody": {
-    "description": "Body of the dashboard empty state when no budgets exist"
-  },
   "dashCreateBudget": "Create your first budget",
-  "@dashCreateBudget": {
-    "description": "CTA on the dashboard empty state opening the budget editor"
-  },
   "txQuickAdd": "Quick add",
-  "@txQuickAdd": {
-    "description": "Title of the quick-add bottom sheet"
-  },
   "txEditTransaction": "Edit transaction",
-  "@txEditTransaction": {
-    "description": "Title of the transaction editor sheet"
-  },
   "txDuplicateTransaction": "Duplicate transaction",
-  "@txDuplicateTransaction": {
-    "description": "Title of the duplicate-transaction sheet"
-  },
   "txTransactionDetails": "Transaction",
-  "@txTransactionDetails": {
-    "description": "Title of the transaction detail sheet"
-  },
   "txType": "Type",
-  "@txType": {
-    "description": "Label of the transaction type switcher"
-  },
   "txExpense": "Expense",
-  "@txExpense": {
-    "description": "Transaction type: expense"
-  },
   "txIncome": "Income",
-  "@txIncome": {
-    "description": "Transaction type: income"
-  },
   "txTransfer": "Transfer",
-  "@txTransfer": {
-    "description": "Transaction type: transfer"
-  },
   "txAmount": "Amount",
-  "@txAmount": {
-    "description": "Label above the amount keypad"
-  },
   "txAccount": "Account",
-  "@txAccount": {
-    "description": "Label of the account picker row"
-  },
   "txFromAccount": "From account",
-  "@txFromAccount": {
-    "description": "Label of the source account picker for transfers"
-  },
   "txToAccount": "To account",
-  "@txToAccount": {
-    "description": "Label of the destination account picker for transfers"
-  },
   "txSelectAccount": "Select account",
-  "@txSelectAccount": {
-    "description": "Title of the account picker dialog"
-  },
   "txNoAccounts": "No accounts yet",
-  "@txNoAccounts": {
-    "description": "Empty state of the account picker dialog"
-  },
   "txCreateAccountFirst": "Add an account before recording transactions.",
-  "@txCreateAccountFirst": {
-    "description": "Hint shown when there are no accounts to pick from"
-  },
   "txCategory": "Category",
-  "@txCategory": {
-    "description": "Label of the category picker row"
-  },
   "txSelectCategory": "Select category",
-  "@txSelectCategory": {
-    "description": "Title of the category picker dialog"
-  },
   "txNoCategory": "No category",
-  "@txNoCategory": {
-    "description": "Placeholder when no category is chosen"
-  },
   "txDate": "Date",
-  "@txDate": {
-    "description": "Label of the transaction date row"
-  },
   "txNote": "Note",
-  "@txNote": {
-    "description": "Label of the note field"
-  },
   "txNoteHint": "Add a note",
-  "@txNoteHint": {
-    "description": "Hint of the note field"
-  },
   "txPayee": "Payee",
-  "@txPayee": {
-    "description": "Label of the payee field"
-  },
   "txPayeeHint": "Who was it with?",
-  "@txPayeeHint": {
-    "description": "Hint of the payee field"
-  },
   "txSave": "Save",
-  "@txSave": {
-    "description": "Save button in the quick-add sheet"
-  },
   "txSaveFailed": "Couldn't save — please try again",
-  "@txSaveFailed": {
-    "description": "Generic error shown when saving a transaction fails unexpectedly"
-  },
   "txCancel": "Cancel",
-  "@txCancel": {
-    "description": "Cancel button in dialogs"
-  },
   "txClose": "Close",
-  "@txClose": {
-    "description": "Close button on sheets and dialogs"
-  },
   "txEdit": "Edit",
-  "@txEdit": {
-    "description": "Edit action on the transaction detail sheet"
-  },
   "txDelete": "Delete",
-  "@txDelete": {
-    "description": "Delete action on the transaction detail sheet"
-  },
   "txDuplicate": "Duplicate",
-  "@txDuplicate": {
-    "description": "Duplicate action on the transaction detail sheet"
-  },
   "txAmountRequired": "Enter an amount greater than zero",
-  "@txAmountRequired": {
-    "description": "Validation error for an empty or zero amount"
-  },
   "txAccountRequired": "Select an account",
-  "@txAccountRequired": {
-    "description": "Validation error when no account is chosen"
-  },
   "txCategoryRequired": "Select a category",
-  "@txCategoryRequired": {
-    "description": "Validation error when no category is chosen"
-  },
   "txToAccountRequired": "Select the destination account",
-  "@txToAccountRequired": {
-    "description": "Validation error when no transfer destination is chosen"
-  },
   "txSameAccount": "Pick a different destination account",
-  "@txSameAccount": {
-    "description": "Validation error when transfer source and destination match"
-  },
   "txExchangeRate": "Exchange rate",
-  "@txExchangeRate": {
-    "description": "Label for the exchange rate field on cross-currency transfers"
-  },
   "txExchangeRateHint": "1 {from} = ? {to}",
-  "@txExchangeRateHint": {
-    "description": "Shows the rate direction: one unit of the source currency equals the typed rate in the destination currency",
-    "placeholders": {
-      "from": {
-        "type": "String",
-        "example": "USD"
-      },
-      "to": {
-        "type": "String",
-        "example": "PHP"
-      }
-    }
-  },
   "txRateRequired": "Enter the exchange rate",
-  "@txRateRequired": {
-    "description": "Validation error when a cross-currency transfer has no rate"
-  },
   "txInvalidRate": "Enter a valid exchange rate",
-  "@txInvalidRate": {
-    "description": "Validation error when the exchange rate is not a positive decimal number"
-  },
   "txFee": "Fee",
-  "@txFee": {
-    "description": "Label for the transfer fee field"
-  },
   "txFeeHelper": "Charged in {currency}",
-  "@txFeeHelper": {
-    "description": "Helper text under the fee field naming the currency the fee is charged in",
-    "placeholders": {
-      "currency": {
-        "type": "String",
-        "example": "USD"
-      }
-    }
-  },
   "txInvalidFee": "Enter a valid fee amount",
-  "@txInvalidFee": {
-    "description": "Validation error when the transfer fee is not a valid amount"
-  },
   "txReceives": "Receives {amount}",
-  "@txReceives": {
-    "description": "Preview of the converted amount the destination account receives",
-    "placeholders": {
-      "amount": {
-        "type": "String",
-        "example": "₱5,850.00"
-      }
-    }
-  },
   "txDeleteTitle": "Delete transaction?",
-  "@txDeleteTitle": {
-    "description": "Title of the delete-transaction confirmation dialog"
-  },
   "txDeleteBody": "The transaction will be hidden but kept. You can undo this right away.",
-  "@txDeleteBody": {
-    "description": "Body of the delete-transaction confirmation dialog"
-  },
   "txDeleted": "Transaction deleted",
-  "@txDeleted": {
-    "description": "Snackbar message after deleting a transaction"
-  },
   "txUndo": "Undo",
-  "@txUndo": {
-    "description": "Undo action on the delete snackbar"
-  },
   "txMonthIncome": "Income",
-  "@txMonthIncome": {
-    "description": "Month header row label for total income"
-  },
   "txMonthExpenses": "Expenses",
-  "@txMonthExpenses": {
-    "description": "Month header row label for total expenses"
-  },
   "txMonthNet": "Net",
-  "@txMonthNet": {
-    "description": "Month header row label for net (income minus expenses)"
-  },
   "txToday": "Today",
-  "@txToday": {
-    "description": "Day group header label for the current day"
-  },
   "txYesterday": "Yesterday",
-  "@txYesterday": {
-    "description": "Day group header label for the previous day"
-  },
   "txLoadOlder": "Load older",
-  "@txLoadOlder": {
-    "description": "Button at the end of the transaction list to load the previous month"
-  },
   "txEmptyTitle": "No transactions yet",
-  "@txEmptyTitle": {
-    "description": "Empty state title on the transaction list"
-  },
   "txEmptyBody": "Your transactions will appear here. Record your first one to get started.",
-  "@txEmptyBody": {
-    "description": "Empty state body on the transaction list"
-  },
   "txAddTransaction": "Add transaction",
-  "@txAddTransaction": {
-    "description": "Button label opening the quick-add sheet"
-  },
   "txLoadFailed": "Couldn't load transactions",
-  "@txLoadFailed": {
-    "description": "Error message when the transaction list fails to load"
-  },
   "txPreviousMonth": "Previous month",
-  "@txPreviousMonth": {
-    "description": "Accessibility label for the previous-month chevron"
-  },
   "txNextMonth": "Next month",
-  "@txNextMonth": {
-    "description": "Accessibility label for the next-month chevron"
-  },
   "txTransferAccounts": "{from} → {to}",
-  "@txTransferAccounts": {
-    "description": "Transfer row title showing source and destination accounts",
-    "placeholders": {
-      "from": {
-        "type": "String",
-        "example": "Cash"
-      },
-      "to": {
-        "type": "String",
-        "example": "Savings"
-      }
-    }
-  },
   "setupTitle": "Set up BudgetWise",
-  "@setupTitle": {
-    "description": "Title of the first-launch setup wizard"
-  },
   "setupStepOf": "Step {current} of {total}",
-  "@setupStepOf": {
-    "description": "Wizard progress label",
-    "placeholders": {
-      "current": {
-        "type": "int",
-        "example": "2"
-      },
-      "total": {
-        "type": "int",
-        "example": "4"
-      }
-    }
-  },
   "setupBack": "Back",
-  "@setupBack": {
-    "description": "Button returning to the previous wizard step"
-  },
   "setupContinue": "Continue",
-  "@setupContinue": {
-    "description": "Button advancing to the next wizard step"
-  },
   "setupGetStarted": "Get started",
-  "@setupGetStarted": {
-    "description": "Button completing the setup wizard"
-  },
   "setupCurrencyTitle": "Choose your currency",
-  "@setupCurrencyTitle": {
-    "description": "First wizard step title"
-  },
   "setupCurrencyBody": "This becomes the default currency for new accounts.",
-  "@setupCurrencyBody": {
-    "description": "First wizard step explanation"
-  },
   "setupCurrencySearch": "Search currencies",
-  "@setupCurrencySearch": {
-    "description": "Hint text for the currency search field"
-  },
   "setupMonthDayTitle": "When does your month start?",
-  "@setupMonthDayTitle": {
-    "description": "Second wizard step title"
-  },
   "setupMonthDayBody": "Reports and the dashboard group your transactions by this month definition.",
-  "@setupMonthDayBody": {
-    "description": "Second wizard step explanation"
-  },
   "setupMonthDaySummary": "Months start on day {day}.",
-  "@setupMonthDaySummary": {
-    "description": "Summary of the chosen month-start day",
-    "placeholders": {
-      "day": {
-        "type": "int",
-        "example": "15"
-      }
-    }
-  },
   "setupAccountTitle": "Create your first account",
-  "@setupAccountTitle": {
-    "description": "Third wizard step title"
-  },
   "setupAccountBody": "You can add more accounts any time.",
-  "@setupAccountBody": {
-    "description": "Third wizard step explanation"
-  },
   "setupAccountCurrency": "Currency",
-  "@setupAccountCurrency": {
-    "description": "Label for the read-only account currency in the wizard"
-  },
   "setupPackTitle": "Choose your categories",
-  "@setupPackTitle": {
-    "description": "Fourth wizard step title"
-  },
   "setupPackBody": "Categories organize your transactions. Start with the standard set or a blank slate.",
-  "@setupPackBody": {
-    "description": "Fourth wizard step explanation"
-  },
   "setupPackStandard": "Standard pack",
-  "@setupPackStandard": {
-    "description": "Option to seed the default category pack"
-  },
   "setupPackStandardBody": "16 expense groups with subcategories and 7 income categories, ready to use.",
-  "@setupPackStandardBody": {
-    "description": "Description of the standard category pack option"
-  },
   "setupPackEmpty": "Start empty",
-  "@setupPackEmpty": {
-    "description": "Option to skip category seeding"
-  },
   "setupPackEmptyBody": "Add your own categories later.",
-  "@setupPackEmptyBody": {
-    "description": "Description of the start-empty option"
-  },
   "demoBannerMessage": "Demo mode — you're exploring sample data",
-  "@demoBannerMessage": {
-    "description": "Persistent banner text shown while the demo sandbox is active"
-  },
   "demoExit": "Exit demo",
-  "@demoExit": {
-    "description": "Banner button leaving demo mode and returning to the real database"
-  },
   "demoPreparing": "Preparing demo data…",
-  "@demoPreparing": {
-    "description": "Progress dialog message while the demo database is being seeded"
-  },
   "demoSeedFailed": "Couldn't prepare demo data. Please try again.",
-  "@demoSeedFailed": {
-    "description": "Error message when entering demo mode fails"
-  },
   "settingsDemoTitle": "Explore demo data",
-  "@settingsDemoTitle": {
-    "description": "Settings row opening the demo-data sandbox"
-  },
   "settingsDemoSubtitle": "Try the app with 6 months of sample data — your real data stays untouched",
-  "@settingsDemoSubtitle": {
-    "description": "Settings row subtitle for the demo-data sandbox"
-  },
   "setupExploreDemo": "Just looking around? Explore with demo data",
-  "@setupExploreDemo": {
-    "description": "Setup wizard link entering the demo-data sandbox instead of setting up"
-  },
   "budgetReportMenu": "Budget vs actual",
-  "@budgetReportMenu": {
-    "description": "Detail-screen menu item opening the budget vs actual report"
-  },
   "budgetReportTitle": "Budget vs actual",
-  "@budgetReportTitle": {
-    "description": "Title of the budget vs actual report screen"
-  },
   "budgetReportCategory": "Category",
-  "@budgetReportCategory": {
-    "description": "Report table column header: category name"
-  },
   "budgetReportBudgeted": "Budgeted",
-  "@budgetReportBudgeted": {
-    "description": "Report table column header: budgeted amount"
-  },
   "budgetReportActual": "Actual",
-  "@budgetReportActual": {
-    "description": "Report table column header: actual spend"
-  },
   "budgetReportVariance": "Variance",
-  "@budgetReportVariance": {
-    "description": "Report table column header: budgeted minus actual"
-  },
   "budgetReportPercentUsed": "% used",
-  "@budgetReportPercentUsed": {
-    "description": "Report table column header: percent of budget used"
-  },
   "budgetReportTotal": "Total",
-  "@budgetReportTotal": {
-    "description": "Report totals row label"
-  },
   "budgetReportEmpty": "No spending in this period yet.",
-  "@budgetReportEmpty": {
-    "description": "Report empty state: nothing spent in the selected period"
-  },
   "budgetReportLoadError": "Couldn't load the report.",
-  "@budgetReportLoadError": {
-    "description": "Error state when the report fails to load"
-  },
   "calendarTitle": "Calendar",
   "calendarPreviousMonth": "Previous month",
   "calendarNextMonth": "Next month",
@@ -1241,2168 +3103,550 @@
   "calendarDayExpenses": "Expenses",
   "calendarDayNet": "Net",
   "reportsExportMenu": "Export",
-  "@reportsExportMenu": {
-    "description": "Tooltip of the reports screen export menu button"
-  },
   "reportsExportPdf": "Export as PDF",
-  "@reportsExportPdf": {
-    "description": "Reports export menu item: generate a PDF of the current report"
-  },
   "reportsExportCsv": "Export as CSV",
-  "@reportsExportCsv": {
-    "description": "Reports export menu item: export the filtered transactions as CSV"
-  },
   "reportsExporting": "Preparing your export…",
-  "@reportsExporting": {
-    "description": "Progress dialog text while a report export is being generated"
-  },
   "reportsExportFailed": "Couldn't create the export. Please try again.",
-  "@reportsExportFailed": {
-    "description": "Error message when a report export fails"
-  },
   "reportsExportPdfTitle": "Spending report",
-  "@reportsExportPdfTitle": {
-    "description": "Title of the exported report PDF"
-  },
   "reportsExportSummary": "Summary",
-  "@reportsExportSummary": {
-    "description": "Header of the income/expense/net summary section in the exported PDF"
-  },
   "reportsExportNet": "Net",
-  "@reportsExportNet": {
-    "description": "Label of the net (income minus expenses) row in the exported PDF summary"
-  },
   "reportsExportCategory": "Category",
-  "@reportsExportCategory": {
-    "description": "Column header for the category name in the exported PDF breakdown table"
-  },
   "reportsExportAmount": "Amount",
-  "@reportsExportAmount": {
-    "description": "Column header for the amount in the exported PDF tables"
-  },
   "reportsExportShare": "Share",
-  "@reportsExportShare": {
-    "description": "Column header for the percent share in the exported PDF category table"
-  },
   "reportsExportCharts": "Charts",
-  "@reportsExportCharts": {
-    "description": "Header of the chart-images section in the exported PDF"
-  },
   "notifTitle": "Notifications",
-  "@notifTitle": {
-    "description": "Title of the notification settings screen"
-  },
   "notifMaster": "Notifications",
-  "@notifMaster": {
-    "description": "Master switch label enabling all notifications"
-  },
   "notifMasterSubtitle": "Allow BudgetWise to send reminders and alerts",
-  "@notifMasterSubtitle": {
-    "description": "Subtitle of the master notification switch"
-  },
   "notifTypesSection": "Notification types",
-  "@notifTypesSection": {
-    "description": "Section header for the per-type notification toggles"
-  },
   "notifBillReminders": "Bill reminders",
-  "@notifBillReminders": {
-    "description": "Label of the bill-reminder notification toggle"
-  },
   "notifBillRemindersSubtitle": "Reminders before bills are due",
-  "@notifBillRemindersSubtitle": {
-    "description": "Subtitle of the bill-reminder notification toggle"
-  },
   "notifBudgetAlerts": "Budget alerts",
-  "@notifBudgetAlerts": {
-    "description": "Label of the budget-alert notification toggle"
-  },
   "notifBudgetAlertsSubtitle": "Alerts when budgets cross thresholds",
-  "@notifBudgetAlertsSubtitle": {
-    "description": "Subtitle of the budget-alert notification toggle"
-  },
   "notifDigest": "Spending digest",
-  "@notifDigest": {
-    "description": "Label of the spending-digest notification toggle"
-  },
   "notifDigestSubtitle": "A summary of your spending",
-  "@notifDigestSubtitle": {
-    "description": "Subtitle of the spending-digest notification toggle"
-  },
   "notifRecurringPosted": "Recurring transactions",
-  "@notifRecurringPosted": {
-    "description": "Label of the recurring-posted notification toggle"
-  },
   "notifRecurringPostedSubtitle": "Notices when recurring transactions post",
-  "@notifRecurringPostedSubtitle": {
-    "description": "Subtitle of the recurring-posted notification toggle"
-  },
   "notifQuietHoursSection": "Quiet hours",
-  "@notifQuietHoursSection": {
-    "description": "Section header for the quiet-hours settings"
-  },
   "notifQuietHours": "Quiet hours",
-  "@notifQuietHours": {
-    "description": "Label of the quiet-hours switch"
-  },
   "notifQuietHoursSubtitle": "Shift notifications to the end of quiet hours",
-  "@notifQuietHoursSubtitle": {
-    "description": "Subtitle of the quiet-hours switch"
-  },
   "notifQuietHoursStart": "Starts",
-  "@notifQuietHoursStart": {
-    "description": "Label of the quiet-hours start time picker"
-  },
   "notifQuietHoursEnd": "Ends",
-  "@notifQuietHoursEnd": {
-    "description": "Label of the quiet-hours end time picker"
-  },
   "notifDigestSection": "Digest",
-  "@notifDigestSection": {
-    "description": "Section header for the digest settings"
-  },
   "notifDigestTime": "Digest time",
-  "@notifDigestTime": {
-    "description": "Label of the digest time picker"
-  },
   "notifBillReminderSection": "Bill reminders",
-  "@notifBillReminderSection": {
-    "description": "Section header for the bill-reminder settings"
-  },
   "notifBillReminderDaysTitle": "Remind me",
-  "@notifBillReminderDaysTitle": {
-    "description": "Label of the bill-reminder lead-time dropdown"
-  },
   "notifBillReminderDays": "{days, plural, =0 {Same day} =1 {1 day before} other {{days} days before}}",
-  "@notifBillReminderDays": {
-    "description": "Bill-reminder lead-time options; 0 means the reminder fires on the due date itself",
-    "placeholders": {
-      "days": {
-        "type": "int",
-        "example": "3"
-      }
-    }
-  },
   "notifBillReminderTime": "Reminder time",
-  "@notifBillReminderTime": {
-    "description": "Label of the bill-reminder time-of-day picker"
-  },
   "notifDigestFrequency": "Frequency",
-  "@notifDigestFrequency": {
-    "description": "Label of the digest cadence selector"
-  },
   "notifDigestDaily": "Daily",
-  "@notifDigestDaily": {
-    "description": "Digest cadence option: every day"
-  },
   "notifDigestWeekly": "Weekly",
-  "@notifDigestWeekly": {
-    "description": "Digest cadence option: once a week"
-  },
   "notifBillReminderDefaultTitle": "Bill reminder",
-  "@notifBillReminderDefaultTitle": {
-    "description": "Bill-reminder notification title when the rule has no name"
-  },
   "notifBillReminderBodyToday": "{amount} due today",
-  "@notifBillReminderBodyToday": {
-    "description": "Bill-reminder body when the bill is due today",
-    "placeholders": {
-      "amount": {
-        "type": "String",
-        "example": "$25.00"
-      }
-    }
-  },
   "notifBillReminderBodyTomorrow": "{amount} due tomorrow",
-  "@notifBillReminderBodyTomorrow": {
-    "description": "Bill-reminder body when the bill is due tomorrow",
-    "placeholders": {
-      "amount": {
-        "type": "String",
-        "example": "$25.00"
-      }
-    }
-  },
   "notifBillReminderBodyDays": "{amount} due in {days} days",
-  "@notifBillReminderBodyDays": {
-    "description": "Bill-reminder body when the bill is due in two or more days",
-    "placeholders": {
-      "amount": {
-        "type": "String",
-        "example": "$25.00"
-      },
-      "days": {
-        "type": "int",
-        "example": "5"
-      }
-    }
-  },
   "notifBudgetAlertTitle": "Budget alert",
-  "@notifBudgetAlertTitle": {
-    "description": "Title of a budget threshold-crossing notification"
-  },
   "notifBudgetAlertBody": "Budget '{name}' reached {percent}",
-  "@notifBudgetAlertBody": {
-    "description": "Body of a budget threshold-crossing notification",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Groceries"
-      },
-      "percent": {
-        "type": "String",
-        "example": "80%"
-      }
-    }
-  },
   "notifUnnamedBudget": "Untitled budget",
-  "@notifUnnamedBudget": {
-    "description": "Display name for budgets without a name, in notification text"
-  },
   "notifDigestTitleDaily": "Daily digest",
-  "@notifDigestTitleDaily": {
-    "description": "Title of the daily spending digest notification"
-  },
   "notifDigestTitleWeekly": "Weekly digest",
-  "@notifDigestTitleWeekly": {
-    "description": "Title of the weekly spending digest notification"
-  },
   "notifDigestSpend": "Yesterday you spent {spend}",
-  "@notifDigestSpend": {
-    "description": "Digest body part reporting yesterday's expense spend",
-    "placeholders": {
-      "spend": {
-        "type": "String",
-        "example": "$12.34"
-      }
-    }
-  },
   "notifDigestNoSpend": "No spending yesterday",
-  "@notifDigestNoSpend": {
-    "description": "Digest body part when nothing was spent yesterday"
-  },
   "notifDigestBudgetRemaining": "{name}: {amount} remaining",
-  "@notifDigestBudgetRemaining": {
-    "description": "Digest body clause naming the most at-risk budget and its remaining amount",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Groceries"
-      },
-      "amount": {
-        "type": "String",
-        "example": "$40.00"
-      }
-    }
-  },
   "notifDigestBudgetOver": "{name}: {amount} over budget",
-  "@notifDigestBudgetOver": {
-    "description": "Digest body clause naming the most at-risk budget when it is over budget",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Groceries"
-      },
-      "amount": {
-        "type": "String",
-        "example": "$5.00"
-      }
-    }
-  },
   "notifRecurringPostedTitle": "Recurring transactions posted",
-  "@notifRecurringPostedTitle": {
-    "description": "Title of the grouped recurring-posted notification"
-  },
   "notifRecurringPostedBody": "{count, plural, =1 {1 recurring transaction was posted} other {{count} recurring transactions were posted}}",
-  "@notifRecurringPostedBody": {
-    "description": "Body of the grouped recurring-posted notification",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "3"
-      }
-    }
-  },
   "notifAskFirstSummaryTitle": "Confirm recurring transactions",
-  "@notifAskFirstSummaryTitle": {
-    "description": "Title of the ask-first summary notification"
-  },
   "notifAskFirstSummaryBody": "{count, plural, =1 {1 transaction needs your confirmation} other {{count} transactions need your confirmation}}",
-  "@notifAskFirstSummaryBody": {
-    "description": "Body of the ask-first summary notification",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "2"
-      }
-    }
-  },
   "notifPermissionDenied": "Notification permission was denied",
-  "@notifPermissionDenied": {
-    "description": "SnackBar message when the OS notification permission is denied"
-  },
   "notifOpenSettings": "Open settings",
-  "@notifOpenSettings": {
-    "description": "Action opening the OS notification settings after a denied permission"
-  },
   "notifChannelBillReminders": "Bill reminders",
-  "@notifChannelBillReminders": {
-    "description": "Android notification channel name for bill reminders"
-  },
   "notifChannelBillRemindersDesc": "Reminders for upcoming bills",
-  "@notifChannelBillRemindersDesc": {
-    "description": "Android notification channel description for bill reminders"
-  },
   "notifChannelBudgetAlerts": "Budget alerts",
-  "@notifChannelBudgetAlerts": {
-    "description": "Android notification channel name for budget alerts"
-  },
   "notifChannelBudgetAlertsDesc": "Alerts when a budget crosses a threshold",
-  "@notifChannelBudgetAlertsDesc": {
-    "description": "Android notification channel description for budget alerts"
-  },
   "notifChannelDigest": "Spending digest",
-  "@notifChannelDigest": {
-    "description": "Android notification channel name for the digest"
-  },
   "notifChannelDigestDesc": "Daily or weekly spending summary",
-  "@notifChannelDigestDesc": {
-    "description": "Android notification channel description for the digest"
-  },
   "notifChannelRecurringPosted": "Recurring transactions",
-  "@notifChannelRecurringPosted": {
-    "description": "Android notification channel name for recurring-posted notices"
-  },
   "notifChannelRecurringPostedDesc": "Notices when a recurring transaction is posted",
-  "@notifChannelRecurringPostedDesc": {
-    "description": "Android notification channel description for recurring-posted notices"
-  },
   "notifChannelAutoBackup": "Automatic backups",
-  "@notifChannelAutoBackup": {
-    "description": "Android notification channel name for automatic-backup reminders"
-  },
   "notifChannelAutoBackupDesc": "Weekly automatic-backup reminders",
-  "@notifChannelAutoBackupDesc": {
-    "description": "Android notification channel description for automatic-backup reminders"
-  },
   "notifAutoBackup": "Automatic backups",
-  "@notifAutoBackup": {
-    "description": "Notification settings toggle title for automatic-backup reminders"
-  },
   "notifAutoBackupSubtitle": "Weekly backup reminders",
-  "@notifAutoBackupSubtitle": {
-    "description": "Notification settings toggle subtitle for automatic-backup reminders"
-  },
   "notifAutoBackupTitle": "Time for your weekly backup",
-  "@notifAutoBackupTitle": {
-    "description": "Title of the weekly automatic-backup reminder notification"
-  },
   "notifAutoBackupBody": "Open BudgetWise to back up your data",
-  "@notifAutoBackupBody": {
-    "description": "Body of the weekly automatic-backup reminder notification"
-  },
   "settingsTitle": "Settings",
-  "@settingsTitle": {
-    "description": "Title of the settings screen"
-  },
   "settingsNotificationsTitle": "Notifications",
-  "@settingsNotificationsTitle": {
-    "description": "Settings row opening the notification settings"
-  },
   "settingsNotificationsSubtitle": "Reminders, alerts and quiet hours",
-  "@settingsNotificationsSubtitle": {
-    "description": "Subtitle of the settings row opening the notification settings"
-  },
   "privacyToggleOn": "Hide amounts",
-  "@privacyToggleOn": {
-    "description": "Tooltip of the dashboard privacy-mode toggle when amounts are currently visible"
-  },
   "privacyToggleOff": "Show amounts",
-  "@privacyToggleOff": {
-    "description": "Tooltip of the dashboard privacy-mode toggle when amounts are currently hidden"
-  },
   "privacyToggleDescription": "Hide all money amounts in the app. Tap again to show them.",
-  "@privacyToggleDescription": {
-    "description": "Accessibility description of the dashboard privacy-mode toggle"
-  },
   "billsTitle": "Upcoming bills",
-  "@billsTitle": {
-    "description": "Title of the upcoming bills screen"
-  },
   "billsOverdue": "Overdue",
-  "@billsOverdue": {
-    "description": "Section header for past-due bill occurrences"
-  },
   "billsUpcoming": "Upcoming",
-  "@billsUpcoming": {
-    "description": "Section header for bill occurrences due in the next 30 days"
-  },
   "billsPaid": "Paid",
-  "@billsPaid": {
-    "description": "Section header for already-paid bill occurrences"
-  },
   "billsMarkPaid": "Mark paid",
-  "@billsMarkPaid": {
-    "description": "Button that records a bill occurrence as paid"
-  },
   "billsMarkedPaid": "Marked as paid",
-  "@billsMarkedPaid": {
-    "description": "Confirmation shown after a bill is marked paid"
-  },
   "billsDueToday": "Due today",
-  "@billsDueToday": {
-    "description": "Due-date label for a bill due today"
-  },
   "billsDueTomorrow": "Due tomorrow",
-  "@billsDueTomorrow": {
-    "description": "Due-date label for a bill due tomorrow"
-  },
   "billsDueInDays": "{count, plural, other{In {count} days}}",
-  "@billsDueInDays": {
-    "description": "Due-date label for a bill due 2-7 days out",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "3"
-      }
-    }
-  },
   "billsOverdueByDays": "{count, plural, =1{1 day overdue} other{{count} days overdue}}",
-  "@billsOverdueByDays": {
-    "description": "Due-date label for a past-due bill",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "2"
-      }
-    }
-  },
   "billsDueOn": "Due {date}",
-  "@billsDueOn": {
-    "description": "Due-date label for a bill more than 7 days out",
-    "placeholders": {
-      "date": {
-        "type": "String",
-        "example": "Oct 15, 2026"
-      }
-    }
-  },
   "billsPaidOn": "Paid {date}",
-  "@billsPaidOn": {
-    "description": "Label for a paid bill occurrence with its due date",
-    "placeholders": {
-      "date": {
-        "type": "String",
-        "example": "Oct 15, 2026"
-      }
-    }
-  },
   "billsUnnamedRule": "Unnamed bill",
-  "@billsUnnamedRule": {
-    "description": "Fallback name for a recurring rule without a name"
-  },
   "billsEmptyNoRulesTitle": "No recurring bills",
-  "@billsEmptyNoRulesTitle": {
-    "description": "Empty-state title when no recurring rules exist"
-  },
   "billsEmptyNoRulesBody": "Bills you set up as recurring rules will appear here with their due dates.",
-  "@billsEmptyNoRulesBody": {
-    "description": "Empty-state body when no recurring rules exist"
-  },
   "billsEmptyCaughtUpTitle": "All caught up",
-  "@billsEmptyCaughtUpTitle": {
-    "description": "Empty-state title when no bills are due"
-  },
   "billsEmptyCaughtUpBody": "No bills due in the next 30 days.",
-  "@billsEmptyCaughtUpBody": {
-    "description": "Empty-state body when no bills are due"
-  },
   "billsLoadError": "Couldn't load bills",
-  "@billsLoadError": {
-    "description": "Error shown when the bills list fails to load"
-  },
   "subTitle": "Subscriptions",
-  "@subTitle": {
-    "description": "Title of the subscriptions screen"
-  },
   "subMonthlyBurn": "Monthly burn",
-  "@subMonthlyBurn": {
-    "description": "Label for the normalized combined monthly subscription burn"
-  },
   "subYearlyBurn": "Yearly burn",
-  "@subYearlyBurn": {
-    "description": "Label for the normalized combined yearly subscription burn"
-  },
   "subMonthlyGroup": "Monthly",
-  "@subMonthlyGroup": {
-    "description": "Section header for monthly subscriptions"
-  },
   "subYearlyGroup": "Yearly",
-  "@subYearlyGroup": {
-    "description": "Section header for yearly subscriptions"
-  },
   "subOtherGroup": "Other",
-  "@subOtherGroup": {
-    "description": "Section header for subscriptions with a daily or weekly cadence"
-  },
   "subOtherRules": "Other recurring rules",
-  "@subOtherRules": {
-    "description": "Section header for active recurring rules not flagged as subscriptions"
-  },
   "subSubscriptionSwitch": "Subscription",
-  "@subSubscriptionSwitch": {
-    "description": "Accessibility label of the switch that flags a recurring rule as a subscription"
-  },
   "subUnnamedRule": "Unnamed subscription",
-  "@subUnnamedRule": {
-    "description": "Fallback name for a subscription rule without a name"
-  },
   "subDaily": "Daily",
-  "@subDaily": {
-    "description": "Cadence label for a daily subscription"
-  },
   "subWeekly": "Weekly",
-  "@subWeekly": {
-    "description": "Cadence label for a weekly subscription"
-  },
   "subMonthly": "Monthly",
-  "@subMonthly": {
-    "description": "Cadence label for a monthly subscription"
-  },
   "subYearly": "Yearly",
-  "@subYearly": {
-    "description": "Cadence label for a yearly subscription"
-  },
   "subEveryNDays": "{count, plural, other{Every {count} days}}",
-  "@subEveryNDays": {
-    "description": "Cadence label for a subscription every N days",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "3"
-      }
-    }
-  },
   "subEveryNWeeks": "{count, plural, other{Every {count} weeks}}",
-  "@subEveryNWeeks": {
-    "description": "Cadence label for a subscription every N weeks",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "2"
-      }
-    }
-  },
   "subEveryNMonths": "{count, plural, other{Every {count} months}}",
-  "@subEveryNMonths": {
-    "description": "Cadence label for a subscription every N months",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "2"
-      }
-    }
-  },
   "subEveryNYears": "{count, plural, other{Every {count} years}}",
-  "@subEveryNYears": {
-    "description": "Cadence label for a subscription every N years",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "2"
-      }
-    }
-  },
   "subEmptyNoRulesTitle": "No recurring rules",
-  "@subEmptyNoRulesTitle": {
-    "description": "Empty-state title when no recurring rules exist at all"
-  },
   "subEmptyNoRulesBody": "Recurring rules you create will appear here. Flag them as subscriptions to track what they cost.",
-  "@subEmptyNoRulesBody": {
-    "description": "Empty-state body when no recurring rules exist at all"
-  },
   "subEmptyNoSubscriptionsTitle": "No subscriptions yet",
-  "@subEmptyNoSubscriptionsTitle": {
-    "description": "Title shown when recurring rules exist but none are flagged as subscriptions"
-  },
   "subEmptyNoSubscriptionsBody": "Turn on the Subscription switch on a recurring rule below to see its monthly and yearly cost here.",
-  "@subEmptyNoSubscriptionsBody": {
-    "description": "Body shown when recurring rules exist but none are flagged as subscriptions"
-  },
   "subLoadError": "Couldn't load subscriptions",
-  "@subLoadError": {
-    "description": "Error shown when the subscriptions view fails to load"
-  },
   "goalTitle": "Savings goals",
-  "@goalTitle": {
-    "description": "Goals screen title"
-  },
   "goalAdd": "New goal",
-  "@goalAdd": {
-    "description": "FAB tooltip for adding a goal"
-  },
   "goalArchived": "Archived goals",
-  "@goalArchived": {
-    "description": "Title of the archived goals screen"
-  },
   "goalEmptyTitle": "No savings goals yet",
-  "@goalEmptyTitle": {
-    "description": "Empty-state title on the goals screen"
-  },
   "goalEmptyBody": "Create a goal to start tracking your savings progress.",
-  "@goalEmptyBody": {
-    "description": "Empty-state body on the goals screen"
-  },
   "goalLoadFailed": "Couldn't load goals",
-  "@goalLoadFailed": {
-    "description": "Error shown when goals fail to load"
-  },
   "goalOf": "{saved} of {target}",
-  "@goalOf": {
-    "description": "Saved vs target summary with preformatted amounts",
-    "placeholders": {
-      "saved": {
-        "type": "String",
-        "example": "$25.00"
-      },
-      "target": {
-        "type": "String",
-        "example": "$100.00"
-      }
-    }
-  },
   "goalTargetDateLabel": "Target: {date}",
-  "@goalTargetDateLabel": {
-    "description": "Target date label with preformatted date",
-    "placeholders": {
-      "date": {
-        "type": "String",
-        "example": "Sep 1, 2027"
-      }
-    }
-  },
   "goalComplete": "Goal reached",
-  "@goalComplete": {
-    "description": "Label when a goal is fully funded"
-  },
   "goalRemainingToGo": "{amount} to go",
-  "@goalRemainingToGo": {
-    "description": "Remaining amount with preformatted amount",
-    "placeholders": {
-      "amount": {
-        "type": "String",
-        "example": "$75.00"
-      }
-    }
-  },
   "goalOverTarget": "{amount} over target",
-  "@goalOverTarget": {
-    "description": "Overfunded amount with preformatted amount",
-    "placeholders": {
-      "amount": {
-        "type": "String",
-        "example": "$10.00"
-      }
-    }
-  },
   "goalName": "Goal name",
-  "@goalName": {
-    "description": "Label for the goal name field"
-  },
   "goalNameRequired": "Enter a name for the goal",
-  "@goalNameRequired": {
-    "description": "Validation error for a blank goal name"
-  },
   "goalTargetAmount": "Target amount",
-  "@goalTargetAmount": {
-    "description": "Label for the goal target amount field"
-  },
   "goalAmountInvalid": "Enter a valid amount greater than zero",
-  "@goalAmountInvalid": {
-    "description": "Validation error for the target amount"
-  },
   "goalCurrency": "Currency",
-  "@goalCurrency": {
-    "description": "Label for the currency picker"
-  },
   "goalTargetDate": "Target date",
-  "@goalTargetDate": {
-    "description": "Label for the target date row"
-  },
   "goalNoTargetDate": "No target date",
-  "@goalNoTargetDate": {
-    "description": "Label when a goal has no target date"
-  },
   "goalClearDate": "Clear date",
-  "@goalClearDate": {
-    "description": "Button to clear the target date"
-  },
   "goalLinkedAccount": "Linked account",
-  "@goalLinkedAccount": {
-    "description": "Label for the linked account row"
-  },
   "goalNoLinkedAccount": "No linked account",
-  "@goalNoLinkedAccount": {
-    "description": "Label when no account is linked"
-  },
   "goalIcon": "Icon",
-  "@goalIcon": {
-    "description": "Label for the icon picker"
-  },
   "goalColor": "Color",
-  "@goalColor": {
-    "description": "Label for the color picker"
-  },
   "goalSave": "Save goal",
-  "@goalSave": {
-    "description": "Save button in the goal editor"
-  },
   "goalSaveFailed": "Couldn't save the goal. Check the values and try again.",
-  "@goalSaveFailed": {
-    "description": "Error when saving a goal fails"
-  },
   "goalEdit": "Edit goal",
-  "@goalEdit": {
-    "description": "Menu item to edit a goal"
-  },
   "goalNew": "New goal",
-  "@goalNew": {
-    "description": "Title of the goal editor in add mode"
-  },
   "goalHistory": "History",
-  "@goalHistory": {
-    "description": "Contribution history section title"
-  },
   "goalHistoryEmpty": "No contributions yet.",
-  "@goalHistoryEmpty": {
-    "description": "Empty contribution history"
-  },
   "goalContribute": "Contribute",
-  "@goalContribute": {
-    "description": "Contribute button"
-  },
   "goalWithdraw": "Withdraw",
-  "@goalWithdraw": {
-    "description": "Withdraw button"
-  },
   "goalArchive": "Archive goal",
-  "@goalArchive": {
-    "description": "Menu item to archive a goal"
-  },
   "goalUnarchive": "Unarchive goal",
-  "@goalUnarchive": {
-    "description": "Menu item to unarchive a goal"
-  },
   "goalDelete": "Delete goal",
-  "@goalDelete": {
-    "description": "Menu item to delete a goal"
-  },
   "goalDeleteTitle": "Delete this goal?",
-  "@goalDeleteTitle": {
-    "description": "Delete confirmation title"
-  },
   "goalDeleteBody": "This permanently deletes the goal and all of its contributions.",
-  "@goalDeleteBody": {
-    "description": "Delete confirmation body"
-  },
   "goalDeleteContributionTitle": "Delete this entry?",
-  "@goalDeleteContributionTitle": {
-    "description": "Delete confirmation title for a contribution"
-  },
   "goalDeleteContributionBody": "This permanently deletes the contribution.",
-  "@goalDeleteContributionBody": {
-    "description": "Delete confirmation body for a contribution"
-  },
   "goalLinked": "Linked",
-  "@goalLinked": {
-    "description": "Badge shown on contributions linked to a transaction"
-  },
   "goalContributeTitle": "Add contribution",
-  "@goalContributeTitle": {
-    "description": "Title of the contribution sheet"
-  },
   "goalWithdrawTitle": "Withdraw",
-  "@goalWithdrawTitle": {
-    "description": "Title of the withdrawal sheet"
-  },
   "goalEditContributionTitle": "Edit entry",
-  "@goalEditContributionTitle": {
-    "description": "Title of the contribution sheet in edit mode"
-  },
   "goalAmount": "Amount",
-  "@goalAmount": {
-    "description": "Label for the amount field"
-  },
   "goalDate": "Date",
-  "@goalDate": {
-    "description": "Label for the date field"
-  },
   "goalNote": "Note (optional)",
-  "@goalNote": {
-    "description": "Label for the note field"
-  },
   "goalLinkTransaction": "Link a transaction",
-  "@goalLinkTransaction": {
-    "description": "Button to link a transaction"
-  },
   "goalChangeTransaction": "Change transaction",
-  "@goalChangeTransaction": {
-    "description": "Button to change the linked transaction"
-  },
   "goalUnlinkTransaction": "Unlink",
-  "@goalUnlinkTransaction": {
-    "description": "Button to remove the transaction link"
-  },
   "goalPickTransactionTitle": "Choose a transaction",
-  "@goalPickTransactionTitle": {
-    "description": "Title of the transaction picker dialog"
-  },
   "goalLinkCurrencyMismatch": "That transaction uses a different currency than the goal.",
-  "@goalLinkCurrencyMismatch": {
-    "description": "Error when the linked transaction currency mismatches"
-  },
   "goalWithdrawTooMuch": "You can't withdraw more than the saved amount.",
-  "@goalWithdrawTooMuch": {
-    "description": "Error when a withdrawal exceeds the saved total"
-  },
   "goalProjectionTitle": "On-track projection",
-  "@goalProjectionTitle": {
-    "description": "Projection card title"
-  },
   "goalRequiredMonthly": "Needed per month",
-  "@goalRequiredMonthly": {
-    "description": "Required monthly saving label"
-  },
   "goalActualPace": "Your pace",
-  "@goalActualPace": {
-    "description": "Actual saving pace label"
-  },
   "goalProjectedCompletion": "Projected completion",
-  "@goalProjectedCompletion": {
-    "description": "Projected completion date label"
-  },
   "goalOnTrack": "On track",
-  "@goalOnTrack": {
-    "description": "Verdict when the pace meets the required saving"
-  },
   "goalOffTrack": "Off track",
-  "@goalOffTrack": {
-    "description": "Verdict when the pace is below the required saving"
-  },
   "goalNoPace": "No saving history yet",
-  "@goalNoPace": {
-    "description": "Shown when no day has elapsed to measure a pace"
-  },
   "goalNoTargetDateHint": "Add a target date to see the required monthly saving.",
-  "@goalNoTargetDateHint": {
-    "description": "Hint when the goal has no target date"
-  },
   "goalPastDue": "Past the target date",
-  "@goalPastDue": {
-    "description": "Verdict when the target date passed unfunded"
-  },
   "goalFunded": "Funded",
-  "@goalFunded": {
-    "description": "Verdict when the goal is fully funded"
-  },
   "notifGoalMilestones": "Goal milestones",
-  "@notifGoalMilestones": {
-    "description": "Per-type toggle title for goal milestone alerts"
-  },
   "notifGoalMilestonesSubtitle": "Alerts when a savings goal reaches 25%, 50%, 75% or 100%",
-  "@notifGoalMilestonesSubtitle": {
-    "description": "Per-type toggle subtitle for goal milestone alerts"
-  },
   "notifChannelGoalMilestones": "Goal milestones",
-  "@notifChannelGoalMilestones": {
-    "description": "Android channel name for goal milestones"
-  },
   "notifChannelGoalMilestonesDesc": "Milestone alerts for savings goals",
-  "@notifChannelGoalMilestonesDesc": {
-    "description": "Android channel description for goal milestones"
-  },
   "notifGoalMilestoneTitle": "Savings goal milestone",
-  "@notifGoalMilestoneTitle": {
-    "description": "Notification title for a goal milestone"
-  },
   "notifGoalMilestoneBody": "Goal '{name}' reached {percent}",
-  "@notifGoalMilestoneBody": {
-    "description": "Notification body for a goal milestone",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Emergency fund"
-      },
-      "percent": {
-        "type": "String",
-        "example": "50%"
-      }
-    }
-  },
   "dashGoalsTitle": "Savings goals",
-  "@dashGoalsTitle": {
-    "description": "Dashboard goals card title"
-  },
   "dashGoalsViewAll": "View all goals",
-  "@dashGoalsViewAll": {
-    "description": "Link to the goals screen"
-  },
   "dashGoalsEmpty": "No savings goals yet",
-  "@dashGoalsEmpty": {
-    "description": "Dashboard goals card empty state"
-  },
   "dashGoalsCreate": "Create a goal",
-  "@dashGoalsCreate": {
-    "description": "Dashboard goals card CTA"
-  },
   "goalArchivedEmpty": "No archived goals.",
   "debtTitle": "Debts",
-  "@debtTitle": {
-    "description": "Debts screen title"
-  },
   "debtAdd": "Add debt",
-  "@debtAdd": {
-    "description": "Add-debt FAB tooltip"
-  },
   "debtEmptyTitle": "No open debts",
-  "@debtEmptyTitle": {
-    "description": "Empty-state title when there are no open debts"
-  },
   "debtEmptyBody": "Record money you lent to someone or borrowed from them, and track repayments here.",
-  "@debtEmptyBody": {
-    "description": "Empty-state body on the debts screen"
-  },
   "debtClosedEmptyTitle": "No closed debts",
-  "@debtClosedEmptyTitle": {
-    "description": "Empty-state title when there are no closed debts"
-  },
   "debtClosedEmptyBody": "Debts you close stay here for history.",
-  "@debtClosedEmptyBody": {
-    "description": "Empty-state body for the closed filter"
-  },
   "debtLoadFailed": "Could not load debts.",
-  "@debtLoadFailed": {
-    "description": "Error message when debts fail to load"
-  },
   "debtFilterOpen": "Open",
-  "@debtFilterOpen": {
-    "description": "Open-debts filter label"
-  },
   "debtFilterClosed": "Closed",
-  "@debtFilterClosed": {
-    "description": "Closed-debts filter label"
-  },
   "debtFilterAll": "All",
-  "@debtFilterAll": {
-    "description": "All-directions filter chip"
-  },
   "debtFilterLent": "Lent",
-  "@debtFilterLent": {
-    "description": "Lent-direction filter chip"
-  },
   "debtFilterBorrowed": "Borrowed",
-  "@debtFilterBorrowed": {
-    "description": "Borrowed-direction filter chip"
-  },
   "debtLent": "Lent",
-  "@debtLent": {
-    "description": "Direction label: the user lent money"
-  },
   "debtBorrowed": "Borrowed",
-  "@debtBorrowed": {
-    "description": "Direction label: the user borrowed money"
-  },
   "debtStatusOpen": "Open",
-  "@debtStatusOpen": {
-    "description": "Debt status label: open"
-  },
   "debtStatusClosed": "Closed",
-  "@debtStatusClosed": {
-    "description": "Debt status label: closed"
-  },
   "debtOverdue": "Overdue",
-  "@debtOverdue": {
-    "description": "Overdue section header on the debts screen"
-  },
   "debtNew": "New debt",
-  "@debtNew": {
-    "description": "Debt editor title in add mode"
-  },
   "debtEdit": "Edit debt",
-  "@debtEdit": {
-    "description": "Debt editor title in edit mode"
-  },
   "debtSave": "Save debt",
-  "@debtSave": {
-    "description": "Debt editor save button"
-  },
   "debtSaveFailed": "Could not save the debt. Check the amount and try again.",
-  "@debtSaveFailed": {
-    "description": "Error when the debt fails validation or save"
-  },
   "debtCounterparty": "Counterparty",
-  "@debtCounterparty": {
-    "description": "Counterparty field label"
-  },
   "debtCounterpartyRequired": "Enter who the debt is with",
-  "@debtCounterpartyRequired": {
-    "description": "Validation error for a blank counterparty"
-  },
   "debtAmount": "Amount",
-  "@debtAmount": {
-    "description": "Amount field label"
-  },
   "debtAmountInvalid": "Enter a valid positive amount",
-  "@debtAmountInvalid": {
-    "description": "Validation error for an invalid amount"
-  },
   "debtCurrency": "Currency",
-  "@debtCurrency": {
-    "description": "Currency row label"
-  },
   "debtDate": "Date",
-  "@debtDate": {
-    "description": "Debt date row label"
-  },
   "debtDueDate": "Due date",
-  "@debtDueDate": {
-    "description": "Due-date row label"
-  },
   "debtNoDueDate": "No due date",
-  "@debtNoDueDate": {
-    "description": "Due-date placeholder when none is set"
-  },
   "debtNoDueDateLabel": "No due date",
-  "@debtNoDueDateLabel": {
-    "description": "Due-date label shown when none is set"
-  },
   "debtClearDueDate": "Clear due date",
-  "@debtClearDueDate": {
-    "description": "Button clearing the due date"
-  },
   "debtNote": "Note",
-  "@debtNote": {
-    "description": "Note field label"
-  },
   "debtRemaining": "Remaining",
-  "@debtRemaining": {
-    "description": "Remaining-balance label"
-  },
   "debtOriginal": "Principal",
-  "@debtOriginal": {
-    "description": "Original principal label"
-  },
   "debtPaid": "Paid",
-  "@debtPaid": {
-    "description": "Paid-total label"
-  },
   "debtDueOn": "Due {date}",
-  "@debtDueOn": {
-    "description": "Due-date label for a future due date",
-    "placeholders": {
-      "date": {
-        "type": "String",
-        "example": "Oct 5, 2026"
-      }
-    }
-  },
   "debtDueToday": "Due today",
-  "@debtDueToday": {
-    "description": "Due-date label when the due date is today"
-  },
   "debtOverdueByDays": "{count, plural, =1{1 day overdue} other{{count} days overdue}}",
-  "@debtOverdueByDays": {
-    "description": "Overdue label with day count",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "3"
-      }
-    }
-  },
   "debtClose": "Close debt",
-  "@debtClose": {
-    "description": "Close-debt action label"
-  },
   "debtReopen": "Reopen debt",
-  "@debtReopen": {
-    "description": "Reopen-debt action label"
-  },
   "debtCloseTitle": "Close this debt?",
-  "@debtCloseTitle": {
-    "description": "Close-debt confirm dialog title"
-  },
   "debtCloseBody": "The debt will be kept for history. You can reopen it later.",
-  "@debtCloseBody": {
-    "description": "Close-debt confirm body when fully paid"
-  },
   "debtCloseBodyWithRemainder": "The remaining {amount} will be marked as forgiven. The debt will be kept for history, and you can reopen it later.",
-  "@debtCloseBodyWithRemainder": {
-    "description": "Close-debt confirm body when a balance remains",
-    "placeholders": {
-      "amount": {
-        "type": "String",
-        "example": "$25.00"
-      }
-    }
-  },
   "debtDelete": "Delete debt",
-  "@debtDelete": {
-    "description": "Delete-debt action label"
-  },
   "debtDeleteTitle": "Delete this debt?",
-  "@debtDeleteTitle": {
-    "description": "Delete-debt confirm dialog title"
-  },
   "debtDeleteBody": "The debt and all of its payments will be permanently deleted.",
-  "@debtDeleteBody": {
-    "description": "Delete-debt confirm dialog body"
-  },
   "debtRecordPayment": "Record payment",
-  "@debtRecordPayment": {
-    "description": "Record-payment button label"
-  },
   "debtPaymentTitle": "Record payment",
-  "@debtPaymentTitle": {
-    "description": "Record-payment sheet title"
-  },
   "debtEditPaymentTitle": "Edit payment",
-  "@debtEditPaymentTitle": {
-    "description": "Edit-payment sheet title"
-  },
   "debtPaymentAmount": "Payment amount",
-  "@debtPaymentAmount": {
-    "description": "Payment amount field label"
-  },
   "debtPaymentDate": "Payment date",
-  "@debtPaymentDate": {
-    "description": "Payment date row label"
-  },
   "debtPaymentNote": "Note",
-  "@debtPaymentNote": {
-    "description": "Payment note field label"
-  },
   "debtLinkTransaction": "Link a transaction",
-  "@debtLinkTransaction": {
-    "description": "Link-transaction button label"
-  },
   "debtPickTransactionTitle": "Link a transaction",
-  "@debtPickTransactionTitle": {
-    "description": "Transaction picker title"
-  },
   "debtLinked": "Linked",
-  "@debtLinked": {
-    "description": "Linked-transaction badge"
-  },
   "debtUnlinkTransaction": "Unlink",
-  "@debtUnlinkTransaction": {
-    "description": "Unlink-transaction button"
-  },
   "debtLinkCurrencyMismatch": "The linked transaction must use the debt's currency",
-  "@debtLinkCurrencyMismatch": {
-    "description": "Error when the linked transaction currency differs"
-  },
   "debtDeletePaymentTitle": "Delete this payment?",
-  "@debtDeletePaymentTitle": {
-    "description": "Delete-payment confirm dialog title"
-  },
   "debtDeletePaymentBody": "The payment will be removed and the remaining balance recalculated.",
-  "@debtDeletePaymentBody": {
-    "description": "Delete-payment confirm dialog body"
-  },
   "debtHistory": "Payment history",
-  "@debtHistory": {
-    "description": "Payment history section title"
-  },
   "debtHistoryEmpty": "No payments recorded yet.",
-  "@debtHistoryEmpty": {
-    "description": "Empty payment-history text"
-  },
   "dashDebtsTitle": "Debts",
-  "@dashDebtsTitle": {
-    "description": "Dashboard debts card title"
-  },
   "dashDebtsLent": "Lent out",
-  "@dashDebtsLent": {
-    "description": "Dashboard debts card lent-outstanding row"
-  },
   "dashDebtsBorrowed": "Borrowed",
-  "@dashDebtsBorrowed": {
-    "description": "Dashboard debts card borrowed-outstanding row"
-  },
   "dashDebtsViewAll": "View all debts",
-  "@dashDebtsViewAll": {
-    "description": "Link to the debts screen"
-  },
   "dashDebtsEmpty": "No debts tracked",
-  "@dashDebtsEmpty": {
-    "description": "Dashboard debts card empty state"
-  },
   "dashDebtsCreate": "Record a debt",
-  "@dashDebtsCreate": {
-    "description": "Dashboard debts card CTA"
-  },
   "settingsImportTitle": "Import CSV",
-  "@settingsImportTitle": {
-    "description": "Settings row title for the CSV import"
-  },
   "settingsImportSubtitle": "Import transactions from a bank CSV file",
-  "@settingsImportSubtitle": {
-    "description": "Settings row subtitle for the CSV import"
-  },
   "importTitle": "Import transactions",
-  "@importTitle": {
-    "description": "Title of the CSV import wizard"
-  },
   "importStepFile": "File",
-  "@importStepFile": {
-    "description": "Import wizard step: pick the file"
-  },
   "importStepMapping": "Columns",
-  "@importStepMapping": {
-    "description": "Import wizard step: map columns and formats"
-  },
   "importStepPreview": "Preview",
-  "@importStepPreview": {
-    "description": "Import wizard step: row preview and errors"
-  },
   "importStepDuplicates": "Duplicates",
-  "@importStepDuplicates": {
-    "description": "Import wizard step: review duplicates"
-  },
   "importStepReview": "Review",
-  "@importStepReview": {
-    "description": "Import wizard step: review and import"
-  },
   "importPickFile": "Choose CSV file",
-  "@importPickFile": {
-    "description": "Button opening the file picker in the import wizard"
-  },
   "importNoFile": "No file chosen yet.",
-  "@importNoFile": {
-    "description": "Import wizard file step empty state"
-  },
   "importFileRows": "{count, plural, =0{No data rows} =1{1 data row} other{{count} data rows}}",
-  "@importFileRows": {
-    "description": "Number of data rows in the picked import file"
-  },
   "importFileColumns": "{count, plural, =0{No columns} =1{1 column} other{{count} columns}}",
-  "@importFileColumns": {
-    "description": "Number of columns in the picked import file"
-  },
   "importDetectedDelimiter": "Detected delimiter: {delimiter}",
-  "@importDetectedDelimiter": {
-    "description": "Auto-detected CSV delimiter shown after picking a file"
-  },
   "importSuggestedMapping": "Column mapping was guessed from the header row - check it on the next step.",
-  "@importSuggestedMapping": {
-    "description": "Note shown after a file is picked"
-  },
   "importFileTooLarge": "The file is too large to import (10 MB max).",
-  "@importFileTooLarge": {
-    "description": "Error when the picked import file exceeds the size limit"
-  },
   "importFileUnreadable": "The file could not be read as a CSV file.",
-  "@importFileUnreadable": {
-    "description": "Error when the picked file fails CSV parsing"
-  },
   "importDelimiter": "Delimiter",
-  "@importDelimiter": {
-    "description": "Label for the CSV delimiter selector"
-  },
   "importDelimiterAuto": "Auto-detect",
-  "@importDelimiterAuto": {
-    "description": "Delimiter option: detect from the file"
-  },
   "importDelimiterComma": "Comma (,)",
-  "@importDelimiterComma": {
-    "description": "Delimiter option"
-  },
   "importDelimiterSemicolon": "Semicolon (;)",
-  "@importDelimiterSemicolon": {
-    "description": "Delimiter option"
-  },
   "importDelimiterTab": "Tab",
-  "@importDelimiterTab": {
-    "description": "Delimiter option"
-  },
   "importHasHeader": "First row is a header",
-  "@importHasHeader": {
-    "description": "Toggle for treating the first CSV row as a header"
-  },
   "importTargetAccount": "Target account",
-  "@importTargetAccount": {
-    "description": "Label for the import target account picker"
-  },
   "importTargetAccountHint": "Imported transactions go into this account.",
-  "@importTargetAccountHint": {
-    "description": "Hint for the import target account picker"
-  },
   "importSelectAccount": "Select account",
-  "@importSelectAccount": {
-    "description": "Placeholder of the import target account picker"
-  },
   "importDateFormat": "Date format",
-  "@importDateFormat": {
-    "description": "Label for the date format preset selector"
-  },
   "importDateFormatCustom": "Custom pattern...",
-  "@importDateFormatCustom": {
-    "description": "Date format option opening the custom pattern field"
-  },
   "importCustomPattern": "Custom date pattern",
-  "@importCustomPattern": {
-    "description": "Label for the custom date pattern field"
-  },
   "importCustomPatternHint": "e.g. yyyy-MM-dd",
-  "@importCustomPatternHint": {
-    "description": "Hint for the custom date pattern field"
-  },
   "importAmountMode": "Amount format",
-  "@importAmountMode": {
-    "description": "Label for the amount column mode selector"
-  },
   "importAmountModeDecimal": "Decimal (12.50)",
-  "@importAmountModeDecimal": {
-    "description": "Amount mode option: human-formatted decimals"
-  },
   "importAmountModeMinor": "Minor units (1250)",
-  "@importAmountModeMinor": {
-    "description": "Amount mode option: integer minor units"
-  },
   "importDecimalSeparator": "Decimal separator",
-  "@importDecimalSeparator": {
-    "description": "Label for the decimal separator selector"
-  },
   "importThousandsSeparator": "Thousands separator",
-  "@importThousandsSeparator": {
-    "description": "Label for the thousands separator selector"
-  },
   "importThousandsNone": "None",
-  "@importThousandsNone": {
-    "description": "Thousands separator option"
-  },
   "importThousandsSpace": "Space",
-  "@importThousandsSpace": {
-    "description": "Thousands separator option"
-  },
   "importThousandsApostrophe": "Apostrophe (')",
-  "@importThousandsApostrophe": {
-    "description": "Thousands separator option"
-  },
   "importSignConvention": "Amount sign convention",
-  "@importSignConvention": {
-    "description": "Label for the sign convention selector"
-  },
   "importSignSigned": "Signed (negative = expense)",
-  "@importSignSigned": {
-    "description": "Sign convention option"
-  },
   "importSignDebitCredit": "Debit / credit columns",
-  "@importSignDebitCredit": {
-    "description": "Sign convention option"
-  },
   "importSignPositive": "Always positive",
-  "@importSignPositive": {
-    "description": "Sign convention option"
-  },
   "importTypeSource": "Transaction type",
-  "@importTypeSource": {
-    "description": "Label for the transaction type source selector"
-  },
   "importTypeFixed": "Same type for all rows",
-  "@importTypeFixed": {
-    "description": "Type source option"
-  },
   "importTypeColumn": "From a column",
-  "@importTypeColumn": {
-    "description": "Type source option"
-  },
   "importTypeExpense": "Expense",
-  "@importTypeExpense": {
-    "description": "Transaction type option in the import wizard"
-  },
   "importTypeIncome": "Income",
-  "@importTypeIncome": {
-    "description": "Transaction type option in the import wizard"
-  },
   "importTypeValueUnmapped": "Not mapped",
-  "@importTypeValueUnmapped": {
-    "description": "Type column value with no expense/income mapping yet"
-  },
   "importColumnDate": "Date column",
-  "@importColumnDate": {
-    "description": "Label for the date column picker"
-  },
   "importColumnAmount": "Amount column",
-  "@importColumnAmount": {
-    "description": "Label for the amount column picker"
-  },
   "importColumnDebit": "Debit column",
-  "@importColumnDebit": {
-    "description": "Label for the debit column picker"
-  },
   "importColumnCredit": "Credit column",
-  "@importColumnCredit": {
-    "description": "Label for the credit column picker"
-  },
   "importColumnType": "Type column",
-  "@importColumnType": {
-    "description": "Label for the type column picker"
-  },
   "importColumnPayee": "Payee column",
-  "@importColumnPayee": {
-    "description": "Label for the payee column picker"
-  },
   "importColumnNote": "Note column",
-  "@importColumnNote": {
-    "description": "Label for the note column picker"
-  },
   "importColumnCategory": "Category column",
-  "@importColumnCategory": {
-    "description": "Label for the category column picker"
-  },
   "importColumnAccount": "Account column",
-  "@importColumnAccount": {
-    "description": "Label for the account column picker"
-  },
   "importNoColumn": "-",
-  "@importNoColumn": {
-    "description": "Column picker option: no column mapped"
-  },
   "importColumnNumbered": "Column {number}",
-  "@importColumnNumbered": {
-    "description": "Column picker label when the file has no header row"
-  },
   "importSampleRows": "Sample rows",
-  "@importSampleRows": {
-    "description": "Title of the live row preview on the mapping step"
-  },
   "importPreviewValid": "{count, plural, =0{No valid rows} =1{1 valid row} other{{count} valid rows}}",
-  "@importPreviewValid": {
-    "description": "Count of import rows that parsed cleanly"
-  },
   "importPreviewErrors": "{count, plural, =0{No errors} =1{1 row with errors} other{{count} rows with errors}}",
-  "@importPreviewErrors": {
-    "description": "Count of import rows with errors"
-  },
   "importPreviewDuplicates": "{count, plural, =0{No duplicates} =1{1 duplicate} other{{count} duplicates}}",
-  "@importPreviewDuplicates": {
-    "description": "Count of duplicate import rows"
-  },
   "importPreviewHint": "Rows with errors are skipped automatically.",
-  "@importPreviewHint": {
-    "description": "Hint on the import preview step"
-  },
   "importNoErrors": "All rows parsed cleanly.",
-  "@importNoErrors": {
-    "description": "Preview step message when no row has errors"
-  },
   "importRowNumber": "Row {number}",
-  "@importRowNumber": {
-    "description": "Label prefix for one import data row"
-  },
   "importRowErrorEmptyDate": "Row {row}: date is blank.",
-  "@importRowErrorEmptyDate": {
-    "description": "Import row error"
-  },
   "importRowErrorInvalidDate": "Row {row}: date does not match the selected format.",
-  "@importRowErrorInvalidDate": {
-    "description": "Import row error"
-  },
   "importRowErrorEmptyAmount": "Row {row}: amount is blank.",
-  "@importRowErrorEmptyAmount": {
-    "description": "Import row error"
-  },
   "importRowErrorInvalidAmount": "Row {row}: amount is not a number.",
-  "@importRowErrorInvalidAmount": {
-    "description": "Import row error"
-  },
   "importRowErrorZeroAmount": "Row {row}: amount is zero.",
-  "@importRowErrorZeroAmount": {
-    "description": "Import row error"
-  },
   "importRowErrorNegativeAmount": "Row {row}: amount is negative.",
-  "@importRowErrorNegativeAmount": {
-    "description": "Import row error"
-  },
   "importRowErrorAmbiguousAmount": "Row {row}: both debit and credit have amounts.",
-  "@importRowErrorAmbiguousAmount": {
-    "description": "Import row error"
-  },
   "importRowErrorEmptyType": "Row {row}: type is blank.",
-  "@importRowErrorEmptyType": {
-    "description": "Import row error"
-  },
   "importRowErrorUnmappedType": "Row {row}: type value is not mapped to expense or income.",
-  "@importRowErrorUnmappedType": {
-    "description": "Import row error"
-  },
   "importRowErrorTransferNotSupported": "Row {row}: transfers cannot be imported.",
-  "@importRowErrorTransferNotSupported": {
-    "description": "Import row error"
-  },
   "importRowErrorUnknownAccount": "Row {row}: the account does not exist.",
-  "@importRowErrorUnknownAccount": {
-    "description": "Import row error"
-  },
   "importRowWarningUnknownCategory": "Row {row}: category \"{name}\" is unknown - imports uncategorized.",
-  "@importRowWarningUnknownCategory": {
-    "description": "Import row warning"
-  },
   "importDuplicatesHint": "These rows look like transactions you already have. Unchecked rows are skipped.",
-  "@importDuplicatesHint": {
-    "description": "Hint on the duplicates review step"
-  },
   "importDuplicatesEmpty": "No duplicates found.",
-  "@importDuplicatesEmpty": {
-    "description": "Duplicates step empty state"
-  },
   "importDuplicateExisting": "Already in BudgetWise",
-  "@importDuplicateExisting": {
-    "description": "Duplicate reason: matches an existing transaction"
-  },
   "importDuplicateWithinFile": "Duplicate within this file",
-  "@importDuplicateWithinFile": {
-    "description": "Duplicate reason: matches another row in the file"
-  },
   "importIncludeDuplicate": "Import anyway",
-  "@importIncludeDuplicate": {
-    "description": "Checkbox label for including a duplicate row"
-  },
   "importReviewSummary": "{count, plural, =0{No rows} =1{1 row} other{{count} rows}} will be imported into {account}.",
-  "@importReviewSummary": {
-    "description": "Import review step summary"
-  },
   "importReviewSkipped": "{count} rows will be skipped.",
-  "@importReviewSkipped": {
-    "description": "Import review step skipped-rows line"
-  },
   "importButton": "Import",
-  "@importButton": {
-    "description": "Final import button"
-  },
   "importImporting": "Importing...",
-  "@importImporting": {
-    "description": "Progress label while the import writes"
-  },
   "importDone": "Done",
-  "@importDone": {
-    "description": "Button closing the import wizard after success"
-  },
   "importStartOver": "Import another file",
-  "@importStartOver": {
-    "description": "Button restarting the import wizard"
-  },
   "importResult": "{count, plural, =0{No transactions imported} =1{1 transaction imported} other{{count} transactions imported}}",
-  "@importResult": {
-    "description": "Import success message"
-  },
   "importResultSkipped": "{count} skipped.",
-  "@importResultSkipped": {
-    "description": "Import success message skipped part"
-  },
   "importFailed": "Import failed. Please try again.",
-  "@importFailed": {
-    "description": "Snackbar when the import write fails"
-  },
   "importContinue": "Continue",
-  "@importContinue": {
-    "description": "Wizard continue button"
-  },
   "importBack": "Back",
-  "@importBack": {
-    "description": "Wizard back button"
-  },
   "importConfigErrorDateColumnRequired": "Select a date column.",
-  "@importConfigErrorDateColumnRequired": {
-    "description": "Import config error"
-  },
   "importConfigErrorAmountColumnRequired": "Select an amount column.",
-  "@importConfigErrorAmountColumnRequired": {
-    "description": "Import config error"
-  },
   "importConfigErrorDebitCreditColumnsRequired": "Select a debit or a credit column.",
-  "@importConfigErrorDebitCreditColumnsRequired": {
-    "description": "Import config error"
-  },
   "importConfigErrorTypeColumnRequired": "Select a type column.",
-  "@importConfigErrorTypeColumnRequired": {
-    "description": "Import config error"
-  },
   "importConfigErrorSeparatorConflict": "Decimal and thousands separators must differ.",
-  "@importConfigErrorSeparatorConflict": {
-    "description": "Import config error"
-  },
   "importConfigErrorDateFormatRequired": "Enter a date format pattern.",
-  "@importConfigErrorDateFormatRequired": {
-    "description": "Import config error"
-  },
   "importConfigErrorColumnOutOfRange": "A mapped column is outside the file.",
-  "@importConfigErrorColumnOutOfRange": {
-    "description": "Import config error"
-  },
   "importConfigErrorTargetAccountRequired": "Select a target account.",
-  "@importConfigErrorTargetAccountRequired": {
-    "description": "Import config error"
-  },
   "importConfigErrorNoDataRows": "The file contains no data rows.",
-  "@importConfigErrorNoDataRows": {
-    "description": "Import config error"
-  },
   "importPreviewFailed": "Could not build the preview. Please try again.",
-  "@importPreviewFailed": {
-    "description": "Error when the import preview fails for an unexpected reason"
-  },
   "importSectionFormat": "File format",
-  "@importSectionFormat": {
-    "description": "Import mapping step section header"
-  },
   "importSectionColumns": "Column mapping",
-  "@importSectionColumns": {
-    "description": "Import mapping step section header"
-  },
   "importFileChosen": "File: {name}",
-  "@importFileChosen": {
-    "description": "Picked import file name line"
-  },
   "importDuplicateSubtitle": "{date} · {type} · {reason}",
-  "@importDuplicateSubtitle": {
-    "description": "Duplicate row subtitle: date, transaction type, duplicate reason separated by middots"
-  },
   "exportCsv": "Export as CSV",
-  "@exportCsv": {
-    "description": "Tooltip of the export button on the transactions screen; also the share sheet subject"
-  },
   "exportStatement": "Export statement",
-  "@exportStatement": {
-    "description": "Tooltip of the statement export button in the account editor"
-  },
   "exporting": "Exporting…",
-  "@exporting": {
-    "description": "Progress dialog message shown while an export generates"
-  },
   "exportFailed": "Export failed. Please try again.",
-  "@exportFailed": {
-    "description": "SnackBar message when an export fails"
-  },
   "stmtTitle": "Account statement",
-  "@stmtTitle": {
-    "description": "Title of the account statement PDF"
-  },
   "stmtAccount": "Account",
-  "@stmtAccount": {
-    "description": "Account label in the statement PDF header"
-  },
   "stmtCurrency": "Currency",
-  "@stmtCurrency": {
-    "description": "Currency label in the statement PDF header"
-  },
   "stmtDate": "Date",
-  "@stmtDate": {
-    "description": "Date column header in the statement PDF table"
-  },
   "stmtDescription": "Description",
-  "@stmtDescription": {
-    "description": "Description column header in the statement PDF table"
-  },
   "stmtType": "Type",
-  "@stmtType": {
-    "description": "Type column header in the statement PDF table"
-  },
   "stmtAmount": "Amount",
-  "@stmtAmount": {
-    "description": "Amount column header in the statement PDF table"
-  },
   "stmtBalance": "Balance",
-  "@stmtBalance": {
-    "description": "Running-balance column header in the statement PDF table"
-  },
   "stmtOpeningBalance": "Opening balance",
-  "@stmtOpeningBalance": {
-    "description": "Opening balance row label in the statement PDF"
-  },
   "stmtClosingBalance": "Closing balance",
-  "@stmtClosingBalance": {
-    "description": "Closing balance row label in the statement PDF"
-  },
   "stmtNoTransactions": "No transactions in this period.",
-  "@stmtNoTransactions": {
-    "description": "Message in the statement PDF when the period has no transactions"
-  },
   "settingsBackupTitle": "Backup & restore",
-  "@settingsBackupTitle": {
-    "description": "Settings row title for backup and restore"
-  },
   "settingsBackupSubtitle": "Back up or restore your data",
-  "@settingsBackupSubtitle": {
-    "description": "Settings row subtitle for backup and restore"
-  },
   "backupTitle": "Backup & restore",
-  "@backupTitle": {
-    "description": "Title of the backup screen"
-  },
   "backupNow": "Back up now",
-  "@backupNow": {
-    "description": "Button starting a manual backup"
-  },
   "backupNowSubtitle": "Save your database and attachments to a single file",
-  "@backupNowSubtitle": {
-    "description": "Subtitle for the manual backup row"
-  },
   "backupEncrypt": "Encrypt with password",
-  "@backupEncrypt": {
-    "description": "Toggle label for backup encryption"
-  },
   "backupEncryptSubtitle": "Protect the backup with AES-256 encryption",
-  "@backupEncryptSubtitle": {
-    "description": "Subtitle for the backup encryption toggle"
-  },
   "backupPassword": "Password",
-  "@backupPassword": {
-    "description": "Backup password field label"
-  },
   "backupPasswordConfirm": "Confirm password",
-  "@backupPasswordConfirm": {
-    "description": "Backup password confirmation field label"
-  },
   "backupPasswordsMismatch": "Passwords do not match",
-  "@backupPasswordsMismatch": {
-    "description": "Error when the two backup passwords differ"
-  },
   "backupPasswordRequired": "Enter a password",
-  "@backupPasswordRequired": {
-    "description": "Error when encryption is on but no password was entered"
-  },
   "backupSave": "Save to files",
-  "@backupSave": {
-    "description": "Button saving the backup via the system save dialog"
-  },
   "backupShare": "Share",
-  "@backupShare": {
-    "description": "Button sharing the backup via the share sheet"
-  },
   "backupSaved": "Backup saved",
-  "@backupSaved": {
-    "description": "Confirmation that the backup was saved"
-  },
   "backupShared": "Backup shared",
-  "@backupShared": {
-    "description": "Confirmation that the backup was shared"
-  },
   "backupFailedDetail": "Backup failed: {reason}",
-  "@backupFailedDetail": {
-    "description": "Error message when backup creation fails, with the reason",
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "backupCancel": "Cancel",
-  "@backupCancel": {
-    "description": "Cancel button in backup dialogs"
-  },
   "restoreSectionTitle": "Restore",
-  "@restoreSectionTitle": {
-    "description": "Section header for the restore row"
-  },
   "restoreSubtitle": "Restore from a backup file",
-  "@restoreSubtitle": {
-    "description": "Subtitle for the restore row"
-  },
   "restorePick": "Choose backup file",
-  "@restorePick": {
-    "description": "Button opening the backup file picker"
-  },
   "restorePasswordTitle": "Enter backup password",
-  "@restorePasswordTitle": {
-    "description": "Title of the encrypted-backup password prompt"
-  },
   "restorePasswordSubtitle": "This backup is encrypted",
-  "@restorePasswordSubtitle": {
-    "description": "Subtitle of the encrypted-backup password prompt"
-  },
   "restoreUnlock": "Unlock",
-  "@restoreUnlock": {
-    "description": "Button confirming the backup password"
-  },
   "restoreConfirmTitle": "Restore this backup?",
-  "@restoreConfirmTitle": {
-    "description": "Title of the restore confirmation dialog"
-  },
   "restoreConfirmCreated": "Created {date}",
-  "@restoreConfirmCreated": {
-    "description": "Backup creation date line in the restore confirmation",
-    "placeholders": {
-      "date": {
-        "type": "String",
-        "example": "Oct 2, 2026"
-      }
-    }
-  },
   "restoreConfirmSchema": "Schema version {version}",
-  "@restoreConfirmSchema": {
-    "description": "Backup schema version line in the restore confirmation",
-    "placeholders": {
-      "version": {
-        "type": "int",
-        "example": "8"
-      }
-    }
-  },
   "restoreConfirmEncrypted": "Encrypted backup",
-  "@restoreConfirmEncrypted": {
-    "description": "Line in the restore confirmation for encrypted backups"
-  },
   "restoreConfirmUnencrypted": "Unencrypted backup",
-  "@restoreConfirmUnencrypted": {
-    "description": "Line in the restore confirmation for unencrypted backups"
-  },
   "restoreSafetyNote": "Your current data will be replaced. A safety copy is kept automatically.",
-  "@restoreSafetyNote": {
-    "description": "Warning in the restore confirmation dialog"
-  },
   "restoreConfirm": "Restore",
-  "@restoreConfirm": {
-    "description": "Confirm button starting the restore"
-  },
   "restoreSuccess": "Restore complete",
-  "@restoreSuccess": {
-    "description": "Confirmation that the restore finished"
-  },
   "restoreFailedDetail": "Restore failed: {reason}",
-  "@restoreFailedDetail": {
-    "description": "Error message when restore fails, with the reason",
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "backupErrorNotABackup": "This file is not a BudgetWise backup.",
-  "@backupErrorNotABackup": {
-    "description": "Error when the picked file is not a backup"
-  },
   "backupErrorNeedsPassword": "This backup is encrypted. Enter the password.",
-  "@backupErrorNeedsPassword": {
-    "description": "Error when an encrypted backup is opened without a password"
-  },
   "backupErrorWrongPasswordOrCorrupt": "Wrong password, or the backup file is damaged.",
-  "@backupErrorWrongPasswordOrCorrupt": {
-    "description": "Error when backup decryption fails"
-  },
   "backupErrorCorrupt": "This backup file is damaged and cannot be restored.",
-  "@backupErrorCorrupt": {
-    "description": "Error when the backup archive is corrupt"
-  },
   "backupErrorNewerSchema": "This backup was made by a newer version of BudgetWise. Update the app to restore it.",
-  "@backupErrorNewerSchema": {
-    "description": "Error when the backup schema is newer than the app"
-  },
   "backupErrorIo": "A file error interrupted the operation.",
-  "@backupErrorIo": {
-    "description": "Error when a filesystem operation fails during backup or restore"
-  },
   "backupAutoTitle": "Automatic backups",
-  "@backupAutoTitle": {
-    "description": "Settings row title for automatic backups"
-  },
   "backupAutoSubtitle": "Weekly backups to a folder you choose",
-  "@backupAutoSubtitle": {
-    "description": "Settings row subtitle for automatic backups"
-  },
   "autoBackupStateOn": "On",
-  "@autoBackupStateOn": {
-    "description": "Automatic-backup settings row state when enabled"
-  },
   "autoBackupStateOff": "Off",
-  "@autoBackupStateOff": {
-    "description": "Automatic-backup settings row state when disabled"
-  },
   "autoBackupEnabled": "Automatic backup",
-  "@autoBackupEnabled": {
-    "description": "Toggle title enabling automatic backups"
-  },
   "autoBackupEnabledSubtitle": "Back up your data automatically every week",
-  "@autoBackupEnabledSubtitle": {
-    "description": "Subtitle of the automatic-backup toggle"
-  },
   "autoBackupUnencryptedNote": "Automatic backups are stored unencrypted.",
-  "@autoBackupUnencryptedNote": {
-    "description": "Note that automatic backups are not encrypted"
-  },
   "autoBackupDay": "Day",
-  "@autoBackupDay": {
-    "description": "Label of the automatic-backup weekday picker"
-  },
   "autoBackupTime": "Time",
-  "@autoBackupTime": {
-    "description": "Label of the automatic-backup time picker"
-  },
   "autoBackupFolder": "Backup folder",
-  "@autoBackupFolder": {
-    "description": "Label of the automatic-backup folder row"
-  },
   "autoBackupFolderDefault": "Default folder",
-  "@autoBackupFolderDefault": {
-    "description": "Shown when no custom backup folder is chosen"
-  },
   "autoBackupFolderChange": "Change",
-  "@autoBackupFolderChange": {
-    "description": "Button opening the backup folder picker"
-  },
   "autoBackupPickFolder": "Choose backup folder",
-  "@autoBackupPickFolder": {
-    "description": "Title of the backup folder picker dialog"
-  },
   "autoBackupKeepCount": "Backups to keep",
-  "@autoBackupKeepCount": {
-    "description": "Label of the keep-last-N stepper"
-  },
   "autoBackupKeepCountHint": "Older automatic backups are deleted automatically",
-  "@autoBackupKeepCountHint": {
-    "description": "Hint under the keep-last-N stepper"
-  },
   "autoBackupLastBackup": "Last backup",
-  "@autoBackupLastBackup": {
-    "description": "Label of the last automatic-backup run row"
-  },
   "autoBackupNextBackup": "Next backup",
-  "@autoBackupNextBackup": {
-    "description": "Label of the next automatic-backup run row"
-  },
   "autoBackupNever": "Never",
-  "@autoBackupNever": {
-    "description": "Shown when no automatic backup has run yet"
-  },
   "autoBackupRunNow": "Back up now",
-  "@autoBackupRunNow": {
-    "description": "Button running an automatic backup immediately"
-  },
   "autoBackupRunning": "Creating backup…",
-  "@autoBackupRunning": {
-    "description": "Progress label while an automatic backup runs"
-  },
   "autoBackupDone": "Backup saved",
-  "@autoBackupDone": {
-    "description": "Confirmation that the automatic backup was saved"
-  },
   "autoBackupFailedDetail": "Automatic backup failed: {reason}",
-  "@autoBackupFailedDetail": {
-    "description": "Error when an automatic backup fails, with the reason"
-  },
   "autoBackupErrorFolderUnwritable": "The backup folder can’t be written to. Automatic backups were turned off — choose a folder you can write to, then turn them back on.",
-  "@autoBackupErrorFolderUnwritable": {
-    "description": "Explanation shown when the backup folder is not writable"
-  },
   "autoBackupReminderNeedsNotifications": "The weekly reminder needs notifications turned on.",
-  "@autoBackupReminderNeedsNotifications": {
-    "description": "Hint shown when auto-backup is on but notifications are off"
-  },
   "backupWorking": "Working…",
-  "@backupWorking": {
-    "description": "Progress label while a backup or restore runs"
-  },
   "lockSubtitle": "Enter your PIN to unlock BudgetWise",
-  "@lockSubtitle": {
-    "description": "Subtitle on the lock screen under the title"
-  },
   "lockWrongPin": "Wrong PIN — try again",
-  "@lockWrongPin": {
-    "description": "Error shown on the lock screen after a wrong PIN"
-  },
   "lockForgotPin": "Forgot PIN?",
-  "@lockForgotPin": {
-    "description": "Button opening the forgot-PIN wipe flow"
-  },
   "lockUseBiometrics": "Use biometrics",
-  "@lockUseBiometrics": {
-    "description": "Button triggering a biometric unlock on the lock screen"
-  },
   "lockBiometricReason": "Unlock BudgetWise",
-  "@lockBiometricReason": {
-    "description": "Reason shown in the OS biometric dialog"
-  },
   "lockPinDotsLabel": "{entered} of {total} digits entered",
-  "@lockPinDotsLabel": {
-    "description": "Accessibility label for the PIN entry dots"
-  },
   "lockSetPinTitle": "Set a PIN",
-  "@lockSetPinTitle": {
-    "description": "Title of the PIN setup sheet"
-  },
   "lockSetPinSubtitle": "Choose a 6-digit PIN to protect the app",
-  "@lockSetPinSubtitle": {
-    "description": "Subtitle of the PIN setup sheet"
-  },
   "lockConfirmPinTitle": "Confirm your PIN",
-  "@lockConfirmPinTitle": {
-    "description": "Title of the PIN confirmation step"
-  },
   "lockConfirmPinSubtitle": "Enter the same PIN again",
-  "@lockConfirmPinSubtitle": {
-    "description": "Subtitle of the PIN confirmation step"
-  },
   "lockPinsMismatch": "PINs don’t match — try again",
-  "@lockPinsMismatch": {
-    "description": "Error when the PIN confirmation does not match"
-  },
   "lockVerifyPinTitle": "Enter your PIN",
-  "@lockVerifyPinTitle": {
-    "description": "Title of the PIN verification sheet"
-  },
   "lockVerifyPinSubtitle": "Enter your current PIN to continue",
-  "@lockVerifyPinSubtitle": {
-    "description": "Subtitle of the PIN verification sheet"
-  },
   "lockChangePin": "Change PIN",
-  "@lockChangePin": {
-    "description": "Row opening the change-PIN flow"
-  },
   "lockForgotTitle": "Forgot your PIN?",
-  "@lockForgotTitle": {
-    "description": "Title of the first forgot-PIN confirmation dialog"
-  },
   "lockForgotBody1": "The only way back in is to erase all BudgetWise data on this device and start over. Transactions, budgets, goals, backups stored on this device, and settings will be permanently deleted.",
-  "@lockForgotBody1": {
-    "description": "Body of the first forgot-PIN confirmation dialog"
-  },
   "lockForgotContinue": "Erase everything",
-  "@lockForgotContinue": {
-    "description": "Destructive button continuing to the second wipe confirmation"
-  },
   "lockForgotTitle2": "Erase all data?",
-  "@lockForgotTitle2": {
-    "description": "Title of the second (final) forgot-PIN confirmation dialog"
-  },
   "lockForgotBody2": "This is the last warning — there is no undo. Erase everything and return to the setup wizard?",
-  "@lockForgotBody2": {
-    "description": "Body of the second forgot-PIN confirmation dialog"
-  },
   "lockForgotConfirm": "Yes, erase everything",
-  "@lockForgotConfirm": {
-    "description": "Final confirmation button triggering the data wipe"
-  },
   "lockWiping": "Erasing…",
-  "@lockWiping": {
-    "description": "Progress label while the forgot-PIN wipe runs"
-  },
   "settingsSecurityTitle": "App lock & security",
-  "@settingsSecurityTitle": {
-    "description": "Title of the security settings screen"
-  },
   "settingsSecuritySubtitle": "PIN, biometrics, and auto-lock",
-  "@settingsSecuritySubtitle": {
-    "description": "Subtitle of the security settings row"
-  },
   "securityLockEnabled": "App lock",
-  "@securityLockEnabled": {
-    "description": "Label of the master app-lock switch"
-  },
   "securityLockEnabledSubtitle": "Require a PIN to open the app",
-  "@securityLockEnabledSubtitle": {
-    "description": "Subtitle of the master app-lock switch"
-  },
   "securityAutoLock": "Lock automatically",
-  "@securityAutoLock": {
-    "description": "Section label for the auto-lock delay options"
-  },
   "securityAutoLockImmediate": "Immediately",
-  "@securityAutoLockImmediate": {
-    "description": "Auto-lock option: lock as soon as the app is backgrounded"
-  },
   "securityAutoLockMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
-  "@securityAutoLockMinutes": {
-    "description": "Auto-lock delay option in minutes"
-  },
   "securityBiometrics": "Biometric unlock",
-  "@securityBiometrics": {
-    "description": "Label of the biometric-unlock switch"
-  },
   "securityBiometricsSubtitle": "Use fingerprint or face unlock instead of typing the PIN",
-  "@securityBiometricsSubtitle": {
-    "description": "Subtitle of the biometric-unlock switch"
-  },
   "securityBiometricsUnavailable": "No biometrics set up on this device",
-  "@securityBiometricsUnavailable": {
-    "description": "Shown when the device has no enrolled biometrics"
-  },
   "securityChangePin": "Change PIN",
-  "@securityChangePin": {
-    "description": "Row opening the change-PIN flow"
-  },
   "securityForgotPin": "Forgot PIN",
-  "@securityForgotPin": {
-    "description": "Danger row opening the forgot-PIN wipe flow"
-  },
   "securityForgotPinSubtitle": "Erase all app data and start over",
-  "@securityForgotPinSubtitle": {
-    "description": "Subtitle of the forgot-PIN row"
-  },
   "notifLockedTitle": "BudgetWise reminder",
-  "@notifLockedTitle": {
-    "description": "Generic notification title used when the app lock is enabled"
-  },
   "notifLockedBody": "Unlock to view the details",
-  "@notifLockedBody": {
-    "description": "Generic notification body used when the app lock is enabled"
-  },
   "securityDatabaseEncryption": "Database encryption",
-  "@securityDatabaseEncryption": {
-    "description": "Title of the SQLCipher at-rest encryption toggle in security settings"
-  },
   "securityDatabaseEncryptionOn": "On — the database file is encrypted",
-  "@securityDatabaseEncryptionOn": {
-    "description": "Subtitle of the encryption toggle when encryption is enabled"
-  },
   "securityDatabaseEncryptionOff": "Off — the database file is stored as plain SQLite",
-  "@securityDatabaseEncryptionOff": {
-    "description": "Subtitle of the encryption toggle when encryption is disabled"
-  },
   "securityEncryptConfirmTitle": "Encrypt database?",
-  "@securityEncryptConfirmTitle": {
-    "description": "Title of the confirmation dialog when enabling database encryption"
-  },
   "securityEncryptConfirmBody": "BudgetWise will encrypt the on-device database with SQLCipher. The encryption key is kept in your device's secure storage. This takes a few seconds — keep the app open.",
-  "@securityEncryptConfirmBody": {
-    "description": "Body of the confirmation dialog when enabling database encryption"
-  },
   "securityEncryptConfirmButton": "Encrypt",
-  "@securityEncryptConfirmButton": {
-    "description": "Confirm button of the enable-encryption dialog"
-  },
   "securityDecryptConfirmTitle": "Remove encryption?",
-  "@securityDecryptConfirmTitle": {
-    "description": "Title of the confirmation dialog when disabling database encryption"
-  },
   "securityDecryptConfirmBody": "The database will be converted back to plain SQLite. Anyone with access to the database file could read it.",
-  "@securityDecryptConfirmBody": {
-    "description": "Body of the confirmation dialog when disabling database encryption"
-  },
   "securityDecryptConfirmButton": "Remove encryption",
-  "@securityDecryptConfirmButton": {
-    "description": "Confirm button of the disable-encryption dialog"
-  },
   "securityEncryptionWorking": "Updating database encryption…",
-  "@securityEncryptionWorking": {
-    "description": "Progress message shown while the database is being encrypted or decrypted"
-  },
   "securityEncryptionEnabled": "Database encryption enabled",
-  "@securityEncryptionEnabled": {
-    "description": "Success message after the database was encrypted"
-  },
   "securityEncryptionDisabled": "Database encryption removed",
-  "@securityEncryptionDisabled": {
-    "description": "Success message after database encryption was removed"
-  },
   "securityEncryptionFailed": "Could not update database encryption: {reason}",
-  "@securityEncryptionFailed": {
-    "description": "Error message when the encryption toggle migration fails",
-    "placeholders": {
-      "reason": {
-        "type": "String",
-        "example": "Database export failed"
-      }
-    }
-  }
+  "settingsGeneralSection": "General",
+  "settingsAppearanceSection": "Appearance",
+  "settingsDataSection": "Data",
+  "settingsAboutSection": "About",
+  "settingsPrivacySecuritySection": "Privacy & security",
+  "settingsDangerSection": "Danger zone",
+  "settingsProfileNameTitle": "Profile name",
+  "settingsProfileNameNotSet": "Not set",
+  "settingsProfileNameDialogTitle": "Profile name",
+  "settingsProfileNameFieldLabel": "Name",
+  "settingsLanguageTitle": "Language",
+  "settingsLanguageDialogTitle": "Language",
+  "settingsLanguageSystem": "Follow system",
+  "settingsLocaleNameEn": "English",
+  "settingsNumberFormatTitle": "Number format",
+  "settingsNumberFormatDialogTitle": "Number format",
+  "settingsNumberFormatFollow": "Follow system",
+  "settingsNumberFormatUs": "1,234.56",
+  "settingsNumberFormatEuropean": "1.234,56",
+  "settingsNumberFormatSpace": "1 234,56",
+  "settingsMonthStartDayTitle": "Month start day",
+  "settingsMonthStartDayDialogTitle": "Month start day",
+  "settingsMonthStartDayValue": "Day {day}",
+  "settingsDefaultCurrencyTitle": "Default currency",
+  "settingsDefaultCurrencyDialogTitle": "Default currency",
+  "settingsDefaultCurrencySearch": "Search currencies",
+  "settingsAppearanceTitle": "Appearance",
+  "settingsThemeModeTitle": "Theme",
+  "settingsThemeModeSystem": "System",
+  "settingsThemeModeLight": "Light",
+  "settingsThemeModeDark": "Dark",
+  "settingsDynamicColorTitle": "Dynamic colors",
+  "settingsDynamicColorSubtitle": "Match your wallpaper colors (Android 12 and up)",
+  "settingsSeedColorTitle": "App color",
+  "settingsSeedColorSubtitle": "Choose the color used across the app",
+  "settingsPrivacyModeTitle": "Privacy mode",
+  "settingsPrivacyModeSubtitle": "Mask all money amounts in the app",
+  "settingsAboutTitle": "About",
+  "settingsAboutVersion": "Version",
+  "settingsAboutLicenses": "Open-source licenses",
+  "settingsAboutPrivacyPolicy": "Privacy policy",
+  "settingsPrivacyPolicyTitle": "Privacy policy",
+  "settingsPrivacyPolicyP1": "BudgetWise is offline-first: your accounts, transactions, budgets, and settings are stored only on this device. There are no user accounts and nothing is uploaded anywhere.",
+  "settingsPrivacyPolicyP2": "The app collects no analytics and includes no tracking SDKs. It never records how you use the app, and no usage data leaves your device.",
+  "settingsPrivacyPolicyP3": "Backups and exports only happen when you start them, and the resulting files stay wherever you choose to save or share them. Automatic backups are stored in a folder you pick on this device.",
+  "settingsPrivacyPolicyP4": "Optional protections — the app lock PIN and the database encryption key — are kept in your device's secure storage and never leave it.",
+  "settingsEraseDataTitle": "Erase all data",
+  "settingsEraseDataSubtitle": "Delete every account, transaction, and setting",
+  "settingsEraseDialogTitle": "Erase all data?",
+  "settingsEraseDialogBody": "This permanently deletes all of your accounts, transactions, budgets, goals, debts, and settings from this device. This cannot be undone.",
+  "settingsEraseContinue": "Continue",
+  "settingsEraseDialogTitle2": "Are you absolutely sure?",
+  "settingsEraseDialogBody2": "There is no way to recover your data afterwards. If you want to keep a copy, back up first.",
+  "settingsEraseConfirm": "Erase everything",
+  "settingsEraseWorking": "Erasing data…",
+  "settingsDefaultCurrencyValue": "{code} — {name}",
+  "settingsAboutSubtitle": "Version, licenses, privacy policy"
 }

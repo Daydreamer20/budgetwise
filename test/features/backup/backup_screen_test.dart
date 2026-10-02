@@ -66,7 +66,11 @@ Future<void> _closeDatabase(WidgetTester tester, AppDatabase db) async {
 }
 
 /// Opens the backup screen by tapping the settings row.
+///
+/// The settings home is long enough that the row starts offstage; scroll
+/// it into view first (off-screen taps are silent no-ops).
 Future<void> _openBackupScreen(WidgetTester tester) async {
+  await tester.scrollUntilVisible(find.text('Backup & restore'), 300);
   await tester.tap(find.text('Backup & restore'));
   await tester.pumpAndSettle();
   expect(find.byKey(const Key('backupNowButton')), findsOneWidget);
@@ -80,6 +84,7 @@ void main() {
         picker: _FakePicker(Uint8List(0)),
       );
       try {
+        await tester.scrollUntilVisible(find.text('Backup & restore'), 300);
         expect(find.text('Backup & restore'), findsOneWidget);
         await _openBackupScreen(tester);
       } finally {

@@ -11,20 +11,27 @@ const Color kSeedColor = Color(0xFF0B6E4F);
 ///
 /// Pass the schemes supplied by `DynamicColorBuilder` (Android 12+) to honor
 /// the user's wallpaper colors; otherwise seed-generated schemes are used.
-/// Typography follows the default Material 3 type scale; spacing comes from
-/// [AppSpacing].
+/// The optional seed color replaces the default [kSeedColor] when the user
+/// picks a custom theme color in settings. Typography follows the default
+/// Material 3 type scale; spacing comes from [AppSpacing].
 abstract final class AppTheme {
   /// Light theme, optionally based on a dynamic [ColorScheme].
-  static ThemeData light([ColorScheme? dynamicLight]) {
-    return _build(dynamicLight ?? ColorScheme.fromSeed(seedColor: kSeedColor));
+  static ThemeData light([
+    ColorScheme? dynamicLight,
+    Color seedColor = kSeedColor,
+  ]) {
+    return _build(dynamicLight ?? ColorScheme.fromSeed(seedColor: seedColor));
   }
 
   /// Dark theme, optionally based on a dynamic [ColorScheme].
-  static ThemeData dark([ColorScheme? dynamicDark]) {
+  static ThemeData dark([
+    ColorScheme? dynamicDark,
+    Color seedColor = kSeedColor,
+  ]) {
     return _build(
       dynamicDark ??
           ColorScheme.fromSeed(
-            seedColor: kSeedColor,
+            seedColor: seedColor,
             brightness: Brightness.dark,
           ),
     );

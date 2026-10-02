@@ -22,6 +22,8 @@ import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/security/data/app_lock.dart';
 import 'package:budgetwise/features/security/presentation/lock_screen.dart';
 import 'package:budgetwise/features/security/presentation/security_settings_screen.dart';
+import 'package:budgetwise/features/settings/presentation/about_screen.dart';
+import 'package:budgetwise/features/settings/presentation/appearance_screen.dart';
 import 'package:budgetwise/features/settings/presentation/settings_screen.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/features/setup/presentation/setup_wizard_screen.dart';
@@ -137,6 +139,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'security',
             builder: (context, state) => const SecuritySettingsScreen(),
+          ),
+          GoRoute(
+            path: 'appearance',
+            builder: (context, state) => const AppearanceScreen(),
+          ),
+          GoRoute(
+            path: 'about',
+            builder: (context, state) => const AboutScreen(),
+            routes: [
+              GoRoute(
+                path: 'privacy',
+                builder: (context, state) => const PrivacyPolicyScreen(),
+              ),
+            ],
           ),
           GoRoute(
             path: 'import',

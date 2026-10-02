@@ -4731,6 +4731,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not update database encryption: {reason}'**
   String securityEncryptionFailed(String reason);
+
+  /// Section header for the general settings rows
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get settingsGeneralSection;
+
+  /// Section header for the appearance settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceSection;
+
+  /// Section header for the data management settings rows
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsDataSection;
+
+  /// Section header for the about settings row
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAboutSection;
+
+  /// Section header for the privacy and security settings rows
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & security'**
+  String get settingsPrivacySecuritySection;
+
+  /// Section header for the destructive settings rows
+  ///
+  /// In en, this message translates to:
+  /// **'Danger zone'**
+  String get settingsDangerSection;
+
+  /// Settings row title for the profile name
+  ///
+  /// In en, this message translates to:
+  /// **'Profile name'**
+  String get settingsProfileNameTitle;
+
+  /// Subtitle of the profile name row when no name is set
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get settingsProfileNameNotSet;
+
+  /// Title of the profile name edit dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Profile name'**
+  String get settingsProfileNameDialogTitle;
+
+  /// Label of the profile name text field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get settingsProfileNameFieldLabel;
+
+  /// Settings row title for the app language
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguageTitle;
+
+  /// Title of the language picker dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguageDialogTitle;
+
+  /// Language option that follows the device language
+  ///
+  /// In en, this message translates to:
+  /// **'Follow system'**
+  String get settingsLanguageSystem;
+
+  /// Display name of the English locale
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settingsLocaleNameEn;
+
+  /// Settings row title for the number format
+  ///
+  /// In en, this message translates to:
+  /// **'Number format'**
+  String get settingsNumberFormatTitle;
+
+  /// Title of the number format picker dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Number format'**
+  String get settingsNumberFormatDialogTitle;
+
+  /// Number format option that follows the app language
+  ///
+  /// In en, this message translates to:
+  /// **'Follow system'**
+  String get settingsNumberFormatFollow;
+
+  /// Example of the US/UK number style
+  ///
+  /// In en, this message translates to:
+  /// **'1,234.56'**
+  String get settingsNumberFormatUs;
+
+  /// Example of the continental-European number style
+  ///
+  /// In en, this message translates to:
+  /// **'1.234,56'**
+  String get settingsNumberFormatEuropean;
+
+  /// Example of the space-grouped number style
+  ///
+  /// In en, this message translates to:
+  /// **'1 234,56'**
+  String get settingsNumberFormatSpace;
+
+  /// Settings row title for the month start day
+  ///
+  /// In en, this message translates to:
+  /// **'Month start day'**
+  String get settingsMonthStartDayTitle;
+
+  /// Title of the month start day picker dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Month start day'**
+  String get settingsMonthStartDayDialogTitle;
+
+  /// Month start day summary, e.g. Day 15
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String settingsMonthStartDayValue(int day);
+
+  /// Settings row title for the default currency
+  ///
+  /// In en, this message translates to:
+  /// **'Default currency'**
+  String get settingsDefaultCurrencyTitle;
+
+  /// Title of the default currency picker dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Default currency'**
+  String get settingsDefaultCurrencyDialogTitle;
+
+  /// Hint of the currency search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search currencies'**
+  String get settingsDefaultCurrencySearch;
+
+  /// Title of the appearance settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceTitle;
+
+  /// Title of the theme mode selector
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsThemeModeTitle;
+
+  /// Theme mode following the system setting
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsThemeModeSystem;
+
+  /// Light theme mode option
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeModeLight;
+
+  /// Dark theme mode option
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeModeDark;
+
+  /// Title of the dynamic colors toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamic colors'**
+  String get settingsDynamicColorTitle;
+
+  /// Subtitle of the dynamic colors toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Match your wallpaper colors (Android 12 and up)'**
+  String get settingsDynamicColorSubtitle;
+
+  /// Title of the theme seed color picker
+  ///
+  /// In en, this message translates to:
+  /// **'App color'**
+  String get settingsSeedColorTitle;
+
+  /// Subtitle of the theme seed color picker
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the color used across the app'**
+  String get settingsSeedColorSubtitle;
+
+  /// Settings row title for privacy mode
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy mode'**
+  String get settingsPrivacyModeTitle;
+
+  /// Subtitle of the privacy mode settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Mask all money amounts in the app'**
+  String get settingsPrivacyModeSubtitle;
+
+  /// Title of the about screen
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAboutTitle;
+
+  /// Row title showing the app version
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get settingsAboutVersion;
+
+  /// Row title opening the licenses page
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get settingsAboutLicenses;
+
+  /// Row title opening the privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsAboutPrivacyPolicy;
+
+  /// Title of the privacy policy screen
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacyPolicyTitle;
+
+  /// First paragraph of the in-app privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'BudgetWise is offline-first: your accounts, transactions, budgets, and settings are stored only on this device. There are no user accounts and nothing is uploaded anywhere.'**
+  String get settingsPrivacyPolicyP1;
+
+  /// Second paragraph of the in-app privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'The app collects no analytics and includes no tracking SDKs. It never records how you use the app, and no usage data leaves your device.'**
+  String get settingsPrivacyPolicyP2;
+
+  /// Third paragraph of the in-app privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'Backups and exports only happen when you start them, and the resulting files stay wherever you choose to save or share them. Automatic backups are stored in a folder you pick on this device.'**
+  String get settingsPrivacyPolicyP3;
+
+  /// Fourth paragraph of the in-app privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'Optional protections — the app lock PIN and the database encryption key — are kept in your device\'s secure storage and never leave it.'**
+  String get settingsPrivacyPolicyP4;
+
+  /// Title of the danger-zone erase row
+  ///
+  /// In en, this message translates to:
+  /// **'Erase all data'**
+  String get settingsEraseDataTitle;
+
+  /// Subtitle of the danger-zone erase row
+  ///
+  /// In en, this message translates to:
+  /// **'Delete every account, transaction, and setting'**
+  String get settingsEraseDataSubtitle;
+
+  /// Title of the first erase confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Erase all data?'**
+  String get settingsEraseDialogTitle;
+
+  /// Body of the first erase confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes all of your accounts, transactions, budgets, goals, debts, and settings from this device. This cannot be undone.'**
+  String get settingsEraseDialogBody;
+
+  /// Button continuing to the second erase confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get settingsEraseContinue;
+
+  /// Title of the final erase confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Are you absolutely sure?'**
+  String get settingsEraseDialogTitle2;
+
+  /// Body of the final erase confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'There is no way to recover your data afterwards. If you want to keep a copy, back up first.'**
+  String get settingsEraseDialogBody2;
+
+  /// Final confirmation button triggering the data wipe
+  ///
+  /// In en, this message translates to:
+  /// **'Erase everything'**
+  String get settingsEraseConfirm;
+
+  /// Progress label while the erase-all wipe runs
+  ///
+  /// In en, this message translates to:
+  /// **'Erasing data…'**
+  String get settingsEraseWorking;
+
+  /// Default currency row subtitle, e.g. USD — US Dollar
+  ///
+  /// In en, this message translates to:
+  /// **'{code} — {name}'**
+  String settingsDefaultCurrencyValue(String code, String name);
+
+  /// Subtitle of the settings row opening the about screen
+  ///
+  /// In en, this message translates to:
+  /// **'Version, licenses, privacy policy'**
+  String get settingsAboutSubtitle;
 }
 
 class _AppLocalizationsDelegate

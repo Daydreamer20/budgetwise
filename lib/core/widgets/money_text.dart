@@ -1,6 +1,8 @@
 import 'package:budgetwise/core/money/money.dart';
 import 'package:budgetwise/core/money/money_format.dart';
+import 'package:budgetwise/core/money/number_format_override.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
+import 'package:budgetwise/features/settings/data/app_settings_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -56,6 +58,12 @@ class MoneyText extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final privacyMode = ref.watch(privacyModeProvider).value ?? false;
     final locale = Localizations.localeOf(context).toLanguageTag();
+    // The settings number-format override pins explicit separators;
+    // follow-locale (the default) resolves to null and keeps the app
+    // locale's separators.
+    final separators =
+        ref.watch(numberFormatOptionProvider).value ??
+        NumberFormatOption.followLocale;
     final money = Money(
       minorUnits: signed ? minorUnits : minorUnits.abs(),
       currencyCode: currencyCode,
@@ -64,7 +72,7 @@ class MoneyText extends ConsumerWidget {
         ? privacyMaskedAmount
         : compact
         ? formatCompactMoney(money, locale: locale)
-        : formatMoney(money, locale: locale);
+        : formatMoney(money, locale: locale, separators: separators.separators);
     return Text(
       text,
       style: style,

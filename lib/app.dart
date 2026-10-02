@@ -12,6 +12,7 @@ import 'package:budgetwise/features/recurring/data/recurring_providers.dart';
 import 'package:budgetwise/features/security/data/app_lock.dart';
 import 'package:budgetwise/features/security/data/lock_settings.dart';
 import 'package:budgetwise/features/security/data/window_security.dart';
+import 'package:budgetwise/features/settings/data/app_settings_providers.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
@@ -190,12 +191,28 @@ class _BudgetWiseAppState extends ConsumerState<BudgetWiseApp>
   @override
   Widget build(BuildContext context) {
     final router = ref.watch(appRouterProvider);
+    // Appearance + locale preferences. Defaults reproduce the
+    // pre-settings behavior (system theme, dynamic colors on, default
+    // seed, system locale) while the settings rows are missing.
+    final themeMode = ref.watch(themeModeProvider).value ?? ThemeMode.system;
+    final dynamicColorEnabled =
+        ref.watch(dynamicColorEnabledProvider).value ?? true;
+    final seedColor = ref.watch(seedColorProvider).value ?? kSeedColor;
+    final localeOverride = ref.watch(localeOverrideProvider).value;
     return DynamicColorBuilder(
       builder: (lightDynamic, darkDynamic) {
         return MaterialApp.router(
           onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
-          theme: AppTheme.light(lightDynamic),
-          darkTheme: AppTheme.dark(darkDynamic),
+          theme: AppTheme.light(
+            dynamicColorEnabled ? lightDynamic : null,
+            seedColor,
+          ),
+          darkTheme: AppTheme.dark(
+            dynamicColorEnabled ? darkDynamic : null,
+            seedColor,
+          ),
+          themeMode: themeMode,
+          locale: localeOverride,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => DemoModeBanner(child: child),

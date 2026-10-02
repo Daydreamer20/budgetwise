@@ -2686,4 +2686,188 @@ class AppLocalizationsEn extends AppLocalizations {
   String securityEncryptionFailed(String reason) {
     return 'Could not update database encryption: $reason';
   }
+
+  @override
+  String get settingsGeneralSection => 'General';
+
+  @override
+  String get settingsAppearanceSection => 'Appearance';
+
+  @override
+  String get settingsDataSection => 'Data';
+
+  @override
+  String get settingsAboutSection => 'About';
+
+  @override
+  String get settingsPrivacySecuritySection => 'Privacy & security';
+
+  @override
+  String get settingsDangerSection => 'Danger zone';
+
+  @override
+  String get settingsProfileNameTitle => 'Profile name';
+
+  @override
+  String get settingsProfileNameNotSet => 'Not set';
+
+  @override
+  String get settingsProfileNameDialogTitle => 'Profile name';
+
+  @override
+  String get settingsProfileNameFieldLabel => 'Name';
+
+  @override
+  String get settingsLanguageTitle => 'Language';
+
+  @override
+  String get settingsLanguageDialogTitle => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'Follow system';
+
+  @override
+  String get settingsLocaleNameEn => 'English';
+
+  @override
+  String get settingsNumberFormatTitle => 'Number format';
+
+  @override
+  String get settingsNumberFormatDialogTitle => 'Number format';
+
+  @override
+  String get settingsNumberFormatFollow => 'Follow system';
+
+  @override
+  String get settingsNumberFormatUs => '1,234.56';
+
+  @override
+  String get settingsNumberFormatEuropean => '1.234,56';
+
+  @override
+  String get settingsNumberFormatSpace => '1 234,56';
+
+  @override
+  String get settingsMonthStartDayTitle => 'Month start day';
+
+  @override
+  String get settingsMonthStartDayDialogTitle => 'Month start day';
+
+  @override
+  String settingsMonthStartDayValue(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get settingsDefaultCurrencyTitle => 'Default currency';
+
+  @override
+  String get settingsDefaultCurrencyDialogTitle => 'Default currency';
+
+  @override
+  String get settingsDefaultCurrencySearch => 'Search currencies';
+
+  @override
+  String get settingsAppearanceTitle => 'Appearance';
+
+  @override
+  String get settingsThemeModeTitle => 'Theme';
+
+  @override
+  String get settingsThemeModeSystem => 'System';
+
+  @override
+  String get settingsThemeModeLight => 'Light';
+
+  @override
+  String get settingsThemeModeDark => 'Dark';
+
+  @override
+  String get settingsDynamicColorTitle => 'Dynamic colors';
+
+  @override
+  String get settingsDynamicColorSubtitle =>
+      'Match your wallpaper colors (Android 12 and up)';
+
+  @override
+  String get settingsSeedColorTitle => 'App color';
+
+  @override
+  String get settingsSeedColorSubtitle =>
+      'Choose the color used across the app';
+
+  @override
+  String get settingsPrivacyModeTitle => 'Privacy mode';
+
+  @override
+  String get settingsPrivacyModeSubtitle => 'Mask all money amounts in the app';
+
+  @override
+  String get settingsAboutTitle => 'About';
+
+  @override
+  String get settingsAboutVersion => 'Version';
+
+  @override
+  String get settingsAboutLicenses => 'Open-source licenses';
+
+  @override
+  String get settingsAboutPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get settingsPrivacyPolicyTitle => 'Privacy policy';
+
+  @override
+  String get settingsPrivacyPolicyP1 =>
+      'BudgetWise is offline-first: your accounts, transactions, budgets, and settings are stored only on this device. There are no user accounts and nothing is uploaded anywhere.';
+
+  @override
+  String get settingsPrivacyPolicyP2 =>
+      'The app collects no analytics and includes no tracking SDKs. It never records how you use the app, and no usage data leaves your device.';
+
+  @override
+  String get settingsPrivacyPolicyP3 =>
+      'Backups and exports only happen when you start them, and the resulting files stay wherever you choose to save or share them. Automatic backups are stored in a folder you pick on this device.';
+
+  @override
+  String get settingsPrivacyPolicyP4 =>
+      'Optional protections — the app lock PIN and the database encryption key — are kept in your device\'s secure storage and never leave it.';
+
+  @override
+  String get settingsEraseDataTitle => 'Erase all data';
+
+  @override
+  String get settingsEraseDataSubtitle =>
+      'Delete every account, transaction, and setting';
+
+  @override
+  String get settingsEraseDialogTitle => 'Erase all data?';
+
+  @override
+  String get settingsEraseDialogBody =>
+      'This permanently deletes all of your accounts, transactions, budgets, goals, debts, and settings from this device. This cannot be undone.';
+
+  @override
+  String get settingsEraseContinue => 'Continue';
+
+  @override
+  String get settingsEraseDialogTitle2 => 'Are you absolutely sure?';
+
+  @override
+  String get settingsEraseDialogBody2 =>
+      'There is no way to recover your data afterwards. If you want to keep a copy, back up first.';
+
+  @override
+  String get settingsEraseConfirm => 'Erase everything';
+
+  @override
+  String get settingsEraseWorking => 'Erasing data…';
+
+  @override
+  String settingsDefaultCurrencyValue(String code, String name) {
+    return '$code — $name';
+  }
+
+  @override
+  String get settingsAboutSubtitle => 'Version, licenses, privacy policy';
 }

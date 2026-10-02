@@ -173,6 +173,10 @@ void main() {
         // Settings → Explore demo data.
         await tester.tap(find.byKey(const Key('settingsButton')));
         await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('settingsDemoRow')),
+          300,
+        );
         await tester.tap(find.byKey(const Key('settingsDemoRow')));
         await tester.pumpAndSettle(); // seeding finishes, dialog pops
 

@@ -1,7 +1,9 @@
+import 'package:budgetwise/core/money/number_format_override.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/reports_screen.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
+import 'package:budgetwise/features/settings/data/app_settings_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -40,6 +42,9 @@ List<Override> _reportsOverrides() => [
   ),
   activeBudgetsProvider.overrideWithValue(const AsyncValue.data([])),
   privacyModeProvider.overrideWithValue(const AsyncValue.data(false)),
+  numberFormatOptionProvider.overrideWithValue(
+    const AsyncValue.data(NumberFormatOption.followLocale),
+  ),
 ];
 
 /// Scrolls the donut card ("Spending by category") into view, mirroring
