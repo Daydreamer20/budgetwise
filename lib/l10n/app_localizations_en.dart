@@ -3018,4 +3018,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetReportEmptyTitle => 'No data for this period';
+
+  @override
+  String get receiptScan => 'Scan receipt';
+
+  @override
+  String get receiptScanSourceTitle => 'Get the receipt from';
+
+  @override
+  String get receiptScanCamera => 'Take photo';
+
+  @override
+  String get receiptScanGallery => 'Choose from gallery';
+
+  @override
+  String get receiptScanScanning => 'Scanning receipt…';
+
+  @override
+  String get receiptScanPrefilled =>
+      'Receipt scanned — review the details, then tap Save.';
+
+  @override
+  String get receiptScanNoText =>
+      'Couldn\'t read any text from that image. Try a clearer photo, or enter the details manually.';
+
+  @override
+  String get receiptScanPermissionDenied =>
+      'Camera or photo permission was denied. Allow it in your device Settings and try again, or enter the details manually.';
+
+  @override
+  String get receiptScanUnavailable =>
+      'This device can\'t capture or read an image right now. You can still enter the details manually.';
+
+  @override
+  String get receiptScanFailed =>
+      'Something went wrong while reading the receipt. You can still enter the details manually.';
+
+  @override
+  String get settingsAiSection => 'AI features';
+
+  @override
+  String get settingsReceiptScanTitle => 'Receipt scanning';
+
+  @override
+  String get settingsReceiptScanSubtitle =>
+      'Prefill new transactions from receipt photos. All processing happens on your device — photos never leave your phone.';
 }

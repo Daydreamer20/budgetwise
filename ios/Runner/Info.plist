@@ -7,6 +7,12 @@
 	<!-- local_auth (Phase 7): required for Face ID / Touch ID prompts. -->
 	<key>NSFaceIDUsageDescription</key>
 	<string>BudgetWise uses biometrics to unlock the app quickly when app lock is enabled.</string>
+	<!-- image_picker (Phase 8): camera capture and photo-library access for
+	     receipt scanning. -->
+	<key>NSCameraUsageDescription</key>
+	<string>BudgetWise uses the camera to photograph receipts for scanning.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>BudgetWise accesses your photo library so you can pick an existing receipt photo to scan.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

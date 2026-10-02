@@ -5313,6 +5313,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No data for this period'**
   String get budgetReportEmptyTitle;
+
+  /// Button in the quick-add sheet that starts a receipt scan
+  ///
+  /// In en, this message translates to:
+  /// **'Scan receipt'**
+  String get receiptScan;
+
+  /// Title of the camera/gallery choice dialog before a receipt scan
+  ///
+  /// In en, this message translates to:
+  /// **'Get the receipt from'**
+  String get receiptScanSourceTitle;
+
+  /// Choice to photograph a receipt with the camera
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get receiptScanCamera;
+
+  /// Choice to pick an existing receipt photo from the gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get receiptScanGallery;
+
+  /// Progress message shown while a receipt is being OCR-scanned
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning receipt…'**
+  String get receiptScanScanning;
+
+  /// Notice in the quick-add sheet after a successful scan; the user must still confirm by saving
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt scanned — review the details, then tap Save.'**
+  String get receiptScanPrefilled;
+
+  /// Error when OCR succeeds but recognizes no text on the receipt
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read any text from that image. Try a clearer photo, or enter the details manually.'**
+  String get receiptScanNoText;
+
+  /// Error when the OS denies camera or photo-library permission during a receipt scan
+  ///
+  /// In en, this message translates to:
+  /// **'Camera or photo permission was denied. Allow it in your device Settings and try again, or enter the details manually.'**
+  String get receiptScanPermissionDenied;
+
+  /// Error when no camera is available or the image can't be read during a receipt scan
+  ///
+  /// In en, this message translates to:
+  /// **'This device can\'t capture or read an image right now. You can still enter the details manually.'**
+  String get receiptScanUnavailable;
+
+  /// Error when OCR itself fails during a receipt scan
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading the receipt. You can still enter the details manually.'**
+  String get receiptScanFailed;
+
+  /// Settings section header for AI-powered features
+  ///
+  /// In en, this message translates to:
+  /// **'AI features'**
+  String get settingsAiSection;
+
+  /// Settings row title for the receipt-scan feature flag
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt scanning'**
+  String get settingsReceiptScanTitle;
+
+  /// Settings row subtitle describing on-device receipt scanning
+  ///
+  /// In en, this message translates to:
+  /// **'Prefill new transactions from receipt photos. All processing happens on your device — photos never leave your phone.'**
+  String get settingsReceiptScanSubtitle;
 }
 
 class _AppLocalizationsDelegate

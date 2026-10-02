@@ -14,6 +14,10 @@ import 'package:budgetwise/core/widgets/money_text.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/accounts/domain/account_balance.dart';
 import 'package:budgetwise/features/accounts/presentation/account_format.dart';
+import 'package:budgetwise/features/ai/data/ai_providers.dart';
+import 'package:budgetwise/features/ai/domain/receipt_extraction.dart';
+import 'package:budgetwise/features/ai/domain/receipt_scanner.dart';
+import 'package:budgetwise/features/ai/presentation/receipt_source_dialog.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
 import 'package:budgetwise/features/transactions/data/transfer_service.dart';
@@ -74,6 +78,10 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
   late final TextEditingController _rateController;
   late final TextEditingController _feeController;
   String? _formError;
+
+  /// Whether a scan notice is shown; set after a successful receipt scan
+  /// and dismissed by the user.
+  bool _scanNotice = false;
 
   @override
   void initState() {
@@ -193,6 +201,88 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
       lastDate: DateTime.now().add(const Duration(days: 365)),
     );
     if (picked != null) setState(() => _date = _dateOnly(picked));
+  }
+
+  /// Scans a receipt and prefills the form from the extracted fields.
+  ///
+  /// Never saves: the sheet stays open and the user must review and tap
+  /// Save. Scan failures degrade to the unchanged manual flow with a
+  /// localized message; backing out of the picker does nothing at all.
+  Future<void> _scanReceipt() async {
+    final l10n = AppLocalizations.of(context)!;
+    final source = await showReceiptSourceDialog(context);
+    if (source == null || !mounted) return;
+    final scanFuture = ref.read(receiptScannerProvider).scan(source);
+    if (!mounted) return;
+    // The scan dialog is modal and non-dismissible, so the sheet cannot
+    // unmount beneath it; the flag still guards the pop for safety.
+    var dialogOpen = true;
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) => PopScope(
+          canPop: false,
+          child: Dialog(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const CircularProgressIndicator(),
+                  const SizedBox(width: AppSpacing.md),
+                  Text(l10n.receiptScanScanning),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ).then((_) => dialogOpen = false),
+    );
+    void closeProgress() {
+      if (dialogOpen && mounted) {
+        Navigator.of(context).pop();
+        dialogOpen = false;
+      }
+    }
+
+    try {
+      final result = await scanFuture;
+      closeProgress();
+      if (!mounted) return;
+      if (result.ocrText.trim().isEmpty) {
+        setState(() => _formError = l10n.receiptScanNoText);
+        return;
+      }
+      final extraction = extractReceipt(result.ocrText);
+      setState(() {
+        if (extraction.amountMinor != null) {
+          _digits = extraction.amountMinor.toString();
+        }
+        if (extraction.date != null) {
+          _date = _dateOnly(extraction.date!);
+        }
+        final merchant = extraction.merchant;
+        if (merchant != null && merchant.isNotEmpty) {
+          _payeeController.text = merchant;
+        }
+        _formError = null;
+        _scanNotice = true;
+      });
+    } on ReceiptScanException catch (e) {
+      closeProgress();
+      if (!mounted) return;
+      if (e.failure == ReceiptScanFailure.cancelled) return;
+      setState(() {
+        _formError = switch (e.failure) {
+          ReceiptScanFailure.permissionDenied =>
+            l10n.receiptScanPermissionDenied,
+          ReceiptScanFailure.unavailable => l10n.receiptScanUnavailable,
+          ReceiptScanFailure.ocrFailed => l10n.receiptScanFailed,
+          ReceiptScanFailure.cancelled => null,
+        };
+      });
+    }
   }
 
   /// Validates the form; returns a localized error or null when valid.
@@ -451,6 +541,36 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.sm),
+          // Receipt scan: add mode only, behind the AI feature flag. The
+          // scan never saves — the user always reviews and taps Save.
+          if (widget.transaction == null &&
+              widget.duplicateOf == null &&
+              (ref.watch(receiptScanEnabledProvider).value ?? true))
+            Center(
+              child: TextButton.icon(
+                key: const Key('quickAddScanReceipt'),
+                icon: const Icon(Icons.document_scanner_outlined),
+                label: Text(l10n.receiptScan),
+                onPressed: _scanReceipt,
+              ),
+            ),
+          if (_scanNotice)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: Card(
+                key: const Key('receiptScanNotice'),
+                child: ListTile(
+                  dense: true,
+                  leading: const Icon(Icons.receipt_long_outlined),
+                  title: Text(l10n.receiptScanPrefilled),
+                  trailing: IconButton(
+                    key: const Key('receiptScanNoticeDismiss'),
+                    icon: const Icon(Icons.close),
+                    onPressed: () => setState(() => _scanNotice = false),
+                  ),
+                ),
+              ),
+            ),
           MoneyText(
             minorUnits: keypad.minorUnits,
             currencyCode: currencyCode,

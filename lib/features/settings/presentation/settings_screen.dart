@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:budgetwise/core/money/currency.dart';
 import 'package:budgetwise/core/money/number_format_override.dart';
+import 'package:budgetwise/features/ai/data/ai_providers.dart';
 import 'package:budgetwise/features/demo/presentation/demo_entry.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/settings/data/app_settings_providers.dart';
@@ -131,6 +132,8 @@ class SettingsScreen extends ConsumerWidget {
             },
           ),
           const _HapticsSwitch(),
+          _SectionHeader(title: l10n.settingsAiSection),
+          const _ReceiptScanSwitch(),
           _SectionHeader(title: l10n.settingsAppearanceSection),
           ListTile(
             key: const Key('settingsAppearanceRow'),
@@ -273,6 +276,30 @@ class _HapticsSwitch extends ConsumerWidget {
       value: enabled,
       onChanged: (value) => unawaited(
         ref.read(appSettingsProvider).setHapticsEnabled(enabled: value),
+      ),
+    );
+  }
+}
+
+/// Receipt-scan feature flag (PLAN.md Phase 8, Task 1).
+///
+/// Own "AI features" section. The subtitle states the on-device
+/// processing guarantee, per the Phase 8 acceptance criteria.
+class _ReceiptScanSwitch extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final enabled = ref.watch(receiptScanEnabledProvider).value ?? true;
+    return SwitchListTile(
+      key: const Key('settingsReceiptScanSwitch'),
+      secondary: const Icon(Icons.document_scanner_outlined),
+      title: Text(l10n.settingsReceiptScanTitle),
+      subtitle: Text(l10n.settingsReceiptScanSubtitle),
+      value: enabled,
+      onChanged: (value) => unawaited(
+        ref.read(aiSettingsProvider).setReceiptScanEnabled(enabled: value),
       ),
     );
   }

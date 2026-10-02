@@ -3849,5 +3849,57 @@
   "budgetReportEmptyTitle": "No data for this period",
   "@budgetReportEmptyTitle": {
     "description": "Empty state title on the budget vs actual report when no rows exist"
+  },
+  "receiptScan": "Scan receipt",
+  "@receiptScan": {
+    "description": "Button in the quick-add sheet that starts a receipt scan"
+  },
+  "receiptScanSourceTitle": "Get the receipt from",
+  "@receiptScanSourceTitle": {
+    "description": "Title of the camera/gallery choice dialog before a receipt scan"
+  },
+  "receiptScanCamera": "Take photo",
+  "@receiptScanCamera": {
+    "description": "Choice to photograph a receipt with the camera"
+  },
+  "receiptScanGallery": "Choose from gallery",
+  "@receiptScanGallery": {
+    "description": "Choice to pick an existing receipt photo from the gallery"
+  },
+  "receiptScanScanning": "Scanning receipt…",
+  "@receiptScanScanning": {
+    "description": "Progress message shown while a receipt is being OCR-scanned"
+  },
+  "receiptScanPrefilled": "Receipt scanned — review the details, then tap Save.",
+  "@receiptScanPrefilled": {
+    "description": "Notice in the quick-add sheet after a successful scan; the user must still confirm by saving"
+  },
+  "receiptScanNoText": "Couldn't read any text from that image. Try a clearer photo, or enter the details manually.",
+  "@receiptScanNoText": {
+    "description": "Error when OCR succeeds but recognizes no text on the receipt"
+  },
+  "receiptScanPermissionDenied": "Camera or photo permission was denied. Allow it in your device Settings and try again, or enter the details manually.",
+  "@receiptScanPermissionDenied": {
+    "description": "Error when the OS denies camera or photo-library permission during a receipt scan"
+  },
+  "receiptScanUnavailable": "This device can't capture or read an image right now. You can still enter the details manually.",
+  "@receiptScanUnavailable": {
+    "description": "Error when no camera is available or the image can't be read during a receipt scan"
+  },
+  "receiptScanFailed": "Something went wrong while reading the receipt. You can still enter the details manually.",
+  "@receiptScanFailed": {
+    "description": "Error when OCR itself fails during a receipt scan"
+  },
+  "settingsAiSection": "AI features",
+  "@settingsAiSection": {
+    "description": "Settings section header for AI-powered features"
+  },
+  "settingsReceiptScanTitle": "Receipt scanning",
+  "@settingsReceiptScanTitle": {
+    "description": "Settings row title for the receipt-scan feature flag"
+  },
+  "settingsReceiptScanSubtitle": "Prefill new transactions from receipt photos. All processing happens on your device — photos never leave your phone.",
+  "@settingsReceiptScanSubtitle": {
+    "description": "Settings row subtitle describing on-device receipt scanning"
   }
 }

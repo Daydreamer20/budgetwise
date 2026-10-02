@@ -71,6 +71,9 @@ Future<void> _closeDatabase(WidgetTester tester, AppDatabase db) async {
 /// it into view first (off-screen taps are silent no-ops).
 Future<void> _openBackupScreen(WidgetTester tester) async {
   await tester.scrollUntilVisible(find.text('Backup & restore'), 300);
+  // Let Scrollable.ensureVisible's settling animation finish: the row can
+  // otherwise sit just below the fold and the tap misses it.
+  await tester.pumpAndSettle();
   await tester.tap(find.text('Backup & restore'));
   await tester.pumpAndSettle();
   expect(find.byKey(const Key('backupNowButton')), findsOneWidget);

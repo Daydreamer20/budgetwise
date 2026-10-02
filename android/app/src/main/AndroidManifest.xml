@@ -9,6 +9,11 @@
     <!-- local_auth (Phase 7): biometric authentication needs no runtime
          permission, but the manifest declaration is required on Android. -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- image_picker (Phase 8): camera capture for receipt scanning.
+         Gallery access needs no declaration on Android 13+ (system photo
+         picker); on older versions the plugin declares its own
+         READ_EXTERNAL_STORAGE with maxSdkVersion. -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <application
         android:label="budgetwise"
         android:name="${applicationName}"
