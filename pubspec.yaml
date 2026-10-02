@@ -57,6 +57,7 @@ dependencies:
   pdf: ^3.13.1
   riverpod_annotation: ^4.0.7
   share_plus: ^13.3.0
+  sqlite3: ^3.5.2
   timezone: ^0.11.1
   uuid: ^4.6.0
 
@@ -121,3 +122,8 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/core/storage/app_directories.dart';
+import 'package:budgetwise/features/security/data/database_key_store.dart';
 import 'package:budgetwise/features/security/data/pin_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
@@ -13,8 +14,8 @@ import 'package:path_provider/path_provider.dart';
 /// secure storage — nothing to recover it from), so forgetting the PIN
 /// means starting over: the database file (+ WAL/SHM/journal sidecars),
 /// the attachments directory, and everything in secure storage (the PIN
-/// hash) are deleted. The caller then resets the in-memory state and
-/// navigates to the setup wizard.
+/// hash and the SQLCipher database key) are deleted. The caller then
+/// resets the in-memory state and navigates to the setup wizard.
 class WipeService {
   /// Creates the service.
   ///
@@ -26,6 +27,7 @@ class WipeService {
     required this.databaseFile,
     required this.attachmentsDirectory,
     required this.pinStore,
+    required this.keyStore,
     required this.closeDatabase,
     this.extraFiles,
   });
@@ -38,6 +40,9 @@ class WipeService {
 
   /// The PIN store whose contents are wiped.
   final PinStore pinStore;
+
+  /// The database-key store whose contents are wiped.
+  final DatabaseKeyStore keyStore;
 
   /// Closes the live database before its file is deleted.
   final Future<void> Function() closeDatabase;
@@ -67,6 +72,7 @@ class WipeService {
       attachments.deleteSync(recursive: true);
     }
     await pinStore.deleteAll();
+    await keyStore.deleteAll();
   }
 }
 
@@ -76,6 +82,7 @@ final Provider<WipeService> wipeServiceProvider = Provider<WipeService>((ref) {
     databaseFile: databaseFile,
     attachmentsDirectory: attachmentsDirectory,
     pinStore: ref.watch(pinStoreProvider),
+    keyStore: ref.watch(databaseKeyStoreProvider),
     closeDatabase: () => ref.read(appDatabaseProvider).close(),
     extraFiles: () async {
       // The demo-mode sandbox database (see demo_mode_state.dart).

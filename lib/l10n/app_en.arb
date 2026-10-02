@@ -3346,5 +3346,63 @@
   "notifLockedBody": "Unlock to view the details",
   "@notifLockedBody": {
     "description": "Generic notification body used when the app lock is enabled"
+  },
+  "securityDatabaseEncryption": "Database encryption",
+  "@securityDatabaseEncryption": {
+    "description": "Title of the SQLCipher at-rest encryption toggle in security settings"
+  },
+  "securityDatabaseEncryptionOn": "On — the database file is encrypted",
+  "@securityDatabaseEncryptionOn": {
+    "description": "Subtitle of the encryption toggle when encryption is enabled"
+  },
+  "securityDatabaseEncryptionOff": "Off — the database file is stored as plain SQLite",
+  "@securityDatabaseEncryptionOff": {
+    "description": "Subtitle of the encryption toggle when encryption is disabled"
+  },
+  "securityEncryptConfirmTitle": "Encrypt database?",
+  "@securityEncryptConfirmTitle": {
+    "description": "Title of the confirmation dialog when enabling database encryption"
+  },
+  "securityEncryptConfirmBody": "BudgetWise will encrypt the on-device database with SQLCipher. The encryption key is kept in your device's secure storage. This takes a few seconds — keep the app open.",
+  "@securityEncryptConfirmBody": {
+    "description": "Body of the confirmation dialog when enabling database encryption"
+  },
+  "securityEncryptConfirmButton": "Encrypt",
+  "@securityEncryptConfirmButton": {
+    "description": "Confirm button of the enable-encryption dialog"
+  },
+  "securityDecryptConfirmTitle": "Remove encryption?",
+  "@securityDecryptConfirmTitle": {
+    "description": "Title of the confirmation dialog when disabling database encryption"
+  },
+  "securityDecryptConfirmBody": "The database will be converted back to plain SQLite. Anyone with access to the database file could read it.",
+  "@securityDecryptConfirmBody": {
+    "description": "Body of the confirmation dialog when disabling database encryption"
+  },
+  "securityDecryptConfirmButton": "Remove encryption",
+  "@securityDecryptConfirmButton": {
+    "description": "Confirm button of the disable-encryption dialog"
+  },
+  "securityEncryptionWorking": "Updating database encryption…",
+  "@securityEncryptionWorking": {
+    "description": "Progress message shown while the database is being encrypted or decrypted"
+  },
+  "securityEncryptionEnabled": "Database encryption enabled",
+  "@securityEncryptionEnabled": {
+    "description": "Success message after the database was encrypted"
+  },
+  "securityEncryptionDisabled": "Database encryption removed",
+  "@securityEncryptionDisabled": {
+    "description": "Success message after database encryption was removed"
+  },
+  "securityEncryptionFailed": "Could not update database encryption: {reason}",
+  "@securityEncryptionFailed": {
+    "description": "Error message when the encryption toggle migration fails",
+    "placeholders": {
+      "reason": {
+        "type": "String",
+        "example": "Database export failed"
+      }
+    }
   }
 }

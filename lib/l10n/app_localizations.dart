@@ -4653,6 +4653,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlock to view the details'**
   String get notifLockedBody;
+
+  /// Title of the SQLCipher at-rest encryption toggle in security settings
+  ///
+  /// In en, this message translates to:
+  /// **'Database encryption'**
+  String get securityDatabaseEncryption;
+
+  /// Subtitle of the encryption toggle when encryption is enabled
+  ///
+  /// In en, this message translates to:
+  /// **'On — the database file is encrypted'**
+  String get securityDatabaseEncryptionOn;
+
+  /// Subtitle of the encryption toggle when encryption is disabled
+  ///
+  /// In en, this message translates to:
+  /// **'Off — the database file is stored as plain SQLite'**
+  String get securityDatabaseEncryptionOff;
+
+  /// Title of the confirmation dialog when enabling database encryption
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypt database?'**
+  String get securityEncryptConfirmTitle;
+
+  /// Body of the confirmation dialog when enabling database encryption
+  ///
+  /// In en, this message translates to:
+  /// **'BudgetWise will encrypt the on-device database with SQLCipher. The encryption key is kept in your device\'s secure storage. This takes a few seconds — keep the app open.'**
+  String get securityEncryptConfirmBody;
+
+  /// Confirm button of the enable-encryption dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypt'**
+  String get securityEncryptConfirmButton;
+
+  /// Title of the confirmation dialog when disabling database encryption
+  ///
+  /// In en, this message translates to:
+  /// **'Remove encryption?'**
+  String get securityDecryptConfirmTitle;
+
+  /// Body of the confirmation dialog when disabling database encryption
+  ///
+  /// In en, this message translates to:
+  /// **'The database will be converted back to plain SQLite. Anyone with access to the database file could read it.'**
+  String get securityDecryptConfirmBody;
+
+  /// Confirm button of the disable-encryption dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Remove encryption'**
+  String get securityDecryptConfirmButton;
+
+  /// Progress message shown while the database is being encrypted or decrypted
+  ///
+  /// In en, this message translates to:
+  /// **'Updating database encryption…'**
+  String get securityEncryptionWorking;
+
+  /// Success message after the database was encrypted
+  ///
+  /// In en, this message translates to:
+  /// **'Database encryption enabled'**
+  String get securityEncryptionEnabled;
+
+  /// Success message after database encryption was removed
+  ///
+  /// In en, this message translates to:
+  /// **'Database encryption removed'**
+  String get securityEncryptionDisabled;
+
+  /// Error message when the encryption toggle migration fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update database encryption: {reason}'**
+  String securityEncryptionFailed(String reason);
 }
 
 class _AppLocalizationsDelegate

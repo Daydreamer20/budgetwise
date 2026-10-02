@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:budgetwise/features/security/data/database_key_store.dart';
 import 'package:budgetwise/features/security/data/pin_store.dart';
 import 'package:budgetwise/features/security/data/wipe_service.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,10 +9,12 @@ void main() {
   group('WipeService', () {
     late Directory temp;
     late InMemoryPinStore pinStore;
+    late InMemoryDatabaseKeyStore keyStore;
 
     setUp(() async {
       temp = await Directory.systemTemp.createTemp('wipe_test');
       pinStore = InMemoryPinStore();
+      keyStore = InMemoryDatabaseKeyStore();
     });
 
     tearDown(() async {
@@ -25,6 +28,7 @@ void main() {
         databaseFile: () async => File('${temp.path}/app.sqlite'),
         attachmentsDirectory: () async => Directory('${temp.path}/attachments'),
         pinStore: pinStore,
+        keyStore: keyStore,
         closeDatabase: () async {},
         extraFiles: extraFiles,
       );
@@ -51,6 +55,7 @@ void main() {
         expect(journal.existsSync(), isFalse);
         expect(attachments.existsSync(), isFalse);
         expect(pinStore.deleteAllCalled, isTrue);
+        expect(keyStore.deleteAllCalled, isTrue);
       },
     );
 

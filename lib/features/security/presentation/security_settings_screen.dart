@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/features/security/data/app_lock.dart';
+import 'package:budgetwise/features/security/data/database_encryption.dart';
 import 'package:budgetwise/features/security/data/lock_settings.dart';
 import 'package:budgetwise/features/security/presentation/forgot_pin_wipe.dart';
 import 'package:budgetwise/features/security/presentation/pin_setup_sheet.dart';
@@ -93,6 +95,85 @@ class SecuritySettingsScreen extends ConsumerWidget {
     );
   }
 
+  /// Toggling database encryption: confirm first, then migrate with a
+  /// modal progress dialog. Failures surface as a SnackBar; the original
+  /// database is left untouched (see [DatabaseEncryptionService]).
+  Future<void> _confirmEncryptionToggle(
+    BuildContext context,
+    WidgetRef ref,
+    bool enable,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(
+          enable
+              ? l10n.securityEncryptConfirmTitle
+              : l10n.securityDecryptConfirmTitle,
+        ),
+        content: Text(
+          enable
+              ? l10n.securityEncryptConfirmBody
+              : l10n.securityDecryptConfirmBody,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.accountsCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(
+              enable
+                  ? l10n.securityEncryptConfirmButton
+                  : l10n.securityDecryptConfirmButton,
+            ),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (progressContext) => AlertDialog(
+          content: Row(
+            children: [
+              const CircularProgressIndicator(),
+              const SizedBox(width: 16),
+              Expanded(child: Text(l10n.securityEncryptionWorking)),
+            ],
+          ),
+        ),
+      ),
+    );
+    try {
+      await ref
+          .read(databaseEncryptionServiceProvider)
+          .setEncryptionEnabled(enable: enable);
+    } on DatabaseEncryptionException catch (error) {
+      if (!context.mounted) return;
+      Navigator.of(context).pop();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.securityEncryptionFailed(error.message))),
+      );
+      return;
+    }
+    if (!context.mounted) return;
+    Navigator.of(context).pop();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          enable
+              ? l10n.securityEncryptionEnabled
+              : l10n.securityEncryptionDisabled,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
@@ -103,6 +184,7 @@ class SecuritySettingsScreen extends ConsumerWidget {
         ref.watch(biometricUnlockEnabledProvider).value ?? false;
     final biometricsAvailable =
         ref.watch(biometricAvailableProvider).value ?? false;
+    final isEncrypted = ref.watch(isDatabaseEncryptedProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsSecurityTitle)),
       body: ListView(
@@ -164,6 +246,17 @@ class SecuritySettingsScreen extends ConsumerWidget {
               onTap: () => _changePin(context, ref),
             ),
           ],
+          SwitchListTile(
+            key: const Key('securityDatabaseEncryptionSwitch'),
+            title: Text(l10n.securityDatabaseEncryption),
+            subtitle: Text(
+              isEncrypted
+                  ? l10n.securityDatabaseEncryptionOn
+                  : l10n.securityDatabaseEncryptionOff,
+            ),
+            value: isEncrypted,
+            onChanged: (value) => _confirmEncryptionToggle(context, ref, value),
+          ),
           ListTile(
             key: const Key('securityForgotPinRow'),
             title: Text(

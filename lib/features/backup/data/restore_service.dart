@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:budgetwise/core/database/app_database.dart';
+import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/features/backup/data/backup_crypto.dart';
 import 'package:budgetwise/features/backup/domain/backup_format.dart';
 import 'package:drift/drift.dart';
@@ -56,6 +57,13 @@ class RestoreService {
 
   /// Validates [bytes] and stages the backup in a temp directory.
   ///
+  /// [encryptionKey] is the current SQLCipher key when the live database
+  /// is encrypted: backups are snapshots of the live file, so a backup
+  /// taken while encryption is on contains an encrypted database and must
+  /// be opened with the key for validation. A backup taken before
+  /// encryption was enabled still stages as plain SQLite (the post-restore
+  /// probe in the backup actions layer then syncs the key state).
+  ///
   /// Throws [BackupException]:
   /// * [BackupError.notABackup] — not a BudgetWise backup at all.
   /// * [BackupError.needsPassword] — encrypted, no password supplied.
@@ -69,6 +77,7 @@ class RestoreService {
     required Uint8List bytes,
     required String? password,
     required int currentSchemaVersion,
+    Uint8List? encryptionKey,
   }) async {
     final zipBytes = await _unwrap(bytes, password);
     final archive = _decodeArchive(zipBytes);
@@ -98,12 +107,12 @@ class RestoreService {
         target.writeAsBytesSync(file.content as List<int>);
       }
       final dbFile = File('${stagingDir.path}/$backupDatabaseEntry');
-      _checkSqliteHeader(dbFile);
+      _checkSqliteHeader(dbFile, allowEncrypted: encryptionKey != null);
       // Open through the real AppDatabase so older schemas migrate via
       // the normal onUpgrade path, then verify structural integrity.
       // Any database failure here (SqliteException from a corrupt file,
       // drift validation, ...) is surfaced as a corrupt backup.
-      final staged = AppDatabase(DatabaseConnection(NativeDatabase(dbFile)));
+      final staged = _openStagedDatabase(dbFile, encryptionKey);
       try {
         final rows = await staged.customSelect('PRAGMA quick_check').get();
         final ok =
@@ -262,7 +271,7 @@ class RestoreService {
     );
   }
 
-  void _checkSqliteHeader(File dbFile) {
+  void _checkSqliteHeader(File dbFile, {required bool allowEncrypted}) {
     if (!dbFile.existsSync()) {
       throw const BackupException(
         BackupError.corrupt,
@@ -272,12 +281,30 @@ class RestoreService {
     final header = dbFile.openSync().readSync(16);
     const expected = 'SQLite format 3\x00';
     final actual = String.fromCharCodes(header);
-    if (actual != expected) {
-      throw const BackupException(
-        BackupError.corrupt,
-        'Database file is not a SQLite database',
-      );
+    if (actual == expected) return;
+    // A SQLCipher database stores a random salt where the plaintext magic
+    // would be; the keyed open below is the real verification for those.
+    if (allowEncrypted) return;
+    throw const BackupException(
+      BackupError.corrupt,
+      'Database file is not a SQLite database',
+    );
+  }
+
+  /// Opens a staged database for validation.
+  ///
+  /// Tries [encryptionKey] first (backups taken while encryption is on
+  /// contain an encrypted file), then falls back to plain SQLite (backups
+  /// taken before the toggle was enabled).
+  AppDatabase _openStagedDatabase(File dbFile, Uint8List? encryptionKey) {
+    if (encryptionKey != null) {
+      try {
+        return openEncryptedDatabase(dbFile, key: encryptionKey);
+      } on SqliteException {
+        // Not encrypted with this key — try plain SQLite below.
+      }
     }
+    return AppDatabase(DatabaseConnection(NativeDatabase(dbFile)));
   }
 
   String _snapshotStamp(DateTime t) {

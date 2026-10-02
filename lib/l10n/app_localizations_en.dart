@@ -2641,4 +2641,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifLockedBody => 'Unlock to view the details';
+
+  @override
+  String get securityDatabaseEncryption => 'Database encryption';
+
+  @override
+  String get securityDatabaseEncryptionOn =>
+      'On — the database file is encrypted';
+
+  @override
+  String get securityDatabaseEncryptionOff =>
+      'Off — the database file is stored as plain SQLite';
+
+  @override
+  String get securityEncryptConfirmTitle => 'Encrypt database?';
+
+  @override
+  String get securityEncryptConfirmBody =>
+      'BudgetWise will encrypt the on-device database with SQLCipher. The encryption key is kept in your device\'s secure storage. This takes a few seconds — keep the app open.';
+
+  @override
+  String get securityEncryptConfirmButton => 'Encrypt';
+
+  @override
+  String get securityDecryptConfirmTitle => 'Remove encryption?';
+
+  @override
+  String get securityDecryptConfirmBody =>
+      'The database will be converted back to plain SQLite. Anyone with access to the database file could read it.';
+
+  @override
+  String get securityDecryptConfirmButton => 'Remove encryption';
+
+  @override
+  String get securityEncryptionWorking => 'Updating database encryption…';
+
+  @override
+  String get securityEncryptionEnabled => 'Database encryption enabled';
+
+  @override
+  String get securityEncryptionDisabled => 'Database encryption removed';
+
+  @override
+  String securityEncryptionFailed(String reason) {
+    return 'Could not update database encryption: $reason';
+  }
 }

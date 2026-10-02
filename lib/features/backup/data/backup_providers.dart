@@ -7,6 +7,8 @@ import 'package:budgetwise/features/backup/data/backup_service.dart';
 import 'package:budgetwise/features/backup/data/backup_settings.dart';
 import 'package:budgetwise/features/backup/data/restore_service.dart';
 import 'package:budgetwise/features/backup/domain/backup_format.dart';
+import 'package:budgetwise/features/security/data/database_encryption.dart';
+import 'package:budgetwise/features/security/data/database_key_store.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
@@ -202,6 +204,7 @@ class BackupActions {
           bytes: bytes,
           password: password,
           currentSchemaVersion: db.schemaVersion,
+          encryptionKey: _ref.read(databaseKeyProvider),
         )
         .then((staged) async {
           await service.disposeStaged(staged);
@@ -226,6 +229,7 @@ class BackupActions {
       bytes: bytes,
       password: password,
       currentSchemaVersion: liveDb.schemaVersion,
+      encryptionKey: _ref.read(databaseKeyProvider),
     );
     try {
       final report = await service.applyStagedRestore(
@@ -234,6 +238,16 @@ class BackupActions {
         liveDbFile: paths.dbFile,
         liveAttachmentsDir: paths.attachmentsDir,
       );
+      // The restored file may differ in encryption state from the key
+      // the app holds (e.g. a backup taken before the toggle was
+      // enabled): probe the new file and sync the key state so the
+      // reopen below uses the right mode.
+      final keyStore = _ref.read(databaseKeyStoreProvider);
+      final effectiveKey = await probeDatabaseEncryptionKey(
+        dbFile: paths.dbFile,
+        keyStore: keyStore,
+      );
+      _ref.read(databaseKeyProvider.notifier).state = effectiveKey;
       _ref.invalidate(appDatabaseProvider);
       return report;
     } catch (_) {

@@ -18,12 +18,6 @@ final StateProvider<bool> demoModeActiveProvider = StateProvider<bool>(
   (ref) => false,
 );
 
-/// Opens the real database.
-///
-/// Overridden in tests with an in-memory database.
-final Provider<AppDatabase Function()> realDatabaseOpenerProvider =
-    Provider<AppDatabase Function()>((ref) => AppDatabase.open);
-
 /// Opens the demo sandbox database.
 ///
 /// Overridden in tests with an in-memory database.
