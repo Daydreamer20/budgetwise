@@ -165,48 +165,19 @@ class GoalDetailScreen extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: AppSpacing.xs),
-              if (detail.contributions.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                  child: Center(
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.history_outlined,
-                          size: 20,
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Flexible(
-                          child: Text(
-                            l10n.goalHistoryEmpty,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurfaceVariant,
-                                ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              else
-                for (final contribution in detail.contributions)
-                  _ContributionRow(
-                    contribution: contribution,
-                    goal: goal,
-                    color: color,
-                    onEdit: () => _openContribution(
-                      context,
-                      mode: ContributionMode.edit,
-                      goal: goal,
-                      savedMinor: detail.savedMinor,
-                      existing: contribution,
-                    ),
-                  ),
+              _HistorySection(
+                contributions: detail.contributions,
+                goal: goal,
+                savedMinor: detail.savedMinor,
+                color: color,
+                onEdit: (contribution) => _openContribution(
+                  context,
+                  mode: ContributionMode.edit,
+                  goal: goal,
+                  savedMinor: detail.savedMinor,
+                  existing: contribution,
+                ),
+              ),
             ],
           ),
           bottomNavigationBar: SafeArea(
@@ -255,6 +226,95 @@ class GoalDetailScreen extends ConsumerWidget {
         appBar: AppBar(),
         body: Center(child: Text(l10n.goalLoadFailed)),
       ),
+    );
+  }
+}
+
+/// Contribution history with a cap + "show more".
+///
+/// A goal saved over many years can accumulate thousands of contribution
+/// rows; building them all eagerly inside the detail [ListView] would jank
+/// the screen, so only the newest [_historyPageSize] rows render until the
+/// user asks for more. The stream still watches the full history (cheap
+/// in SQLite; the widget build is the cost being capped).
+class _HistorySection extends StatefulWidget {
+  const new({
+    required this.contributions,
+    required this.goal,
+    required this.savedMinor,
+    required this.color,
+    required this.onEdit,
+  });
+
+  final List<GoalContribution> contributions;
+  final Goal goal;
+  final int savedMinor;
+  final Color color;
+  final void Function(GoalContribution contribution) onEdit;
+
+  @override
+  State<_HistorySection> createState() => _HistorySectionState();
+}
+
+/// Initial (and incremental) history page size.
+const int _historyPageSize = 50;
+
+class _HistorySectionState extends State<_HistorySection> {
+  int _visibleCount = _historyPageSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final contributions = widget.contributions;
+    if (contributions.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+        child: Center(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.history_outlined,
+                size: 20,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Flexible(
+                child: Text(
+                  l10n.goalHistoryEmpty,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    final visible = contributions.take(_visibleCount).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final contribution in visible)
+          _ContributionRow(
+            contribution: contribution,
+            goal: widget.goal,
+            color: widget.color,
+            onEdit: () => widget.onEdit(contribution),
+          ),
+        if (contributions.length > _visibleCount)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+            child: OutlinedButton(
+              key: const Key('goalHistoryShowMore'),
+              onPressed: () =>
+                  setState(() => _visibleCount += _historyPageSize),
+              child: Text(l10n.goalHistoryShowMore),
+            ),
+          ),
+      ],
     );
   }
 }

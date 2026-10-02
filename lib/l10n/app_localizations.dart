@@ -2680,6 +2680,12 @@ abstract class AppLocalizations {
   /// **'No contributions yet.'**
   String get goalHistoryEmpty;
 
+  /// Show-more button for the contribution history
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get goalHistoryShowMore;
+
   /// Contribute button
   ///
   /// In en, this message translates to:
@@ -3304,6 +3310,12 @@ abstract class AppLocalizations {
   /// **'No payments recorded yet.'**
   String get debtHistoryEmpty;
 
+  /// Show-more button for the payment history
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get debtHistoryShowMore;
+
   /// Dashboard debts card title
   ///
   /// In en, this message translates to:
@@ -3729,6 +3741,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Row {number}'**
   String importRowNumber(Object number);
+
+  /// Show-more button for the import error report
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get importPreviewShowMore;
 
   /// Import row error
   ///

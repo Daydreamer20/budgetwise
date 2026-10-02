@@ -195,42 +195,12 @@ class DebtDetailScreen extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: AppSpacing.xs),
-              if (detail.payments.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                  child: Center(
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.history_outlined,
-                          size: 20,
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Flexible(
-                          child: Text(
-                            l10n.debtHistoryEmpty,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurfaceVariant,
-                                ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              else
-                for (final payment in detail.payments)
-                  _PaymentRow(
-                    payment: payment,
-                    debt: debt,
-                    onEdit: () =>
-                        _openPayment(context, debt: debt, existing: payment),
-                  ),
+              _HistorySection(
+                payments: detail.payments,
+                debt: debt,
+                onEdit: (payment) =>
+                    _openPayment(context, debt: debt, existing: payment),
+              ),
             ],
           ),
           bottomNavigationBar: isOpen
@@ -262,6 +232,86 @@ class DebtDetailScreen extends ConsumerWidget {
 
 /// Header card: direction + status, principal / paid / remaining,
 /// due date with the overdue state.
+/// Payment history with a cap + "show more".
+///
+/// A long-lived debt can accumulate thousands of payment rows; building
+/// them all eagerly inside the detail [ListView] would jank the screen,
+/// so only the newest [_historyPageSize] rows render until the user asks
+/// for more. The stream still watches the full history (cheap in SQLite;
+/// the widget build is the cost being capped).
+class _HistorySection extends StatefulWidget {
+  const new({required this.payments, required this.debt, required this.onEdit});
+
+  final List<DebtPayment> payments;
+  final Debt debt;
+  final void Function(DebtPayment payment) onEdit;
+
+  @override
+  State<_HistorySection> createState() => _HistorySectionState();
+}
+
+/// Initial (and incremental) history page size.
+const int _historyPageSize = 50;
+
+class _HistorySectionState extends State<_HistorySection> {
+  int _visibleCount = _historyPageSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final payments = widget.payments;
+    if (payments.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+        child: Center(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.history_outlined,
+                size: 20,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Flexible(
+                child: Text(
+                  l10n.debtHistoryEmpty,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    final visible = payments.take(_visibleCount).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final payment in visible)
+          _PaymentRow(
+            payment: payment,
+            debt: widget.debt,
+            onEdit: () => widget.onEdit(payment),
+          ),
+        if (payments.length > _visibleCount)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+            child: OutlinedButton(
+              key: const Key('debtHistoryShowMore'),
+              onPressed: () =>
+                  setState(() => _visibleCount += _historyPageSize),
+              child: Text(l10n.debtHistoryShowMore),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 class _HeaderCard extends StatelessWidget {
   const new({required this.detail});
 

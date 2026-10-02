@@ -1480,6 +1480,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalHistoryEmpty => 'No contributions yet.';
 
   @override
+  String get goalHistoryShowMore => 'Show more';
+
+  @override
   String get goalContribute => 'Contribute';
 
   @override
@@ -1819,6 +1822,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get debtHistoryEmpty => 'No payments recorded yet.';
 
   @override
+  String get debtHistoryShowMore => 'Show more';
+
+  @override
   String get dashDebtsTitle => 'Debts';
 
   @override
@@ -2086,6 +2092,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String importRowNumber(Object number) {
     return 'Row $number';
   }
+
+  @override
+  String get importPreviewShowMore => 'Show more';
 
   @override
   String importRowErrorEmptyDate(Object row) {

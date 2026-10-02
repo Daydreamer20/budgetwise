@@ -194,12 +194,26 @@ class _GroupsList extends ConsumerWidget {
     final selectedId = twoPane
         ? ref.watch(selectedTransactionIdProvider)
         : null;
-    return ListView(
-      children: [
-        for (final group in groups) ...[
-          _DayHeader(group: group),
-          for (final transaction in group.transactions)
-            TransactionTile(
+    // Flattened lazily-built rows: the loaded months are already paginated
+    // by [LoadedMonths], but a single heavy month (e.g. a large import) can
+    // hold thousands of transactions — building every tile eagerly janks
+    // the first frame, so rows build on demand via the builder.
+    final entries = <_ListEntry>[
+      for (final group in groups) ...[
+        _DayHeaderEntry(group),
+        for (final transaction in group.transactions)
+          _TransactionEntry(transaction),
+      ],
+      const _LoadOlderEntry(),
+    ];
+    return ListView.builder(
+      itemCount: entries.length,
+      itemBuilder: (context, index) {
+        switch (entries[index]) {
+          case _DayHeaderEntry(:final group):
+            return _DayHeader(group: group);
+          case _TransactionEntry(:final transaction):
+            return TransactionTile(
               transaction: transaction,
               accountsById: accountsById,
               categoriesById: categoriesById,
@@ -209,12 +223,37 @@ class _GroupsList extends ConsumerWidget {
                         ref.read(selectedTransactionIdProvider.notifier).state =
                             transaction.id
                   : null,
-            ),
-        ],
-        const _LoadOlderButton(),
-      ],
+            );
+          case _LoadOlderEntry():
+            return const _LoadOlderButton();
+        }
+      },
     );
   }
+}
+
+/// One lazily-built row of the transaction list.
+sealed class _ListEntry {
+  const new();
+}
+
+/// A day-group header row.
+final class _DayHeaderEntry extends _ListEntry {
+  const new(this.group);
+
+  final DayGroup group;
+}
+
+/// A single transaction tile row.
+final class _TransactionEntry extends _ListEntry {
+  const new(this.transaction);
+
+  final Transaction transaction;
+}
+
+/// The trailing "load older" button.
+final class _LoadOlderEntry extends _ListEntry {
+  const new();
 }
 
 /// Sticky-style month header: month switcher plus per-currency totals.

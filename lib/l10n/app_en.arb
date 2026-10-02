@@ -1553,6 +1553,9 @@
   "@goalHistoryEmpty": {
     "description": "Empty contribution history"
   },
+  "@goalHistoryShowMore": {
+    "description": "Show-more button for the contribution history"
+  },
   "@goalContribute": {
     "description": "Contribute button"
   },
@@ -1890,6 +1893,9 @@
   "@debtHistoryEmpty": {
     "description": "Empty payment-history text"
   },
+  "@debtHistoryShowMore": {
+    "description": "Show-more button for the payment history"
+  },
   "@dashDebtsTitle": {
     "description": "Dashboard debts card title"
   },
@@ -2102,6 +2108,9 @@
   },
   "@importRowNumber": {
     "description": "Label prefix for one import data row"
+  },
+  "@importPreviewShowMore": {
+    "description": "Show-more button for the import error report"
   },
   "@importRowErrorEmptyDate": {
     "description": "Import row error"
@@ -3256,6 +3265,7 @@
   "goalNew": "New goal",
   "goalHistory": "History",
   "goalHistoryEmpty": "No contributions yet.",
+  "goalHistoryShowMore": "Show more",
   "goalContribute": "Contribute",
   "goalWithdraw": "Withdraw",
   "goalArchive": "Archive goal",
@@ -3360,6 +3370,7 @@
   "debtDeletePaymentBody": "The payment will be removed and the remaining balance recalculated.",
   "debtHistory": "Payment history",
   "debtHistoryEmpty": "No payments recorded yet.",
+  "debtHistoryShowMore": "Show more",
   "dashDebtsTitle": "Debts",
   "dashDebtsLent": "Lent out",
   "dashDebtsBorrowed": "Borrowed",
@@ -3431,6 +3442,7 @@
   "importPreviewHint": "Rows with errors are skipped automatically.",
   "importNoErrors": "All rows parsed cleanly.",
   "importRowNumber": "Row {number}",
+  "importPreviewShowMore": "Show more",
   "importRowErrorEmptyDate": "Row {row}: date is blank.",
   "importRowErrorInvalidDate": "Row {row}: date does not match the selected format.",
   "importRowErrorEmptyAmount": "Row {row}: amount is blank.",

@@ -22,18 +22,35 @@ class ImportPreviewStep extends ConsumerWidget {
   }
 }
 
-class _PreviewBody extends StatelessWidget {
+/// Step 3 body: preview stats plus the per-row error report.
+///
+/// The error report is capped at [_errorPageSize] cards with a "show more"
+/// button: a large import file can carry thousands of error rows, and
+/// building every card eagerly would jank the step.
+class _PreviewBody extends StatefulWidget {
   const new({required this.preview});
 
   final ImportPreview preview;
 
   @override
+  State<_PreviewBody> createState() => _PreviewBodyState();
+}
+
+/// Initial (and incremental) error-report page size.
+const int _errorPageSize = 100;
+
+class _PreviewBodyState extends State<_PreviewBody> {
+  int _visibleErrors = _errorPageSize;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final preview = widget.preview;
     final errorRows = preview.rows
         .where((r) => r.row.errors.isNotEmpty)
         .toList();
+    final visibleErrors = errorRows.take(_visibleErrors).toList();
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -72,8 +89,8 @@ class _PreviewBody extends StatelessWidget {
             title: Text(l10n.importNoErrors),
             contentPadding: EdgeInsets.zero,
           )
-        else
-          for (final row in errorRows)
+        else ...[
+          for (final row in visibleErrors)
             Card(
               margin: const EdgeInsets.only(bottom: 8),
               child: Padding(
@@ -119,6 +136,17 @@ class _PreviewBody extends StatelessWidget {
                 ),
               ),
             ),
+          if (errorRows.length > _visibleErrors)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: OutlinedButton(
+                key: const Key('importPreviewShowMore'),
+                onPressed: () =>
+                    setState(() => _visibleErrors += _errorPageSize),
+                child: Text(l10n.importPreviewShowMore),
+              ),
+            ),
+        ],
       ],
     );
   }

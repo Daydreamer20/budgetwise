@@ -2,6 +2,41 @@
 
 Format: date, decision, alternatives considered, reason. New packages MUST be logged here (PLAN.md hard rule).
 
+## 2026-10-02 — Performance pass: pagination audit, history caps, thumbnail plan, cold-start measurement (Phase 7, Task 7)
+
+### List pagination audit
+
+Audited every scrollable list in the app. Gaps found and fixed; the rest are bounded by design:
+
+- **Transactions list** (`transactions_screen.dart`): the data was already month-paginated (`LoadedMonths` + "load older" — verified the DAO window covers exactly the loaded range), but the rows were built **eagerly** — `ListView(children: [for (final group in groups) ...])` built every tile of every loaded month in a single frame. A heavy month (large import, demo data) is thousands of tiles → converted `_GroupsList` to `ListView.builder` over a flattened sealed `_ListEntry` (day-header / tile / load-older). Tile keys (`txTile-<id>`), two-pane selection, and the load-older behavior are unchanged.
+- **Goal contribution history / debt payment history**: unbounded streams (`watchContributions`/`watchPayments`) were built eagerly inside the detail screens → capped at the newest **50** rows with a "Show more" button (+50 per tap; new `goalHistoryShowMore`/`debtHistoryShowMore` ARB keys, `goalHistoryShowMore`/`debtHistoryShowMore` widget keys). The streams still watch the full history — SQLite handles that cheaply; the cap targets widget-build cost only. The counter is local `StatefulWidget` state (resets on navigation, no provider needed).
+- **Import preview error report**: a large CSV can carry thousands of error rows, all built as `Card`s eagerly → capped at **100** with a "Show more" button (`importPreviewShowMore` ARB key). The valid/duplicate stat chips already aggregate without building rows.
+- **Audited, no change** (bounded by design): bills screen (30-day window), budget detail (6-period history + per-category allocation rows), budget-vs-actual report (per-category `DataTable` rows), dashboard recent (DAO `limit: 5`), calendar day sheet (single day), accounts/budgets/goals/debts/subscriptions lists (user-created, dozens; `ListView.builder`/`ReorderableListView.builder` where lists), archived lists (lazy builders), link pickers (`contributionLinkPickerLimit`/`paymentLinkPickerLimit` = 30), import mapping sample (`.take(5)`), currency picker (~160 rows, searchable dialog), category pickers (seed pack + user categories), settings/security/notifications/about screens (fixed rows). There is no notifications-history screen (settings only) — the task's "notifications history" item is N/A.
+- **`netWorthProvider`**: audited — re-emits on every transaction change and recomputes O(accounts × transactions) `AccountBalance` legs. Inherent to balance math (full history is required); runs only on data change, never on scroll/build; ~10k txns × 5 accounts is tens of ms of `BigInt` math in Dart. No change.
+- **`TransactionTile`**: takes only data, no provider watches — per-row rebuilds stay cheap.
+
+### Attachment thumbnails (plan — the C5 feature does not exist yet)
+
+Receipt attachments (PLAN.md C5: camera/gallery, stored in the app documents dir) are **not implemented** — only `attachmentsDirectory()` plumbing for backup exists. Per the task, the attachments feature itself was not built here; the thumbnail design for when C5 lands is:
+
+- **Size**: 256px max dimension (long edge), JPEG quality 80 — enough for list tiles and detail previews; the C5 full-screen viewer loads the original file.
+- **Generation**: at capture/import time via `instantiateImageCodec(targetWidth: 256)` (Flutter built-in — **no new dependency**); a missing thumbnail regenerates lazily on first display, so scrolling never decodes full-resolution images.
+- **Cache location**: `<app-documents>/attachments/.thumbs/`, mirroring the original's relative path + a `.thumb.jpg` suffix. The wipe flow deletes it with the directory; the backup ZIP explicitly **excludes** `.thumbs/` (regenerable — keeps backups small), with lazy regeneration after restore.
+- **Invalidation**: none needed — originals are immutable once stored (written once at capture); deleting an attachment deletes its thumbnail (same relative name). No TTL, no startup sweep.
+
+### Cold-start measurement (VM)
+
+Measured on this VM (x86_64 Linux, SQLCipher build) — a **lower bound**; a mid-range ARM phone with slower storage will read higher (roughly 2–4× on the SQLite ops):
+
+- Fresh-install DB create (`onCreate` through the current schema): **92ms**
+- Warm DB open + 1 query (steady-state cold start): **1ms**
+- `probeDatabaseEncryptionKey` pre-`runApp` (plaintext DB, in-memory key store): **1ms** — the Android Keystore read itself isn't measurable here; on device it's one binder call (~10–50ms)
+- `SeedService.seedDefaultsIfNeeded`: **62ms** — runs in the setup wizard, **not** on the startup path
+
+Startup-path audit (`main()` → first frame): no synchronous heavy work blocks the first frame. `main()` awaits only the docs-dir lookup, the keystore read, and the sqlite probe (tens of ms on device, worst case) before `runApp`; the DB opens lazily on the first provider query (async — skeletons render meanwhile); `DynamicColorBuilder` doesn't block the first build; the router redirect is synchronous and no-ops while the setup flag loads; `_bootSequence()` (recurring catch-up, notification reschedule, auto-backup due-check) is fire-and-forget. **No startup code changes were needed** — the <2s budget is met by construction on the measured components. Device verification still required (procedure recorded in CONTEXT.md). The temporary benchmark harness (`test/perf/startup_bench_test.dart`) was deleted after the numbers were recorded — it asserted nothing and doesn't belong in the suite.
+
+- Alternatives: deferring the encryption probe past the first frame (rejected — the DB opener needs the keyed/unkeyed decision before the first provider query; deferring would just move the wait behind a splash screen with more complexity); a committed timing test (rejected — wall-clock assertions are flaky by nature).
+
 ## 2026-10-02 — Haptics, skeleton loaders, empty states, feature-discovery tips (Phase 7, Task 6)
 
 - **Haptics**: Flutter's built-in `HapticFeedback` only — **no new dependency**. `AppHaptics` (`lib/core/haptics/app_haptics.dart`) centralizes the vocabulary: `selection()` (selectionClick) on bottom-nav taps and report period-picker chip picks; `success()` (mediumImpact) after completed saves (quick-add sheet, budget editor) and bill mark-paid; `destructive()` (heavyImpact) on delete confirmations (transaction, budget, goal, debt, account). Mockable through the `HapticsPlatform` seam (`FakeHapticsPlatform` records calls for tests); `SystemHapticsPlatform` swallows `Exception` (the `MissingPluginException` widget tests raise) so haptics are best-effort and can never break the app. Gated by the new `app.hapticsEnabled` Settings-table flag (default true); the switch lives in the **General** section of the settings home, not Appearance — haptics is a behavior, not a look.
