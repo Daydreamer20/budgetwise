@@ -1,6 +1,15 @@
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/widgets/money_text.dart';
+import 'package:budgetwise/core/widgets/responsive.dart';
 import 'package:flutter/material.dart';
+
+/// Chart height for the report cards.
+///
+/// Taller in landscape so charts use the wider space instead of leaving
+/// a short strip. The portrait base (220) matches the heights the
+/// existing goldens pin, so portrait captures are byte-identical.
+double reportChartHeight(BuildContext context, [double base = 220]) =>
+    isLandscape(context) ? base + 40 : base;
 
 /// Shared shell for the reports-screen chart cards: a [Card] with a
 /// title and padded content.

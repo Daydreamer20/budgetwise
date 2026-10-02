@@ -1,4 +1,6 @@
+import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/widgets/money_text.dart';
+import 'package:budgetwise/core/widgets/responsive.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/report_view_models.dart';
 import 'package:budgetwise/features/reports/presentation/chart_format.dart';
@@ -46,7 +48,6 @@ class _DonutBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final scheme = Theme.of(context).colorScheme;
     final colorBlindSafe =
         ref.watch(colorBlindSafeChartsProvider).value ?? false;
@@ -55,33 +56,71 @@ class _DonutBody extends ConsumerWidget {
       view.slices.length,
       colorBlindSafe: colorBlindSafe,
     );
+    // In landscape the pie and the legend sit side by side (the pie gets
+    // taller too); in portrait they stack as before.
+    if (isLandscape(context)) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: _pie(context, view, palette, l10n, height: 260)),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(child: _legendColumn(context, view, palette, l10n)),
+        ],
+      );
+    }
     return Column(
       children: [
-        Semantics(
-          // The pie slices render their percent labels as painted text
-          // (invisible to screen readers); announce the chart as one
-          // labeled region and let the legend rows below carry the
-          // per-category detail.
-          label: l10n.reportsDonutSemantics(
-            formatMinor(view.totalMinor, view.currencyCode, locale),
-          ),
-          excludeSemantics: true,
-          child: SizedBox(
-            height: 220,
-            child: PieChart(
-              PieChartData(
-                sectionsSpace: 2,
-                centerSpaceRadius: 52,
-                pieTouchData: PieTouchData(enabled: false),
-                sections: [
-                  for (var i = 0; i < view.slices.length; i++)
-                    _section(view.slices[i], palette[i], context),
-                ],
-              ),
-            ),
+        _pie(context, view, palette, l10n, height: 220),
+        const SizedBox(height: 8),
+        _legendColumn(context, view, palette, l10n),
+      ],
+    );
+  }
+
+  /// The pie chart with its semantics wrapper.
+  Widget _pie(
+    BuildContext context,
+    DonutView view,
+    List<Color> palette,
+    AppLocalizations l10n, {
+    required double height,
+  }) {
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return Semantics(
+      // The pie slices render their percent labels as painted text
+      // (invisible to screen readers); announce the chart as one
+      // labeled region and let the legend rows below carry the
+      // per-category detail.
+      label: l10n.reportsDonutSemantics(
+        formatMinor(view.totalMinor, view.currencyCode, locale),
+      ),
+      excludeSemantics: true,
+      child: SizedBox(
+        height: height,
+        child: PieChart(
+          PieChartData(
+            sectionsSpace: 2,
+            centerSpaceRadius: 52,
+            pieTouchData: PieTouchData(enabled: false),
+            sections: [
+              for (var i = 0; i < view.slices.length; i++)
+                _section(view.slices[i], palette[i], context),
+            ],
           ),
         ),
-        const SizedBox(height: 8),
+      ),
+    );
+  }
+
+  /// The total plus the per-category legend rows.
+  Widget _legendColumn(
+    BuildContext context,
+    DonutView view,
+    List<Color> palette,
+    AppLocalizations l10n,
+  ) {
+    return Column(
+      children: [
         MoneyText(
           minorUnits: view.totalMinor,
           currencyCode: view.currencyCode,

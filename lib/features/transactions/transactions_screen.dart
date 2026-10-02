@@ -7,6 +7,7 @@ import 'package:budgetwise/core/money/money_format.dart';
 import 'package:budgetwise/core/theme/app_spacing.dart';
 import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/core/widgets/money_text.dart';
+import 'package:budgetwise/core/widgets/responsive.dart';
 import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/import_export/presentation/transaction_export_button.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
@@ -15,6 +16,7 @@ import 'package:budgetwise/features/transactions/data/transaction_list_providers
 import 'package:budgetwise/features/transactions/data/transactions_providers.dart';
 import 'package:budgetwise/features/transactions/domain/transaction_groups.dart';
 import 'package:budgetwise/features/transactions/presentation/quick_add_sheet.dart';
+import 'package:budgetwise/features/transactions/presentation/transaction_detail.dart';
 import 'package:budgetwise/features/transactions/presentation/transaction_tile.dart';
 import 'package:budgetwise/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +28,10 @@ import 'package:intl/intl.dart';
 /// Transactions stream in reactively (adds/edits/deletes appear without a
 /// restart). Older months load on demand via the "Load older" button, so
 /// the whole table is never pulled at once.
+///
+/// On wide screens (see [isTwoPane]) the list takes the left pane and the
+/// selected transaction's detail renders in the right pane; tapping a row
+/// selects it instead of opening a sheet.
 class TransactionsScreen extends ConsumerWidget {
   /// Creates the transaction list screen.
   const new({super.key});
@@ -34,6 +40,7 @@ class TransactionsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final paged = ref.watch(pagedTransactionsProvider);
+    final twoPane = isTwoPane(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.navTransactions),
@@ -42,7 +49,7 @@ class TransactionsScreen extends ConsumerWidget {
       body: paged.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(l10n.txLoadFailed)),
-        data: (_) => const _TransactionListBody(),
+        data: (_) => twoPane ? const _TwoPaneBody() : const _ListBody(),
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.txAddTransaction,
@@ -59,7 +66,79 @@ class TransactionsScreen extends ConsumerWidget {
   }
 }
 
-class _TransactionListBody extends ConsumerWidget {
+/// Wide-screen layout: the day-grouped list on the left, the selected
+/// transaction's detail (or an empty state) on the right.
+class _TwoPaneBody extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(flex: 5, child: _ListBody()),
+        VerticalDivider(width: 1),
+        Expanded(flex: 4, child: _DetailPane()),
+      ],
+    );
+  }
+}
+
+/// Right pane of the two-pane layout: the selected transaction's detail,
+/// or a placeholder when nothing is selected.
+class _DetailPane extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedId = ref.watch(selectedTransactionIdProvider);
+    if (selectedId == null) return const _NoSelectionState();
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: TransactionDetail(
+        transactionId: selectedId,
+        onDeleted: () =>
+            ref.read(selectedTransactionIdProvider.notifier).state = null,
+      ),
+    );
+  }
+}
+
+/// Placeholder shown in the right pane before anything is selected.
+class _NoSelectionState extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.xl),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.touch_app_outlined,
+              size: 64,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(l10n.txNoSelectionTitle, style: theme.textTheme.titleLarge),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              l10n.txNoSelectionBody,
+              style: theme.textTheme.bodyMedium,
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ListBody extends ConsumerWidget {
   const new();
 
   @override
@@ -109,6 +188,12 @@ class _GroupsList extends ConsumerWidget {
               <Category>[])
         c.id: c,
     };
+    // On wide screens a tap selects the row for the right pane instead of
+    // opening the detail sheet.
+    final twoPane = isTwoPane(context);
+    final selectedId = twoPane
+        ? ref.watch(selectedTransactionIdProvider)
+        : null;
     return ListView(
       children: [
         for (final group in groups) ...[
@@ -118,6 +203,12 @@ class _GroupsList extends ConsumerWidget {
               transaction: transaction,
               accountsById: accountsById,
               categoriesById: categoriesById,
+              selected: twoPane && transaction.id == selectedId,
+              onTap: twoPane
+                  ? () =>
+                        ref.read(selectedTransactionIdProvider.notifier).state =
+                            transaction.id
+                  : null,
             ),
         ],
         const _LoadOlderButton(),

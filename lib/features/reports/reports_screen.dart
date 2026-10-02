@@ -1,4 +1,5 @@
 import 'package:budgetwise/core/database/daos/reports_dao.dart';
+import 'package:budgetwise/core/widgets/responsive.dart';
 import 'package:budgetwise/features/reports/presentation/budget_overlay_card.dart';
 import 'package:budgetwise/features/reports/presentation/daily_spend_chart_card.dart';
 import 'package:budgetwise/features/reports/presentation/donut_chart_card.dart';
@@ -26,6 +27,10 @@ import 'package:go_router/go_router.dart';
 /// the [PeriodComparisonCard] compares the window against the previous
 /// window (MoM) or the same window last year (YoY). Charts show localized
 /// empty states when there is no data.
+///
+/// On wide screens (see [isTwoPane]) the controls and info cards stay
+/// full-width while the five chart cards flow into two side-by-side
+/// columns, using the horizontal space without a second selection model.
 class ReportsScreen extends ConsumerWidget {
   /// Creates the reports screen.
   const new({super.key});
@@ -38,19 +43,63 @@ class ReportsScreen extends ConsumerWidget {
         title: Text(l10n.reportsTitle),
         actions: const [ReportExportMenu()],
       ),
-      body: ListView(
-        children: const [
+      body: isTwoPane(context)
+          ? const _WideReportsBody()
+          : ListView(
+              children: const [
+                ReportCurrencySelector(),
+                _CalendarEntry(),
+                ReportPeriodPicker(),
+                PeriodComparisonCard(),
+                InsightsStripCard(),
+                SavingsRateCard(),
+                DonutChartCard(),
+                IncomeExpenseBarCard(),
+                DailySpendChartCard(),
+                BudgetOverlayCard(),
+                NetWorthChartCard(),
+                SizedBox(height: 16),
+              ],
+            ),
+    );
+  }
+}
+
+/// Wide-screen layout: controls and info cards full-width, the five
+/// chart cards in two side-by-side columns with their natural heights.
+class _WideReportsBody extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return const SingleChildScrollView(
+      child: Column(
+        children: [
           ReportCurrencySelector(),
           _CalendarEntry(),
           ReportPeriodPicker(),
           PeriodComparisonCard(),
           InsightsStripCard(),
           SavingsRateCard(),
-          DonutChartCard(),
-          IncomeExpenseBarCard(),
-          DailySpendChartCard(),
-          BudgetOverlayCard(),
-          NetWorthChartCard(),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  children: [
+                    DonutChartCard(),
+                    DailySpendChartCard(),
+                    NetWorthChartCard(),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  children: [IncomeExpenseBarCard(), BudgetOverlayCard()],
+                ),
+              ),
+            ],
+          ),
           SizedBox(height: 16),
         ],
       ),

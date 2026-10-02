@@ -672,6 +672,12 @@
   "@txNoCategory": {
     "description": "Placeholder when no category is chosen"
   },
+  "@txNoSelectionTitle": {
+    "description": "Title of the empty right pane on two-pane layouts"
+  },
+  "@txNoSelectionBody": {
+    "description": "Body of the empty right pane on two-pane layouts"
+  },
   "@txDate": {
     "description": "Label of the transaction date row"
   },
@@ -3012,6 +3018,8 @@
   "txCategory": "Category",
   "txSelectCategory": "Select category",
   "txNoCategory": "No category",
+  "txNoSelectionTitle": "Select a transaction",
+  "txNoSelectionBody": "Tap a transaction in the list to see its details here.",
   "txDate": "Date",
   "txNote": "Note",
   "txNoteHint": "Add a note",

@@ -86,7 +86,7 @@ class _BarsBody extends ConsumerWidget {
           ),
           excludeSemantics: true,
           child: SizedBox(
-            height: 220,
+            height: reportChartHeight(context),
             child: BarChart(
               BarChartData(
                 maxY: maxY,

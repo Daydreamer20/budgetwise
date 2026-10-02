@@ -10,14 +10,18 @@ import 'package:flutter/material.dart';
 
 /// One transaction row, shared by the transactions list and the dashboard.
 ///
-/// Tapping opens the [TransactionDetailSheet]. Amounts are signed and
-/// color-coded by type; transfers render in a neutral tone.
+/// Tapping opens the [TransactionDetailSheet] by default; callers may pass
+/// [onTap] instead (the two-pane transactions layout selects the row rather
+/// than opening a sheet). Amounts are signed and color-coded by type;
+/// transfers render in a neutral tone.
 class TransactionTile extends StatelessWidget {
   /// Creates a transaction row.
   const new({
     required this.transaction,
     required this.accountsById,
     required this.categoriesById,
+    this.onTap,
+    this.selected = false,
     super.key,
   });
 
@@ -29,6 +33,12 @@ class TransactionTile extends StatelessWidget {
 
   /// Categories keyed by id, for row titles and icons.
   final Map<String, Category> categoriesById;
+
+  /// Tap handler. When null, the tile opens the [TransactionDetailSheet].
+  final VoidCallback? onTap;
+
+  /// Whether the row is the currently selected one (two-pane layouts).
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
@@ -87,13 +97,18 @@ class TransactionTile extends StatelessWidget {
         currencyCode: transaction.currencyCode,
         style: theme.textTheme.titleMedium?.copyWith(color: amountColor),
       ),
-      onTap: () => unawaited(
-        showModalBottomSheet<void>(
-          context: context,
-          isScrollControlled: true,
-          builder: (_) => TransactionDetailSheet(transactionId: transaction.id),
-        ),
-      ),
+      selected: selected,
+      selectedTileColor: theme.colorScheme.secondaryContainer,
+      onTap:
+          onTap ??
+          () => unawaited(
+            showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              builder: (_) =>
+                  TransactionDetailSheet(transactionId: transaction.id),
+            ),
+          ),
     );
   }
 }

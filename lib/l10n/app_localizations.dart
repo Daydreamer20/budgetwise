@@ -1252,6 +1252,18 @@ abstract class AppLocalizations {
   /// **'No category'**
   String get txNoCategory;
 
+  /// Title of the empty right pane on two-pane layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Select a transaction'**
+  String get txNoSelectionTitle;
+
+  /// Body of the empty right pane on two-pane layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a transaction in the list to see its details here.'**
+  String get txNoSelectionBody;
+
   /// Label of the transaction date row
   ///
   /// In en, this message translates to:

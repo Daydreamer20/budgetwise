@@ -129,6 +129,7 @@ class _OverlayBody extends ConsumerWidget {
           excludeSemantics: true,
           child: ReportLineChart(
             maxY: maxY,
+            height: reportChartHeight(context),
             labelInterval: (view.points.length / 6).ceil().clamp(1, 31),
             bottomLabel: (index) => view.points[index].date.day.toString(),
             leftLabel: (value) => privacyMode

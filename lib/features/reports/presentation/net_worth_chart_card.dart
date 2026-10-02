@@ -82,6 +82,7 @@ class _NetWorthBody extends ConsumerWidget {
           child: ReportLineChart(
             maxY: maxY,
             minY: minY,
+            height: reportChartHeight(context),
             labelInterval: (series.points.length / 6).ceil().clamp(1, 186),
             bottomLabel: (index) {
               final date = series.points[index].date;

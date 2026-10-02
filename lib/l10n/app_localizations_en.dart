@@ -637,6 +637,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get txNoCategory => 'No category';
 
   @override
+  String get txNoSelectionTitle => 'Select a transaction';
+
+  @override
+  String get txNoSelectionBody =>
+      'Tap a transaction in the list to see its details here.';
+
+  @override
   String get txDate => 'Date';
 
   @override

@@ -4,6 +4,16 @@ import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/setup/data/setup_providers.dart';
 import 'package:budgetwise/features/transactions/domain/transaction_groups.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
+
+/// Id of the transaction shown in the right pane on two-pane layouts.
+///
+/// Held at app scope so the selection survives list rebuilds: inserts,
+/// edits, month switches and "load older" all re-run the list providers
+/// without touching this one. Narrow screens never read it — they open
+/// the detail sheet instead.
+final StateProvider<String?> selectedTransactionIdProvider =
+    StateProvider<String?>((ref) => null);
 
 /// The months the transaction list has loaded, newest first.
 ///
