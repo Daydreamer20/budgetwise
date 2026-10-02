@@ -134,6 +134,7 @@ class SettingsScreen extends ConsumerWidget {
           const _HapticsSwitch(),
           _SectionHeader(title: l10n.settingsAiSection),
           const _ReceiptScanSwitch(),
+          const _AutoCategorizeSwitch(),
           _SectionHeader(title: l10n.settingsAppearanceSection),
           ListTile(
             key: const Key('settingsAppearanceRow'),
@@ -300,6 +301,33 @@ class _ReceiptScanSwitch extends ConsumerWidget {
       value: enabled,
       onChanged: (value) => unawaited(
         ref.read(aiSettingsProvider).setReceiptScanEnabled(enabled: value),
+      ),
+    );
+  }
+}
+
+/// Auto-categorization feature flag (PLAN.md Phase 8, Task 2).
+///
+/// Lives in the "AI features" section next to the receipt-scan flag. The
+/// subtitle states the on-device guarantee, per the Phase 8 acceptance
+/// criteria.
+class _AutoCategorizeSwitch extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final enabled = ref.watch(autoCategorizationEnabledProvider).value ?? true;
+    return SwitchListTile(
+      key: const Key('settingsAutoCategorizeSwitch'),
+      secondary: const Icon(Icons.auto_awesome_outlined),
+      title: Text(l10n.settingsAutoCategorizeTitle),
+      subtitle: Text(l10n.settingsAutoCategorizeSubtitle),
+      value: enabled,
+      onChanged: (value) => unawaited(
+        ref
+            .read(aiSettingsProvider)
+            .setAutoCategorizationEnabled(enabled: value),
       ),
     );
   }

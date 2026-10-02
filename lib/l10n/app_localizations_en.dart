@@ -3063,4 +3063,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsReceiptScanSubtitle =>
       'Prefill new transactions from receipt photos. All processing happens on your device — photos never leave your phone.';
+
+  @override
+  String get settingsAutoCategorizeTitle => 'Auto-categorization';
+
+  @override
+  String get settingsAutoCategorizeSubtitle =>
+      'Suggest categories from merchant keywords and learn from your corrections. All learning happens on this phone — nothing is ever uploaded.';
+
+  @override
+  String get aiSuggested => 'Suggested';
 }

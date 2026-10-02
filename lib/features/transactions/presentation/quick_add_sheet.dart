@@ -15,6 +15,7 @@ import 'package:budgetwise/features/accounts/data/accounts_providers.dart';
 import 'package:budgetwise/features/accounts/domain/account_balance.dart';
 import 'package:budgetwise/features/accounts/presentation/account_format.dart';
 import 'package:budgetwise/features/ai/data/ai_providers.dart';
+import 'package:budgetwise/features/ai/domain/auto_categorizer.dart';
 import 'package:budgetwise/features/ai/domain/receipt_extraction.dart';
 import 'package:budgetwise/features/ai/domain/receipt_scanner.dart';
 import 'package:budgetwise/features/ai/presentation/receipt_source_dialog.dart';
@@ -72,6 +73,12 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
   String? _accountId;
   String? _toAccountId;
   String? _categoryId;
+
+  /// Whether the user picked a category through the picker dialog this
+  /// session (as opposed to accepting an auto-categorization suggestion).
+  /// Only an explicit pick can record a frequency-model correction, and an
+  /// explicit choice is never overridden by a suggestion.
+  bool _categoryTouched = false;
   late DateTime _date;
   late final TextEditingController _noteController;
   late final TextEditingController _payeeController;
@@ -286,7 +293,15 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
   }
 
   /// Validates the form; returns a localized error or null when valid.
-  String? _validate(List<Account> accounts, AppLocalizations l10n) {
+  ///
+  /// [effectiveCategoryId] is the category that will be saved: the user's
+  /// explicit pick, or the auto-categorization suggestion when they never
+  /// picked one.
+  String? _validate(
+    List<Account> accounts,
+    AppLocalizations l10n,
+    String? effectiveCategoryId,
+  ) {
     final account = _effectiveAccount(accounts);
     final fractionDigits =
         Currencies.of(account.currencyCode)?.fractionDigits ?? 2;
@@ -318,13 +333,49 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
       }
       return null;
     }
-    if (_categoryId == null) return l10n.txCategoryRequired;
+    if (effectiveCategoryId == null) return l10n.txCategoryRequired;
     return null;
+  }
+
+  /// Resolves the auto-categorization suggestion for the current form state
+  /// (Phase 8, Task 2): keyword rules first, then the learned frequency
+  /// model. Null when the feature is disabled, the transaction is a
+  /// transfer, or nothing matches.
+  Future<String?> _resolveSuggestion() async {
+    if (_type == TransactionType.transfer) return null;
+    if (!(ref.read(autoCategorizationEnabledProvider).value ?? true)) {
+      return null;
+    }
+    final kind = _type == TransactionType.income
+        ? CategoryKind.income
+        : CategoryKind.expense;
+    final categories = await ref.read(categoriesStreamProvider(kind).future);
+    final nameToId = <String, String>{
+      for (final category in categories) category.name: category.id,
+    };
+    final keywordName = suggestKeywordCategoryName(
+      '${_payeeController.text} ${_noteController.text}',
+      kind: kind,
+    );
+    final keywordId = keywordName == null ? null : nameToId[keywordName];
+    if (keywordId != null) return keywordId;
+    final key = transactionCategorizationKey(
+      payee: _payeeController.text,
+      note: _noteController.text,
+    );
+    if (key.isEmpty) return null;
+    final counts = await ref.read(correctionsForKeywordProvider(key).future);
+    return suggestLearnedCategoryId(counts);
   }
 
   Future<void> _save(List<Account> accounts) async {
     final l10n = AppLocalizations.of(context)!;
-    final error = _validate(accounts, l10n);
+    final isTransfer = _type == TransactionType.transfer;
+    // Auto-categorization: the suggestion fills the category only when the
+    // user never picked one — an explicit choice is never overridden.
+    final suggestion = await _resolveSuggestion();
+    final categoryId = _categoryId ?? suggestion;
+    final error = _validate(accounts, l10n, categoryId);
     if (error != null) {
       setState(() => _formError = error);
       return;
@@ -336,7 +387,6 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
       fractionDigits: fractionDigits,
       digits: _digits,
     ).minorUnits;
-    final isTransfer = _type == TransactionType.transfer;
     final note = _noteController.text.trim();
     final payee = _payeeController.text.trim();
     final existing = widget.transaction;
@@ -362,7 +412,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
             currencyCode: account.currencyCode,
             accountId: account.id,
             occurredAt: _date,
-            categoryId: _categoryId,
+            categoryId: categoryId,
             payee: payee.isEmpty ? null : payee,
             note: note.isEmpty ? null : note,
           ),
@@ -378,7 +428,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
             accountId: Value(account.id),
             occurredAt: Value(_date),
             toAccountId: const Value(null),
-            categoryId: Value(_categoryId),
+            categoryId: Value(categoryId),
             exchangeRate: const Value(null),
             transferFeeMinor: const Value(null),
             payee: Value(payee.isEmpty ? null : payee),
@@ -391,6 +441,20 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
       // fires if the accounts changed between validation and save.
       if (mounted) setState(() => _formError = l10n.txSaveFailed);
       return;
+    }
+    // A correction for the frequency model (N2): the user explicitly picked
+    // a category that differs from what was suggested. Accepted suggestions
+    // and untouched categories never bump the model.
+    if (!isTransfer &&
+        _categoryTouched &&
+        categoryId != null &&
+        categoryId != suggestion) {
+      final key = transactionCategorizationKey(payee: payee, note: note);
+      if (key.isNotEmpty) {
+        await ref
+            .read(categoryLearningDaoProvider)
+            .recordCorrection(keyword: key, categoryId: categoryId);
+      }
     }
     unawaited(ref.read(appHapticsProvider).success());
     if (mounted) Navigator.of(context).pop();
@@ -479,7 +543,51 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
     );
     final localeTag = Localizations.localeOf(context).toLanguageTag();
     final isTransfer = _type == TransactionType.transfer;
+    final categoryKind = _type == TransactionType.income
+        ? CategoryKind.income
+        : CategoryKind.expense;
     final theme = Theme.of(context);
+
+    // Auto-categorization suggestion for display (Phase 8, Task 2):
+    // keyword rules resolve against the watched categories, then the
+    // learned frequency model. Re-evaluated on every rebuild, so it tracks
+    // the payee/note fields as the user types.
+    final aiEnabled =
+        ref.watch(autoCategorizationEnabledProvider).value ?? true;
+    String? suggestedCategoryId;
+    if (!isTransfer && aiEnabled) {
+      final suggestionCategories = ref
+          .watch(categoriesStreamProvider(categoryKind))
+          .value;
+      if (suggestionCategories != null) {
+        final nameToId = <String, String>{
+          for (final category in suggestionCategories)
+            category.name: category.id,
+        };
+        final keywordName = suggestKeywordCategoryName(
+          '${_payeeController.text} ${_noteController.text}',
+          kind: categoryKind,
+        );
+        suggestedCategoryId = keywordName == null
+            ? null
+            : nameToId[keywordName];
+        if (suggestedCategoryId == null) {
+          final key = transactionCategorizationKey(
+            payee: _payeeController.text,
+            note: _noteController.text,
+          );
+          final learnedCounts = key.isEmpty
+              ? null
+              : ref.watch(correctionsForKeywordProvider(key)).value;
+          if (learnedCounts != null) {
+            suggestedCategoryId = suggestLearnedCategoryId(learnedCounts);
+          }
+        }
+      }
+    }
+    // The effective selection: an explicit user pick always wins; the
+    // suggestion only fills the gap.
+    final effectiveCategoryId = _categoryId ?? suggestedCategoryId;
 
     Account? destination;
     if (isTransfer && _toAccountId != null) {
@@ -700,12 +808,15 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
           ],
           if (!isTransfer)
             _CategoryRow(
-              kind: _type == TransactionType.income
-                  ? CategoryKind.income
-                  : CategoryKind.expense,
-              selectedId: _categoryId,
+              kind: categoryKind,
+              selectedId: effectiveCategoryId,
+              suggested:
+                  aiEnabled &&
+                  _categoryId == null &&
+                  suggestedCategoryId != null,
               onChanged: (id) => setState(() {
                 _categoryId = id;
+                _categoryTouched = true;
                 _formError = null;
               }),
             ),
@@ -726,6 +837,8 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
               hintText: l10n.txPayeeHint,
             ),
             textCapitalization: TextCapitalization.words,
+            // Rebuild so the auto-categorization suggestion tracks typing.
+            onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: AppSpacing.sm),
           TextFormField(
@@ -736,6 +849,8 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
               hintText: l10n.txNoteHint,
             ),
             textCapitalization: TextCapitalization.sentences,
+            // Rebuild so the auto-categorization suggestion tracks typing.
+            onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: AppSpacing.md),
           if (_formError != null)
@@ -763,11 +878,15 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
 }
 
 /// Category picker row: shows the chosen category, opens a grouped dialog.
+///
+/// When the selection came from auto-categorization (rather than an
+/// explicit user pick), a localized "Suggested" badge marks it as such.
 class _CategoryRow extends ConsumerWidget {
   /// Creates the row for categories of [kind].
   const new({
     required this.kind,
     required this.selectedId,
+    required this.suggested,
     required this.onChanged,
   });
 
@@ -776,6 +895,9 @@ class _CategoryRow extends ConsumerWidget {
 
   /// Currently selected category id, if any.
   final String? selectedId;
+
+  /// Whether the current selection is an auto-categorization suggestion.
+  final bool suggested;
 
   /// Called with the picked category id.
   final ValueChanged<String> onChanged;
@@ -806,6 +928,25 @@ class _CategoryRow extends ConsumerWidget {
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (suggested)
+                Container(
+                  key: const Key('quickAddSuggestedBadge'),
+                  margin: const EdgeInsets.only(right: AppSpacing.xs),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xs,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.secondaryContainer,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    l10n.aiSuggested,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.onSecondaryContainer,
+                    ),
+                  ),
+                ),
               Text(
                 selected?.name ?? l10n.txNoCategory,
                 style: selected == null

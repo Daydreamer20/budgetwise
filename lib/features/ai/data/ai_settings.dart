@@ -9,6 +9,11 @@ class AiSettingKeys {
   /// Whether receipt scanning is offered in the quick-add sheet
   /// (JSON bool, default true).
   static const String receiptScanEnabled = 'ai.receiptScanEnabled';
+
+  /// Whether auto-categorization suggests categories in the quick-add
+  /// sheet and learns from corrections (JSON bool, default true).
+  static const String autoCategorizationEnabled =
+      'ai.autoCategorizationEnabled';
 }
 
 /// Typed access to the AI feature flags.
@@ -38,6 +43,29 @@ class AiSettings {
   /// Persists the receipt-scan flag.
   Future<void> setReceiptScanEnabled({required bool enabled}) {
     return _dao.setValue(AiSettingKeys.receiptScanEnabled, jsonEncode(enabled));
+  }
+
+  /// Whether auto-categorization is enabled (default true when
+  /// unset/invalid).
+  Future<bool> isAutoCategorizationEnabled() async {
+    final raw = await _dao.getValue(AiSettingKeys.autoCategorizationEnabled);
+    return _decodeBool(raw) ?? true;
+  }
+
+  /// Watches [isAutoCategorizationEnabled]; emits true while the row is
+  /// missing.
+  Stream<bool> watchAutoCategorizationEnabled() {
+    return _dao
+        .watchValue(AiSettingKeys.autoCategorizationEnabled)
+        .map((raw) => _decodeBool(raw) ?? true);
+  }
+
+  /// Persists the auto-categorization flag.
+  Future<void> setAutoCategorizationEnabled({required bool enabled}) {
+    return _dao.setValue(
+      AiSettingKeys.autoCategorizationEnabled,
+      jsonEncode(enabled),
+    );
   }
 
   bool? _decodeBool(String? raw) {

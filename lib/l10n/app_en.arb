@@ -3901,5 +3901,17 @@
   "settingsReceiptScanSubtitle": "Prefill new transactions from receipt photos. All processing happens on your device — photos never leave your phone.",
   "@settingsReceiptScanSubtitle": {
     "description": "Settings row subtitle describing on-device receipt scanning"
+  },
+  "settingsAutoCategorizeTitle": "Auto-categorization",
+  "@settingsAutoCategorizeTitle": {
+    "description": "Settings row title for the auto-categorization feature flag"
+  },
+  "settingsAutoCategorizeSubtitle": "Suggest categories from merchant keywords and learn from your corrections. All learning happens on this phone — nothing is ever uploaded.",
+  "@settingsAutoCategorizeSubtitle": {
+    "description": "Settings row subtitle describing on-device auto-categorization"
+  },
+  "aiSuggested": "Suggested",
+  "@aiSuggested": {
+    "description": "Badge shown next to an auto-suggested category in the quick-add sheet"
   }
 }

@@ -108,7 +108,7 @@ void main() {
         // schema-version handling is exercised too).
         final db = openEncryptedDatabase(file, key: key);
         expect(await readSeed(db), before);
-        expect(await pragmaUserVersion(db), 8);
+        expect(await pragmaUserVersion(db), 9);
         await db.close();
       },
     );
@@ -133,7 +133,7 @@ void main() {
 
       final db = AppDatabase(DatabaseConnection(NativeDatabase(file)));
       expect(await readSeed(db), before);
-      expect(await pragmaUserVersion(db), 8);
+      expect(await pragmaUserVersion(db), 9);
       await db.close();
     });
 

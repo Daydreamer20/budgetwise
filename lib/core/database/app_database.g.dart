@@ -2059,6 +2059,293 @@ class CategoriesCompanion extends UpdateCompanion<Category> {
   }
 }
 
+class $CategoryLearningTable extends CategoryLearning
+    with TableInfo<$CategoryLearningTable, CategoryLearningData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CategoryLearningTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keywordMeta = const VerificationMeta(
+    'keyword',
+  );
+  @override
+  late final GeneratedColumn<String> keyword = GeneratedColumn<String>(
+    'keyword',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES categories (id)',
+    ),
+  );
+  static const VerificationMeta _correctionsMeta = const VerificationMeta(
+    'corrections',
+  );
+  @override
+  late final GeneratedColumn<int> corrections = GeneratedColumn<int>(
+    'corrections',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [keyword, categoryId, corrections];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'category_learning';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CategoryLearningData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('keyword')) {
+      context.handle(
+        _keywordMeta,
+        keyword.isAcceptableOrUnknown(data['keyword']!, _keywordMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keywordMeta);
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryIdMeta);
+    }
+    if (data.containsKey('corrections')) {
+      context.handle(
+        _correctionsMeta,
+        corrections.isAcceptableOrUnknown(
+          data['corrections']!,
+          _correctionsMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {keyword, categoryId};
+  @override
+  CategoryLearningData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CategoryLearningData(
+      keyword: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}keyword'],
+      )!,
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      )!,
+      corrections: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}corrections'],
+      )!,
+    );
+  }
+
+  @override
+  $CategoryLearningTable createAlias(String alias) {
+    return $CategoryLearningTable(attachedDatabase, alias);
+  }
+}
+
+class CategoryLearningData extends DataClass
+    implements Insertable<CategoryLearningData> {
+  /// Normalized payee/note key — see [normalizeCategorizationKey].
+  final String keyword;
+
+  /// The corrected category id.
+  ///
+  /// Plain reference like [Transactions.categoryId]: deleting a category
+  /// that still has learned rows fails the same way it does for
+  /// transactions, keeping one consistent rule across the schema.
+  final String categoryId;
+
+  /// How many corrections were recorded for this (keyword, category) pair.
+  final int corrections;
+  const CategoryLearningData({
+    required this.keyword,
+    required this.categoryId,
+    required this.corrections,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['keyword'] = Variable<String>(keyword);
+    map['category_id'] = Variable<String>(categoryId);
+    map['corrections'] = Variable<int>(corrections);
+    return map;
+  }
+
+  CategoryLearningCompanion toCompanion(bool nullToAbsent) {
+    return CategoryLearningCompanion(
+      keyword: Value(keyword),
+      categoryId: Value(categoryId),
+      corrections: Value(corrections),
+    );
+  }
+
+  factory CategoryLearningData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CategoryLearningData(
+      keyword: serializer.fromJson<String>(json['keyword']),
+      categoryId: serializer.fromJson<String>(json['categoryId']),
+      corrections: serializer.fromJson<int>(json['corrections']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'keyword': serializer.toJson<String>(keyword),
+      'categoryId': serializer.toJson<String>(categoryId),
+      'corrections': serializer.toJson<int>(corrections),
+    };
+  }
+
+  CategoryLearningData copyWith({
+    String? keyword,
+    String? categoryId,
+    int? corrections,
+  }) => CategoryLearningData(
+    keyword: keyword ?? this.keyword,
+    categoryId: categoryId ?? this.categoryId,
+    corrections: corrections ?? this.corrections,
+  );
+  CategoryLearningData copyWithCompanion(CategoryLearningCompanion data) {
+    return CategoryLearningData(
+      keyword: data.keyword.present ? data.keyword.value : this.keyword,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      corrections: data.corrections.present
+          ? data.corrections.value
+          : this.corrections,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CategoryLearningData(')
+          ..write('keyword: $keyword, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('corrections: $corrections')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(keyword, categoryId, corrections);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CategoryLearningData &&
+          other.keyword == this.keyword &&
+          other.categoryId == this.categoryId &&
+          other.corrections == this.corrections);
+}
+
+class CategoryLearningCompanion extends UpdateCompanion<CategoryLearningData> {
+  final Value<String> keyword;
+  final Value<String> categoryId;
+  final Value<int> corrections;
+  final Value<int> rowid;
+  const CategoryLearningCompanion({
+    this.keyword = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.corrections = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CategoryLearningCompanion.insert({
+    required String keyword,
+    required String categoryId,
+    this.corrections = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : keyword = Value(keyword),
+       categoryId = Value(categoryId);
+  static Insertable<CategoryLearningData> custom({
+    Expression<String>? keyword,
+    Expression<String>? categoryId,
+    Expression<int>? corrections,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (keyword != null) 'keyword': keyword,
+      if (categoryId != null) 'category_id': categoryId,
+      if (corrections != null) 'corrections': corrections,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CategoryLearningCompanion copyWith({
+    Value<String>? keyword,
+    Value<String>? categoryId,
+    Value<int>? corrections,
+    Value<int>? rowid,
+  }) {
+    return CategoryLearningCompanion(
+      keyword: keyword ?? this.keyword,
+      categoryId: categoryId ?? this.categoryId,
+      corrections: corrections ?? this.corrections,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (keyword.present) {
+      map['keyword'] = Variable<String>(keyword.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (corrections.present) {
+      map['corrections'] = Variable<int>(corrections.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CategoryLearningCompanion(')
+          ..write('keyword: $keyword, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('corrections: $corrections, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $TransactionsTable extends Transactions
     with TableInfo<$TransactionsTable, Transaction> {
   @override
@@ -8452,6 +8739,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SettingsTable settings = $SettingsTable(this);
   late final $AccountsTable accounts = $AccountsTable(this);
   late final $CategoriesTable categories = $CategoriesTable(this);
+  late final $CategoryLearningTable categoryLearning = $CategoryLearningTable(
+    this,
+  );
   late final $TransactionsTable transactions = $TransactionsTable(this);
   late final $BudgetsTable budgets = $BudgetsTable(this);
   late final $BudgetCategoriesTable budgetCategories = $BudgetCategoriesTable(
@@ -8499,6 +8789,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final AccountsDao accountsDao = AccountsDao(this as AppDatabase);
   late final CategoriesDao categoriesDao = CategoriesDao(this as AppDatabase);
+  late final CategoryLearningDao categoryLearningDao = CategoryLearningDao(
+    this as AppDatabase,
+  );
   late final TransactionsDao transactionsDao = TransactionsDao(
     this as AppDatabase,
   );
@@ -8519,6 +8812,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     settings,
     accounts,
     categories,
+    categoryLearning,
     transactions,
     budgets,
     budgetCategories,
@@ -9830,6 +10124,26 @@ final class $$CategoriesTableReferences
     );
   }
 
+  static MultiTypedResultKey<$CategoryLearningTable, List<CategoryLearningData>>
+  _categoryLearningRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.categoryLearning,
+    aliasName: 'categories__id__category_learning__category_id',
+  );
+
+  $$CategoryLearningTableProcessedTableManager get categoryLearningRefs {
+    final manager = $$CategoryLearningTableTableManager(
+      $_db,
+      $_db.categoryLearning,
+    ).filter((f) => f.categoryId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _categoryLearningRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
   static MultiTypedResultKey<$TransactionsTable, List<Transaction>>
   _transactionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.transactions,
@@ -9963,6 +10277,31 @@ class $$CategoriesTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> categoryLearningRefs(
+    Expression<bool> Function($$CategoryLearningTableFilterComposer f) f,
+  ) {
+    final $$CategoryLearningTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.categoryLearning,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoryLearningTableFilterComposer(
+            $db: $db,
+            $table: $db.categoryLearning,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 
   Expression<bool> transactionsRefs(
@@ -10180,6 +10519,31 @@ class $$CategoriesTableAnnotationComposer
     return composer;
   }
 
+  Expression<T> categoryLearningRefs<T extends Object>(
+    Expression<T> Function($$CategoryLearningTableAnnotationComposer a) f,
+  ) {
+    final $$CategoryLearningTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.categoryLearning,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoryLearningTableAnnotationComposer(
+            $db: $db,
+            $table: $db.categoryLearning,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<T> transactionsRefs<T extends Object>(
     Expression<T> Function($$TransactionsTableAnnotationComposer a) f,
   ) {
@@ -10271,6 +10635,7 @@ class $$CategoriesTableTableManager
           Category,
           PrefetchHooks Function({
             bool parentId,
+            bool categoryLearningRefs,
             bool transactionsRefs,
             bool budgetCategoriesRefs,
             bool recurringRulesRefs,
@@ -10350,6 +10715,7 @@ class $$CategoriesTableTableManager
           prefetchHooksCallback:
               ({
                 parentId = false,
+                categoryLearningRefs = false,
                 transactionsRefs = false,
                 budgetCategoriesRefs = false,
                 recurringRulesRefs = false,
@@ -10357,6 +10723,7 @@ class $$CategoriesTableTableManager
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
+                    if (categoryLearningRefs) db.categoryLearning,
                     if (transactionsRefs) db.transactions,
                     if (budgetCategoriesRefs) db.budgetCategories,
                     if (recurringRulesRefs) db.recurringRules,
@@ -10393,6 +10760,27 @@ class $$CategoriesTableTableManager
                       },
                   getPrefetchedDataCallback: (items) async {
                     return [
+                      if (categoryLearningRefs)
+                        await $_getPrefetchedData<
+                          Category,
+                          $CategoriesTable,
+                          CategoryLearningData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CategoriesTableReferences
+                              ._categoryLearningRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CategoriesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).categoryLearningRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.categoryId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                       if (transactionsRefs)
                         await $_getPrefetchedData<
                           Category,
@@ -10478,10 +10866,303 @@ typedef $$CategoriesTableProcessedTableManager =
       Category,
       PrefetchHooks Function({
         bool parentId,
+        bool categoryLearningRefs,
         bool transactionsRefs,
         bool budgetCategoriesRefs,
         bool recurringRulesRefs,
       })
+    >;
+typedef $$CategoryLearningTableCreateCompanionBuilder =
+    CategoryLearningCompanion Function({
+      required String keyword,
+      required String categoryId,
+      Value<int> corrections,
+      Value<int> rowid,
+    });
+typedef $$CategoryLearningTableUpdateCompanionBuilder =
+    CategoryLearningCompanion Function({
+      Value<String> keyword,
+      Value<String> categoryId,
+      Value<int> corrections,
+      Value<int> rowid,
+    });
+
+final class $$CategoryLearningTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $CategoryLearningTable,
+          CategoryLearningData
+        > {
+  $$CategoryLearningTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $CategoriesTable _categoryIdTable(_$AppDatabase db) => db.categories
+      .createAlias('category_learning__category_id__categories__id');
+
+  $$CategoriesTableProcessedTableManager get categoryId {
+    final $_column = $_itemColumn<String>('category_id')!;
+
+    final manager = $$CategoriesTableTableManager(
+      $_db,
+      $_db.categories,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_categoryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$CategoryLearningTableFilterComposer
+    extends Composer<_$AppDatabase, $CategoryLearningTable> {
+  $$CategoryLearningTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get keyword => $composableBuilder(
+    column: $table.keyword,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get corrections => $composableBuilder(
+    column: $table.corrections,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CategoriesTableFilterComposer get categoryId {
+    final $$CategoriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableFilterComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CategoryLearningTableOrderingComposer
+    extends Composer<_$AppDatabase, $CategoryLearningTable> {
+  $$CategoryLearningTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get keyword => $composableBuilder(
+    column: $table.keyword,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get corrections => $composableBuilder(
+    column: $table.corrections,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CategoriesTableOrderingComposer get categoryId {
+    final $$CategoriesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableOrderingComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CategoryLearningTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CategoryLearningTable> {
+  $$CategoryLearningTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get keyword =>
+      $composableBuilder(column: $table.keyword, builder: (column) => column);
+
+  GeneratedColumn<int> get corrections => $composableBuilder(
+    column: $table.corrections,
+    builder: (column) => column,
+  );
+
+  $$CategoriesTableAnnotationComposer get categoryId {
+    final $$CategoriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CategoryLearningTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CategoryLearningTable,
+          CategoryLearningData,
+          $$CategoryLearningTableFilterComposer,
+          $$CategoryLearningTableOrderingComposer,
+          $$CategoryLearningTableAnnotationComposer,
+          $$CategoryLearningTableCreateCompanionBuilder,
+          $$CategoryLearningTableUpdateCompanionBuilder,
+          (CategoryLearningData, $$CategoryLearningTableReferences),
+          CategoryLearningData,
+          PrefetchHooks Function({bool categoryId})
+        > {
+  $$CategoryLearningTableTableManager(
+    _$AppDatabase db,
+    $CategoryLearningTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CategoryLearningTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CategoryLearningTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CategoryLearningTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> keyword = const Value.absent(),
+                Value<String> categoryId = const Value.absent(),
+                Value<int> corrections = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CategoryLearningCompanion(
+                keyword: keyword,
+                categoryId: categoryId,
+                corrections: corrections,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String keyword,
+                required String categoryId,
+                Value<int> corrections = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CategoryLearningCompanion.insert(
+                keyword: keyword,
+                categoryId: categoryId,
+                corrections: corrections,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CategoryLearningTable, CategoryLearningData>(
+                    table,
+                  ),
+                  $$CategoryLearningTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({categoryId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (categoryId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.categoryId,
+                        referencedTable: $$CategoryLearningTableReferences
+                            ._categoryIdTable(db),
+                        referencedColumn: $$CategoryLearningTableReferences
+                            ._categoryIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$CategoryLearningTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CategoryLearningTable,
+      CategoryLearningData,
+      $$CategoryLearningTableFilterComposer,
+      $$CategoryLearningTableOrderingComposer,
+      $$CategoryLearningTableAnnotationComposer,
+      $$CategoryLearningTableCreateCompanionBuilder,
+      $$CategoryLearningTableUpdateCompanionBuilder,
+      (CategoryLearningData, $$CategoryLearningTableReferences),
+      CategoryLearningData,
+      PrefetchHooks Function({bool categoryId})
     >;
 typedef $$TransactionsTableCreateCompanionBuilder =
     TransactionsCompanion Function({
@@ -15482,6 +16163,8 @@ class $AppDatabaseManager {
       $$AccountsTableTableManager(_db, _db.accounts);
   $$CategoriesTableTableManager get categories =>
       $$CategoriesTableTableManager(_db, _db.categories);
+  $$CategoryLearningTableTableManager get categoryLearning =>
+      $$CategoryLearningTableTableManager(_db, _db.categoryLearning);
   $$TransactionsTableTableManager get transactions =>
       $$TransactionsTableTableManager(_db, _db.transactions);
   $$BudgetsTableTableManager get budgets =>

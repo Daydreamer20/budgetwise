@@ -47,5 +47,40 @@ void main() {
       expect(emissions, contains(true));
       expect(emissions.last, isFalse);
     });
+
+    test('auto-categorization is enabled by default', () async {
+      expect(await settings.isAutoCategorizationEnabled(), isTrue);
+    });
+
+    test('auto-categorization round-trips the flag', () async {
+      await settings.setAutoCategorizationEnabled(enabled: false);
+      expect(await settings.isAutoCategorizationEnabled(), isFalse);
+      await settings.setAutoCategorizationEnabled(enabled: true);
+      expect(await settings.isAutoCategorizationEnabled(), isTrue);
+    });
+
+    test('auto-categorization corrupt value falls back to enabled', () async {
+      await db.settingsDao.setValue(
+        AiSettingKeys.autoCategorizationEnabled,
+        'not-json',
+      );
+      expect(await settings.isAutoCategorizationEnabled(), isTrue);
+    });
+
+    test(
+      'auto-categorization watch emits the current value and updates',
+      () async {
+        final emissions = <bool>[];
+        final sub = settings.watchAutoCategorizationEnabled().listen(
+          emissions.add,
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        await settings.setAutoCategorizationEnabled(enabled: false);
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        await sub.cancel();
+        expect(emissions, contains(true));
+        expect(emissions.last, isFalse);
+      },
+    );
   });
 }

@@ -5391,6 +5391,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prefill new transactions from receipt photos. All processing happens on your device — photos never leave your phone.'**
   String get settingsReceiptScanSubtitle;
+
+  /// Settings row title for the auto-categorization feature flag
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-categorization'**
+  String get settingsAutoCategorizeTitle;
+
+  /// Settings row subtitle describing on-device auto-categorization
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest categories from merchant keywords and learn from your corrections. All learning happens on this phone — nothing is ever uploaded.'**
+  String get settingsAutoCategorizeSubtitle;
+
+  /// Badge shown next to an auto-suggested category in the quick-add sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get aiSuggested;
 }
 
 class _AppLocalizationsDelegate

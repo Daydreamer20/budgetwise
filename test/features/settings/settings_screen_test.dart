@@ -317,6 +317,10 @@ void main() {
           find.byKey(const Key('settingsEraseRow')),
           200,
         );
+        // Scroll precisely into the tappable area: scrollUntilVisible can
+        // leave the row straddling the viewport edge after layout shifts.
+        await tester.ensureVisible(find.byKey(const Key('settingsEraseRow')));
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('settingsEraseRow')));
         await tester.pumpAndSettle();
         // First confirmation.

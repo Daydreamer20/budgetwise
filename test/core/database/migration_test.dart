@@ -44,6 +44,12 @@ Future<void> stripV8Additions(AppDatabase setup) async {
   await setup.customStatement('DROP TABLE debts');
 }
 
+/// Strips the v9 addition — the category_learning table — from a freshly
+/// created database, turning it into a genuine pre-v9 (v8) shape.
+Future<void> stripV9Additions(AppDatabase setup) async {
+  await setup.customStatement('DROP TABLE category_learning');
+}
+
 /// Opens [AppDatabase] on a temp file, downgrades it to a genuine v1 shape
 /// (app_meta + settings only, user_version 1, seeded data), closes it, and
 /// reopens it — the reopen triggers the real v1 -> v2 migration.
@@ -364,6 +370,52 @@ Future<AppDatabase> openV7Database() async {
   return db;
 }
 
+/// Opens [AppDatabase] on a temp file, downgrades it to a genuine v8 shape
+/// (full v8 schema minus the category_learning table; user_version 8,
+/// seeded data), closes it, and reopens it — the reopen triggers the real
+/// v8 -> v9 migration.
+///
+/// The seed rows are written through the DAOs *before* the downgrade; the
+/// downgrade then drops the v9 table, so the rows on disk are genuine v8
+/// rows.
+Future<AppDatabase> openV8Database() async {
+  final dir = await Directory.systemTemp.createTemp('budgetwise_migration_v9');
+  final file = File('${dir.path}/migration.db');
+
+  final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
+  // Trigger onCreate (v9), then seed, then strip the v9 addition to get a
+  // v8-shaped DB.
+  await setup.select(setup.appMeta).get();
+  final accountId = await setup.accountsDao.createAccount(
+    name: 'Cash',
+    type: AccountType.cash,
+    currencyCode: 'PHP',
+  );
+  final categoryId = await setup.categoriesDao.createCategory(
+    name: 'Coffee',
+    kind: CategoryKind.expense,
+  );
+  await setup.transactionsDao.createTransaction(
+    type: TransactionType.expense,
+    amountMinor: 15000,
+    currencyCode: 'PHP',
+    accountId: accountId,
+    categoryId: categoryId,
+    occurredAt: DateTime(2026, 9, 15),
+    payee: 'Starbucks',
+  );
+
+  await stripV9Additions(setup);
+
+  await setup.customStatement('PRAGMA user_version = 8');
+  await setup.close();
+
+  final db = AppDatabase(DatabaseConnection(NativeDatabase(file)));
+  // First query triggers the v8 -> v9 migration.
+  await db.select(db.categoryLearning).get();
+  return db;
+}
+
 void main() {
   group('migration v1 -> v2', () {
     test('preserves v1 data and creates the new tables', () async {
@@ -389,7 +441,7 @@ void main() {
       // Schema version is stamped at 8 (the migration runs every step
       // from the old version up to the current one).
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 8);
+      expect(version.read<int>('user_version'), 9);
     });
 
     test('fresh installs create the current schema directly', () async {
@@ -399,7 +451,7 @@ void main() {
       await db.select(db.transactions).get();
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 8);
+      expect(version.read<int>('user_version'), 9);
     });
   });
 
@@ -422,19 +474,19 @@ void main() {
       expect(await db.select(db.budgets).get(), isEmpty);
       expect(await db.select(db.budgetCategories).get(), isEmpty);
 
-      // Schema version is stamped at 8.
+      // Schema version is stamped at 9.
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 8);
+      expect(version.read<int>('user_version'), 9);
     });
 
-    test('fresh installs create the v8 schema directly', () async {
+    test('fresh installs create the v9 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
       await db.select(db.budgetCategories).get();
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 8);
+      expect(version.read<int>('user_version'), 9);
     });
   });
 
@@ -467,12 +519,12 @@ void main() {
         ]),
       );
 
-      // Schema version is stamped at 8.
+      // Schema version is stamped at 9.
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 8);
+      expect(version.read<int>('user_version'), 9);
     });
 
-    test('fresh installs create the v8 schema directly', () async {
+    test('fresh installs create the v9 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
@@ -494,7 +546,7 @@ void main() {
       );
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 8);
+      expect(version.read<int>('user_version'), 9);
     });
   });
 
@@ -535,22 +587,22 @@ void main() {
         expect(rule, isNotNull);
         expect(rule!.frequency, RecurrenceFrequency.monthly);
 
-        // Schema version is stamped at 8.
+        // Schema version is stamped at 9.
         final version = await db
             .customSelect('PRAGMA user_version')
             .getSingle();
-        expect(version.read<int>('user_version'), 8);
+        expect(version.read<int>('user_version'), 9);
       },
     );
 
-    test('fresh installs create the v8 schema directly', () async {
+    test('fresh installs create the v9 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
       expect(await db.select(db.recurringRules).get(), isEmpty);
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 8);
+      expect(version.read<int>('user_version'), 9);
     });
   });
 
@@ -577,9 +629,9 @@ void main() {
       // The skipped-occurrences table exists and starts empty.
       expect(await db.select(db.recurringSkippedOccurrences).get(), isEmpty);
 
-      // Schema version is stamped at 8.
+      // Schema version is stamped at 9.
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 8);
+      expect(version.read<int>('user_version'), 9);
     });
 
     test('the unique index rejects a duplicate (rule, due date) row', () async {
@@ -642,7 +694,7 @@ void main() {
       );
     });
 
-    test('fresh installs create the v8 schema directly', () async {
+    test('fresh installs create the v9 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
@@ -655,7 +707,7 @@ void main() {
       expect(names, contains('idx_transactions_recurring_rule_due'));
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 8);
+      expect(version.read<int>('user_version'), 9);
     });
   });
 
@@ -680,15 +732,15 @@ void main() {
         final flagged = await db.recurringRulesDao.getRule(rule.id);
         expect(flagged!.isSubscription, isTrue);
 
-        // Schema version is stamped at 8.
+        // Schema version is stamped at 9.
         final version = await db
             .customSelect('PRAGMA user_version')
             .getSingle();
-        expect(version.read<int>('user_version'), 8);
+        expect(version.read<int>('user_version'), 9);
       },
     );
 
-    test('fresh installs create the v8 schema directly', () async {
+    test('fresh installs create the v9 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
@@ -711,7 +763,7 @@ void main() {
       expect(rule!.isSubscription, isFalse);
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 8);
+      expect(version.read<int>('user_version'), 9);
     });
   });
 
@@ -783,15 +835,15 @@ void main() {
         final debtViews = await db.debtsDao.watchDebtsWithRemaining().first;
         expect(debtViews.single.remainingMinor, 20000);
 
-        // Schema version is stamped at 8.
+        // Schema version is stamped at 9.
         final version = await db
             .customSelect('PRAGMA user_version')
             .getSingle();
-        expect(version.read<int>('user_version'), 8);
+        expect(version.read<int>('user_version'), 9);
       },
     );
 
-    test('fresh installs create the v8 schema directly', () async {
+    test('fresh installs create the v9 schema directly', () async {
       final db = openTestDatabase();
       addTearDown(db.close);
 
@@ -801,7 +853,52 @@ void main() {
       expect(await db.select(db.debtPayments).get(), isEmpty);
 
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 8);
+      expect(version.read<int>('user_version'), 9);
+    });
+  });
+
+  group('migration v8 -> v9', () {
+    test('preserves v8 data and creates the category_learning table', () async {
+      final db = await openV8Database();
+      addTearDown(db.close);
+
+      // v8 data survived the migration.
+      final account = await db.select(db.accounts).getSingle();
+      expect(account.name, 'Cash');
+
+      final category = await db.select(db.categories).getSingle();
+      expect(category.name, 'Coffee');
+
+      final transaction = await db.select(db.transactions).getSingle();
+      expect(transaction.amountMinor, 15000);
+      expect(transaction.payee, 'Starbucks');
+
+      // The new v9 table exists and starts empty.
+      expect(await db.select(db.categoryLearning).get(), isEmpty);
+
+      // The DAO works against the migrated table.
+      await db.categoryLearningDao.recordCorrection(
+        keyword: 'starbucks',
+        categoryId: category.id,
+      );
+      expect(
+        await db.categoryLearningDao.getCorrectionsForKeyword('starbucks'),
+        <String, int>{category.id: 1},
+      );
+
+      // Schema version is stamped at 9.
+      final version = await db.customSelect('PRAGMA user_version').getSingle();
+      expect(version.read<int>('user_version'), 9);
+    });
+
+    test('fresh installs create the v9 schema directly', () async {
+      final db = openTestDatabase();
+      addTearDown(db.close);
+
+      expect(await db.select(db.categoryLearning).get(), isEmpty);
+
+      final version = await db.customSelect('PRAGMA user_version').getSingle();
+      expect(version.read<int>('user_version'), 9);
     });
   });
 }

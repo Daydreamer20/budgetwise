@@ -1,6 +1,7 @@
 import 'package:budgetwise/core/database/daos/accounts_dao.dart';
 import 'package:budgetwise/core/database/daos/budgets_dao.dart';
 import 'package:budgetwise/core/database/daos/categories_dao.dart';
+import 'package:budgetwise/core/database/daos/category_learning_dao.dart';
 import 'package:budgetwise/core/database/daos/debts_dao.dart';
 import 'package:budgetwise/core/database/daos/goals_dao.dart';
 import 'package:budgetwise/core/database/daos/recurring_rules_dao.dart';
@@ -11,6 +12,7 @@ import 'package:budgetwise/core/database/tables/accounts.dart';
 import 'package:budgetwise/core/database/tables/app_meta.dart';
 import 'package:budgetwise/core/database/tables/budgets.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
+import 'package:budgetwise/core/database/tables/category_learning.dart';
 import 'package:budgetwise/core/database/tables/debts.dart';
 import 'package:budgetwise/core/database/tables/goals.dart';
 import 'package:budgetwise/core/database/tables/recurring_rules.dart';
@@ -37,6 +39,8 @@ part 'app_database.g.dart';
 /// v8 schema: + [Goals], [GoalContributions] (with the
 /// ([GoalContributions.goalId]) index), [Debts], [DebtPayments] (with the
 /// ([DebtPayments.debtId]) index).
+/// v9 schema: + [CategoryLearning] (the auto-categorization frequency
+/// model; composite PK (keyword, categoryId)).
 /// Every schema change bumps [schemaVersion] and gets a tested [migration]
 /// step.
 @DriftDatabase(
@@ -45,6 +49,7 @@ part 'app_database.g.dart';
     Settings,
     Accounts,
     Categories,
+    CategoryLearning,
     Transactions,
     Budgets,
     BudgetCategories,
@@ -58,6 +63,7 @@ part 'app_database.g.dart';
   daos: [
     AccountsDao,
     CategoriesDao,
+    CategoryLearningDao,
     TransactionsDao,
     SettingsDao,
     BudgetsDao,
@@ -81,7 +87,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration {
@@ -150,6 +156,13 @@ class AppDatabase extends _$AppDatabase {
           await m.createTable(debtPayments);
           await m.createIndex(idxGoalContributionsGoalId);
           await m.createIndex(idxDebtPaymentsDebtId);
+        }
+        if (from < 9) {
+          // v9 adds the CategoryLearning table (Phase 8, Task 2): the
+          // on-device frequency model for auto-categorization. Brand new,
+          // so no from-guard is needed; fresh installs get it via
+          // m.createAll(). Starts empty — learning begins on-device.
+          await m.createTable(categoryLearning);
         }
       },
     );
