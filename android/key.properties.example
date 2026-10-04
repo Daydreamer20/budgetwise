@@ -1,0 +1,21 @@
+# Copy to android/key.properties and fill in. NEVER commit key.properties —
+# it holds the release signing credentials (gitignored).
+#
+# Each value can alternatively be provided as an environment variable, which
+# takes precedence over this file:
+#   BUDGETWISE_KEYSTORE_FILE      (path to the .jks/.keystore; absolute, or
+#                                  relative to android/app/ if set here)
+#   BUDGETWISE_KEYSTORE_PASSWORD
+#   BUDGETWISE_KEY_ALIAS
+#   BUDGETWISE_KEY_PASSWORD
+#
+# Generate the keystore once with:
+#   keytool -genkeypair -v -keystore budgetwise-upload.jks -keyalg RSA \
+#     -keysize 2048 -validity 10000 -alias upload
+# Keep a backup OFF this machine — losing the upload key means a new Play
+# Console app identity.
+
+storePassword=
+keyPassword=
+keyAlias=upload
+storeFile=
