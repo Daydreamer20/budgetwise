@@ -2552,9 +2552,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoBackupDone => 'Backup saved';
 
   @override
-  String autoBackupFailedDetail(Object reason) {
-    return 'Automatic backup failed: $reason';
-  }
+  String get autoBackupErrorBackupFailed =>
+      'The automatic backup could not be created. Automatic backups stay on — try again later.';
+
+  @override
+  String get autoBackupErrorUnknown =>
+      'Automatic backup failed for an unknown reason.';
 
   @override
   String get autoBackupErrorFolderUnwritable =>
@@ -2730,9 +2733,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get securityEncryptionDisabled => 'Database encryption removed';
 
   @override
-  String securityEncryptionFailed(String reason) {
-    return 'Could not update database encryption: $reason';
-  }
+  String get securityEncryptionErrorCannotOpen =>
+      'The database file can\'t be opened and no encryption key is stored. Restore from a backup to recover.';
+
+  @override
+  String get securityEncryptionErrorKeyMismatch =>
+      'The stored encryption key doesn\'t open the database. Restore from a backup to recover.';
+
+  @override
+  String get securityEncryptionErrorExport =>
+      'The database export failed, so encryption was not changed. The original database is untouched.';
+
+  @override
+  String get securityEncryptionErrorVerification =>
+      'The migrated database failed its integrity check, so encryption was not changed. The original database is untouched.';
+
+  @override
+  String get securityEncryptionErrorSwap =>
+      'The database file swap failed. The original database was restored where possible — check your data before retrying.';
+
+  @override
+  String get securityEncryptionErrorGeneric =>
+      'Could not update database encryption. The original database is untouched.';
 
   @override
   String get settingsGeneralSection => 'General';
@@ -2848,6 +2870,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrivacyModeSubtitle => 'Mask all money amounts in the app';
+
+  @override
+  String get settingsCrashReportingTitle => 'Crash reports';
+
+  @override
+  String get settingsCrashReportingSubtitle =>
+      'Record app crashes on this device to help fix bugs. Off by default.';
+
+  @override
+  String get settingsCrashReportingPrivacyNote =>
+      'Privacy: reports are stored only on this phone. Nothing is sent anywhere automatically — you choose what to share.';
+
+  @override
+  String get settingsCrashReportsRowTitle => 'View crash reports';
+
+  @override
+  String get settingsCrashReportsRowSubtitle =>
+      'Review, share, or clear saved reports';
+
+  @override
+  String get crashReportsTitle => 'Crash reports';
+
+  @override
+  String get crashReportsEmptyTitle => 'No crash reports';
+
+  @override
+  String get crashReportsEmptyBody =>
+      'When crash reporting is on and the app crashes, a report is saved here.';
+
+  @override
+  String get crashReportsShare => 'Share';
+
+  @override
+  String get crashReportsClear => 'Clear all';
+
+  @override
+  String get crashReportsCancel => 'Cancel';
+
+  @override
+  String get crashReportsClearTitle => 'Clear crash reports?';
+
+  @override
+  String get crashReportsClearBody =>
+      'This permanently deletes all saved crash reports from this device.';
+
+  @override
+  String get crashReportsCleared => 'Crash reports cleared';
+
+  @override
+  String get crashReportsDetails => 'Details';
+
+  @override
+  String crashReportSummary(String errorType, String message) {
+    return '$errorType: $message';
+  }
 
   @override
   String get settingsAboutTitle => 'About';
@@ -3225,9 +3302,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatSetupTestOk => 'Connected — the endpoint replied.';
 
   @override
-  String chatSetupTestFailed(String reason) {
-    return 'Connection failed: $reason';
+  String get chatSetupTestFailedNetwork =>
+      'Connection failed: the endpoint could not be reached. Check your connection and the URL.';
+
+  @override
+  String chatSetupTestFailedServer(int statusCode) {
+    return 'Connection failed: the endpoint answered with an error (status $statusCode).';
   }
+
+  @override
+  String get chatSetupTestFailedInvalid =>
+      'Connection failed: the endpoint\'s reply was not in the expected format.';
 
   @override
   String get chatSetupSave => 'Save and enable';

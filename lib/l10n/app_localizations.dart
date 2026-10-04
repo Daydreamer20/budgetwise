@@ -4498,11 +4498,17 @@ abstract class AppLocalizations {
   /// **'Backup saved'**
   String get autoBackupDone;
 
-  /// Error when an automatic backup fails, with the reason
+  /// Error shown when an automatic backup run fails outside the backup folder
   ///
   /// In en, this message translates to:
-  /// **'Automatic backup failed: {reason}'**
-  String autoBackupFailedDetail(Object reason);
+  /// **'The automatic backup could not be created. Automatic backups stay on — try again later.'**
+  String get autoBackupErrorBackupFailed;
+
+  /// Fallback error shown when an automatic backup fails with an unknown code
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup failed for an unknown reason.'**
+  String get autoBackupErrorUnknown;
 
   /// Explanation shown when the backup folder is not writable
   ///
@@ -4810,11 +4816,41 @@ abstract class AppLocalizations {
   /// **'Database encryption removed'**
   String get securityEncryptionDisabled;
 
-  /// Error message when the encryption toggle migration fails
+  /// Encryption error: the database file can't be opened and no key is stored
   ///
   /// In en, this message translates to:
-  /// **'Could not update database encryption: {reason}'**
-  String securityEncryptionFailed(String reason);
+  /// **'The database file can\'t be opened and no encryption key is stored. Restore from a backup to recover.'**
+  String get securityEncryptionErrorCannotOpen;
+
+  /// Encryption error: the stored key doesn't open the database
+  ///
+  /// In en, this message translates to:
+  /// **'The stored encryption key doesn\'t open the database. Restore from a backup to recover.'**
+  String get securityEncryptionErrorKeyMismatch;
+
+  /// Encryption error: the database export step failed
+  ///
+  /// In en, this message translates to:
+  /// **'The database export failed, so encryption was not changed. The original database is untouched.'**
+  String get securityEncryptionErrorExport;
+
+  /// Encryption error: the migrated database failed its integrity check
+  ///
+  /// In en, this message translates to:
+  /// **'The migrated database failed its integrity check, so encryption was not changed. The original database is untouched.'**
+  String get securityEncryptionErrorVerification;
+
+  /// Encryption error: swapping the database file failed
+  ///
+  /// In en, this message translates to:
+  /// **'The database file swap failed. The original database was restored where possible — check your data before retrying.'**
+  String get securityEncryptionErrorSwap;
+
+  /// Generic encryption error when the toggle migration fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update database encryption. The original database is untouched.'**
+  String get securityEncryptionErrorGeneric;
 
   /// Section header for the general settings rows
   ///
@@ -5037,6 +5073,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mask all money amounts in the app'**
   String get settingsPrivacyModeSubtitle;
+
+  /// Settings switch title for the crash-reporting opt-in
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports'**
+  String get settingsCrashReportingTitle;
+
+  /// Settings switch subtitle describing the crash-reporting opt-in
+  ///
+  /// In en, this message translates to:
+  /// **'Record app crashes on this device to help fix bugs. Off by default.'**
+  String get settingsCrashReportingSubtitle;
+
+  /// Privacy note shown under the crash-reporting switch
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy: reports are stored only on this phone. Nothing is sent anywhere automatically — you choose what to share.'**
+  String get settingsCrashReportingPrivacyNote;
+
+  /// Settings row title opening the crash reports screen
+  ///
+  /// In en, this message translates to:
+  /// **'View crash reports'**
+  String get settingsCrashReportsRowTitle;
+
+  /// Settings row subtitle for the crash reports screen
+  ///
+  /// In en, this message translates to:
+  /// **'Review, share, or clear saved reports'**
+  String get settingsCrashReportsRowSubtitle;
+
+  /// Title of the crash reports screen
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports'**
+  String get crashReportsTitle;
+
+  /// Empty-state title when no crash reports are saved
+  ///
+  /// In en, this message translates to:
+  /// **'No crash reports'**
+  String get crashReportsEmptyTitle;
+
+  /// Empty-state body when no crash reports are saved
+  ///
+  /// In en, this message translates to:
+  /// **'When crash reporting is on and the app crashes, a report is saved here.'**
+  String get crashReportsEmptyBody;
+
+  /// Button sharing the crash reports file
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get crashReportsShare;
+
+  /// Button clearing all crash reports
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get crashReportsClear;
+
+  /// Cancel button of the clear-crash-reports dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get crashReportsCancel;
+
+  /// Title of the clear-crash-reports confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Clear crash reports?'**
+  String get crashReportsClearTitle;
+
+  /// Body of the clear-crash-reports confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes all saved crash reports from this device.'**
+  String get crashReportsClearBody;
+
+  /// Confirmation shown after crash reports are cleared
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports cleared'**
+  String get crashReportsCleared;
+
+  /// Label for the expandable stack-trace section of a crash report
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get crashReportsDetails;
+
+  /// Crash report list title combining the error type and the first line of its message
+  ///
+  /// In en, this message translates to:
+  /// **'{errorType}: {message}'**
+  String crashReportSummary(String errorType, String message);
 
   /// Title of the about screen
   ///
@@ -5650,11 +5782,23 @@ abstract class AppLocalizations {
   /// **'Connected — the endpoint replied.'**
   String get chatSetupTestOk;
 
-  /// Message shown when the test connection fails
+  /// Message shown when the test connection fails because the endpoint is unreachable
   ///
   /// In en, this message translates to:
-  /// **'Connection failed: {reason}'**
-  String chatSetupTestFailed(String reason);
+  /// **'Connection failed: the endpoint could not be reached. Check your connection and the URL.'**
+  String get chatSetupTestFailedNetwork;
+
+  /// Message shown when the test connection fails because the endpoint answered with a non-200 status
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed: the endpoint answered with an error (status {statusCode}).'**
+  String chatSetupTestFailedServer(int statusCode);
+
+  /// Message shown when the test connection fails because the endpoint reply was malformed
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed: the endpoint\'s reply was not in the expected format.'**
+  String get chatSetupTestFailedInvalid;
 
   /// Button that saves the remote chat configuration and enables it
   ///

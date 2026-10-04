@@ -155,9 +155,9 @@ class _AutoBackupSheetState extends ConsumerState<AutoBackupSheet> {
       } else if (result.status == AutoBackupRunStatus.failed) {
         messenger.showSnackBar(
           SnackBar(
-            content: Text(
-              l10n.autoBackupFailedDetail(result.detail ?? result.error ?? ''),
-            ),
+            // The run result's `detail` carries raw filesystem text for
+            // logs; the user only ever sees the localized code message.
+            content: Text(autoBackupErrorMessage(l10n, result.error)),
           ),
         );
       }
@@ -426,11 +426,9 @@ class _ErrorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final message = switch (error) {
-      AutoBackupErrorCodes.folderUnwritable =>
-        l10n.autoBackupErrorFolderUnwritable,
-      _ => l10n.autoBackupFailedDetail(error),
-    };
+    // Raw codes never reach the user unlocalized; unknown codes (none
+    // exist today — defensive) get the generic message, never the code.
+    final message = autoBackupErrorMessage(l10n, error);
     return Card(
       key: const Key('autoBackupErrorCard'),
       color: Theme.of(context).colorScheme.errorContainer,
@@ -492,4 +490,19 @@ class _NotificationsHint extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Localized, user-meaningful message for an automatic-backup failure.
+///
+/// Maps the [AutoBackupErrorCodes] code to its own string. Raw
+/// filesystem details (kept on the run result's `detail` for logs) and
+/// unknown codes never reach the user — the fallback is the generic
+/// message, never the code itself.
+String autoBackupErrorMessage(AppLocalizations l10n, String? code) {
+  return switch (code) {
+    AutoBackupErrorCodes.folderUnwritable =>
+      l10n.autoBackupErrorFolderUnwritable,
+    AutoBackupErrorCodes.backupFailed => l10n.autoBackupErrorBackupFailed,
+    _ => l10n.autoBackupErrorUnknown,
+  };
 }

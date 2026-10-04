@@ -11,26 +11,51 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqlite3/sqlite3.dart';
 
+/// Machine-readable database-encryption failure reasons.
+///
+/// The UI maps each code to a localized, user-meaningful message; raw
+/// SQLite errors and file paths never reach the user. The underlying
+/// error is kept on [DatabaseEncryptionException.cause] for logs and
+/// diagnostics only.
+enum DatabaseEncryptionError {
+  /// The database file can't be opened and no encryption key is stored.
+  cannotOpen,
+
+  /// The database is encrypted but the stored key doesn't open it.
+  keyMismatch,
+
+  /// The export step of the toggle migration failed.
+  exportFailed,
+
+  /// The migrated file failed its integrity or schema verification.
+  verificationFailed,
+
+  /// Swapping the migrated file over the live file failed.
+  swapFailed,
+
+  /// Anything else (defensive; includes internal key-state misuse).
+  operationFailed,
+}
+
 /// Thrown for any database-encryption failure.
 ///
 /// A dedicated exception (never [ArgumentError]) per the codebase's
 /// `avoid_catching_errors` convention. Failures surface to the user via
-/// the settings toggle's error SnackBar; the migration itself is designed
-/// so a failure always leaves the original database file untouched and
-/// usable.
+/// the settings toggle's error SnackBar, which maps [error] to a
+/// localized message; the migration itself is designed so a failure
+/// always leaves the original database file untouched and usable.
 class DatabaseEncryptionException implements Exception {
-  /// Creates the exception with [message] and an optional [cause].
-  const new(this.message, [this.cause]);
+  /// Creates the exception with [error] and an optional [cause].
+  const new(this.error, [this.cause]);
 
-  /// Human-readable reason (a code string, never shown in the UI directly;
-  /// the UI maps it into a localized message).
-  final String message;
+  /// Machine-readable reason; the UI turns it into a localized message.
+  final DatabaseEncryptionError error;
 
-  /// The underlying error, if any.
+  /// The underlying error, if any (logs/diagnostics only, never UI).
   final Object? cause;
 
   @override
-  String toString() => 'DatabaseEncryptionException: $message';
+  String toString() => 'DatabaseEncryptionException($error)';
 }
 
 /// The app's [DatabaseEncryptionService].
@@ -51,7 +76,9 @@ Uint8List generateDatabaseKey() {
 int _firstInt(ResultSet rows) {
   final value = rows.first.values.first;
   if (value is! int) {
-    throw const DatabaseEncryptionException('Unexpected query result.');
+    throw const DatabaseEncryptionException(
+      DatabaseEncryptionError.verificationFailed,
+    );
   }
   return value;
 }
@@ -99,10 +126,7 @@ Future<Uint8List?> probeDatabaseEncryptionKey({
   if (!dbFile.existsSync()) return stored;
   if (stored == null) {
     if (_probeOpen(dbFile, null)) return null;
-    throw const DatabaseEncryptionException(
-      'The database file cannot be opened and no encryption key is '
-      'stored. Restore from a backup to recover.',
-    );
+    throw const DatabaseEncryptionException(DatabaseEncryptionError.cannotOpen);
   }
   if (_probeOpen(dbFile, stored)) return stored;
   if (_probeOpen(dbFile, null)) {
@@ -110,10 +134,7 @@ Future<Uint8List?> probeDatabaseEncryptionKey({
     await keyStore.clearKey();
     return null;
   }
-  throw const DatabaseEncryptionException(
-    'The database is encrypted but the stored key does not open it. '
-    'Restore from a backup to recover.',
-  );
+  throw const DatabaseEncryptionException(DatabaseEncryptionError.keyMismatch);
 }
 
 /// Exports [dbFile] to [tempFile], converting between plain SQLite and
@@ -134,11 +155,13 @@ void exportDatabaseFile({
   required bool encrypt,
 }) {
   if (encrypt && key == null) {
-    throw const DatabaseEncryptionException('Cannot encrypt without a key.');
+    throw const DatabaseEncryptionException(
+      DatabaseEncryptionError.operationFailed,
+    );
   }
   if (!encrypt && key == null) {
     throw const DatabaseEncryptionException(
-      'Cannot decrypt without the current key.',
+      DatabaseEncryptionError.operationFailed,
     );
   }
   final src = sqlite3.open(dbFile.path);
@@ -166,7 +189,7 @@ void exportDatabaseFile({
     }
   } on SqliteException catch (error) {
     throw DatabaseEncryptionException(
-      'Database export failed: ${error.message}',
+      DatabaseEncryptionError.exportFailed,
       error,
     );
   } finally {
@@ -195,7 +218,7 @@ Future<void> verifyDatabaseFile({
         check.isNotEmpty && check.every((row) => row.values.first == 'ok');
     if (!ok) {
       throw const DatabaseEncryptionException(
-        'Migrated database failed its integrity check.',
+        DatabaseEncryptionError.verificationFailed,
       );
     }
     final tableCount = _firstInt(
@@ -203,12 +226,12 @@ Future<void> verifyDatabaseFile({
     );
     if (tableCount == 0) {
       throw const DatabaseEncryptionException(
-        'Migrated database has an empty schema.',
+        DatabaseEncryptionError.verificationFailed,
       );
     }
   } on SqliteException catch (error) {
     throw DatabaseEncryptionException(
-      'Migrated database verification failed: ${error.message}',
+      DatabaseEncryptionError.verificationFailed,
       error,
     );
   } finally {
@@ -221,7 +244,7 @@ Future<void> verifyDatabaseFile({
     await db.customSelect('SELECT count(*) AS c FROM app_meta').get();
   } on Object catch (error) {
     throw DatabaseEncryptionException(
-      'Migrated database failed the drift open check.',
+      DatabaseEncryptionError.verificationFailed,
       error,
     );
   } finally {
@@ -248,7 +271,7 @@ void swapDatabaseFile({
     liveFile.renameSync(rollbackFile.path);
   } on Object catch (error) {
     throw DatabaseEncryptionException(
-      'Could not stage the rollback copy.',
+      DatabaseEncryptionError.swapFailed,
       error,
     );
   }
@@ -259,18 +282,34 @@ void swapDatabaseFile({
       rollbackFile.renameSync(liveFile.path);
     } on Object catch (restoreError) {
       throw DatabaseEncryptionException(
-        'Database swap failed and the original could not be restored; '
-        'a rollback copy remains at ${rollbackFile.path} '
-        '($restoreError).',
-        error,
+        DatabaseEncryptionError.swapFailed,
+        // Both failures matter for diagnostics; the user-facing message
+        // stays generic (no file paths or OS errors).
+        _SwapFailure(error, restoreError),
       );
     }
     throw DatabaseEncryptionException(
-      'Database swap failed; the original was restored.',
+      DatabaseEncryptionError.swapFailed,
       error,
     );
   }
   rollbackFile.deleteSync();
+}
+
+/// Pairs the original swap error with the rollback-restore error for
+/// diagnostics. Never shown to the user.
+class _SwapFailure {
+  /// Creates the pair.
+  const new(this.swapError, this.restoreError);
+
+  /// The error from the swap itself.
+  final Object swapError;
+
+  /// The error from the rollback-restore attempt.
+  final Object restoreError;
+
+  @override
+  String toString() => '_SwapFailure($swapError, $restoreError)';
 }
 
 /// Migrates [dbFile] between plain SQLite and SQLCipher encryption.
@@ -391,8 +430,7 @@ class DatabaseEncryptionService {
       }
       _ref.invalidate(appDatabaseProvider);
       throw DatabaseEncryptionException(
-        'Database ${enable ? 'encryption' : 'decryption'} failed; '
-        'the original database was left untouched.',
+        DatabaseEncryptionError.operationFailed,
         error,
       );
     }

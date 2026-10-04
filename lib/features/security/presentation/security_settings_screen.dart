@@ -4,6 +4,7 @@ import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/features/security/data/app_lock.dart';
 import 'package:budgetwise/features/security/data/database_encryption.dart';
 import 'package:budgetwise/features/security/data/lock_settings.dart';
+import 'package:budgetwise/features/security/presentation/encryption_error_texts.dart';
 import 'package:budgetwise/features/security/presentation/forgot_pin_wipe.dart';
 import 'package:budgetwise/features/security/presentation/pin_setup_sheet.dart';
 import 'package:budgetwise/features/security/presentation/pin_verify_sheet.dart';
@@ -157,7 +158,7 @@ class SecuritySettingsScreen extends ConsumerWidget {
       if (!context.mounted) return;
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.securityEncryptionFailed(error.message))),
+        SnackBar(content: Text(databaseEncryptionErrorText(l10n, error.error))),
       );
       return;
     }

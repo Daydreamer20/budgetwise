@@ -99,7 +99,7 @@ class _RemoteChatSetupSheetState extends ConsumerState<RemoteChatSetupSheet> {
       setState(() => _testResult = l10n.chatSetupTestOk);
     } on RemoteChatException catch (e) {
       if (!mounted) return;
-      setState(() => _testResult = l10n.chatSetupTestFailed(e.failure.name));
+      setState(() => _testResult = _testFailureMessage(l10n, e));
     } finally {
       if (mounted) setState(() => _testing = false);
     }
@@ -274,4 +274,18 @@ class _RemoteChatSetupSheetState extends ConsumerState<RemoteChatSetupSheet> {
       ),
     );
   }
+}
+
+/// Localized, user-meaningful message for a failed test connection.
+///
+/// Maps each [RemoteChatFailure] to its own string; the raw failure name
+/// and status codes never reach the UI unlocalized.
+String _testFailureMessage(AppLocalizations l10n, RemoteChatException e) {
+  return switch (e.failure) {
+    RemoteChatFailure.networkError => l10n.chatSetupTestFailedNetwork,
+    RemoteChatFailure.serverError => l10n.chatSetupTestFailedServer(
+      e.statusCode ?? 0,
+    ),
+    RemoteChatFailure.invalidResponse => l10n.chatSetupTestFailedInvalid,
+  };
 }

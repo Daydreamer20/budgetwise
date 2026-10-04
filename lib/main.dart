@@ -3,6 +3,7 @@ import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/core/storage/app_directories.dart';
 import 'package:budgetwise/features/security/data/database_encryption.dart';
 import 'package:budgetwise/features/security/data/database_key_store.dart';
+import 'package:budgetwise/features/settings/data/crash_reporting_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,6 +26,13 @@ Future<void> main() async {
     keyStore: keyStore,
   );
   container.read(databaseKeyProvider.notifier).state = effectiveKey;
+  // Crash-reporting opt-in (default OFF). With the toggle off, the
+  // service is never started: no error handlers are installed, no journal
+  // file is created, and no crash-reporting code path executes. The
+  // settings toggle starts/stops the same provider instance live.
+  if (await container.read(crashReportingSettingsProvider).isEnabled()) {
+    await container.read(crashReportingServiceProvider).start();
+  }
   runApp(
     UncontrolledProviderScope(
       container: container,

@@ -435,14 +435,88 @@ void main() {
         );
         await tester.tap(find.byKey(const Key('chatTestButton')));
         await tester.pumpAndSettle();
-        expect(
-          find.text(l10n.chatSetupTestFailed('serverError')),
-          findsOneWidget,
-        );
+        expect(find.text(l10n.chatSetupTestFailedServer(500)), findsOneWidget);
       } finally {
         await _closeDatabase(tester, db);
       }
     });
+
+    testWidgets(
+      'test connection maps each failure kind to a localized message',
+      (tester) async {
+        final fake = FakeRemoteChatClient(replyFor: (_) => 'pong');
+        final db = openTestDatabase();
+        final router = GoRouter(
+          initialLocation: '/settings',
+          routes: [
+            GoRoute(
+              path: '/settings',
+              builder: (context, state) => const SettingsScreen(),
+            ),
+          ],
+        );
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              appDatabaseProvider.overrideWithValue(db),
+              remoteChatKeyStoreProvider.overrideWithValue(
+                InMemoryRemoteChatKeyStore(),
+              ),
+              remoteChatClientProvider.overrideWithValue(fake),
+            ],
+            child: MaterialApp.router(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              routerConfig: router,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        try {
+          final l10n = AppLocalizations.of(
+            tester.element(find.byType(SettingsScreen)),
+          )!;
+          await openSheet(tester);
+          await tester.enterText(
+            find.byKey(const Key('chatEndpointField')),
+            'https://example.com/chat',
+          );
+          await tester.enterText(
+            find.byKey(const Key('chatApiKeyField')),
+            'sk-test',
+          );
+          await tester.pumpAndSettle();
+
+          // Error UX audit: every failure kind gets a user-meaningful
+          // message; the raw enum name never reaches the UI.
+          final cases = <RemoteChatException, String>{
+            const RemoteChatException(RemoteChatFailure.networkError):
+                l10n.chatSetupTestFailedNetwork,
+            const RemoteChatException(
+              RemoteChatFailure.serverError,
+              statusCode: 503,
+            ): l10n.chatSetupTestFailedServer(
+              503,
+            ),
+            const RemoteChatException(RemoteChatFailure.invalidResponse):
+                l10n.chatSetupTestFailedInvalid,
+          };
+          for (final entry in cases.entries) {
+            fake.failureToThrow = entry.key;
+            await tester.tap(find.byKey(const Key('chatTestButton')));
+            await tester.pumpAndSettle();
+            expect(find.text(entry.value), findsOneWidget);
+            expect(
+              find.textContaining(entry.key.failure.name),
+              findsNothing,
+              reason: 'raw failure name must not leak: ${entry.key.failure}',
+            );
+          }
+        } finally {
+          await _closeDatabase(tester, db);
+        }
+      },
+    );
 
     testWidgets('disable clears the configuration', (tester) async {
       final keyStore = InMemoryRemoteChatKeyStore();

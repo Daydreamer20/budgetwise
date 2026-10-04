@@ -281,12 +281,34 @@ void main() {
   });
 
   group('DatabaseEncryptionException', () {
-    test('toString carries the message', () {
-      const e = DatabaseEncryptionException('nope');
-      expect(e.toString(), equals('DatabaseEncryptionException: nope'));
+    test('carries a machine-readable code, never a user-facing message', () {
+      const e = DatabaseEncryptionException(
+        DatabaseEncryptionError.exportFailed,
+      );
+      expect(e.error, equals(DatabaseEncryptionError.exportFailed));
+      // The string form is for logs, not the UI: it must not embed raw
+      // details (those live on `cause`).
+      expect(
+        e.toString(),
+        equals(
+          'DatabaseEncryptionException(DatabaseEncryptionError.exportFailed)',
+        ),
+      );
       expect(e.cause, isNull);
-      final withCause = DatabaseEncryptionException('nope', StateError('x'));
+      final withCause = DatabaseEncryptionException(
+        DatabaseEncryptionError.swapFailed,
+        StateError('x'),
+      );
       expect(withCause.cause, isA<StateError>());
+      // No raw exception text in the string form.
+      expect(withCause.toString(), isNot(contains('Bad state')));
+    });
+
+    test('every code maps to a localized message (error UX audit)', () {
+      // The UI helper maps every DatabaseEncryptionError to an ARB
+      // string; this pins the codes so a new enum value without a
+      // mapping fails loudly.
+      expect(DatabaseEncryptionError.values, hasLength(6));
     });
   });
 }

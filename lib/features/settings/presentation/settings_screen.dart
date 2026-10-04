@@ -7,6 +7,7 @@ import 'package:budgetwise/features/ai/presentation/remote_chat_setup_sheet.dart
 import 'package:budgetwise/features/demo/presentation/demo_entry.dart';
 import 'package:budgetwise/features/security/data/privacy_providers.dart';
 import 'package:budgetwise/features/settings/data/app_settings_providers.dart';
+import 'package:budgetwise/features/settings/data/crash_reporting_providers.dart';
 import 'package:budgetwise/features/settings/presentation/appearance_screen.dart';
 import 'package:budgetwise/features/settings/presentation/currency_picker_dialog.dart';
 import 'package:budgetwise/features/settings/presentation/erase_data_flow.dart';
@@ -40,6 +41,8 @@ class SettingsScreen extends ConsumerWidget {
     final currencyCode = ref.watch(defaultCurrencyProvider).value ?? 'USD';
     final themeMode = ref.watch(themeModeProvider).value ?? ThemeMode.system;
     final privacyMode = ref.watch(privacyModeProvider).value ?? false;
+    final crashReportingEnabled =
+        ref.watch(crashReportingEnabledProvider).value ?? false;
     final currency = Currencies.of(currencyCode);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
@@ -159,6 +162,32 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (value) => unawaited(
               ref.read(privacySettingsProvider).setPrivacyMode(enabled: value),
             ),
+          ),
+          SwitchListTile(
+            key: const Key('settingsCrashReportingSwitch'),
+            secondary: const Icon(Icons.bug_report_outlined),
+            title: Text(l10n.settingsCrashReportingTitle),
+            subtitle: Text(l10n.settingsCrashReportingSubtitle),
+            value: crashReportingEnabled,
+            onChanged: (value) =>
+                unawaited(_setCrashReportingEnabled(ref, value)),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
+            child: Text(
+              l10n.settingsCrashReportingPrivacyNote,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          ListTile(
+            key: const Key('settingsCrashReportsRow'),
+            leading: const Icon(Icons.list_alt_outlined),
+            title: Text(l10n.settingsCrashReportsRowTitle),
+            subtitle: Text(l10n.settingsCrashReportsRowSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/settings/crash-reports'),
           ),
           ListTile(
             leading: const Icon(Icons.notifications_outlined),
@@ -652,5 +681,21 @@ class _MonthStartDayDialogState extends ConsumerState<_MonthStartDayDialog> {
         ),
       ],
     );
+  }
+}
+
+/// Applies the crash-reporting opt-in toggle.
+///
+/// Enabling persists the flag and starts recording; disabling persists
+/// the flag and wipes the journal (revoking consent deletes what was
+/// recorded). The switch reflects the persisted flag, so a restart with
+/// the flag on is picked up by `main()` before `runApp`.
+Future<void> _setCrashReportingEnabled(WidgetRef ref, bool enabled) async {
+  await ref.read(crashReportingSettingsProvider).setEnabled(enabled: enabled);
+  final service = ref.read(crashReportingServiceProvider);
+  if (enabled) {
+    await service.start();
+  } else {
+    await service.disable();
   }
 }

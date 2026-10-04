@@ -2482,9 +2482,6 @@
   "@autoBackupDone": {
     "description": "Confirmation that the automatic backup was saved"
   },
-  "@autoBackupFailedDetail": {
-    "description": "Error when an automatic backup fails, with the reason"
-  },
   "@autoBackupErrorFolderUnwritable": {
     "description": "Explanation shown when the backup folder is not writable"
   },
@@ -2637,15 +2634,6 @@
   },
   "@securityEncryptionDisabled": {
     "description": "Success message after database encryption was removed"
-  },
-  "@securityEncryptionFailed": {
-    "description": "Error message when the encryption toggle migration fails",
-    "placeholders": {
-      "reason": {
-        "type": "String",
-        "example": "Database export failed"
-      }
-    }
   },
   "@settingsGeneralSection": {
     "description": "Section header for the general settings rows"
@@ -3595,7 +3583,14 @@
   "autoBackupRunNow": "Back up now",
   "autoBackupRunning": "Creating backup…",
   "autoBackupDone": "Backup saved",
-  "autoBackupFailedDetail": "Automatic backup failed: {reason}",
+  "autoBackupErrorBackupFailed": "The automatic backup could not be created. Automatic backups stay on — try again later.",
+  "autoBackupErrorUnknown": "Automatic backup failed for an unknown reason.",
+  "@autoBackupErrorBackupFailed": {
+    "description": "Error shown when an automatic backup run fails outside the backup folder"
+  },
+  "@autoBackupErrorUnknown": {
+    "description": "Fallback error shown when an automatic backup fails with an unknown code"
+  },
   "autoBackupErrorFolderUnwritable": "The backup folder can’t be written to. Automatic backups were turned off — choose a folder you can write to, then turn them back on.",
   "autoBackupReminderNeedsNotifications": "The weekly reminder needs notifications turned on.",
   "backupWorking": "Working…",
@@ -3647,7 +3642,30 @@
   "securityEncryptionWorking": "Updating database encryption…",
   "securityEncryptionEnabled": "Database encryption enabled",
   "securityEncryptionDisabled": "Database encryption removed",
-  "securityEncryptionFailed": "Could not update database encryption: {reason}",
+  "securityEncryptionErrorCannotOpen": "The database file can't be opened and no encryption key is stored. Restore from a backup to recover.",
+  "securityEncryptionErrorKeyMismatch": "The stored encryption key doesn't open the database. Restore from a backup to recover.",
+  "securityEncryptionErrorExport": "The database export failed, so encryption was not changed. The original database is untouched.",
+  "securityEncryptionErrorVerification": "The migrated database failed its integrity check, so encryption was not changed. The original database is untouched.",
+  "securityEncryptionErrorSwap": "The database file swap failed. The original database was restored where possible — check your data before retrying.",
+  "securityEncryptionErrorGeneric": "Could not update database encryption. The original database is untouched.",
+  "@securityEncryptionErrorCannotOpen": {
+    "description": "Encryption error: the database file can't be opened and no key is stored"
+  },
+  "@securityEncryptionErrorKeyMismatch": {
+    "description": "Encryption error: the stored key doesn't open the database"
+  },
+  "@securityEncryptionErrorExport": {
+    "description": "Encryption error: the database export step failed"
+  },
+  "@securityEncryptionErrorVerification": {
+    "description": "Encryption error: the migrated database failed its integrity check"
+  },
+  "@securityEncryptionErrorSwap": {
+    "description": "Encryption error: swapping the database file failed"
+  },
+  "@securityEncryptionErrorGeneric": {
+    "description": "Generic encryption error when the toggle migration fails"
+  },
   "settingsGeneralSection": "General",
   "settingsAppearanceSection": "Appearance",
   "settingsDataSection": "Data",
@@ -3685,6 +3703,74 @@
   "settingsSeedColorSubtitle": "Choose the color used across the app",
   "settingsPrivacyModeTitle": "Privacy mode",
   "settingsPrivacyModeSubtitle": "Mask all money amounts in the app",
+  "settingsCrashReportingTitle": "Crash reports",
+  "settingsCrashReportingSubtitle": "Record app crashes on this device to help fix bugs. Off by default.",
+  "settingsCrashReportingPrivacyNote": "Privacy: reports are stored only on this phone. Nothing is sent anywhere automatically — you choose what to share.",
+  "settingsCrashReportsRowTitle": "View crash reports",
+  "settingsCrashReportsRowSubtitle": "Review, share, or clear saved reports",
+  "crashReportsTitle": "Crash reports",
+  "crashReportsEmptyTitle": "No crash reports",
+  "crashReportsEmptyBody": "When crash reporting is on and the app crashes, a report is saved here.",
+  "crashReportsShare": "Share",
+  "crashReportsClear": "Clear all",
+  "crashReportsCancel": "Cancel",
+  "crashReportsClearTitle": "Clear crash reports?",
+  "crashReportsClearBody": "This permanently deletes all saved crash reports from this device.",
+  "crashReportsCleared": "Crash reports cleared",
+  "crashReportsDetails": "Details",
+  "crashReportSummary": "{errorType}: {message}",
+  "@settingsCrashReportingTitle": {
+    "description": "Settings switch title for the crash-reporting opt-in"
+  },
+  "@settingsCrashReportingSubtitle": {
+    "description": "Settings switch subtitle describing the crash-reporting opt-in"
+  },
+  "@settingsCrashReportingPrivacyNote": {
+    "description": "Privacy note shown under the crash-reporting switch"
+  },
+  "@settingsCrashReportsRowTitle": {
+    "description": "Settings row title opening the crash reports screen"
+  },
+  "@settingsCrashReportsRowSubtitle": {
+    "description": "Settings row subtitle for the crash reports screen"
+  },
+  "@crashReportsTitle": {
+    "description": "Title of the crash reports screen"
+  },
+  "@crashReportsEmptyTitle": {
+    "description": "Empty-state title when no crash reports are saved"
+  },
+  "@crashReportsEmptyBody": {
+    "description": "Empty-state body when no crash reports are saved"
+  },
+  "@crashReportsShare": {
+    "description": "Button sharing the crash reports file"
+  },
+  "@crashReportsClear": {
+    "description": "Button clearing all crash reports"
+  },
+  "@crashReportsCancel": {
+    "description": "Cancel button of the clear-crash-reports dialog"
+  },
+  "@crashReportsClearTitle": {
+    "description": "Title of the clear-crash-reports confirmation dialog"
+  },
+  "@crashReportsClearBody": {
+    "description": "Body of the clear-crash-reports confirmation dialog"
+  },
+  "@crashReportsCleared": {
+    "description": "Confirmation shown after crash reports are cleared"
+  },
+  "@crashReportsDetails": {
+    "description": "Label for the expandable stack-trace section of a crash report"
+  },
+  "@crashReportSummary": {
+    "description": "Crash report list title combining the error type and the first line of its message",
+    "placeholders": {
+      "errorType": {"type": "String", "example": "StateError"},
+      "message": {"type": "String", "example": "Bad state: cannot open file"}
+    }
+  },
   "settingsAboutTitle": "About",
   "settingsAboutVersion": "Version",
   "settingsAboutLicenses": "Open-source licenses",
@@ -4102,12 +4188,20 @@
   "@chatSetupTestOk": {
     "description": "Message shown when the test connection succeeds"
   },
-  "chatSetupTestFailed": "Connection failed: {reason}",
-  "@chatSetupTestFailed": {
-    "description": "Message shown when the test connection fails",
+  "chatSetupTestFailedNetwork": "Connection failed: the endpoint could not be reached. Check your connection and the URL.",
+  "@chatSetupTestFailedNetwork": {
+    "description": "Message shown when the test connection fails because the endpoint is unreachable"
+  },
+  "chatSetupTestFailedServer": "Connection failed: the endpoint answered with an error (status {statusCode}).",
+  "@chatSetupTestFailedServer": {
+    "description": "Message shown when the test connection fails because the endpoint answered with a non-200 status",
     "placeholders": {
-      "reason": {"type": "String", "example": "serverError"}
+      "statusCode": {"type": "int", "example": "500"}
     }
+  },
+  "chatSetupTestFailedInvalid": "Connection failed: the endpoint's reply was not in the expected format.",
+  "@chatSetupTestFailedInvalid": {
+    "description": "Message shown when the test connection fails because the endpoint reply was malformed"
   },
   "chatSetupSave": "Save and enable",
   "@chatSetupSave": {

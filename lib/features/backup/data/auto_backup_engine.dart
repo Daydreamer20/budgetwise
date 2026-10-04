@@ -20,6 +20,11 @@ class AutoBackupErrorCodes {
   /// backups when this happens; the settings UI explains and offers a
   /// new folder.
   static const String folderUnwritable = 'folderUnwritable';
+
+  /// The backup creation itself failed (snapshot or write error that is
+  /// not a folder problem). Unlike [folderUnwritable], this does not
+  /// disable automatic backups.
+  static const String backupFailed = 'backupFailed';
 }
 
 /// The outcome of an automatic-backup run attempt.
@@ -178,7 +183,7 @@ class AutoBackupEngine {
       await _deleteQuietly(file);
       return AutoBackupRunResult(
         status: AutoBackupRunStatus.failed,
-        error: 'backupFailed',
+        error: AutoBackupErrorCodes.backupFailed,
         detail: e.toString(),
       );
     }
