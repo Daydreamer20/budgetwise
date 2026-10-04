@@ -119,4 +119,22 @@ void main() {
       expect(() => quietHoursEndAfter(at, -1, 100), throwsRangeError);
     });
   });
+
+  group('QuietHours value object', () {
+    test('equality and hashCode', () {
+      const a = QuietHours(startMinutes: 1320, endMinutes: 420);
+      const b = QuietHours(startMinutes: 1320, endMinutes: 420);
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      const different = QuietHours(startMinutes: 1320, endMinutes: 421);
+      expect(a, isNot(equals(different)));
+    });
+
+    test('toString names the window', () {
+      expect(
+        const QuietHours(startMinutes: 1320, endMinutes: 420).toString(),
+        equals('QuietHours(startMinutes: 1320, endMinutes: 420)'),
+      );
+    });
+  });
 }

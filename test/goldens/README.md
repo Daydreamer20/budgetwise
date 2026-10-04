@@ -1,11 +1,13 @@
 # Golden tests
 
-Pixel-comparison tests for the three main Phase 3 screens: dashboard,
-budgets, and reports. Each screen is captured in four configurations —
-phone (390×844) and tablet (820×1180), light and dark theme — and the
-reports screen is captured twice per configuration: once at the top
-(period picker, comparison card, insights strip) and once scrolled to the
-chart cards (donut, income-vs-expenses bars).
+Pixel-comparison tests for dashboard, budgets, reports, and calendar.
+Each screen is captured in four configurations — phone (390×844) and
+tablet (820×1180), light and dark theme — and the reports screen is
+captured twice per configuration: once at the top (period picker,
+comparison card, insights strip) and once scrolled to the chart cards
+(donut, income-vs-expenses bars). The responsive suite additionally
+captures the transactions two-pane and reports wide layouts on a
+landscape tablet (1280×800, light/dark).
 
 ## Files
 
@@ -15,10 +17,12 @@ chart cards (donut, income-vs-expenses bars).
   animations before capture.
 - `golden_fixtures.dart` — deterministic fixtures: a pinned "today"
   (2026-09-15), a September 2026 ledger whose figures match the budget
-  spends, three budgets (20% on-track / 85% warning / 150% over), and the
-  report view models.
+  spends, three budgets (20% on-track / 85% warning / 150% over), the
+  report view models, and the calendar month view (September 2026 with
+  expense/income/transfer days).
 - `dashboard_golden_test.dart`, `budgets_golden_test.dart`,
-  `reports_golden_test.dart` — the tests; `*.png` are the committed
+  `reports_golden_test.dart`, `calendar_golden_test.dart`,
+  `responsive_golden_test.dart` — the tests; `*.png` are the committed
   golden images.
 
 ## Why the goldens are stable in CI

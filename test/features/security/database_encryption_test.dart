@@ -279,4 +279,14 @@ void main() {
       );
     });
   });
+
+  group('DatabaseEncryptionException', () {
+    test('toString carries the message', () {
+      const e = DatabaseEncryptionException('nope');
+      expect(e.toString(), equals('DatabaseEncryptionException: nope'));
+      expect(e.cause, isNull);
+      final withCause = DatabaseEncryptionException('nope', StateError('x'));
+      expect(withCause.cause, isA<StateError>());
+    });
+  });
 }

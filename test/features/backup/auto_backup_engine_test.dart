@@ -242,4 +242,27 @@ void main() {
       expect(await engine.pruneOldBackups(), 0);
     });
   });
+
+  group('runDueBackup gating', () {
+    test('skippedDisabled when the toggle is off (the default)', () async {
+      expect(await settings.isAutoBackupEnabled(), isFalse);
+      final result = await engine.runDueBackup();
+      expect(result.status, equals(AutoBackupRunStatus.skippedDisabled));
+    });
+  });
+
+  group('AutoBackupRunResult', () {
+    test('toString names the status and file', () {
+      const result = AutoBackupRunResult(
+        status: AutoBackupRunStatus.ran,
+        fileName: 'budgetwise-auto-backup-2026-10-04T030000.bwbackup',
+        prunedCount: 1,
+      );
+      expect(result.toString(), contains('AutoBackupRunStatus.ran'));
+      expect(
+        result.toString(),
+        contains('budgetwise-auto-backup-2026-10-04T030000.bwbackup'),
+      );
+    });
+  });
 }

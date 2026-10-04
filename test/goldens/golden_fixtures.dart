@@ -10,6 +10,7 @@ import 'package:budgetwise/features/ai/domain/anomaly_detector.dart';
 import 'package:budgetwise/features/ai/domain/monthly_summary.dart';
 import 'package:budgetwise/features/budgets/data/budget_spend.dart';
 import 'package:budgetwise/features/budgets/data/budgets_providers.dart';
+import 'package:budgetwise/features/calendar/domain/calendar_heat.dart';
 import 'package:budgetwise/features/dashboard/data/dashboard_budgets_providers.dart';
 import 'package:budgetwise/features/reports/domain/insights.dart';
 import 'package:budgetwise/features/reports/domain/net_worth_series.dart';
@@ -474,4 +475,26 @@ PeriodComparisonView goldenComparisonView() => buildPeriodComparison(
       count: 1,
     ),
   ],
+);
+
+DayTotal _goldenCalDayTotal(int day, int totalMinor, int count) => DayTotal(
+  day: DateTime(2026, 9, day),
+  currencyCode: 'PHP',
+  totalMinor: totalMinor,
+  count: count,
+);
+
+/// Fixture calendar month view for September 2026 (PHP): expenses on the
+/// 5th (2 rows, the month's busiest day), the 12th and the 20th; income on
+/// the 6th; a transfer on the 7th. Deterministic — no `DateTime.now()`.
+CalendarMonthView goldenCalendarMonthView() => buildCalendarMonthView(
+  month: customPeriod(DateTime(2026, 9), DateTime(2026, 9, 30)),
+  currencyCode: 'PHP',
+  expenseByDay: [
+    _goldenCalDayTotal(5, 10000, 2),
+    _goldenCalDayTotal(12, 4500, 1),
+    _goldenCalDayTotal(20, 2000, 3),
+  ],
+  incomeByDay: [_goldenCalDayTotal(6, 100000, 1)],
+  transferByDay: [_goldenCalDayTotal(7, 5000, 1)],
 );

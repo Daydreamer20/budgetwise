@@ -848,4 +848,233 @@ void main() {
       );
     });
   });
+
+  group('ReportsDao result value objects', () {
+    test('ReportFilter equality, hashCode and defaults', () {
+      const a = ReportFilter();
+      const b = ReportFilter();
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(
+        a.types,
+        equals({TransactionType.expense, TransactionType.income}),
+      );
+      final c = ReportFilter(
+        period: DatePeriod(
+          start: DateTime(2026, 9, 15),
+          end: DateTime(2026, 9, 20),
+        ),
+        accountIds: const {'a1'},
+        categoryIds: const {'c1'},
+        types: const {TransactionType.transfer},
+        payeeContains: 'jollibee',
+      );
+      expect(c, isNot(equals(a)));
+      expect(
+        c,
+        equals(
+          ReportFilter(
+            period: DatePeriod(
+              start: DateTime(2026, 9, 15),
+              end: DateTime(2026, 9, 20),
+            ),
+            accountIds: const {'a1'},
+            categoryIds: const {'c1'},
+            types: const {TransactionType.transfer},
+            payeeContains: 'jollibee',
+          ),
+        ),
+      );
+      expect(c.toString(), contains('ReportFilter'));
+    });
+
+    test('CategoryTotal equality, hashCode and toString', () {
+      const a = CategoryTotal(
+        categoryId: 'c1',
+        categoryName: 'Food',
+        currencyCode: 'PHP',
+        totalMinor: 10000,
+        count: 3,
+      );
+      const b = CategoryTotal(
+        categoryId: 'c1',
+        categoryName: 'Food',
+        currencyCode: 'PHP',
+        totalMinor: 10000,
+        count: 3,
+      );
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(a.toString(), equals('CategoryTotal(Food, PHP, 10000, n=3)'));
+      const different = CategoryTotal(
+        categoryId: 'c1',
+        categoryName: 'Food',
+        currencyCode: 'PHP',
+        totalMinor: 10001,
+        count: 3,
+      );
+      expect(a, isNot(equals(different)));
+      // Uncategorized rows carry nulls.
+      const uncategorized = CategoryTotal(
+        categoryId: null,
+        categoryName: null,
+        currencyCode: 'PHP',
+        totalMinor: 500,
+        count: 1,
+      );
+      expect(
+        uncategorized,
+        equals(
+          const CategoryTotal(
+            categoryId: null,
+            categoryName: null,
+            currencyCode: 'PHP',
+            totalMinor: 500,
+            count: 1,
+          ),
+        ),
+      );
+    });
+
+    test('DayTotal equality, hashCode and toString', () {
+      final a = DayTotal(
+        day: _d(2026, 9, 5),
+        currencyCode: 'PHP',
+        totalMinor: 2500,
+        count: 2,
+      );
+      final b = DayTotal(
+        day: _d(2026, 9, 5),
+        currencyCode: 'PHP',
+        totalMinor: 2500,
+        count: 2,
+      );
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(
+        a.toString(),
+        equals('DayTotal(${_d(2026, 9, 5)}, PHP, 2500, n=2)'),
+      );
+      final differentDay = DayTotal(
+        day: _d(2026, 9, 6),
+        currencyCode: 'PHP',
+        totalMinor: 2500,
+        count: 2,
+      );
+      expect(a, isNot(equals(differentDay)));
+    });
+
+    test('AccountTotal equality, hashCode and toString', () {
+      const a = AccountTotal(
+        accountId: 'a1',
+        accountName: 'Cash',
+        currencyCode: 'PHP',
+        totalMinor: 7500,
+        count: 4,
+      );
+      const b = AccountTotal(
+        accountId: 'a1',
+        accountName: 'Cash',
+        currencyCode: 'PHP',
+        totalMinor: 7500,
+        count: 4,
+      );
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(a.toString(), contains('Cash'));
+      const different = AccountTotal(
+        accountId: 'a2',
+        accountName: 'Cash',
+        currencyCode: 'PHP',
+        totalMinor: 7500,
+        count: 4,
+      );
+      expect(a, isNot(equals(different)));
+    });
+
+    test('PayeeTotal equality, hashCode and toString', () {
+      const a = PayeeTotal(
+        payee: 'Jollibee',
+        currencyCode: 'PHP',
+        totalMinor: 1200,
+        count: 2,
+      );
+      const b = PayeeTotal(
+        payee: 'Jollibee',
+        currencyCode: 'PHP',
+        totalMinor: 1200,
+        count: 2,
+      );
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(a.toString(), contains('Jollibee'));
+      const different = PayeeTotal(
+        payee: 'McDo',
+        currencyCode: 'PHP',
+        totalMinor: 1200,
+        count: 2,
+      );
+      expect(a, isNot(equals(different)));
+    });
+
+    test('TypeTotal equality, hashCode and toString', () {
+      const a = TypeTotal(
+        type: TransactionType.expense,
+        currencyCode: 'PHP',
+        totalMinor: 30000,
+        count: 7,
+      );
+      const b = TypeTotal(
+        type: TransactionType.expense,
+        currencyCode: 'PHP',
+        totalMinor: 30000,
+        count: 7,
+      );
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(a.toString(), equals('TypeTotal(expense, PHP, 30000, n=7)'));
+      const different = TypeTotal(
+        type: TransactionType.income,
+        currencyCode: 'PHP',
+        totalMinor: 30000,
+        count: 7,
+      );
+      expect(a, isNot(equals(different)));
+    });
+
+    test('LargestTransaction equality, hashCode and toString', () {
+      final a = LargestTransaction(
+        transactionId: 't1',
+        amountMinor: 99999,
+        currencyCode: 'PHP',
+        occurredAt: _d(2026, 9, 12),
+        payee: 'Landlord',
+        note: 'rent',
+        categoryId: 'c1',
+        categoryName: 'Housing',
+      );
+      final b = LargestTransaction(
+        transactionId: 't1',
+        amountMinor: 99999,
+        currencyCode: 'PHP',
+        occurredAt: _d(2026, 9, 12),
+        payee: 'Landlord',
+        note: 'rent',
+        categoryId: 'c1',
+        categoryName: 'Housing',
+      );
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(a.toString(), contains('t1'));
+      final different = LargestTransaction(
+        transactionId: 't2',
+        amountMinor: 99999,
+        currencyCode: 'PHP',
+        occurredAt: _d(2026, 9, 12),
+      );
+      expect(a, isNot(equals(different)));
+    });
+  });
 }
+
+DateTime _d(int year, int month, [int day = 1]) => DateTime(year, month, day);

@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:budgetwise/core/database/app_database.dart';
 import 'package:budgetwise/core/database/database_providers.dart';
 import 'package:budgetwise/core/database/tables/accounts.dart';
+import 'package:budgetwise/core/database/tables/budgets.dart';
 import 'package:budgetwise/core/database/tables/categories.dart';
 import 'package:budgetwise/core/database/tables/transactions.dart';
 import 'package:budgetwise/core/utils/periods.dart';
 import 'package:budgetwise/features/reports/data/reports_providers.dart';
 import 'package:budgetwise/features/reports/domain/report_periods.dart';
+import 'package:budgetwise/features/reports/domain/report_view_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -218,5 +222,70 @@ void main() {
       expect(container.read(comparisonWindowProvider), isNull);
       expect(await container.read(periodComparisonViewProvider.future), isNull);
     });
+
+    test('daily spend view covers the seeded expense days', () async {
+      await container.read(reportCurrenciesProvider.future);
+      final view = await container.read(dailySpendViewProvider.future);
+      expect(view, isNotNull);
+      expect(view!.currencyCode, equals('PHP'));
+      // The two seeded expense days (this month + last month) render
+      // with their exact totals; other days are zero-filled.
+      final byDay = {for (final p in view.points) dateOnly(p.date): p};
+      final today = dateOnly(DateTime.now());
+      final thisStart = dateOnly(monthlyPeriod(today).start);
+      final lastStart = dateOnly(
+        previousMonthlyPeriod(monthlyPeriod(today)).start,
+      );
+      expect(byDay[thisStart]!.spendMinor, equals(10000));
+      expect(byDay[lastStart]!.spendMinor, equals(6000));
+    });
+
+    test('budget overlay anchors to the budget period', () async {
+      await db.budgetsDao.createBudget(
+        name: 'Food budget',
+        scope: BudgetScope.overall,
+        amountMinor: 50000,
+        currencyCode: 'PHP',
+        periodType: BudgetPeriodType.monthly,
+        anchorStartDate: monthlyPeriod(dateOnly(DateTime.now())).start,
+      );
+      await container.read(reportCurrenciesProvider.future);
+      // A raw container cannot await a StreamProvider-backed `.future`
+      // (disposed-during-loading); listen instead, which keeps the
+      // provider mounted until the drift stream emits.
+      final view = await _awaitOverlay(container);
+      expect(view, isNotNull);
+      expect(view!.budgetName, equals('Food budget'));
+      expect(view.currencyCode, equals('PHP'));
+      expect(view.budgetLineMinor, equals(50000));
+      expect(view.points, isNotEmpty);
+    });
+
+    test('budget overlay is null with no active budgets', () async {
+      await container.read(reportCurrenciesProvider.future);
+      expect(await _awaitOverlay(container), isNull);
+    });
   });
+}
+
+/// Reads [budgetOverlayViewProvider] via a listener: the provider's
+/// dependency chain includes drift `watch` streams, which a raw
+/// `ProviderContainer` cannot await through `.future`
+/// (disposed-during-loading). The listener keeps it mounted until data
+/// arrives.
+Future<BudgetOverlayView?> _awaitOverlay(ProviderContainer container) async {
+  final completer = Completer<BudgetOverlayView?>();
+  final sub = container.listen<AsyncValue<BudgetOverlayView?>>(
+    budgetOverlayViewProvider,
+    (_, next) {
+      next.whenData((view) {
+        if (!completer.isCompleted) completer.complete(view);
+      });
+    },
+  );
+  try {
+    return await completer.future.timeout(const Duration(seconds: 10));
+  } finally {
+    sub.close();
+  }
 }

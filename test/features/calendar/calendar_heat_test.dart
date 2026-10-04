@@ -197,4 +197,58 @@ void main() {
       expect(view.heatBucketFor(view.days[3]), 0);
     });
   });
+
+  group('CalendarDay value object', () {
+    test('equality and hashCode', () {
+      final a = CalendarDay(
+        day: DateTime(2026, 9, 5),
+        expenseMinor: 10000,
+        expenseCount: 2,
+        incomeCount: 1,
+        transferCount: 0,
+      );
+      final b = CalendarDay(
+        day: DateTime(2026, 9, 5),
+        expenseMinor: 10000,
+        expenseCount: 2,
+        incomeCount: 1,
+        transferCount: 0,
+      );
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      final different = CalendarDay(
+        day: DateTime(2026, 9, 5),
+        expenseMinor: 10000,
+        expenseCount: 2,
+        incomeCount: 1,
+        transferCount: 1,
+      );
+      expect(a, isNot(equals(different)));
+    });
+
+    test('toString names the day and counts', () {
+      final day = CalendarDay(
+        day: DateTime(2026, 9, 5),
+        expenseMinor: 10000,
+        expenseCount: 2,
+        incomeCount: 1,
+        transferCount: 0,
+      );
+      expect(day.toString(), contains('expense=10000×2'));
+    });
+
+    test('hasTransactions is true when any count is positive', () {
+      CalendarDay d({int e = 0, int i = 0, int t = 0}) => CalendarDay(
+        day: DateTime(2026, 9, 5),
+        expenseMinor: 0,
+        expenseCount: e,
+        incomeCount: i,
+        transferCount: t,
+      );
+      expect(d().hasTransactions, isFalse);
+      expect(d(e: 1).hasTransactions, isTrue);
+      expect(d(i: 1).hasTransactions, isTrue);
+      expect(d(t: 1).hasTransactions, isTrue);
+    });
+  });
 }
