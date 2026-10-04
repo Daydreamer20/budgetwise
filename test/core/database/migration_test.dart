@@ -11,44 +11,8 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:uuid/uuid.dart';
 
+import 'migration_shapes.dart';
 import 'test_database.dart';
-
-/// Strips the v6 additions — the due_date column, the unique
-/// (recurringRuleId, dueDate) index, and the recurring_skipped_occurrences
-/// table — from a freshly created database, turning it into a genuine
-/// pre-v6 shape. Called after seeding (the DAOs need the current schema)
-/// and before stamping user_version.
-Future<void> stripV6Additions(AppDatabase setup) async {
-  await setup.customStatement('DROP TABLE recurring_skipped_occurrences');
-  await setup.customStatement('DROP INDEX idx_transactions_recurring_rule_due');
-  // The unique index must go before its column can be dropped.
-  await setup.customStatement('ALTER TABLE transactions DROP COLUMN due_date');
-}
-
-/// Strips the v7 addition — the is_subscription column — from the
-/// recurring_rules table, turning a freshly created database into a
-/// genuine pre-v7 (v6) shape.
-Future<void> stripV7Additions(AppDatabase setup) async {
-  await setup.customStatement(
-    'ALTER TABLE recurring_rules DROP COLUMN is_subscription',
-  );
-}
-
-/// Strips the v8 additions — the goals, goal_contributions, debts, and
-/// debt_payments tables (their indexes drop with the tables) — from a
-/// freshly created database, turning it into a genuine pre-v8 (v7) shape.
-Future<void> stripV8Additions(AppDatabase setup) async {
-  await setup.customStatement('DROP TABLE goal_contributions');
-  await setup.customStatement('DROP TABLE goals');
-  await setup.customStatement('DROP TABLE debt_payments');
-  await setup.customStatement('DROP TABLE debts');
-}
-
-/// Strips the v9 addition — the category_learning table — from a freshly
-/// created database, turning it into a genuine pre-v9 (v8) shape.
-Future<void> stripV9Additions(AppDatabase setup) async {
-  await setup.customStatement('DROP TABLE category_learning');
-}
 
 /// Opens [AppDatabase] on a temp file, downgrades it to a genuine v1 shape
 /// (app_meta + settings only, user_version 1, seeded data), closes it, and
@@ -58,18 +22,10 @@ Future<AppDatabase> openMigratedDatabase() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v7), then strip the v2+v3 tables to get a v1-shaped DB.
+  // Trigger onCreate (v9), then strip everything newer than v1 to get a
+  // genuine v1-shaped DB (app_meta + settings only).
   await setup.select(setup.appMeta).get();
-  await setup.customStatement('DROP TABLE recurring_rules');
-  await setup.customStatement('DROP TABLE budget_categories');
-  await setup.customStatement('DROP TABLE budgets');
-  await setup.customStatement('DROP TABLE transactions');
-  await setup.customStatement('DROP TABLE categories');
-  await setup.customStatement('DROP TABLE accounts');
-  await setup.customStatement('DROP TABLE goal_contributions');
-  await setup.customStatement('DROP TABLE goals');
-  await setup.customStatement('DROP TABLE debt_payments');
-  await setup.customStatement('DROP TABLE debts');
+  await downgradeToVersion(setup, 1);
   await setup
       .into(setup.appMeta)
       .insert(
@@ -105,24 +61,9 @@ Future<AppDatabase> openV2Database() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v7), then strip the v3+v4+v6 additions to get a
-  // v2-shaped DB. (Dropping the transactions table would take its indexes
-  // with it, but the table itself is v2, so drop just the v4 indexes
-  // explicitly.)
+  // Trigger onCreate (v9), then seed, then strip everything newer than v2
+  // to get a genuine v2-shaped DB.
   await setup.select(setup.appMeta).get();
-  await setup.customStatement('DROP TABLE recurring_rules');
-  await setup.customStatement('DROP TABLE budget_categories');
-  await setup.customStatement('DROP TABLE budgets');
-  for (final name in [
-    'idx_transactions_occurred_at',
-    'idx_transactions_account_id',
-    'idx_transactions_category_id',
-    'idx_transactions_type',
-    'idx_transactions_payee',
-  ]) {
-    await setup.customStatement('DROP INDEX $name');
-  }
-
   final accountId = await setup.accountsDao.createAccount(
     name: 'Cash',
     type: AccountType.cash,
@@ -140,8 +81,7 @@ Future<AppDatabase> openV2Database() async {
     categoryId: categoryId,
     occurredAt: DateTime(2026, 9, 15),
   );
-  await stripV6Additions(setup);
-  await stripV8Additions(setup);
+  await downgradeToVersion(setup, 2);
   await setup.customStatement('PRAGMA user_version = 2');
   await setup.close();
 
@@ -160,20 +100,9 @@ Future<AppDatabase> openV3Database() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v7), then strip the v4 indexes and the v5 table to
-  // get a v3-shaped DB.
+  // Trigger onCreate (v9), then seed, then strip everything newer than v3
+  // to get a genuine v3-shaped DB.
   await setup.select(setup.appMeta).get();
-  await setup.customStatement('DROP TABLE recurring_rules');
-  for (final name in [
-    'idx_transactions_occurred_at',
-    'idx_transactions_account_id',
-    'idx_transactions_category_id',
-    'idx_transactions_type',
-    'idx_transactions_payee',
-  ]) {
-    await setup.customStatement('DROP INDEX $name');
-  }
-
   final accountId = await setup.accountsDao.createAccount(
     name: 'Cash',
     type: AccountType.cash,
@@ -187,8 +116,7 @@ Future<AppDatabase> openV3Database() async {
     occurredAt: DateTime(2026, 9, 15),
     payee: 'Jollibee',
   );
-  await stripV6Additions(setup);
-  await stripV8Additions(setup);
+  await downgradeToVersion(setup, 3);
   await setup.customStatement('PRAGMA user_version = 3');
   await setup.close();
 
@@ -207,11 +135,9 @@ Future<AppDatabase> openV4Database() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v7), then strip the v5 table and the v6 additions to
-  // get a v4-shaped DB.
+  // Trigger onCreate (v9), then seed, then strip everything newer than v4
+  // to get a genuine v4-shaped DB.
   await setup.select(setup.appMeta).get();
-  await setup.customStatement('DROP TABLE recurring_rules');
-
   final accountId = await setup.accountsDao.createAccount(
     name: 'Cash',
     type: AccountType.cash,
@@ -230,8 +156,7 @@ Future<AppDatabase> openV4Database() async {
     occurredAt: DateTime(2026, 9, 15),
     payee: 'Landlord',
   );
-  await stripV6Additions(setup);
-  await stripV8Additions(setup);
+  await downgradeToVersion(setup, 4);
   await setup.customStatement('PRAGMA user_version = 4');
   await setup.close();
 
@@ -255,8 +180,8 @@ Future<AppDatabase> openV5Database() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v7), then seed, then strip the v6 additions to get a
-  // v5-shaped DB.
+  // Trigger onCreate (v9), then seed, then strip everything newer than v5
+  // to get a genuine v5-shaped DB.
   await setup.select(setup.appMeta).get();
   final accountId = await setup.accountsDao.createAccount(
     name: 'Cash',
@@ -272,9 +197,7 @@ Future<AppDatabase> openV5Database() async {
     payee: 'Bookstore',
   );
 
-  await stripV6Additions(setup);
-  await stripV7Additions(setup);
-  await stripV8Additions(setup);
+  await downgradeToVersion(setup, 5);
 
   await setup.customStatement('PRAGMA user_version = 5');
   await setup.close();
@@ -298,8 +221,8 @@ Future<AppDatabase> openV6Database() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v7), then seed, then strip the v7 addition to get a
-  // v6-shaped DB.
+  // Trigger onCreate (v9), then seed, then strip everything newer than v6
+  // to get a genuine v6-shaped DB.
   await setup.select(setup.appMeta).get();
   final accountId = await setup.accountsDao.createAccount(
     name: 'Cash',
@@ -317,8 +240,7 @@ Future<AppDatabase> openV6Database() async {
     mode: RecurringMode.autoPost,
   );
 
-  await stripV7Additions(setup);
-  await stripV8Additions(setup);
+  await downgradeToVersion(setup, 6);
 
   await setup.customStatement('PRAGMA user_version = 6');
   await setup.close();
@@ -342,8 +264,8 @@ Future<AppDatabase> openV7Database() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v8), then seed, then strip the v8 additions to get a
-  // v7-shaped DB.
+  // Trigger onCreate (v9), then seed, then strip everything newer than v7
+  // to get a genuine v7-shaped DB.
   await setup.select(setup.appMeta).get();
   final accountId = await setup.accountsDao.createAccount(
     name: 'Cash',
@@ -359,7 +281,7 @@ Future<AppDatabase> openV7Database() async {
     payee: 'Bookstore',
   );
 
-  await stripV8Additions(setup);
+  await downgradeToVersion(setup, 7);
 
   await setup.customStatement('PRAGMA user_version = 7');
   await setup.close();
@@ -383,8 +305,8 @@ Future<AppDatabase> openV8Database() async {
   final file = File('${dir.path}/migration.db');
 
   final setup = AppDatabase(DatabaseConnection(NativeDatabase(file)));
-  // Trigger onCreate (v9), then seed, then strip the v9 addition to get a
-  // v8-shaped DB.
+  // Trigger onCreate (v9), then seed, then strip everything newer than v8
+  // to get a genuine v8-shaped DB.
   await setup.select(setup.appMeta).get();
   final accountId = await setup.accountsDao.createAccount(
     name: 'Cash',
@@ -405,7 +327,7 @@ Future<AppDatabase> openV8Database() async {
     payee: 'Starbucks',
   );
 
-  await stripV9Additions(setup);
+  await downgradeToVersion(setup, 8);
 
   await setup.customStatement('PRAGMA user_version = 8');
   await setup.close();
@@ -438,7 +360,7 @@ void main() {
       expect(await db.select(db.categories).get(), isEmpty);
       expect(await db.select(db.transactions).get(), isEmpty);
 
-      // Schema version is stamped at 8 (the migration runs every step
+      // Schema version is stamped at 9 (the migration runs every step
       // from the old version up to the current one).
       final version = await db.customSelect('PRAGMA user_version').getSingle();
       expect(version.read<int>('user_version'), 9);
