@@ -82,10 +82,21 @@ class AboutScreen extends ConsumerWidget {
 ///
 /// BudgetWise collects no analytics and ships no tracking SDKs; the
 /// policy states this in plain language instead of linking out, because
-/// the app has no website to host a policy page on.
+/// the app has no website to host a policy page on. The same text is
+/// committed as `store/privacy-policy.md` for the store listing.
 class PrivacyPolicyScreen extends StatelessWidget {
   /// Creates the screen.
   const new({super.key});
+
+  /// The policy paragraphs, in order (ARB keys `settingsPrivacyPolicyP1..6`).
+  static List<String> paragraphs(AppLocalizations l10n) => [
+    l10n.settingsPrivacyPolicyP1,
+    l10n.settingsPrivacyPolicyP2,
+    l10n.settingsPrivacyPolicyP3,
+    l10n.settingsPrivacyPolicyP4,
+    l10n.settingsPrivacyPolicyP5,
+    l10n.settingsPrivacyPolicyP6,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -95,12 +106,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          for (final paragraph in [
-            l10n.settingsPrivacyPolicyP1,
-            l10n.settingsPrivacyPolicyP2,
-            l10n.settingsPrivacyPolicyP3,
-            l10n.settingsPrivacyPolicyP4,
-          ]) ...[
+          for (final paragraph in paragraphs(l10n)) ...[
             Text(paragraph, style: Theme.of(context).textTheme.bodyLarge),
             const SizedBox(height: 12),
           ],

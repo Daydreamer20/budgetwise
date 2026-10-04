@@ -2,6 +2,39 @@
 
 Format: date, decision, alternatives considered, reason. New packages MUST be logged here (PLAN.md hard rule).
 
+## 2026-10-04 — Phase 10 Task 4: store assets (icon, screenshots, feature graphic, listing, privacy policy)
+
+### Launcher icon: hand-authored adaptive icon + script-generated PNGs (no flutter_launcher_icons)
+
+- **Decision**: Android gets a hand-authored adaptive icon — `mipmap-anydpi-v26/ic_launcher.xml` (+ `ic_launcher_round.xml`) with a vector foreground drawable (`drawable/ic_launcher_foreground.xml`) and a `@color/ic_launcher_background` (`values/ic_launcher_colors.xml`) — plus a `<monochrome>` entry so Android 13+ themed icons tint the glyph. Legacy `mipmap-*/ic_launcher.png` PNGs (API < 26 fallback) and every iOS `AppIcon.appiconset` PNG were regenerated with the same design. All PNGs are produced by the committed deterministic script `store/tools/generate_assets.py` (Pillow, VM-side tooling only — not an app dependency): re-running it reproduces the files byte-for-byte (verified in-task).
+- **Design**: deep green-teal background `#0B6E4F` (the app's Material 3 seed color) with a brand-neutral white bar-chart glyph (three ascending rounded bars). No third-party marks.
+- **Alternatives**: `flutter_launcher_icons` (rejected — adds a dev_dependency and a generated-PNG churn step for something a small committed script does deterministically; the adaptive foreground is a vector, so the PNGs are only a legacy/iOS concern); keeping the Flutter template icons (rejected — wrong brand).
+- **No new dependencies.** `pubspec.yaml` untouched.
+- **Device-verified (install on a device, per PLAN.md):** MANUAL — adaptive icon on a Pixel-style launcher (incl. themed-icon tint), legacy fallback shape on an old device, and the iOS icon on a home screen (1024px marketing icon must be opaque — the script writes RGB).
+
+### Launcher/display name normalized to "BudgetWise"
+
+- `android:label="budgetwise"` → `"BudgetWise"`; iOS `CFBundleDisplayName` `"Budgetwise"` → `"BudgetWise"`, matching the ARB `appTitle` and the store title. `CFBundleName` left as-is (internal fallback name).
+
+### Screenshots: manual procedure from demo-data mode; goldens explicitly not repurposed
+
+- **Decision**: `store/screenshots/README.md` documents the repeatable manual procedure — enter demo mode (Settings → "Explore demo data", or the wizard step-0 link), capture the listed screens on phone (1080×2400) + tablet (2560×1600 landscape), light + dark, then exit demo. The demo dataset is deterministic (fixed date 2026-09-30, seed 20260930), so every session shows the same numbers.
+- **Why not golden tests**: the goldens render pinned fixture data with subset fonts and a fake clock to catch regressions — they are not representative product screenshots. Store screenshots must come from the demo dataset on a real device; the README says this explicitly.
+- Screenshots themselves are NOT committed (large binaries, go stale every release); the feature graphic IS committed because it is deterministically generated.
+
+### Feature graphic: generated programmatically
+
+- `store/feature-graphic.png` (1024×500) drawn by `generate_assets.py`: brand-green vertical gradient, "BudgetWise" + "Track spending. Stay on budget." + "Offline-first • No account • No ads", translucent bars motif clear of the text. DejaVu fonts (VM system fonts, not app assets).
+
+### Store listing copy (`store/listing/en-US.md`)
+
+- Short description verified at 79 chars (≤ 80), iOS subtitle 22 chars (≤ 30), keywords 67 chars (≤ 100). Category: Finance. Copy stays truthful to the privacy posture (no account, no ads, no analytics) and discloses that the remote AI chat is an explicit opt-in using the user's own endpoint/key.
+
+### Privacy policy: updated in-app text + committed markdown mirror
+
+- The in-app policy (`PrivacyPolicyScreen`, reached from Settings → About → Privacy policy) grew from 4 to 6 paragraphs (ARB `settingsPrivacyPolicyP3` reworded, `P5`/`P6` added): P3 now states manual backups can be password-protected while scheduled automatic backups are plain files in a user-picked folder; P5 discloses the opt-in local crash journal (default OFF, nothing sent automatically); P6 discloses the opt-in remote AI chat (user's own endpoint/key, everything else on-device). `store/privacy-policy.md` commits the same text plus a data-summary table for the store forms.
+- **Test-verified (VM):** `about_screen_test.dart` extended — the new paragraphs render and `paragraphs()` returns 6 entries in order; the pre-existing no-analytics/no-tracking assertions still hold.
+
 ## 2026-10-04 — Phase 10 Task 3: error UX audit + crash-reporting opt-in
 
 ### Crash reporting: local journal, opt-in, default OFF (no Crashlytics)

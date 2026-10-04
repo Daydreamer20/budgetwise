@@ -5215,7 +5215,7 @@ abstract class AppLocalizations {
   /// Third paragraph of the in-app privacy policy
   ///
   /// In en, this message translates to:
-  /// **'Backups and exports only happen when you start them, and the resulting files stay wherever you choose to save or share them. Automatic backups are stored in a folder you pick on this device.'**
+  /// **'Backups and exports only happen when you start them, and the resulting files stay wherever you choose to save or share them. You can protect a manual backup with a password you choose; scheduled automatic backups are saved as plain files in a folder you pick on this device.'**
   String get settingsPrivacyPolicyP3;
 
   /// Fourth paragraph of the in-app privacy policy
@@ -5223,6 +5223,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Optional protections — the app lock PIN and the database encryption key — are kept in your device\'s secure storage and never leave it.'**
   String get settingsPrivacyPolicyP4;
+
+  /// Fifth paragraph of the in-app privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reporting is off by default. If you switch it on under Settings > Privacy & security, the app keeps a short journal of recent crashes on this device only. Nothing is sent anywhere automatically — you choose whether to share a report.'**
+  String get settingsPrivacyPolicyP5;
+
+  /// Sixth paragraph of the in-app privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'The optional AI chat is off by default. If you enable it, you supply your own API endpoint and key, and only then do your questions leave this device — to the provider you configured. Everything else, including receipt scanning, categorization, and insights, runs on this device.'**
+  String get settingsPrivacyPolicyP6;
 
   /// Title of the danger-zone erase row
   ///

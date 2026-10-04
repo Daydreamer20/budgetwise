@@ -68,6 +68,28 @@ void main() {
       // The policy states the no-analytics, no-tracking stance (L4).
       expect(find.textContaining('no analytics'), findsOneWidget);
       expect(find.textContaining('no tracking'), findsOneWidget);
+      // Phase 10: the policy truthfully discloses the two opt-in features —
+      // the local crash journal (default off) and the remote AI chat
+      // (explicit opt-in, user's own endpoint/key). The last paragraph sits
+      // below the fold in the 600px test viewport, so scroll it into view
+      // (ListView only builds visible children).
+      expect(
+        find.textContaining('Crash reporting is off by default'),
+        findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        find.textContaining('optional AI chat is off by default'),
+        200,
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('optional AI chat is off by default'),
+        findsOneWidget,
+      );
+      // All six paragraphs render, in order.
+      final context = tester.element(find.byType(Scaffold));
+      final l10n = AppLocalizations.of(context)!;
+      expect(PrivacyPolicyScreen.paragraphs(l10n), hasLength(6));
     });
   });
 }
